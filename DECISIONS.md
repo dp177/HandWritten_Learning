@@ -136,3 +136,103 @@ material that cannot go to an API.
 **Rejected:** only shipping the model writer (cannot run without a key, and the
 harness would be untested); only shipping the extractive writer (hides the
 interesting failure mode).
+
+---
+
+## D8 · Geometry owns structure, the recogniser owns uncertainty
+
+**Date:** 2026-12-13 · **Status:** accepted
+
+**Choice:** line boxes, indentation, marker detection and heading size all come
+from the pixels in `layout.py`. A recogniser only fills in characters and reports
+when it cannot read a mark. When a recogniser says a block is unreadable, that
+verdict wins and the block type becomes `uncertain`.
+
+**Why:** the two sources are good at different things. Geometry cannot tell a
+formula from a sentence, and a model cannot be trusted to report its own layout
+mistakes consistently. Splitting them means the harness can measure each one
+separately, which it does.
+
+**Rejected:** letting the model return the whole page including structure (then
+there is nothing to measure and nothing to fall back to); deciding uncertainty
+from geometry (a squiggle after the last word is not distinguishable from a wide
+word gap).
+
+---
+
+## D9 · The harness ships with a writer designed to fail
+
+**Date:** 2026-12-13 · **Status:** accepted
+
+**Choice:** `NaiveWriter` deliberately drops conditions, changes complexity
+bounds and adds "always". The harness also probes the withhold path directly by
+citing one span's quote under another span's id. Repairs are counted and reported
+separately from first-pass support.
+
+**Why:** a harness that has never failed anything proves nothing, and a repair
+that silently replaces a bad line with its quote would make a bad writer look
+faithful. The first draft of the report said the naive writer was 16/16 supported,
+which was true and misleading, because every failure had been repaired away.
+
+**Rejected:** reporting only the post-repair number (hides the failure); making
+the naive writer fail on every line (a straw man proves nothing about the
+checker's precision).
+
+---
+
+## D10 · Every retrieval mode sees the same candidate sections
+
+**Date:** 2026-12-13 · **Status:** accepted
+
+**Choice:** dense, hybrid and graph modes all run over the section plus the
+sections a confirmed link reaches. Graph mode additionally reserves at most two
+of the six slots for neighbour evidence.
+
+**Why:** scoping graph mode to the section alone makes it impossible for the graph
+to do its job. Widening the scope for graph mode alone makes the comparison
+unfair. With the same scope, the measured difference is purely about whether
+graph expansion forces a neighbour into the top-k.
+
+**Rejected:** section-only scope for the baselines (the graph then wins by being
+allowed to see more, which is not a result); whole-book scope for generation
+(a section's notes should not be built from a chapter it has nothing to do with).
+
+**Measured outcome:** on the fixture, graph expansion adds pages on 16 of 24
+prompts and lifts cross-section all-pages recall@6 from 3/4 to 4/4. With only four
+cross-section prompts this is a hint, not a result.
+
+---
+
+## D11 · Thresholds fitted on the fixture are reported as an upper bound
+
+**Date:** 2026-12-13 · **Status:** accepted
+
+**Choice:** the marker and size thresholds in `layout.py` were chosen by measuring
+the six fixture pages, and the README and every report say so next to the 0.891
+block-type agreement figure.
+
+**Why:** the number is measured on the same pages the thresholds came from, so it
+is optimistic. Saying so costs one sentence and keeps the number honest. Measuring
+it properly needs a second set of pages drawn by different code or by a different
+person.
+
+**Rejected:** quietly presenting 0.891 as a general accuracy figure; withholding
+the number until it is perfect, which leaves nothing to show.
+
+---
+
+## D12 · The depth model is allowed to lose to a baseline
+
+**Date:** 2026-12-13 · **Status:** accepted
+
+**Choice:** the four-feature depth score is compared against uniform-standard and
+page-count-only baselines, and the first run reports 6/12 for the model against
+8/12 for page count alone.
+
+**Why:** the design says to report this rather than tune it away. Tuning the
+weights until the model beat the baseline on the same twelve labels would produce
+a number that means nothing. The diagnosis is recorded instead: several labels
+share one section, so the fixture cannot support topic-level depth at all.
+
+**Rejected:** dropping the baseline comparison; adjusting the weights after seeing
+the labels.
