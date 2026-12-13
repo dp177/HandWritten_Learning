@@ -1,0 +1,127 @@
+{
+  "course": "Fixture course - Data Structures (unit 3 excerpt)",
+  "unit": "Unit 3",
+  "synthetic": true,
+  "outcomes": [
+    {
+      "outcome_id": "O01",
+      "half": "first",
+      "section_id": "2.1",
+      "text": "Explain why array indexing costs O(1) from the address formula."
+    },
+    {
+      "outcome_id": "O02",
+      "half": "first",
+      "section_id": "2.1",
+      "text": "Give the cost of inserting at the front of an array and say why."
+    },
+    {
+      "outcome_id": "O03",
+      "half": "first",
+      "section_id": "2.1",
+      "text": "Compare k-th element access in an array and a linked list."
+    },
+    {
+      "outcome_id": "O04",
+      "half": "first",
+      "section_id": "2.2",
+      "text": "Describe stack push and pop and their cost."
+    },
+    {
+      "outcome_id": "O05",
+      "half": "first",
+      "section_id": "2.2",
+      "text": "Describe queue enqueue and dequeue and their cost."
+    },
+    {
+      "outcome_id": "O06",
+      "half": "first",
+      "section_id": "2.2",
+      "text": "Match stacks and queues to their applications."
+    },
+    {
+      "outcome_id": "O07",
+      "half": "first",
+      "section_id": "2.3",
+      "text": "State why a recursive procedure needs a base case."
+    },
+    {
+      "outcome_id": "O08",
+      "half": "first",
+      "section_id": "2.3",
+      "text": "Relate recursion depth to call stack space."
+    },
+    {
+      "outcome_id": "O09",
+      "half": "first",
+      "section_id": "2.3",
+      "text": "Derive O(n log n) for a halving recurrence with O(n) combine."
+    },
+    {
+      "outcome_id": "O10",
+      "half": "first",
+      "section_id": "2.3",
+      "text": "State merge sort cost, stability and space."
+    },
+    {
+      "outcome_id": "O11",
+      "half": "second",
+      "section_id": "3.1",
+      "text": "Define binary tree height and give its lower and upper bounds."
+    },
+    {
+      "outcome_id": "O12",
+      "half": "second",
+      "section_id": "3.1",
+      "text": "Describe the three traversals and the cost of each."
+    },
+    {
+      "outcome_id": "O13",
+      "half": "second",
+      "section_id": "3.1",
+      "text": "Define height balance at a node."
+    },
+    {
+      "outcome_id": "O14",
+      "half": "second",
+      "section_id": "3.2",
+      "text": "State the binary search tree invariant."
+    },
+    {
+      "outcome_id": "O15",
+      "half": "second",
+      "section_id": "3.2",
+      "text": "Give the search cost of a BST and the condition it depends on."
+    },
+    {
+      "outcome_id": "O16",
+      "half": "second",
+      "section_id": "3.2",
+      "text": "Explain the AVL balance factor and which rotation fixes which imbalance."
+    },
+    {
+      "outcome_id": "O17",
+      "half": "second",
+      "section_id": "3.2",
+      "text": "State the AVL height bound."
+    },
+    {
+      "outcome_id": "O18",
+      "half": "second",
+      "section_id": "3.2",
+      "text": "State the red-black properties and the resulting height bound."
+    },
+    {
+      "outcome_id": "O19",
+      "half": "second",
+      "section_id": "3.3",
+      "text": "Define a hash function, a good hash function and a collision."
+    },
+    {
+      "outcome_id": "O20",
+      "half": "second",
+      "section_id": "3.3",
+      "text": "Explain load factor, resizing and the average versus worst case lookup cost."
+    }
+  ]
+}

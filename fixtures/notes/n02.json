@@ -1,0 +1,94 @@
+{
+  "page_id": "n02",
+  "section_hint": "2.1",
+  "synthetic": true,
+  "generator": "scripts/make_fixtures.py",
+  "messy": false,
+  "lines": [
+    {
+      "block_type": "subheading",
+      "indent_level": 0,
+      "text": "linked lists",
+      "bbox": [
+        90,
+        127,
+        201,
+        148
+      ],
+      "line_height": 21
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "node = value + next ptr, not contiguous",
+      "bbox": [
+        90,
+        171,
+        440,
+        194
+      ],
+      "line_height": 23
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "access k-th = O(k), walk from head",
+      "bbox": [
+        90,
+        222,
+        401,
+        245
+      ],
+      "line_height": 23
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "insert/delete at held node = O(1)",
+      "bbox": [
+        90,
+        273,
+        382,
+        295
+      ],
+      "line_height": 22
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "doubly linked -> delete O(1) without prev search",
+      "bbox": [
+        90,
+        318,
+        521,
+        342
+      ],
+      "line_height": 24
+    },
+    {
+      "block_type": "example",
+      "indent_level": 0,
+      "text": "ex: insert front LL = O(1) vs array O(n)",
+      "bbox": [
+        90,
+        370,
+        453,
+        394
+      ],
+      "line_height": 24
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "trade: 1 extra ptr per elem for doubly",
+      "bbox": [
+        90,
+        417,
+        426,
+        440
+      ],
+      "line_height": 23
+    }
+  ],
+  "sha256": "d574df182c37bc272226d4ff78d449afd0c622985f476d5ca739f61f007956c5"
+}

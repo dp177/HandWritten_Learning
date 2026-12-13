@@ -1,0 +1,277 @@
+{
+  "synthetic": true,
+  "prompts": [
+    {
+      "prompt_id": "R01",
+      "kind": "single",
+      "query": "Why does reading an array element cost constant time?",
+      "gold_sections": [
+        "2.1"
+      ],
+      "gold_pages": [
+        0
+      ]
+    },
+    {
+      "prompt_id": "R02",
+      "kind": "single",
+      "query": "What does inserting at the front of an array cost?",
+      "gold_sections": [
+        "2.1"
+      ],
+      "gold_pages": [
+        0
+      ]
+    },
+    {
+      "prompt_id": "R03",
+      "kind": "single",
+      "query": "How expensive is reaching the k-th node of a linked list?",
+      "gold_sections": [
+        "2.1"
+      ],
+      "gold_pages": [
+        0
+      ]
+    },
+    {
+      "prompt_id": "R04",
+      "kind": "single",
+      "query": "What does a doubly linked list add?",
+      "gold_sections": [
+        "2.1"
+      ],
+      "gold_pages": [
+        0
+      ]
+    },
+    {
+      "prompt_id": "R05",
+      "kind": "single",
+      "query": "What are the costs of push and pop on a stack?",
+      "gold_sections": [
+        "2.2"
+      ],
+      "gold_pages": [
+        1
+      ]
+    },
+    {
+      "prompt_id": "R06",
+      "kind": "single",
+      "query": "How is a queue implemented so dequeue is constant time?",
+      "gold_sections": [
+        "2.2"
+      ],
+      "gold_pages": [
+        1
+      ]
+    },
+    {
+      "prompt_id": "R07",
+      "kind": "single",
+      "query": "Which applications use a stack?",
+      "gold_sections": [
+        "2.2"
+      ],
+      "gold_pages": [
+        1
+      ]
+    },
+    {
+      "prompt_id": "R08",
+      "kind": "single",
+      "query": "Why does a recursive procedure need a base case?",
+      "gold_sections": [
+        "2.3"
+      ],
+      "gold_pages": [
+        2
+      ]
+    },
+    {
+      "prompt_id": "R09",
+      "kind": "single",
+      "query": "How much stack space does recursion depth d use?",
+      "gold_sections": [
+        "2.3"
+      ],
+      "gold_pages": [
+        2
+      ]
+    },
+    {
+      "prompt_id": "R10",
+      "kind": "single",
+      "query": "What is the recurrence for merge sort and its solution?",
+      "gold_sections": [
+        "2.3"
+      ],
+      "gold_pages": [
+        2
+      ]
+    },
+    {
+      "prompt_id": "R11",
+      "kind": "single",
+      "query": "Is merge sort stable and does it sort in place?",
+      "gold_sections": [
+        "2.3"
+      ],
+      "gold_pages": [
+        2
+      ]
+    },
+    {
+      "prompt_id": "R12",
+      "kind": "single",
+      "query": "When does tail call optimisation apply?",
+      "gold_sections": [
+        "2.3"
+      ],
+      "gold_pages": [
+        2
+      ]
+    },
+    {
+      "prompt_id": "R13",
+      "kind": "single",
+      "query": "What are the height bounds of a binary tree with n nodes?",
+      "gold_sections": [
+        "3.1"
+      ],
+      "gold_pages": [
+        3
+      ]
+    },
+    {
+      "prompt_id": "R14",
+      "kind": "single",
+      "query": "Which traversal lists binary search tree keys in sorted order?",
+      "gold_sections": [
+        "3.1"
+      ],
+      "gold_pages": [
+        3
+      ]
+    },
+    {
+      "prompt_id": "R15",
+      "kind": "single",
+      "query": "What does height balanced mean at a node?",
+      "gold_sections": [
+        "3.1"
+      ],
+      "gold_pages": [
+        3
+      ]
+    },
+    {
+      "prompt_id": "R16",
+      "kind": "single",
+      "query": "What is the binary search tree ordering invariant?",
+      "gold_sections": [
+        "3.2"
+      ],
+      "gold_pages": [
+        4
+      ]
+    },
+    {
+      "prompt_id": "R17",
+      "kind": "single",
+      "query": "What is the balance factor kept by an AVL tree?",
+      "gold_sections": [
+        "3.2"
+      ],
+      "gold_pages": [
+        4
+      ]
+    },
+    {
+      "prompt_id": "R18",
+      "kind": "single",
+      "query": "What height can a red-black tree reach?",
+      "gold_sections": [
+        "3.2"
+      ],
+      "gold_pages": [
+        4
+      ]
+    },
+    {
+      "prompt_id": "R19",
+      "kind": "single",
+      "query": "What makes a hash function good?",
+      "gold_sections": [
+        "3.3"
+      ],
+      "gold_pages": [
+        5
+      ]
+    },
+    {
+      "prompt_id": "R20",
+      "kind": "single",
+      "query": "What happens when the load factor passes 0.75?",
+      "gold_sections": [
+        "3.3"
+      ],
+      "gold_pages": [
+        5
+      ]
+    },
+    {
+      "prompt_id": "R21",
+      "kind": "cross",
+      "query": "How does the recursion depth cost relate to the height of a tree?",
+      "gold_sections": [
+        "2.3",
+        "3.1"
+      ],
+      "gold_pages": [
+        2,
+        3
+      ]
+    },
+    {
+      "prompt_id": "R22",
+      "kind": "cross",
+      "query": "Why is binary search tree search only logarithmic while the tree stays balanced?",
+      "gold_sections": [
+        "3.1",
+        "3.2"
+      ],
+      "gold_pages": [
+        3,
+        4
+      ]
+    },
+    {
+      "prompt_id": "R23",
+      "kind": "cross",
+      "query": "Compare the average cost of a hash lookup with the worst case and the reason for each.",
+      "gold_sections": [
+        "3.3",
+        "3.1"
+      ],
+      "gold_pages": [
+        3,
+        5
+      ]
+    },
+    {
+      "prompt_id": "R24",
+      "kind": "cross",
+      "query": "How does the call stack cost of a recursive traversal compare with the traversal cost itself?",
+      "gold_sections": [
+        "2.3",
+        "3.1"
+      ],
+      "gold_pages": [
+        2,
+        3
+      ]
+    }
+  ]
+}

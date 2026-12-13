@@ -1,0 +1,178 @@
+{
+  "page_id": "n04",
+  "section_hint": "2.3",
+  "synthetic": true,
+  "generator": "scripts/make_fixtures.py",
+  "messy": false,
+  "lines": [
+    {
+      "block_type": "heading",
+      "indent_level": 0,
+      "text": "2.3 Recursion",
+      "bbox": [
+        89,
+        128,
+        261,
+        151
+      ],
+      "line_height": 23
+    },
+    {
+      "block_type": "subheading",
+      "indent_level": 1,
+      "text": "base + recursive case",
+      "bbox": [
+        124,
+        182,
+        337,
+        203
+      ],
+      "line_height": 21
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 1,
+      "text": "must have base case, else stack overflow",
+      "bbox": [
+        124,
+        228,
+        487,
+        250
+      ],
+      "line_height": 22
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 1,
+      "text": "recursive case must shrink toward base",
+      "bbox": [
+        124,
+        274,
+        481,
+        292
+      ],
+      "line_height": 18
+    },
+    {
+      "block_type": "subheading",
+      "indent_level": 1,
+      "text": "call stack",
+      "bbox": [
+        124,
+        320,
+        221,
+        341
+      ],
+      "line_height": 21
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 1,
+      "text": "depth d -> O(d) space, 1 frame per call",
+      "bbox": [
+        124,
+        366,
+        467,
+        390
+      ],
+      "line_height": 24
+    },
+    {
+      "block_type": "subheading",
+      "indent_level": 1,
+      "text": "divide & conquer",
+      "bbox": [
+        124,
+        416,
+        299,
+        443
+      ],
+      "line_height": 27
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 1,
+      "text": "split, solve, combine",
+      "bbox": [
+        124,
+        470,
+        311,
+        493
+      ],
+      "line_height": 23
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 1,
+      "text": "T(n) = 2T(n/2) + O(n) -> O(n log n)",
+      "bbox": [
+        124,
+        518,
+        429,
+        542
+      ],
+      "line_height": 24
+    },
+    {
+      "block_type": "subheading",
+      "indent_level": 1,
+      "text": "merge sort",
+      "bbox": [
+        124,
+        572,
+        234,
+        595
+      ],
+      "line_height": 23
+    },
+    {
+      "block_type": "example",
+      "indent_level": 1,
+      "text": "merge_sort(A): len<=1 -> A; split mid; merge(ms(L), ms(R))",
+      "bbox": [
+        124,
+        617,
+        661,
+        641
+      ],
+      "line_height": 24
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 1,
+      "text": "log n levels, O(n) merge per level",
+      "bbox": [
+        124,
+        668,
+        419,
+        692
+      ],
+      "line_height": 24
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 1,
+      "text": "O(n log n) best/avg/worst",
+      "bbox": [
+        124,
+        716,
+        362,
+        740
+      ],
+      "line_height": 24
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 1,
+      "text": "stable, O(n) extra space",
+      "bbox": [
+        124,
+        762,
+        340,
+        786
+      ],
+      "line_height": 24
+    }
+  ],
+  "sha256": "34179cb8ee02d63cc189be18519e98a476d1fc7b22ff6f75b6c968ecd176d6fe"
+}

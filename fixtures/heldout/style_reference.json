@@ -1,0 +1,24 @@
+{
+  "synthetic": true,
+  "note": "Content-masked block grammar of the held-out reference notes.",
+  "heading_depth_max": 2,
+  "block_mix": {
+    "heading": 0.11,
+    "subheading": 0.17,
+    "bullet": 0.55,
+    "example": 0.11,
+    "symbol": 0.06
+  },
+  "bullet_len_median": 7,
+  "bullet_len_band": [
+    4,
+    11
+  ],
+  "example_placement": "after the subheading that defines the procedure",
+  "numbering_style": "dash bullets, no numbering",
+  "arrow_notation": "uses -> for cost transitions",
+  "masked_examples": [
+    "subheading / bullet / bullet / bullet",
+    "heading / subheading / bullet / example / bullet"
+  ]
+}

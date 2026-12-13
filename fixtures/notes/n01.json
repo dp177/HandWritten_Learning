@@ -1,0 +1,106 @@
+{
+  "page_id": "n01",
+  "section_hint": "2.1",
+  "synthetic": true,
+  "generator": "scripts/make_fixtures.py",
+  "messy": false,
+  "lines": [
+    {
+      "block_type": "heading",
+      "indent_level": 0,
+      "text": "2.1 Arrays & Lists",
+      "bbox": [
+        89,
+        129,
+        316,
+        161
+      ],
+      "line_height": 32
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "array = contiguous block, same size elems",
+      "bbox": [
+        90,
+        191,
+        465,
+        214
+      ],
+      "line_height": 23
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "addr(i) = base + i*size -> direct index",
+      "bbox": [
+        90,
+        241,
+        418,
+        263
+      ],
+      "line_height": 22
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "read/write A[i] = O(1)",
+      "bbox": [
+        90,
+        291,
+        291,
+        313
+      ],
+      "line_height": 22
+    },
+    {
+      "block_type": "subheading",
+      "indent_level": 0,
+      "text": "insert / delete",
+      "bbox": [
+        90,
+        335,
+        233,
+        360
+      ],
+      "line_height": 25
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "insert front = O(n), shift all right",
+      "bbox": [
+        90,
+        385,
+        385,
+        409
+      ],
+      "line_height": 24
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "insert end = O(1) if spare capacity",
+      "bbox": [
+        90,
+        433,
+        396,
+        457
+      ],
+      "line_height": 24
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "full array -> realloc + copy = O(n) once",
+      "bbox": [
+        90,
+        479,
+        433,
+        503
+      ],
+      "line_height": 24
+    }
+  ],
+  "sha256": "fd1c510ed44ceaeda35ef0c38564a7c9c2f6b4b20a37430643f87d556eb43fdf"
+}

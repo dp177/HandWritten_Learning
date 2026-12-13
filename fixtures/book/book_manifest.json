@@ -1,0 +1,57 @@
+{
+  "title": "Unit 3 - Linear Structures and Trees",
+  "author": "Notes After Midterms fixture author",
+  "page_count": 6,
+  "synthetic": true,
+  "sha256": "084904975555cdcf662a4da4141540a947ab77f30056895277090afce1b7d880",
+  "sections": [
+    {
+      "section_id": "2.1",
+      "title": "Arrays and Lists",
+      "half": "first",
+      "page_indexes": [
+        0
+      ]
+    },
+    {
+      "section_id": "2.2",
+      "title": "Stacks and Queues",
+      "half": "first",
+      "page_indexes": [
+        1
+      ]
+    },
+    {
+      "section_id": "2.3",
+      "title": "Recursion",
+      "half": "first",
+      "page_indexes": [
+        2
+      ]
+    },
+    {
+      "section_id": "3.1",
+      "title": "Binary Trees",
+      "half": "second",
+      "page_indexes": [
+        3
+      ]
+    },
+    {
+      "section_id": "3.2",
+      "title": "Balanced Search Trees",
+      "half": "second",
+      "page_indexes": [
+        4
+      ]
+    },
+    {
+      "section_id": "3.3",
+      "title": "Hash Tables",
+      "half": "second",
+      "page_indexes": [
+        5
+      ]
+    }
+  ]
+}

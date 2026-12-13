@@ -1,0 +1,101 @@
+{
+  "synthetic": true,
+  "pairs": [
+    {
+      "audit_id": "A01",
+      "section_id": "2.1",
+      "claim": "Array element access costs O(1).",
+      "quote": "Reading or writing element i of an array costs O(1).",
+      "label": "supported",
+      "note": "Exact restatement of the cited sentence."
+    },
+    {
+      "audit_id": "A02",
+      "section_id": "2.1",
+      "claim": "Array element access always costs O(1) regardless of size.",
+      "quote": "Reading or writing element i of an array costs O(1). The cost does not grow with the number of elements because no scanning is required.",
+      "label": "supported",
+      "note": "The quote does state the cost does not grow with size."
+    },
+    {
+      "audit_id": "A03",
+      "section_id": "2.1",
+      "claim": "Inserting at the front of an array costs O(1).",
+      "quote": "Inserting at the front of an array of n elements costs O(n), because every existing element must shift one position to the right.",
+      "label": "contradicted",
+      "note": "The claim reverses the cited complexity."
+    },
+    {
+      "audit_id": "A04",
+      "section_id": "2.1",
+      "claim": "Inserting at the end of an array costs O(1).",
+      "quote": "Inserting at the end costs O(1) when spare capacity exists.",
+      "label": "insufficient",
+      "note": "The quote makes the cost conditional on spare capacity; the claim drops the condition."
+    },
+    {
+      "audit_id": "A05",
+      "section_id": "2.2",
+      "claim": "Stack push and pop both cost O(1).",
+      "quote": "Both operations cost O(1) when the stack is implemented over a dynamic array or a linked list.",
+      "label": "supported",
+      "note": "Implementation condition is preserved by the cited sentence."
+    },
+    {
+      "audit_id": "A06",
+      "section_id": "2.3",
+      "claim": "Merge sort runs in O(n log n) in the worst case.",
+      "quote": "The total cost is O(n log n) in the best, average and worst case.",
+      "label": "supported",
+      "note": "Direct."
+    },
+    {
+      "audit_id": "A07",
+      "section_id": "2.3",
+      "claim": "Merge sort sorts in place.",
+      "quote": "Merge sort is stable and requires O(n) extra space.",
+      "label": "contradicted",
+      "note": "O(n) extra space contradicts in-place sorting."
+    },
+    {
+      "audit_id": "A08",
+      "section_id": "2.3",
+      "claim": "Tail recursion always uses O(1) stack space.",
+      "quote": "This optimisation is not guaranteed by the language in most general-purpose implementations.",
+      "label": "contradicted",
+      "note": "The claim asserts the guarantee the quote denies."
+    },
+    {
+      "audit_id": "A09",
+      "section_id": "3.2",
+      "claim": "Search in a binary search tree costs O(log n).",
+      "quote": "In a balanced binary search tree, search, insertion and deletion each cost O(log n).",
+      "label": "insufficient",
+      "note": "The bound is conditional on balance; the claim states it unconditionally."
+    },
+    {
+      "audit_id": "A10",
+      "section_id": "3.2",
+      "claim": "A balanced binary search tree supports search in O(log n).",
+      "quote": "In a balanced binary search tree, search, insertion and deletion each cost O(log n).",
+      "label": "supported",
+      "note": "Condition preserved."
+    },
+    {
+      "audit_id": "A11",
+      "section_id": "3.3",
+      "claim": "Hash table lookup costs O(1) on average.",
+      "quote": "Under separate chaining with a good hash function, the expected cost of a lookup is O(1) plus the load factor.",
+      "label": "supported",
+      "note": "Average-case reading matches the cited expected cost."
+    },
+    {
+      "audit_id": "A12",
+      "section_id": "3.3",
+      "claim": "Hash table lookup is always O(1).",
+      "quote": "In the worst case, when all keys collide, lookup in a hash table costs O(n).",
+      "label": "contradicted",
+      "note": "The quote gives an O(n) worst case."
+    }
+  ]
+}

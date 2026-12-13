@@ -1,0 +1,27 @@
+{
+  "synthetic": true,
+  "note": "Edges a reader confirmed against the textbook page before the graph may follow them. Embedding similarity only proposes an edge; a person confirms it.",
+  "confirmed": [
+    {
+      "src": "3.2",
+      "dst": "3.1",
+      "kind": "requires",
+      "span_ref": "3.1.3",
+      "why": "The O(log n) bound is about height, and height and balance are defined in 3.1.3."
+    },
+    {
+      "src": "2.3",
+      "dst": "3.1",
+      "kind": "see_also",
+      "span_ref": "2.3.2",
+      "why": "Recursion depth is a stack cost; tree height is the same idea on a different structure."
+    },
+    {
+      "src": "3.3",
+      "dst": "2.1",
+      "kind": "see_also",
+      "span_ref": "2.1.2",
+      "why": "Hashing claims a constant-time lookup, which is the same claim arrays make, and the two fail differently."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "page_id": "n06",
+  "section_hint": "2.1",
+  "synthetic": true,
+  "generator": "scripts/make_fixtures.py",
+  "messy": true,
+  "lines": [
+    {
+      "block_type": "heading",
+      "indent_level": 0,
+      "text": "revision",
+      "bbox": [
+        90,
+        127,
+        187,
+        149
+      ],
+      "line_height": 22
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "array insert front O(n)",
+      "bbox": [
+        90,
+        181,
+        290,
+        203
+      ],
+      "line_height": 22
+    },
+    {
+      "block_type": "uncertain",
+      "indent_level": 0,
+      "text": "queue dequeue = O(1) with circular buffer?",
+      "bbox": [
+        90,
+        228,
+        447,
+        250
+      ],
+      "line_height": 22
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "merge sort not in place",
+      "bbox": [
+        90,
+        277,
+        293,
+        298
+      ],
+      "line_height": 21
+    },
+    {
+      "block_type": "prose",
+      "indent_level": 0,
+      "text": "check: is AVL height 1.44 log n? later",
+      "bbox": [
+        90,
+        324,
+        396,
+        345
+      ],
+      "line_height": 21
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "hash lookup O(1) avg only",
+      "bbox": [
+        90,
+        371,
+        318,
+        393
+      ],
+      "line_height": 22
+    }
+  ],
+  "sha256": "475fe864358bdfd6b050687ff96f600d70940041e9a10b93fbb6582c3fc50332"
+}

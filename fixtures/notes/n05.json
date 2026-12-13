@@ -1,0 +1,82 @@
+{
+  "page_id": "n05",
+  "section_hint": "2.3",
+  "synthetic": true,
+  "generator": "scripts/make_fixtures.py",
+  "messy": false,
+  "lines": [
+    {
+      "block_type": "subheading",
+      "indent_level": 0,
+      "text": "tail recursion",
+      "bbox": [
+        90,
+        124,
+        228,
+        145
+      ],
+      "line_height": 21
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "last op = recursive call -> frame reuse",
+      "bbox": [
+        90,
+        168,
+        427,
+        191
+      ],
+      "line_height": 23
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "-> O(1) stack, not guaranteed in most langs",
+      "bbox": [
+        90,
+        218,
+        477,
+        242
+      ],
+      "line_height": 24
+    },
+    {
+      "block_type": "symbol",
+      "indent_level": 0,
+      "text": "T(n) = 2T(n/2) + Theta(n) => T(n) = Theta(n log n)",
+      "bbox": [
+        90,
+        267,
+        555,
+        293
+      ],
+      "line_height": 26
+    },
+    {
+      "block_type": "symbol",
+      "indent_level": 0,
+      "text": "depth d => space O(d)",
+      "bbox": [
+        90,
+        318,
+        292,
+        344
+      ],
+      "line_height": 26
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "recursion depth is a space cost, not just control flow",
+      "bbox": [
+        90,
+        372,
+        554,
+        395
+      ],
+      "line_height": 23
+    }
+  ],
+  "sha256": "234a125977e1ad24deb6ede5313d54f8e39f6910068b9a4d0012e6276befd515"
+}

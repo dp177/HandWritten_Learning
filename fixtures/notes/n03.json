@@ -1,0 +1,70 @@
+{
+  "page_id": "n03",
+  "section_hint": "2.2",
+  "synthetic": true,
+  "generator": "scripts/make_fixtures.py",
+  "messy": false,
+  "lines": [
+    {
+      "block_type": "heading",
+      "indent_level": 0,
+      "text": "2.2 Stacks & Queues",
+      "bbox": [
+        89,
+        126,
+        345,
+        156
+      ],
+      "line_height": 30
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "stack = LIFO, push/pop O(1)",
+      "bbox": [
+        90,
+        186,
+        343,
+        210
+      ],
+      "line_height": 24
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "queue = FIFO, enqueue/dequeue O(1) w/ head+tail",
+      "bbox": [
+        90,
+        235,
+        536,
+        259
+      ],
+      "line_height": 24
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "stack -> DFS, expr eval, call frames",
+      "bbox": [
+        90,
+        283,
+        405,
+        306
+      ],
+      "line_height": 23
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "queue -> BFS, scheduling",
+      "bbox": [
+        90,
+        330,
+        319,
+        353
+      ],
+      "line_height": 23
+    }
+  ],
+  "sha256": "234b4ffa8bcd9fdefbd8346ef925170c9fffc1e584ef748b217f2c1b07b447ac"
+}

@@ -1,0 +1,103 @@
+{
+  "synthetic": true,
+  "topics": [
+    {
+      "topic_id": "T01",
+      "topic": "Arrays and Lists",
+      "section_id": "2.1",
+      "band": "deep",
+      "basis": "two notebook pages, worked comparison, nested subheading"
+    },
+    {
+      "topic_id": "T02",
+      "topic": "Stacks and Queues",
+      "section_id": "2.2",
+      "band": "brief",
+      "basis": "five lines on one page, no examples"
+    },
+    {
+      "topic_id": "T03",
+      "topic": "Recursion",
+      "section_id": "2.3",
+      "band": "deep",
+      "basis": "two pages, four nested subheadings, two worked examples"
+    },
+    {
+      "topic_id": "T04",
+      "topic": "Merge sort",
+      "section_id": "2.3",
+      "band": "deep",
+      "basis": "worked example plus cost and stability claims"
+    },
+    {
+      "topic_id": "T05",
+      "topic": "Tail recursion",
+      "section_id": "2.3",
+      "band": "standard",
+      "basis": "two bullets, no example"
+    },
+    {
+      "topic_id": "T06",
+      "topic": "Divide and conquer",
+      "section_id": "2.3",
+      "band": "standard",
+      "basis": "recurrence stated, no worked trace"
+    },
+    {
+      "topic_id": "T07",
+      "topic": "Linked lists",
+      "section_id": "2.1",
+      "band": "standard",
+      "basis": "four bullets plus one comparison example"
+    },
+    {
+      "topic_id": "T08",
+      "topic": "Call stack growth",
+      "section_id": "2.3",
+      "band": "standard",
+      "basis": "one subheading, one bullet"
+    },
+    {
+      "topic_id": "T09",
+      "topic": "Array insertion cost",
+      "section_id": "2.1",
+      "band": "deep",
+      "basis": "three bullets including the realloc case"
+    },
+    {
+      "topic_id": "T10",
+      "topic": "Queue applications",
+      "section_id": "2.2",
+      "band": "brief",
+      "basis": "single bullet listing uses"
+    },
+    {
+      "topic_id": "T11",
+      "topic": "Base case",
+      "section_id": "2.3",
+      "band": "standard",
+      "basis": "two bullets, no example"
+    },
+    {
+      "topic_id": "T12",
+      "topic": "Doubly linked lists",
+      "section_id": "2.1",
+      "band": "standard",
+      "basis": "two bullets on the trade-off"
+    },
+    {
+      "topic_id": "T13",
+      "topic": "Deque",
+      "section_id": null,
+      "band": "dont_know",
+      "basis": "not recorded in the first half"
+    },
+    {
+      "topic_id": "T14",
+      "topic": "Expression evaluation",
+      "section_id": "2.2",
+      "band": "dont_know",
+      "basis": "mentioned only as an application"
+    }
+  ]
+}
