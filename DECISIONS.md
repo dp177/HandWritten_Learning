@@ -341,3 +341,57 @@ stroke height instead of its band height, so any marker as tall as half the
 x-height (a dot, an asterisk) was read as a written token; and a formula with
 letters in it was never a symbol line, because the symbol test asked for the
 absence of letters instead of a low share of them.
+
+---
+
+## D16 · Measure size by the glyph height a line's characters agree on
+
+**Date:** 2026-12-13 · **Status:** accepted
+
+**Choice:** a line's size is the most common height of its glyph groups, not the
+median count of ink rows in a column. The band is split into glyphs wherever a
+column carries no ink, each glyph's own top-to-bottom height is measured, and the
+most frequent of those heights (within one pixel) is the line's size. The winning
+height, how many glyphs voted for it and how tight the vote was are all recorded,
+and a line whose vote is too thin is marked unmeasured and falls back to the old
+stroke height.
+
+**Why:** median ink rows counts rows of ink, which follows the letters in the line
+as much as the font. A body line full of tall letters read as a heading, and a
+subheading whose words have no ascenders ("cost") read as smaller than the body
+text around it. Most letters in a line are x-height, so the most common glyph
+height is the x-height, which scales with the font and barely moves when a few
+tall letters appear. Measured on both page sets: the fitted pages go from 41/46 to
+42/46 and the second renderer's pages from 21/29 to 27/33.
+
+**Rejected:** cap height from ascenders only (unusable on a line with none);
+baseline-to-cap distance over a line group (smooths away the size difference a
+heading is supposed to show); switching to fixed absolute thresholds per point
+size (handwriting has no point size, and the page scale varies).
+
+**Also changed with it:** a formula is now recognised before the size bands, by
+the share of letters among its non-space characters, because brackets and capitals
+make a formula's glyph heights tall enough to read as a heading.
+
+---
+
+## D17 · Split a margin column before row banding
+
+**Date:** 2026-12-13 · **Status:** accepted
+
+**Choice:** before row banding, look for a tall empty strip that leaves a narrow
+column at one side of the written area, and segment that column separately. A line
+detected in it is typed `margin`. The strip has to be at least 30 px wide, empty
+apart from speckle, and leave a side column between 5% and 35% of the written
+width, so a word space or a paragraph break cannot be mistaken for a column
+boundary.
+
+**Why:** a margin note and the body line beside it sit on the same rows, so row
+banding can only ever see one of them. On the page with a margin column, recall was
+7 of 11 lines and the notes were silently lost. Measured after the change: 33 of 33
+lines on the second page set, and the three margin notes are typed correctly.
+
+**Rejected:** treating the margin as a second document (it is the same page and the
+same writer); a fixed right-margin fraction of the page width (the margin moves
+with the writing, not with the paper); ignoring margin notes as decoration (they
+carry content: "asked in tut", "check p.41").
