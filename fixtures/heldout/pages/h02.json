@@ -1,0 +1,96 @@
+{
+  "page_id": "h02",
+  "section_hint": null,
+  "synthetic": true,
+  "generator": "scripts/make_heldout_pages.py",
+  "paper": "plain",
+  "marker": "asterisk",
+  "margin_notes": false,
+  "lines": [
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "queue keeps head and tail indexes",
+      "bbox": [
+        82,
+        136,
+        465,
+        156
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "dequeue moves the head, not the elements",
+      "bbox": [
+        84,
+        167,
+        563,
+        187
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "numbered",
+      "indent_level": 0,
+      "text": "wrap the tail index modulo capacity",
+      "bbox": [
+        84,
+        197,
+        490,
+        217
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "numbered",
+      "indent_level": 0,
+      "text": "grow by doubling when the ring is full",
+      "bbox": [
+        84,
+        228,
+        509,
+        248
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "symbol",
+      "indent_level": 0,
+      "text": "T(n) = T(n-1) + O(1)",
+      "bbox": [
+        84,
+        259,
+        299,
+        278
+      ],
+      "line_height": 19
+    },
+    {
+      "block_type": "prose",
+      "indent_level": 0,
+      "text": "amortised cost per enqueue stays constant",
+      "bbox": [
+        83,
+        290,
+        540,
+        310
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "stack is the same ring used from one end",
+      "bbox": [
+        83,
+        322,
+        537,
+        342
+      ],
+      "line_height": 20
+    }
+  ],
+  "sha256": "e6c7df21de653360c87c28ec9d5bdefe66bad9ef332828c5aeb47e7bbecfe839"
+}

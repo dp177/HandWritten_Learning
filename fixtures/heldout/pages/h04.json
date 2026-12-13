@@ -1,0 +1,96 @@
+{
+  "page_id": "h04",
+  "section_hint": null,
+  "synthetic": true,
+  "generator": "scripts/make_heldout_pages.py",
+  "paper": "plain",
+  "marker": "dash",
+  "margin_notes": false,
+  "lines": [
+    {
+      "block_type": "subheading",
+      "indent_level": 0,
+      "text": "merge sort",
+      "bbox": [
+        82,
+        140,
+        225,
+        163
+      ],
+      "line_height": 23
+    },
+    {
+      "block_type": "example",
+      "indent_level": 0,
+      "text": "split, sort halves, merge back",
+      "bbox": [
+        82,
+        175,
+        434,
+        195
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "log n levels with an O(n) merge on each",
+      "bbox": [
+        85,
+        207,
+        520,
+        227
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "stable, but it needs O(n) extra space",
+      "bbox": [
+        83,
+        241,
+        483,
+        261
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "symbol",
+      "indent_level": 0,
+      "text": "T(n) = 2T(n/2) + Theta(n)",
+      "bbox": [
+        82,
+        273,
+        354,
+        292
+      ],
+      "line_height": 19
+    },
+    {
+      "block_type": "uncertain",
+      "indent_level": 0,
+      "text": "is the merge in place?",
+      "bbox": [
+        82,
+        304,
+        315,
+        324
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "prose",
+      "indent_level": 0,
+      "text": "revision: compare with quicksort next week",
+      "bbox": [
+        82,
+        338,
+        541,
+        358
+      ],
+      "line_height": 20
+    }
+  ],
+  "sha256": "a09bb6d57fc4b681615efc0558300265fe5a59f78d33a644302cf7c92ed5edb7"
+}

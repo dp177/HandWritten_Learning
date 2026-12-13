@@ -1,0 +1,108 @@
+{
+  "page_id": "h01",
+  "section_hint": null,
+  "synthetic": true,
+  "generator": "scripts/make_heldout_pages.py",
+  "paper": "ruled",
+  "marker": "dot",
+  "margin_notes": false,
+  "lines": [
+    {
+      "block_type": "heading",
+      "indent_level": 0,
+      "text": "2.1 Arrays and Lists",
+      "bbox": [
+        84,
+        136,
+        421,
+        169
+      ],
+      "line_height": 33
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "array = contiguous block of same-size slots",
+      "bbox": [
+        84,
+        191,
+        561,
+        211
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "address of slot i = base + i * width",
+      "bbox": [
+        83,
+        224,
+        468,
+        240
+      ],
+      "line_height": 16
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "read or write one slot costs O(1)",
+      "bbox": [
+        86,
+        250,
+        444,
+        269
+      ],
+      "line_height": 19
+    },
+    {
+      "block_type": "subheading",
+      "indent_level": 0,
+      "text": "insert and delete",
+      "bbox": [
+        86,
+        281,
+        307,
+        301
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "insert at the front shifts every later slot",
+      "bbox": [
+        86,
+        313,
+        519,
+        333
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "insert at the end is O(1) while space remains",
+      "bbox": [
+        85,
+        343,
+        577,
+        363
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "example",
+      "indent_level": 0,
+      "text": "shift of 8 slots costs 8 moves",
+      "bbox": [
+        82,
+        373,
+        427,
+        392
+      ],
+      "line_height": 19
+    }
+  ],
+  "sha256": "306252e428e943b14b5819a8cf243326f46bfcbba65752898b1e7afc1d9c7128"
+}

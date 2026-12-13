@@ -1,0 +1,147 @@
+{
+  "page_id": "h03",
+  "section_hint": null,
+  "synthetic": true,
+  "generator": "scripts/make_heldout_pages.py",
+  "paper": "ruled",
+  "marker": "arrow",
+  "margin_notes": true,
+  "lines": [
+    {
+      "block_type": "heading",
+      "indent_level": 0,
+      "text": "2.3 Recursion",
+      "bbox": [
+        86,
+        140,
+        318,
+        166
+      ],
+      "line_height": 26
+    },
+    {
+      "block_type": "subheading",
+      "indent_level": 0,
+      "text": "base case",
+      "bbox": [
+        82,
+        185,
+        212,
+        205
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 1,
+      "text": "every path must reach a case that stops",
+      "bbox": [
+        110,
+        217,
+        560,
+        237
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 1,
+      "text": "missing base case overflows the call stack",
+      "bbox": [
+        109,
+        247,
+        580,
+        267
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "subheading",
+      "indent_level": 0,
+      "text": "cost",
+      "bbox": [
+        82,
+        282,
+        136,
+        300
+      ],
+      "line_height": 18
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 1,
+      "text": "depth d needs d frames of space",
+      "bbox": [
+        106,
+        312,
+        477,
+        332
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "example",
+      "indent_level": 0,
+      "text": "factorial(5) nests five frames",
+      "bbox": [
+        86,
+        346,
+        430,
+        365
+      ],
+      "line_height": 19
+    },
+    {
+      "block_type": "prose",
+      "indent_level": 0,
+      "text": "tail calls could reuse the frame but most languages do not",
+      "bbox": [
+        84,
+        378,
+        699,
+        398
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "margin",
+      "indent_level": 3,
+      "text": "asked in tut",
+      "bbox": [
+        950,
+        193,
+        1038,
+        204
+      ],
+      "line_height": 11,
+      "margin": true
+    },
+    {
+      "block_type": "margin",
+      "indent_level": 3,
+      "text": "check p.41",
+      "bbox": [
+        950,
+        239,
+        1032,
+        253
+      ],
+      "line_height": 14,
+      "margin": true
+    },
+    {
+      "block_type": "margin",
+      "indent_level": 3,
+      "text": "exam?",
+      "bbox": [
+        950,
+        285,
+        1000,
+        296
+      ],
+      "line_height": 11,
+      "margin": true
+    }
+  ],
+  "sha256": "5aa2fcfe24c13bb58f2e6144df8b950d8124e9845435b37a009ce3095641a460"
+}

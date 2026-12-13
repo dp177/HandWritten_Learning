@@ -28,6 +28,7 @@ MARKER_MAX_WIDTH = 42
 HEADING_RATIO = 1.50
 SUBHEADING_RATIO = 1.15
 TRAILING_GAP = 26
+SYMBOL_MARKER_WIDTH = 14    # a marker narrower than this is one glyph, not a written token
 
 
 @dataclass
@@ -209,7 +210,8 @@ def segment(image_path: str) -> tuple[list[LineBox], dict]:
                 top=r["top"], bottom=r["bottom"], left=r["left"], right=r["right"], height=r["height"],
                 stroke_height=round(r["stroke"], 2), ink=r["ink"], indent_level=indent,
                 has_marker=r["has_marker"], marker_width=r["marker_width"],
-                marker_extent=round(r["marker_extent"], 2), underline=r["underline"], trailing_ink=r["trailing"],
+                marker_extent=round(r["marker_extent"], 2),
+                underline=r["underline"], trailing_ink=r["trailing"],
                 confidence=max(0.05, round(confidence, 2)), flags=flags,
             )
         )
@@ -236,23 +238,44 @@ def classify(line: LineBox, text: str, body_stroke: float) -> str:
     Uncertainty is not decided here: a recogniser that cannot read a mark reports
     it, and that report wins.
     """
-    if line.has_marker and line.marker_extent <= 0.55 * max(1.0, line.stroke_height):
+    if line.has_marker and (
+        line.marker_width <= SYMBOL_MARKER_WIDTH
+        or line.marker_extent <= 0.55 * max(1.0, float(line.height))
+    ):
         return "bullet"
     ratio = line.stroke_height / max(0.1, body_stroke)
     if ratio >= 1.50:
         return "heading"
     if ratio >= 1.15:
         return "subheading"
+    if text and _math_share(text) >= 0.5:
+        return "symbol"
     if line.has_marker:
         return "example" if line.marker_width >= 20 else "numbered"
-    if text and not any(ch.isalpha() for ch in text):
-        return "symbol"
     return "prose"
+
+
+def _math_share(text: str) -> float:
+    """How much of a line is operators and digits rather than words.
+
+    A formula can carry letters (T(n) = 2T(n/2)) and still be a formula, so the
+    test is the share of non-space characters that are letters, not the presence
+    of any letter at all. A prose line sits near 1.0; an equation sits below 0.5.
+    """
+    packed = [ch for ch in text if not ch.isspace()]
+    if not packed:
+        return 0.0
+    letters = sum(1 for ch in packed if ch.isalpha())
+    return 1.0 - letters / len(packed)
 
 
 def body_reference(lines: list[LineBox]) -> float:
     """Median stroke height of the bullet lines, which are always body text."""
-    bullets = [l.stroke_height for l in lines if l.has_marker and l.marker_extent <= 0.55 * max(1.0, l.stroke_height)]
+    bullets = [
+        l.stroke_height for l in lines
+        if l.has_marker and (l.marker_width <= SYMBOL_MARKER_WIDTH
+                             or l.marker_extent <= 0.55 * max(1.0, float(l.height)))
+    ]
     if bullets:
         return float(np.median(bullets))
     return float(np.median([l.stroke_height for l in lines])) if lines else 1.0

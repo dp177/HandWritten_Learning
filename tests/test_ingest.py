@@ -48,3 +48,57 @@ def test_spans_never_cross_a_page(tmp_path):
     assert {s.section_id for s in spans} >= {"2.1", "3.3"}
     for span in spans:
         assert span.viewer_page == span.page_index + 1
+
+
+# -- held-out layout pages ---------------------------------------------------
+
+
+def test_heldout_pages_exist_and_differ_from_the_fixtures():
+    from notes_after_midterms.config import Settings
+
+    page_dir = Settings().fixtures / "heldout" / "pages"
+    manifest = json.loads((page_dir / "MANIFEST.json").read_text())
+    assert manifest["renderer"] == "scripts/make_heldout_pages.py"
+    assert len(manifest["pages"]) >= 4
+    assert any("unruled" in item for item in manifest["differs_from_fixtures"])
+    for page in manifest["pages"]:
+        side = json.loads((page_dir / f"{page['page_id']}.json").read_text())
+        assert side["generator"] == "scripts/make_heldout_pages.py"
+        assert side["lines"] and all("bbox" in line for line in side["lines"])
+
+
+def test_layout_measures_line_detection_and_block_typing_on_the_heldout_pages():
+    from eval.harness import eval_heldout_layout
+    from notes_after_midterms.config import Settings
+
+    result = eval_heldout_layout(Settings())
+    assert result["pages"] >= 4
+    assert result["line_detection"]["tp"] > 0
+    assert result["block_type_agreement"]["d"] > 0
+    assert 0.0 <= result["block_type_agreement"]["value"] <= 1.0
+    # The margin column is the documented blind spot: those lines are never
+    # detected as their own lines, so recall on the page that has them is lower.
+    page = next(p for p in result["per_page"] if p["page"] == "h03")
+    assert page["matched"] < page["labelled"]
+
+
+def test_classify_reads_a_marker_by_width_and_a_formula_by_its_letters():
+    from notes_after_midterms.ingest.ocr.layout import LineBox, classify
+
+    def line(**kw):
+        base = dict(top=0, bottom=22, left=0, right=300, height=22, stroke_height=6.0, ink=200,
+                    indent_level=0, has_marker=False, marker_width=0, marker_extent=0.0,
+                    underline=False, trailing_ink=False, confidence=0.95)
+        base.update(kw)
+        return LineBox(**base)
+
+    # a single-glyph marker on a body line is a bullet, whatever its height
+    assert classify(line(has_marker=True, marker_width=8, marker_extent=11.0), "queue keeps a tail", 6.0) == "bullet"
+    # a written token marker is numbered or an example
+    assert classify(line(has_marker=True, marker_width=19, marker_extent=20.0), "wrap the tail index", 6.0) == "numbered"
+    assert classify(line(has_marker=True, marker_width=26, marker_extent=20.0), "split and merge", 6.0) == "example"
+    # a formula carries letters and is still a formula
+    assert classify(line(), "T(n) = 2T(n/2) + Theta(n)", 6.0) == "symbol"
+    assert classify(line(), "amortised cost per enqueue stays constant", 6.0) == "prose"
+    # size still wins when the line is clearly larger than the body
+    assert classify(line(stroke_height=10.0), "2.3 Recursion", 6.0) == "heading"

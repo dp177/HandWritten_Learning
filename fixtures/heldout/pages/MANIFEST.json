@@ -1,0 +1,35 @@
+{
+  "synthetic": true,
+  "provenance": "Drawn by scripts/make_heldout_pages.py with a different font family, leading, marker set, indent unit, paper and page size from the fixture pages. Authored here; no real notebook page is used.",
+  "renderer": "scripts/make_heldout_pages.py",
+  "differs_from_fixtures": [
+    "upright sans glyphs instead of an italic serif hand",
+    "leading of 1.42 body sizes instead of a fixed 52 px rhythm",
+    "dot, arrow, asterisk, dash, 1) and ex) markers instead of one dash",
+    "24 px indent unit instead of 34",
+    "unruled paper and a margin-note column",
+    "1100 x 1500 page, heavier speckle, wider rotation"
+  ],
+  "pages": [
+    {
+      "page_id": "h01",
+      "png": "h01.png",
+      "lines": 8
+    },
+    {
+      "page_id": "h02",
+      "png": "h02.png",
+      "lines": 7
+    },
+    {
+      "page_id": "h03",
+      "png": "h03.png",
+      "lines": 11
+    },
+    {
+      "page_id": "h04",
+      "png": "h04.png",
+      "lines": 7
+    }
+  ]
+}

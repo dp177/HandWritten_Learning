@@ -93,6 +93,74 @@ def eval_extraction(settings: Settings, store: Store) -> dict:
             "self_test": _cer_self_test(settings),
         },
         "caveat": "Thresholds for marker and size rules were set on these six pages, so agreement here is an upper bound, not a held-out measurement.",
+        "heldout_layout": eval_heldout_layout(settings),
+    }
+
+
+def eval_heldout_layout(settings: Settings) -> dict:
+    """Line detection and block typing on pages drawn by a different renderer.
+
+    These pages share no drawing code or constants with the fixture pages: an
+    upright sans hand instead of an italic serif, tight leading, five marker
+    styles, a different indent unit, unruled paper and a margin column. The
+    fixture number is fitted to the pages it was tuned on, so this is the number
+    that says whether the layout code generalises to a page it did not draw.
+    """
+    from notes_after_midterms.ingest.ocr.layout import body_reference, classify, segment
+
+    page_dir = settings.fixtures / "heldout" / "pages"
+    manifest = load_json(page_dir / "MANIFEST.json")
+    per_page = []
+    failures = []
+    tp = fp = fn = 0
+    block_total = block_ok = 0
+    for page in manifest["pages"]:
+        page_id = page["page_id"]
+        truth = load_json(page_dir / f"{page_id}.json")["lines"]
+        lines, meta = segment(str(page_dir / page["png"]))
+        body = body_reference(lines)
+        used: set[int] = set()
+        matched = 0
+        for line in lines:
+            cy = (line.top + line.bottom) / 2
+            best, best_d = None, 1e9
+            for idx, item in enumerate(truth):
+                if idx in used:
+                    continue
+                ty = (item["bbox"][1] + item["bbox"][3]) / 2
+                if abs(ty - cy) < best_d:
+                    best, best_d = idx, abs(ty - cy)
+            if best is None or best_d > 42:
+                continue
+            used.add(best)
+            matched += 1
+            item = truth[best]
+            block_total += 1
+            predicted = classify(line, item["text"], body)
+            if predicted == item["block_type"]:
+                block_ok += 1
+            elif len(failures) < 15:
+                failures.append({"page": page_id, "predicted": predicted, "labelled": item["block_type"],
+                                 "text": item["text"][:50], "stroke": line.stroke_height,
+                                 "body_stroke": round(body, 2), "marker": line.has_marker,
+                                 "marker_extent": line.marker_extent})
+        tp += matched
+        fn += max(0, len(truth) - matched)
+        fp += max(0, len(lines) - matched)
+        per_page.append({"page": page_id, "detected": len(lines), "labelled": len(truth), "matched": matched,
+                         "angle": meta["angle"], "paper": page.get("paper")})
+
+    return {
+        "pages": len(manifest["pages"]),
+        "line_detection": precision_recall(tp, fp, fn),
+        "block_type_agreement": rate(block_ok, block_total),
+        "failures": failures,
+        "per_page": per_page,
+        "renderer": manifest["renderer"],
+        "differs_from_fixtures": manifest["differs_from_fixtures"],
+        "note": ("Drawn by a different renderer with a different font family, leading, marker set, indent unit, "
+                 "paper and page size. Two block types here cannot be predicted by geometry at all: margin notes "
+                 "have no rule, and 'uncertain' comes from the recogniser, so both count as misses."),
     }
 
 
@@ -478,6 +546,13 @@ def summary_text(report: dict) -> str:
         f"- CER machinery self-test at {e['character_error_rate']['self_test']['injected_noise_rate']} injected noise: "
         + ", ".join(f"{p['page']} {p['cer']}" for p in e['character_error_rate']['self_test']['pages']),
         f"- {e['caveat']}",
+        f"- held-out pages drawn by a different renderer: line detection precision "
+        f"{e['heldout_layout']['line_detection']['precision']}, recall {e['heldout_layout']['line_detection']['recall']} "
+        f"(tp {e['heldout_layout']['line_detection']['tp']}, fp {e['heldout_layout']['line_detection']['fp']}, "
+        f"fn {e['heldout_layout']['line_detection']['fn']}), block-type agreement "
+        f"{e['heldout_layout']['block_type_agreement']['value']} "
+        f"({e['heldout_layout']['block_type_agreement']['n']}/{e['heldout_layout']['block_type_agreement']['d']}) "
+        f"over {e['heldout_layout']['pages']} pages",
         "",
         "## Emphasis",
         f"- scored at {m['granularity']}: {m['resolved']}/{m['resolved'] + len(m['abstained'])} labels matched a node, "
