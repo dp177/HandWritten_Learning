@@ -202,9 +202,11 @@ What still fails, and why it is not a quick fix:
 * a same-sized, unmarked heading is geometrically indistinguishable from a short
   body line, and a formula written in words ("depth d => space O(d)") is not a
   formula by the letters test. Both are reported as misses rather than guessed at.
-* this second page set has now been used for two rounds of fixes, so it is no
-  longer a clean hold-out. A third set, drawn again from a different renderer, or
-  real notebook pages, is what an unbiased number needs.
+* none of the three page sets is an independent test set any more. The fitted
+  pages set the thresholds, the second set has been through two rounds of fixes,
+  and the third set's failures named the defect that the next two attempts went
+  after. Real handwriting is unvalidated: the layout code has never seen a page a
+  person wrote. An unbiased number needs real pages, with his clearance.
 
 ## The demo, in one route
 

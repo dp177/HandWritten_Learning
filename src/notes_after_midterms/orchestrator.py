@@ -210,7 +210,10 @@ def run_section(
         if claim is None:
             continue
         store.save_claim(claim.claim_id, trace.run_id, claim.block_id, claim.text, claim.span_id, claim.quote,
-                         claim.kind, v.verdict, v.reason)
+                         claim.kind, v.verdict, v.reason,
+                         block_type=next((b.block_type for b in kept if b.block_id == claim.block_id), None),
+                         block_confidence=None,
+                         block_flags=None)
 
     markdown = render_markdown(kept, store, section_id, titles.get(section_id, ""), plan.depth_band)
     html = render_html(kept, store, section_id, titles.get(section_id, ""), plan.depth_band, evidence, trace)

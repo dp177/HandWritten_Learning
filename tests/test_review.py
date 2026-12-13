@@ -91,3 +91,13 @@ def test_demo_route_runs_a_section_and_opens_it_for_review(tmp_path):
     payload = client.get(f"/review/{run_id}.json").json()
     assert payload["found"] and payload["lines"]
     assert all(line["quote"] and line["page"]["viewer_page"] is not None for line in payload["lines"])
+
+
+def test_every_line_carries_the_layout_confidence_behind_its_type(run):
+    """A person reviewing a line can see when its block type was not trusted."""
+    store, run_id = run
+    payload = review_payload(store, run_id)
+    for line in payload["lines"]:
+        assert "block_confidence" in line
+        assert "layout_uncertain" in line
+        assert isinstance(line["layout_flags"], list)

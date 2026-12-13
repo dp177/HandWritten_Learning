@@ -13,6 +13,8 @@ replacement text next to the original.
 """
 from __future__ import annotations
 
+import json
+
 from .storage import Store
 
 
@@ -26,7 +28,10 @@ def review_payload(store: Store, run_id: str) -> dict:
     lines: list[dict] = []
     for claim in claims:
         span = store.span(claim["span_id"])
-        block = store.block(claim["block_id"])
+        block_type = claim["block_type"] if "block_type" in claim.keys() else None
+        block_confidence = claim["block_confidence"] if "block_confidence" in claim.keys() else None
+        raw_flags = claim["block_flags"] if "block_flags" in claim.keys() else None
+        flags = json.loads(raw_flags) if raw_flags else []
         edit = edits.get(claim["claim_id"], {})
         verdict = edit.get("verdict") or ("supported" if claim["verdict"] == "supported" else claim["verdict"] or "unsupported")
         lines.append(
@@ -36,7 +41,14 @@ def review_payload(store: Store, run_id: str) -> dict:
                 "text": claim["text"],
                 "effective_text": edit.get("edited_text") or claim["text"],
                 "edited": bool(edit.get("edited_text")),
-                "block_type": block.block_type if block else None,
+                "block_type": block_type,
+                "block_confidence": block_confidence,
+                "layout_flags": flags,
+                "layout_uncertain": bool(
+                    (block_confidence is not None and block_confidence < 0.8)
+                    or (block_type and "uncertain" in block_type)
+                    or flags
+                ),
                 "quote": claim["quote"],
                 "span_id": claim["span_id"],
                 "page": {

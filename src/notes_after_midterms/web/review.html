@@ -33,6 +33,7 @@
   .cite b { color:var(--ink); font-weight:600; }
   .quote-box { border-left:3px solid var(--accent); padding:8px 10px; background:#f7f9ff; font-size:14px; margin-top:10px; }
   .hint { color:var(--muted); font-size:13px; }
+  .warn { font-size:12px; color:#8a5a00; background:#fff6e0; border-radius:6px; padding:3px 7px; margin-top:6px; display:inline-block; }
   #status { font-size:13px; color:var(--muted); margin-top:8px; min-height:18px; }
 </style>
 </head>
@@ -73,6 +74,7 @@ function renderList() {
     <div class="line ${state.selected === l.claim_id ? "selected" : ""}" data-claim="${esc(l.claim_id)}">
       <div class="body">${badge(l)}${esc(l.effective_text)}</div>
       <div class="quote">“${esc(l.quote)}” — ${esc(pageRef(l))}</div>
+      ${l.layout_uncertain ? `<div class="warn">layout uncertain: ${esc(l.block_type || "untyped")}${l.layout_flags && l.layout_flags.length ? " · " + esc(l.layout_flags.join(", ")) : ""}</div>` : ""}
     </div>`).join("") || `<p class="hint">No lines in this run.</p>`;
   el.querySelectorAll(".line").forEach(node => node.addEventListener("click", () => select(node.dataset.claim)));
 }
@@ -89,6 +91,8 @@ function renderDetail() {
     <div class="quote-box">“${esc(line.quote)}”</div>
     <div class="cite">${esc(pageRef(line))}${line.page && line.page.section_id ? " · section " + esc(line.page.section_id) : ""}</div>
     <div class="cite">verifier: <b>${esc(line.verifier_verdict || "unknown")}</b>${line.verifier_reason ? " — " + esc(line.verifier_reason) : ""}</div>
+    <div class="cite">layout: <b>${esc(line.block_type || "untyped")}</b>${line.block_confidence != null ? " · confidence " + esc(line.block_confidence) : ""}${line.layout_uncertain ? " · <span style=\"color:#8a5a00\">uncertain</span>" : ""}</div>
+    <div class="hint" style="margin-top:8px">Editing a line keeps its citation attached; it does not mean the sentence you write is supported by that quote. Check the quote before you save.</div>
     <p style="margin-top:16px"><b>Edit this line</b></p>
     <textarea id="edit" placeholder="Rewrite the line in your own words. The quote and page stay attached.">${esc(line.effective_text)}</textarea>
     <div class="row">

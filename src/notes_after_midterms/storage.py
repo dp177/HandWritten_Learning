@@ -67,7 +67,8 @@ CREATE TABLE IF NOT EXISTS run_events (
 CREATE TABLE IF NOT EXISTS claims (
   claim_id TEXT PRIMARY KEY, run_id TEXT NOT NULL, block_id TEXT NOT NULL, text TEXT NOT NULL,
   span_id TEXT NOT NULL, quote TEXT NOT NULL, kind TEXT NOT NULL,
-  verdict TEXT, reason TEXT, repair_count INTEGER NOT NULL DEFAULT 0
+  verdict TEXT, reason TEXT, repair_count INTEGER NOT NULL DEFAULT 0,
+  block_type TEXT, block_confidence REAL, block_flags TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_spans_section ON page_spans(section_id);
 CREATE INDEX IF NOT EXISTS idx_blocks_page ON note_blocks(page_id, ord);
@@ -90,6 +91,10 @@ class Store:
     def _migrate(self) -> None:
         """Add columns that later decisions introduced, so an old database still opens."""
         have = {r[1] for r in self.conn.execute("PRAGMA table_info(topics)")}
+        claims_have = {r[1] for r in self.conn.execute("PRAGMA table_info(claims)")}
+        for column, decl in (("block_type", "TEXT"), ("block_confidence", "REAL"), ("block_flags", "TEXT")):
+            if column not in claims_have:
+                self.conn.execute(f"ALTER TABLE claims ADD COLUMN {column} {decl}")
         for column, decl in (("level", "TEXT NOT NULL DEFAULT 'section'"), ("parent_id", "TEXT"),
                              ("block_ids", "TEXT NOT NULL DEFAULT '[]'")):
             if column not in have:
@@ -273,10 +278,13 @@ class Store:
         self.conn.commit()
 
     def save_claim(self, claim_id: str, run_id: str, block_id: str, text: str, span_id: str, quote: str,
-                   kind: str, verdict: str | None, reason: str | None, repair_count: int = 0) -> None:
+                   kind: str, verdict: str | None, reason: str | None, repair_count: int = 0,
+                   block_type: str | None = None, block_confidence: float | None = None,
+                   block_flags: list[str] | None = None) -> None:
         self.conn.execute(
-            "INSERT OR REPLACE INTO claims VALUES (?,?,?,?,?,?,?,?,?,?)",
-            (claim_id, run_id, block_id, text, span_id, quote, kind, verdict, reason, repair_count),
+            "INSERT OR REPLACE INTO claims VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (claim_id, run_id, block_id, text, span_id, quote, kind, verdict, reason, repair_count,
+             block_type, block_confidence, json.dumps(block_flags or [])),
         )
         self.conn.commit()
 

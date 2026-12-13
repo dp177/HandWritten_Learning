@@ -581,3 +581,34 @@ features.
 
 Numbers in the README are unchanged and correct: nothing that lowered them was
 kept.
+
+## ChatGPT's view, 2026-12-14 (ship it, and contain the failure)
+
+Asked whether to keep fixing layout or ship the demo, and how to present the
+numbers. Its answer, marked as its view:
+
+* Stop. Four failed approaches are enough evidence that marker classification is
+  no longer worth the budget, and the attempts are probably trading
+  renderer-specific errors rather than improving generalisation. Freeze the
+  implementation and state the limits.
+* The one change still worth making is failure containment: if unreliable block
+  classifications can distort anything downstream, flag the uncertainty or give a
+  person an override. Do not build a fifth classifier.
+* Present the numbers as they are: 42/46 on the pages the thresholds were fitted
+  to, 27/33 on a second renderer, 12/20 on a third. Say plainly that line
+  detection held on all three, that block typing is sensitive to the renderer,
+  that four alternatives failed, and that real handwriting is unvalidated. And do
+  not call the renderer sets independent test sets if their results shaped the
+  implementation.
+* The two-minute demo it sketched: problem, input and inference, generation with
+  citations, review with an edit that keeps its citation, then the honest
+  limitation. Cut live segmentation overlays, renderer selection, threshold
+  configuration, emphasis mathematics and anything unfinished.
+* Its correction to a claim I had been making: keeping a citation through an edit
+  does not mean the edited sentence is still supported by it. The screen must not
+  imply that it does.
+
+Acted on: the uncertainty is now visible per line in the review screen (block
+type confidence and the layout flags travel with the claim), and the README states
+that none of the three page sets is independent. Not acted on: the demo video and
+the deploy, which need his host choice.
