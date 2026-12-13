@@ -305,3 +305,39 @@ alone because the README already has a caveat.
 **Also rejected, on the name:** continuing to call this "depth" in the docs while
 the features count space and the labels partly measure meaning. The gap is now
 stated once, plainly, in the README, and the module docstring says the same thing.
+
+---
+
+## D15 · Measure layout on pages this repository did not draw
+
+**Date:** 2026-12-13 · **Status:** accepted
+
+**Choice:** a second page set, drawn by `scripts/make_heldout_pages.py`, which
+shares no drawing code and no constants with the fixture generator: upright sans
+glyphs instead of an italic serif hand, leading of 1.42 body sizes instead of a
+fixed 52 px rhythm, five marker styles instead of one dash, a 24 px indent unit
+instead of 34, one unruled page and one page with a margin-note column, a
+1100 x 1500 page, heavier speckle and a wider rotation range. Line detection and
+block typing are measured on it and reported next to the fixture numbers.
+
+**Why:** the 46/46 and 0.891 in the README are measured on the pages the marker
+and size thresholds were fitted to, which the README already calls an upper
+bound. An upper bound is not a robustness claim, and the only way to know whether
+the layout code generalises is to run it on pages drawn under different
+assumptions. Re-drawing pages with the same generator under new constants would
+have measured the constants, not the code.
+
+**Rejected:** waiting for real notebook pages (they are the right eventual test,
+but they need his clearance and they are not available tonight); varying only the
+rotation and noise on the existing renderer (that tests one axis and calls it
+robustness); tuning the thresholds on the new pages and reporting the tuned
+number (that converts a held-out set into a training set).
+
+**First measurement:** line detection precision 1.00, recall 0.879 (29/33);
+block-type agreement 0.345 (10/29), against 46/46 and 0.891 on the fixture pages.
+Both of the two biggest causes are defects in the classifier rather than genuine
+handwriting difficulty: the bullet rule compared marker height to the line's
+stroke height instead of its band height, so any marker as tall as half the
+x-height (a dot, an asterisk) was read as a written token; and a formula with
+letters in it was never a symbol line, because the symbol test asked for the
+absence of letters instead of a low share of them.
