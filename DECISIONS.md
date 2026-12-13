@@ -482,3 +482,27 @@ noise before shape is ever consulted. Adding shape tests on top of a noisy
 **Rejected:** shipping the version that helped one page set and hurt the others
 (there was no such version); reading the marker's kind from the recognised text
 (the recogniser's text already has the marker stripped, so that is circular).
+
+---
+
+## D21 · One demo route and a container, synthetic fixtures only
+
+**Date:** 2026-12-14 · **Status:** accepted
+
+**Choice:** `GET /demo` ingests the fixtures if the database is empty, writes
+section 3.1 and redirects to that run's review screen. A `Dockerfile` ships the
+fixtures and runs the service on `$PORT`. The container sets
+`NOTES_ALLOW_CLOUD=0` and the service still accepts no uploads.
+
+**Why:** the challenge needs a demo that a stranger can open in one click, and the
+review screen is the part worth showing. One route that ends on the screen is
+worth more than a page of instructions, and a container is the smallest thing that
+runs the same way on whatever host he chooses.
+
+**Rejected:** a separate demo script (a second entry point to keep working); a
+hosted demo on his notebook pages (needs clearance, and uploads break the privacy
+rule the project is built on); turning the cloud path on for a nicer demo (the free
+tier may train on inputs, which is the reason the default is local).
+
+**What a deploy still needs:** his choice of host and, if the host needs an
+account, his account. Nothing is signed up for on his behalf.

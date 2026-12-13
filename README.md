@@ -48,7 +48,7 @@ python -m notes_after_midterms eval       # the harness, writes runs/eval-<date>
 python -m notes_after_midterms serve      # HTTP service on 127.0.0.1:8000
 # then open http://127.0.0.1:8000/review/<run_id> to review a run
 
-python -m pytest -q                       # 50 tests
+python -m pytest -q                       # 51 tests
 ```
 
 `run` produces a section of notes where every factual line carries a page
@@ -205,6 +205,16 @@ What still fails, and why it is not a quick fix:
 * this second page set has now been used for two rounds of fixes, so it is no
   longer a clean hold-out. A third set, drawn again from a different renderer, or
   real notebook pages, is what an unbiased number needs.
+
+## The demo, in one route
+
+`GET /demo` ingests the fixtures if the database is empty, writes section 3.1 and
+redirects to that run's review screen. It is the whole demo: synthetic pages in,
+notes with a page reference per line, a person correcting them. Nothing accepts an
+upload and the cloud path stays off.
+
+`Dockerfile` runs the same thing on a host: the image ships the fixtures, so it
+needs no data of its own, and `$PORT` is honoured.
 
 ## Reviewing a section
 

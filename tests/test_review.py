@@ -74,3 +74,20 @@ def test_a_run_with_no_claims_is_reported_as_not_found(run):
     store, _ = run
     payload = review_payload(store, "run-that-does-not-exist")
     assert payload["found"] is False and payload["lines"] == []
+
+
+def test_demo_route_runs_a_section_and_opens_it_for_review(tmp_path):
+    """The one-click path: fixtures in, a section written, the review screen out."""
+    from fastapi.testclient import TestClient
+
+    from notes_after_midterms.api import create_app
+
+    settings = Settings(db_path=tmp_path / "demo.db", index_dir=tmp_path / "index", runs_dir=tmp_path / "runs")
+    client = TestClient(create_app(settings))
+    response = client.get("/demo", follow_redirects=False)
+    assert response.status_code == 303
+    assert response.headers["location"].startswith("/review/")
+    run_id = response.headers["location"].split("/")[-1]
+    payload = client.get(f"/review/{run_id}.json").json()
+    assert payload["found"] and payload["lines"]
+    assert all(line["quote"] and line["page"]["viewer_page"] is not None for line in payload["lines"])

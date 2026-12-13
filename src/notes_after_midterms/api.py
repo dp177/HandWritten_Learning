@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from pydantic import BaseModel
 
 from .config import Settings, load_settings
@@ -53,6 +53,24 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if not path.exists():
             raise HTTPException(status_code=404, detail="run not found")
         return path.read_text()
+
+    @app.get("/demo")
+    def demo() -> RedirectResponse:
+        """One click: ingest the fixtures if needed, write a section, open it for review.
+
+        The demo path is the synthetic fixtures only. Nothing here accepts an
+        upload, and the cloud vision path stays off unless the environment turns
+        it on, which a deploy never should.
+        """
+        store = Store(settings.db_path)
+        try:
+            fresh = store.conn.execute("SELECT COUNT(*) FROM page_spans").fetchone()[0] == 0
+        finally:
+            store.close()
+        if fresh:
+            ingest_all(settings)
+        result = run_section(settings, "3.1")
+        return RedirectResponse(url=f"/review/{result['run_id']}", status_code=303)
 
     @app.get("/review/{run_id}.json")
     def review_data(run_id: str) -> JSONResponse:
