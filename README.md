@@ -65,9 +65,9 @@ All of this is on synthetic fixtures, not my notebook. Read the caveats.
 | What | Number | Denominator | Caveat |
 | --- | --- | --- | --- |
 | Line detection | precision 1.00, recall 1.00 | 46 lines on 6 pages | Clean synthetic pages. Real pages will be worse. |
-| Block-type agreement | 0.891 | 41/46 lines | The thresholds were fitted on these six pages, so this is an upper bound. |
-| Line detection, pages drawn by a second renderer | precision 1.00, recall 0.879 | 29/33 lines on 4 pages | A different font, leading, marker set, indent unit, paper and page size. See below. |
-| Block-type agreement, pages drawn by a second renderer | 0.724 | 21/29 lines on 4 pages | Was 0.345 before the marker and formula rules were fixed. Still well below the fitted number. |
+| Block-type agreement | 0.913 | 42/46 lines | The thresholds were fitted on these six pages, so this is an upper bound. |
+| Line detection, pages drawn by a second renderer | precision 1.00, recall 1.00 | 33/33 lines on 4 pages | A different font, leading, marker set, indent unit, paper and page size. See below. |
+| Block-type agreement, pages drawn by a second renderer | 0.818 | 27/33 lines on 4 pages | Was 0.345 at first measurement. This set has now been used for two rounds of fixes, so it is no longer a clean hold-out. |
 | Character error rate | not measured | — | Characters come from the fixture sidecar. The metric itself is self-tested at 0.15 injected noise and returns 0.10–0.12. |
 | Emphasis band, exact agreement, per topic | 0.583 | 7/12 labelled topics | All 5 misses are one band off. A one-feature page-count baseline scores 8/12 on the same labels. See below. |
 | Emphasis band, exact agreement, per section | 0.50 | 6/12 labelled topics | The unit this used to measure. No section-level predictor can exceed 8/12 on these labels. |
@@ -151,29 +151,38 @@ unit instead of 34, one unruled page, one page with a margin-note column, a larg
 page and heavier speckle.
 
 On that set the first measurement was line detection 29/33 and block typing
-10/29. Two of the causes were defects, not handwriting:
+10/29. Three of the causes were defects, not handwriting:
 
 * the bullet rule compared the marker's height with the line's stroke height, so a
   dot or an asterisk, which is as tall as half the x-height, was read as a written
   token and every bullet became a numbered step;
 * the symbol rule asked for the absence of letters, so a formula like
   `T(n) = 2T(n/2) + Theta(n)` was read as prose, or as a numbered line when the
-  bracket looked like a marker.
+  bracket looked like a marker;
+* size was measured as median ink rows, which follows the letters in a line as
+  much as the font: a subheading with no ascenders ("cost") read smaller than the
+  body, and a body line full of tall letters read as a heading. Size is now the
+  height most glyphs in the line agree on, which is the x-height for ordinary
+  prose and scales with the font;
+* a margin note shares its rows with the body line beside it, so row banding could
+  never see it and the note was silently lost. Columns are now split before
+  banding when a tall empty strip leaves a narrow side column, and lines found
+  there are typed as margin notes.
 
-Fixing both takes block typing to 21/29 with the fitted number unchanged. A third
-attempt, counting the ink groups inside the marker, made both sets worse and was
-reverted rather than kept.
+After all three: line detection 33/33, block typing 27/33, with the fitted pages
+at 42/46. Two attempts that failed are recorded rather than hidden: counting the
+ink groups inside the marker made both sets worse and was reverted, and measuring
+the most common ink run per column (rather than per glyph group) made the fitted
+pages worse because it measures stroke thickness, not glyph height.
 
 What still fails, and why it is not a quick fix:
 
-* a margin column is invisible to row banding: the annotation and the body line
-  beside it occupy the same rows, so the annotation is never its own line. Recall
-  on that page is 7/11. Separating columns is a real piece of work.
-* size is measured by median ink rows, which follows the letters in the line as
-  much as the font: a subheading whose words have no ascenders ("cost") reads
-  smaller than the body, and a body line full of tall letters reads as a
-  subheading. A better size estimate is the next fix, and the honest statement
-  today is that a short subheading can be missed.
+* a same-sized, unmarked heading is geometrically indistinguishable from a short
+  body line, and a formula written in words ("depth d => space O(d)") is not a
+  formula by the letters test. Both are reported as misses rather than guessed at.
+* this second page set has now been used for two rounds of fixes, so it is no
+  longer a clean hold-out. A third set, drawn again from a different renderer, or
+  real notebook pages, is what an unbiased number needs.
 
 ## How it is put together
 

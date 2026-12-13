@@ -353,3 +353,40 @@ the body text because it has no ascenders, while a body line full of tall letter
 reads as a subheading. A size estimate that does not depend on which letters
 happen to be in the line is the next piece of work, and until then a short
 subheading can be missed.
+
+## Size from glyph heights, and the margin column, 2026-12-13
+
+Two failures were left after the marker and formula fixes, and each had one cause.
+
+Size was measured as the median number of ink rows per column inside a line band.
+That counts rows of ink, so it follows the letters rather than the font: a body
+line of tall letters read as a heading, and the subheading "cost", which has no
+ascenders, read smaller than the body text around it. It is now the height that
+most glyphs in the line agree on. The band is split into glyphs wherever a column
+carries no ink, each glyph's own height is measured, and the most common of those
+heights is the line's size, because most letters in a line are x-height. The vote
+is recorded (how many glyphs, how tight) and a line with a thin vote falls back to
+the old measure rather than pretending to a size. A formula is also recognised
+before the size bands now, by the share of letters among its non-space characters,
+because brackets and capitals make a formula's glyph heights tall enough to read
+as a heading.
+
+A margin note shares its rows with the body line beside it, so row banding could
+only ever see one of the two and the note was silently lost: recall on that page
+was 7 of 11. Before banding, the page is now searched for a tall empty strip that
+leaves a narrow column at one side of the written area (at least 30 px wide, empty
+apart from speckle, leaving a side column between 5% and 35% of the written width),
+and that column is segmented on its own. Lines found there are typed as margin
+notes, because "asked in tut" and "check p.41" are content, not decoration.
+
+Measured: fitted pages 41/46 to 42/46 block typing; second renderer 29/33 to 33/33
+line detection and 21/29 to 27/33 block typing. Two attempts that made things worse
+are recorded here rather than deleted: counting separate ink groups inside the
+marker strip (both sets worse), and taking the most common ink run per column
+instead of per glyph group (fitted pages worse, because a column run measures
+stroke thickness rather than glyph height).
+
+The second page set has now been used for two rounds of fixes, so it is a
+regression set, not a hold-out. The README says so. A third set drawn from another
+renderer, or real notebook pages once he clears them, is what an unbiased layout
+number would need.
