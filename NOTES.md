@@ -446,3 +446,27 @@ the citation unchanged on both, counts updating in the header, and the page
 inspected as a screenshot rather than trusted from the API alone. What is not
 proven is a second reviewer: nothing has been through the screen except my own
 clicking, so there is no inter-annotator number and none is claimed.
+
+## The multi-signal heading score, tried and reverted, 2026-12-13
+
+The remaining block-typing misses are mostly heading-level: a short subheading
+whose words have no ascenders, a body line whose letters are tall, a formula
+written in words. Review recommended a vote over independent signals instead of
+size alone: size ratio, extra whitespace above, an underline, a short line,
+centring or a distinct indent, against the evidence of running prose (same left
+edge and same spacing as the line above), with its own thresholds as defaults.
+
+Implemented as described, it made both page sets worse: 42/46 to 41/46 on the
+fitted pages, 27/33 to 25/33 on the second renderer. The reason is visible in the
+failures. A subheading collects the whitespace point, the short-line point and the
+indent point as readily as a heading does, so the score says "heading-like" for
+both, and the split between the two then falls back on the size ratio. At these
+font sizes that ratio's baseline is the median glyph height of the bullet lines,
+which moves by a pixel between pages, so a 26 px subheading lands either side of
+the 1.25 cut depending on which page it is on.
+
+Reverted rather than kept: a change that lowers both numbers is not progress even
+if the idea is sound. What the next attempt needs is a page-level size estimate
+that does not come from the bullet lines (the reviewer's own recommendation), so
+the ratio is measured against a stable body size; the vote can then be retried on
+top of it.
