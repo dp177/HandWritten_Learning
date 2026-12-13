@@ -26,8 +26,15 @@ What this cannot know:
 * whether a topic got more space because it was important or because I was slow
   that day.
 
-The depth signal is a measurement of what I wrote down. It is labelled "inferred
-from your notes", never "exam-important".
+The signal is a measurement of what I wrote down. It is labelled "inferred from
+your notes", never "exam-important".
+
+It measures **structural emphasis**: how much space a topic got, from page
+share, nested subheadings, worked examples and free-standing commentary. It does
+not measure semantic depth, and my own labels partly do. That gap is why the
+component is described as a structural-emphasis estimator and not a depth
+predictor, and why the composite is marked experimental while page count stays the
+default baseline.
 
 ## What runs right now
 
@@ -40,7 +47,7 @@ python -m notes_after_midterms run --section 3.1
 python -m notes_after_midterms eval       # the harness, writes runs/eval-<date>/
 python -m notes_after_midterms serve      # HTTP service on 127.0.0.1:8000
 
-python -m pytest -q                       # 38 tests
+python -m pytest -q                       # 42 tests
 ```
 
 `run` produces a section of notes where every factual line carries a page
@@ -60,9 +67,9 @@ All of this is on synthetic fixtures, not my notebook. Read the caveats.
 | Line detection | precision 1.00, recall 1.00 | 46 lines on 6 pages | Clean synthetic pages. Real pages will be worse. |
 | Block-type agreement | 0.891 | 41/46 lines | The thresholds were fitted on these six pages, so this is an upper bound. |
 | Character error rate | not measured | — | Characters come from the fixture sidecar. The metric itself is self-tested at 0.15 injected noise and returns 0.10–0.12. |
-| Depth band, exact agreement, per topic | 0.583 | 7/12 labelled topics | All 5 misses are one band off. A one-feature page-count baseline scores 8/12 on the same labels. See below. |
-| Depth band, exact agreement, per section | 0.50 | 6/12 labelled topics | The unit this used to measure. No section-level predictor can exceed 8/12 on these labels. |
-| Depth band, ordering | spearman 0.667, mean absolute band error 0.417 | 12 labelled topics | Agreement and ordering disagree here, which is why both are reported. |
+| Emphasis band, exact agreement, per topic | 0.583 | 7/12 labelled topics | All 5 misses are one band off. A one-feature page-count baseline scores 8/12 on the same labels. See below. |
+| Emphasis band, exact agreement, per section | 0.50 | 6/12 labelled topics | The unit this used to measure. No section-level predictor can exceed 8/12 on these labels. |
+| Emphasis score, ordering | spearman 0.652 against the label bands; mean score brief 0.00, standard 0.35, deep 0.53 | 12 labelled topics | The ordering is the part with signal; the three cuts are not. |
 | Retrieval, single-page recall@6 | 1.00 | 20/20 prompts | Every mode ties; the fixture is too easy here. |
 | Retrieval, cross-section all-pages recall@6 | dense 0.50, hybrid 0.75, graph 1.00 | 4/4 prompts | Four prompts. This is a hint, not a result. |
 | Faithfulness, extractive writer | 16/16 supported on first pass | 16 claims | Extractive lines are built from the quote, so this is expected. |
@@ -72,25 +79,33 @@ All of this is on synthetic fixtures, not my notebook. Read the caveats.
 | Syllabus coverage | 0.40 | 4/10 second-half outcomes | Keyword-presence proxy. Weak. |
 | Style rubric | 0.75 | 3 of 4 structural items | No human preference test has been run. |
 
-### The depth result: the ceiling moved, the model did not clear it
+### Structural emphasis: the ceiling moved, the model did not clear it
 
-Depth used to be measured once per textbook section, because every block on a
+Emphasis used to be measured once per textbook section, because every block on a
 note page inherited that page's section hint. Twelve labelled topics sit on three
 sections and the labels disagree inside a section, so a section-level predictor
 cannot exceed **8 of 12** on these labels however it is weighted. The 6/12 this
 project reported before was that ceiling, not a tuning failure.
 
-Depth is now measured per topic: a written heading opens a section node, a
-subheading opens a child topic node that owns the blocks under it, and both
-levels carry the same four features. That removes the structural ceiling, since
-topic-level predictions can differ inside a section.
+It is now measured per topic: a written heading opens a section node, a subheading
+opens a child topic node that owns the blocks under it, and both levels carry the
+same four features. That removes the structural ceiling, since topic-level
+predictions can differ inside a section.
+
+The scale itself is frozen at ingest. The per-level normalisation ranges and the
+two cut points are computed once from the earlier notes, stored, and applied to
+anything scored later, so adding an unrelated topic cannot move a band that was
+already reported. Each topic also carries its continuous score and its percentile
+in that frozen reference, because three bands are three cuts through a noisy
+ordering and the ordering is what has signal in it.
 
 What it does not do is beat the trivial baselines:
 
 | How the band is produced | Exact | Weighted | Mean abs. band error |
 | --- | --- | --- | --- |
-| Four features, banded by terciles (the model) | 7/12 | 0.792 | 0.417 |
-| Four features, banded by the old fixed cuts | 7/12 | 0.750 | 0.500 |
+| Four features, frozen cut points (the model) | 7/12 | 0.792 | 0.417 |
+| Four features, recomputed terciles per run | 7/12 | 0.792 | 0.417 |
+| Four features, fixed cuts at 0.34/0.67 | 7/12 | 0.750 | 0.500 |
 | Page count per topic, same tercile rule | 8/12 | 0.833 | 0.333 |
 | Block count per topic, same tercile rule | 5/12 | 0.708 | 0.583 |
 | Page equivalents, same tercile rule | 5/12 | 0.708 | 0.583 |
@@ -101,7 +116,10 @@ Three things are true at once, and all three belong here:
 
 1. Topic granularity is the right unit. It is the only one that can score above
    the 8/12 ceiling, and it already improves on the same rule applied per
-   section (7/12 against 6/12).
+   section (7/12 against 6/12). The continuous score orders the labels better
+   than the bands do (spearman 0.652, mean score 0.00 for brief labels against
+   0.53 for deep), which is the honest form of the result: a ranking, not a
+   classification.
 2. The four-feature score is not better than counting the pages a topic touched.
    All five misses are one band off, and the ordering is only moderately right
    (spearman 0.667), so the features rank topics roughly and then cut them badly.
@@ -116,9 +134,9 @@ examples separates those two.
 What would settle it: topic-level labels written before the features were
 computed, at least three labelled topics per section, and content features (does
 the topic carry a derivation, a comparison, a cost table) in place of line
-counts. Until then the depth signal is reported as a measurement that is
-directionally right and numerically unproven, and it is never labelled
-exam-important.
+counts. Until then the signal is reported as a ranking that is directionally right and
+numerically unproven, page count stays the default baseline, the composite stays
+experimental, and nothing here is ever labelled exam-important.
 
 ## How it is put together
 
@@ -129,7 +147,7 @@ src/notes_after_midterms/
   ingest/ocr/synthetic.py fixture characters, clearly labelled as such
   ingest/notes.py        page in, tagged blocks out, failures recorded
   ingest/book.py         PDF page by page, spans that never cross a page
-  topics.py              topic segmentation, the four features, the banding rule
+  topics.py              topic segmentation, the four space features, the frozen scale
   emphasis.py            the transfer rule: when an earlier band may be reused
   style.py               block grammar, not a voice clone
   graph.py               typed adjacency, confirmed edges only, one hop
@@ -163,7 +181,7 @@ material not marked shareable.
   only seen pages this repo drew.
 * Character recognition on real handwriting: the cloud path is written but has
   not been run against a page, because that needs my approval and a key.
-* A depth signal that beats a one-feature baseline. It is measured per topic
+* An emphasis signal that beats a one-feature baseline. It is measured per topic
   now, but on twelve labels it does not separate from counting pages, and the
   labels encode content judgements the features cannot see.
 * The blind style preference test, and the classmate audit of claim/citation

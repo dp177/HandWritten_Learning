@@ -248,8 +248,7 @@ pages and examples.
 
 ## ChatGPT's view, 2026-12-13
 
-One question about the topic-level depth measurement, asked in his ChatGPT
-account (conversation: https://chatgpt.com/c/6b1ed898-01f8-83ee-b81f-6b63787adb2c).
+One question about the topic-level measurement, asked in his ChatGPT account.
 What follows is its answer, not a measurement of this system.
 
 * Tercile banding is **not** label leakage: the labels do not set the thresholds.
@@ -284,3 +283,33 @@ Acting on this next: freeze the first-half thresholds instead of recomputing
 them per run, report continuous scores and percentile ranks beside the bands, and
 call the component structural emphasis rather than depth prediction in the README
 and the module docstrings.
+
+## Frozen scale, published score, 2026-12-13
+
+Review said the band cut points had three problems: a forced distribution, a band
+that moves when an unrelated topic is added, and a reference population that
+changes between the first and second half. The first is inherent to using
+terciles at all and is now stated in the README; the second and third were defects
+and are fixed.
+
+`build_reference` computes the per-level normalisation ranges and the two cut
+points once, from the earlier nodes, at ingest. They are stored in an
+`emphasis_reference` table and applied by `apply_reference` to anything scored
+afterwards, so a topic added later cannot move a band that was already published.
+Values outside the frozen ranges clamp to the ends instead of rescaling the
+population around themselves. The test that matters is the one where a large new
+topic is scored against a frozen reference and every earlier band comes back
+identical.
+
+Each node now also carries its continuous composite and its percentile in the
+reference population, and the harness reports the rank correlation between the
+score and the label bands. On the fixture: spearman 0.652, mean score 0.00 for
+labels banded brief, 0.35 for standard, 0.53 for deep. That is the honest shape of
+the result. The ranking is roughly right and the three cuts are not, which is what
+a reader should take from 12 labels rather than a single agreement rate.
+
+The component is called a structural-emphasis estimator in the module docstring,
+the README and the decision log. It counts space: page share, nested subheadings,
+worked examples, free-standing commentary. It does not measure semantic depth, and
+the labels partly do, which is the construct gap review named and the reason page
+count stays the default baseline while the composite stays experimental.
