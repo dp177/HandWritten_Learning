@@ -19,7 +19,7 @@ from .agents.writer import get_writer
 from .config import Settings
 from .embed import VectorIndex, get_embedder
 from .emphasis import transfer_band
-from .topics import measure_topic_tree
+from .topics import apply_reference, build_reference, segment_topics
 from .graph import build_edges, neighbours
 from .ingest.book import ingest_book
 from .ingest.notes import ingest_page
@@ -94,7 +94,13 @@ def ingest_all(settings: Settings, ocr: str = "synthetic", noise_rate: float = 0
     blocks = store.note_blocks()
     profile = infer_profile(blocks, store.note_page_ids())
     store.save_style_profile(profile)
-    topics = measure_topic_tree(blocks, hints, titles)
+    # Freeze the earlier notes' own scale once, then band against it. A topic
+    # scored in a later run inherits these cut points instead of whatever
+    # population that run happens to contain.
+    topics = segment_topics(blocks, hints, titles)
+    reference = build_reference(topics, now())
+    apply_reference(topics, reference)
+    store.save_emphasis_reference(reference)
     store.upsert_topics(topics)
 
     index, embedder_name = build_index(store, settings)
@@ -105,7 +111,10 @@ def ingest_all(settings: Settings, ocr: str = "synthetic", noise_rate: float = 0
         "note_pages": page_summaries,
         "edges": len(edges),
         "topics": [{"level": t.level, "label": t.label, "section": t.section_id, "band": t.band,
+                    "score": t.features.get("score"), "percentile": t.features.get("percentile"),
                     "reason": t.band_reason} for t in topics],
+        "emphasis_reference": {"ref_id": reference.ref_id, "source_nodes": reference.source_nodes,
+                               "cut_points": reference.cut_points},
         "style_profile": profile.__dict__,
         "embedder": embedder_name,
         "failures": trace.failures,

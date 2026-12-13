@@ -42,6 +42,9 @@ CREATE TABLE IF NOT EXISTS topics (
   status TEXT NOT NULL, notebook_page_ids TEXT NOT NULL DEFAULT '[]',
   level TEXT NOT NULL DEFAULT 'section', parent_id TEXT, block_ids TEXT NOT NULL DEFAULT '[]'
 );
+CREATE TABLE IF NOT EXISTS emphasis_reference (
+  ref_id TEXT PRIMARY KEY, created_at TEXT NOT NULL, payload TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS edges (
   edge_id TEXT PRIMARY KEY, src TEXT NOT NULL, dst TEXT NOT NULL, kind TEXT NOT NULL,
   span_ref TEXT, confirmed_by TEXT, confirmed_at TEXT
@@ -190,6 +193,19 @@ class Store:
 
     def note_page_ids(self) -> list[str]:
         return [r[0] for r in self.conn.execute("SELECT page_id FROM note_pages ORDER BY page_id")]
+
+    def save_emphasis_reference(self, reference) -> None:
+        self.conn.execute(
+            "INSERT OR REPLACE INTO emphasis_reference(ref_id, created_at, payload) VALUES (?,?,?)",
+            (reference.ref_id, reference.created_at or now(), json.dumps(reference.as_dict())),
+        )
+        self.conn.commit()
+
+    def latest_emphasis_reference(self):
+        from .topics import EmphasisReference
+
+        row = self.conn.execute("SELECT payload FROM emphasis_reference ORDER BY created_at DESC LIMIT 1").fetchone()
+        return EmphasisReference.from_dict(json.loads(row["payload"])) if row else None
 
     # -- style, topics, edges ----------------------------------------------
     def save_style_profile(self, profile: StyleProfile) -> None:

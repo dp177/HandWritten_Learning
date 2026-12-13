@@ -1,33 +1,40 @@
-"""Topic-level depth: what the earlier notes actually spent space on.
+"""Structural emphasis: how much space the earlier notes gave each topic.
+
+This measures structure, not meaning. The four features count space: page share,
+nested subheadings, worked examples and free-standing commentary. A topic labelled
+"deep" because it carries a derivation the student needed three bullets to finish
+is not more emphasised in this sense, it is more semantic. The gap between the two
+is stated in the README rather than papered over, and the component is called a
+structural-emphasis estimator everywhere it is described.
 
 The measurement used to be one signal per textbook section, because a note page
 carries one section hint and every block on that page inherited it. Twelve
 labelled topics sit on three sections, so a section-level predictor cannot beat
-8 of 12 on those labels however its weights are set: the labels disagree with
-each other inside a section.
+8 of 12 on those labels however its weights are set: the labels disagree with each
+other inside a section.
 
 This module measures at the unit the notes themselves mark. A written heading
 opens a section node; a subheading opens a child topic node that owns the blocks
-under it until the next subheading or heading. Both levels keep four features
-with equal weights: page equivalents, nested subheading depth, worked examples
-and free-standing commentary.
+under it until the next subheading or heading.
 
 Two rules keep the number honest:
 
 * each feature is normalised inside its own level, because a section covering two
   pages is not comparable with a topic covering two lines;
-* bands come from this student's own distribution, not a constant. The bottom
-  third of the earlier nodes is brief, the middle third standard, the top third
-  deep, which is what "spend space the way my earlier notes did" can actually
-  mean. ``band_from_tercile`` is also what every baseline uses, so the model and
-  the baselines differ in their inputs, never in their cut points.
+* the normalisation ranges and the band cut points are **frozen** from the earlier
+  notes and stored, then applied to anything scored later. Bands come from the
+  earlier notes' own terciles, which is what "spend space the way my earlier notes
+  did" can actually mean. Recomputing them per run would make a topic's band
+  depend on which unrelated topics happened to be in the same run.
 
-Nothing here is a claim about the teacher's intentions or about what will be
-examined. It is a measurement of what was written down.
+Every node also carries its continuous score and its percentile in the frozen
+reference population, because with twelve labels the bands are three cuts through
+a noisy ordering and the ordering is the part worth reporting.
 """
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass, field
 from collections import defaultdict
 
 from .config import BAND_ORDER, EMPHASIS_WEIGHTS
@@ -204,43 +211,141 @@ def _features(blocks: list[NoteBlock], page_totals: dict[str, int]) -> dict[str,
     }
 
 
-def measure_topic_tree(
-    blocks: list[NoteBlock],
-    hints: dict[str, str],
-    section_titles: dict[str, str],
-) -> list[TopicSignal]:
-    """Score every section node and child topic node, then band them by distribution."""
-    nodes = segment_topics(blocks, hints, section_titles)
-    if not nodes:
-        return []
+@dataclass
+class EmphasisReference:
+    """The earlier notes' own scale, frozen so later runs cannot move it.
 
+    ``ranges`` holds the per-level min and max of each feature; ``cut_points`` the
+    two composite scores that separate brief from standard and standard from deep;
+    ``scores`` every reference node's composite, kept sorted so a percentile can be
+    read off it. Freezing this is what stops an unrelated topic added later from
+    changing a band that was already reported.
+    """
+
+    ref_id: str
+    ranges: dict[str, dict[str, list[float]]] = field(default_factory=dict)
+    cut_points: dict[str, float] = field(default_factory=dict)
+    scores: list[float] = field(default_factory=list)
+    source_nodes: int = 0
+    created_at: str = ""
+
+    def as_dict(self) -> dict:
+        return {
+            "ref_id": self.ref_id,
+            "ranges": self.ranges,
+            "cut_points": self.cut_points,
+            "scores": self.scores,
+            "source_nodes": self.source_nodes,
+            "created_at": self.created_at,
+        }
+
+    @classmethod
+    def from_dict(cls, payload: dict) -> "EmphasisReference":
+        return cls(
+            ref_id=payload["ref_id"],
+            ranges=payload.get("ranges", {}),
+            cut_points=payload.get("cut_points", {}),
+            scores=payload.get("scores", []),
+            source_nodes=payload.get("source_nodes", 0),
+            created_at=payload.get("created_at", ""),
+        )
+
+
+def build_reference(nodes: list[TopicSignal], created_at: str = "") -> EmphasisReference:
+    """Freeze the normalisation ranges and the band cut points from these nodes."""
+    ranges: dict[str, dict[str, list[float]]] = {}
     for level in ("section", "topic"):
         group = [n for n in nodes if n.level == level]
         if not group:
             continue
-        for feature in FEATURES:
-            column = [n.features[feature] for n in group]
-            lo, hi = min(column), max(column)
-            for n in group:
-                value = n.features[feature]
-                n.features[f"norm_{feature}"] = 0.0 if hi - lo == 0 else round((value - lo) / (hi - lo), 4)
-        for n in group:
-            n.features["score"] = round(
-                sum(EMPHASIS_WEIGHTS[f] * n.features[f"norm_{f}"] for f in FEATURES), 4
-            )
+        ranges[level] = {
+            feature: [min(n.features[feature] for n in group), max(n.features[feature] for n in group)]
+            for feature in FEATURES
+        }
 
-    bands = band_from_tercile({n.topic_id: n.features["score"] for n in nodes})
+    scored = _score_nodes(nodes, ranges)
+    values = sorted(scored.values())
+    cut_points: dict[str, float] = {}
+    if values and values[0] != values[-1]:
+        cut_points = {"p33": values[len(values) // 3], "p67": values[len(values) - 1 - len(values) // 3]}
+    return EmphasisReference(
+        ref_id=stable_id("emphasis", str(len(nodes)), ",".join(f"{v:.4f}" for v in values[:3])),
+        ranges=ranges,
+        cut_points=cut_points,
+        scores=values,
+        source_nodes=len(nodes),
+        created_at=created_at,
+    )
+
+
+def _score_nodes(nodes: list[TopicSignal], ranges: dict[str, dict[str, list[float]]]) -> dict[str, float]:
+    """Composite score per node against frozen ranges; values outside them are clamped."""
+    out: dict[str, float] = {}
     for n in nodes:
-        n.band = bands.get(n.topic_id, "standard")
+        bounds = ranges.get(n.level) or {}
+        score = 0.0
+        for feature in FEATURES:
+            lo, hi = bounds.get(feature, [0.0, 0.0])
+            value = n.features[feature]
+            if hi - lo == 0:
+                norm = 0.0
+            else:
+                norm = min(1.0, max(0.0, (value - lo) / (hi - lo)))
+            n.features[f"norm_{feature}"] = round(norm, 4)
+            score += EMPHASIS_WEIGHTS[feature] * norm
+        out[n.topic_id] = round(score, 4)
+    return out
+
+
+def apply_reference(nodes: list[TopicSignal], reference: EmphasisReference) -> list[TopicSignal]:
+    """Score and band any nodes with the frozen reference, and say where each one sits."""
+    scored = _score_nodes(nodes, reference.ranges)
+    for n in nodes:
+        score = scored[n.topic_id]
+        n.features["score"] = score
+        n.features["percentile"] = round(_percentile(score, reference.scores), 3)
+        n.band = _band_from_cuts(score, reference.cut_points)
         n.band_reason = (
-            f"{n.band}: score {n.features['score']:.2f} of 1.00 in the {n.level} population, "
+            f"{n.band}: composite {score:.2f} against the frozen reference from "
+            f"{reference.source_nodes} earlier nodes (cut points {reference.cut_points.get('p33', 0):.2f} and "
+            f"{reference.cut_points.get('p67', 0):.2f}), percentile {n.features['percentile']:.2f}, "
             f"from page equivalents {n.features['page_equivalents']}, "
-            f"{int(n.features['worked_examples'])} worked example(s), "
-            f"subheading depth {int(n.features['subheading_depth'])}, "
-            f"{int(n.features['digressions'])} free-standing line(s) on pages "
+            f"{int(n.features['worked_examples'])} worked example(s), subheading depth "
+            f"{int(n.features['subheading_depth'])}, {int(n.features['digressions'])} free-standing line(s) on pages "
             f"{', '.join(n.notebook_page_ids)}"
         )
+    return nodes
 
+
+def _percentile(score: float, reference_scores: list[float]) -> float:
+    if not reference_scores:
+        return 0.0
+    at_or_below = sum(1 for s in reference_scores if s <= score)
+    return at_or_below / len(reference_scores)
+
+
+def _band_from_cuts(score: float, cut_points: dict[str, float]) -> str:
+    if not cut_points:
+        return "standard"
+    if score < cut_points["p33"]:
+        return "brief"
+    if score > cut_points["p67"]:
+        return "deep"
+    return "standard"
+
+
+def measure_topic_tree(
+    blocks: list[NoteBlock],
+    hints: dict[str, str],
+    section_titles: dict[str, str],
+    created_at: str = "",
+) -> list[TopicSignal]:
+    """Segment, freeze the reference from these nodes, then score and band them."""
+    nodes = segment_topics(blocks, hints, section_titles)
+    if not nodes:
+        return []
+    reference = build_reference(nodes, created_at)
+    apply_reference(nodes, reference)
     nodes.sort(key=lambda n: (0 if n.level == "section" else 1, n.section_id or "", n.label))
     _link_parents(nodes)
     return nodes

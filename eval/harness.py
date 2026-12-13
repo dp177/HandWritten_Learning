@@ -31,7 +31,7 @@ from notes_after_midterms.orchestrator import ingest_all, load_index, load_json,
 from notes_after_midterms.storage import Store, now
 from notes_after_midterms.style import style_rubric
 
-from .metrics import band_agreement, cer, precision_recall, rate, recall_at_k, wer
+from .metrics import band_agreement, cer, precision_recall, rate, recall_at_k, score_vs_bands, wer
 
 
 def _sections(settings: Settings) -> list[dict]:
@@ -155,6 +155,10 @@ def eval_emphasis(settings: Settings, store: Store) -> dict:
     label_map = {tid: r["label"] for tid, r in resolved.items()}
 
     def bands_by(rule: str) -> dict[str, str]:
+        if rule == "frozen_composite":
+            # What the store already holds: scored and banded at ingest against
+            # the frozen reference, so a later run cannot move an earlier band.
+            return {n.topic_id: n.band for n in population}
         if rule == "tercile_composite":
             return band_from_tercile({n.topic_id: n.features["score"] for n in population})
         if rule == "fixed_threshold_composite":
@@ -169,8 +173,8 @@ def eval_emphasis(settings: Settings, store: Store) -> dict:
             return {n.topic_id: "standard" for n in population}
         raise ValueError(rule)
 
-    rules = ["tercile_composite", "fixed_threshold_composite", "tercile_page_equivalents",
-             "tercile_block_count", "tercile_page_count", "uniform_standard"]
+    rules = ["frozen_composite", "tercile_composite", "fixed_threshold_composite",
+             "tercile_page_equivalents", "tercile_block_count", "tercile_page_count", "uniform_standard"]
     scores = {}
     for rule in rules:
         table = bands_by(rule)
@@ -194,17 +198,32 @@ def eval_emphasis(settings: Settings, store: Store) -> dict:
     ceiling["rule"] = ("best single band per section, chosen after seeing the labels: no section-level "
                        "predictor can exceed this on these labels, because the labels disagree inside a section")
 
+    reference = store.latest_emphasis_reference()
+    node_by_id = {n.topic_id: n for n in nodes}
+    continuous = score_vs_bands(
+        {tid: node_by_id[r["topic_id"]].features.get("score", 0.0) for tid, r in resolved.items() if r["topic_id"] in node_by_id},
+        label_map,
+    )
     audit = [
         {"topic_id": tid, "topic": r["topic"], "label": r["label"], "matched_node": r["node_label"],
-         "node_level": r["node_level"], "predicted": scores["tercile_composite"]["per_label"][tid]["predicted"],
-         "band_gap": scores["tercile_composite"]["per_label"][tid]["band_gap"]}
+         "node_level": r["node_level"],
+         "score": node_by_id[r["topic_id"]].features.get("score") if r["topic_id"] in node_by_id else None,
+         "percentile": node_by_id[r["topic_id"]].features.get("percentile") if r["topic_id"] in node_by_id else None,
+         "predicted": scores["frozen_composite"]["per_label"][tid]["predicted"],
+         "band_gap": scores["frozen_composite"]["per_label"][tid]["band_gap"]}
         for tid, r in sorted(resolved.items())
     ]
 
     return {
         "granularity": "topic (section nodes and the child topic nodes their subheadings open)",
-        "primary_rule": "tercile_composite",
-        "primary": scores["tercile_composite"],
+        "primary_rule": "frozen_composite",
+        "primary": scores["frozen_composite"],
+        "continuous": continuous,
+        "reference": {
+            "ref_id": reference.ref_id if reference else None,
+            "source_nodes": reference.source_nodes if reference else None,
+            "cut_points": reference.cut_points if reference else None,
+        },
         "by_rule": {rule: {k: v for k, v in scores[rule].items() if k != "per_label"} for rule in rules},
         "section_level_same_rule": {k: v for k, v in section_level.items() if k != "per_label"},
         "section_level_ceiling": ceiling,
@@ -218,10 +237,11 @@ def eval_emphasis(settings: Settings, store: Store) -> dict:
             "bands": {b: len([n for n in population if n.band == b]) for b in ("brief", "standard", "deep")},
         },
         "audit": audit,
-        "banding_note": ("Bands come from this fixture's own terciles: the bottom third of the earlier nodes is "
-                         "brief, the top third deep. The model and every baseline share that rule, so they differ "
-                         "only in what they measure. The rule is varied in by_rule because agreement moves a lot "
-                         "with it, and a rule picked for its score would not be a measurement."),
+        "banding_note": ("The primary bands come from a reference frozen at ingest: the normalisation ranges and "
+                         "the tercile cut points of the earlier nodes, stored, then applied to anything scored "
+                         "later, so adding a topic cannot move an earlier band. The other rules in by_rule "
+                         "recompute their cut points per run and are reported as sensitivity, because agreement "
+                         "moves with the rule and a rule picked for its score would not be a measurement."),
         "transfer_note": "Second-half sections inherit a band only when two earlier section observations agree; otherwise standard with a reason.",
     }
 
@@ -466,6 +486,9 @@ def summary_text(report: dict) -> str:
         f"({m['primary']['exact_rate']}), weighted {m['primary']['weighted']}, "
         f"mean absolute band error {m['primary']['mean_absolute_band_error']}, "
         f"spearman {m['primary']['spearman']}",
+        f"- continuous score against the label bands: spearman {m['continuous'].get('spearman_score_vs_band')}, "
+        f"mean score by label band {m['continuous'].get('mean_score_by_label_band')}",
+        f"- frozen reference: {m['reference']['source_nodes']} earlier nodes, cut points {m['reference']['cut_points']}",
         f"- same labels at section granularity: exact {m['section_level_same_rule']['exact']}/{m['section_level_same_rule']['scored']} "
         f"({m['section_level_same_rule']['exact_rate']})",
         f"- section-level ceiling on these labels: {m['section_level_ceiling']['best_exact']}/{m['section_level_ceiling']['scored']} "

@@ -119,3 +119,27 @@ def band_agreement(predicted: dict[str, str], labels: dict[str, str]) -> dict:
 def f1_from_counts(tp: int, fp: int, fn: int) -> float | None:
     p, r = (tp / (tp + fp) if tp + fp else 0.0), (tp / (tp + fn) if tp + fn else 0.0)
     return round(2 * p * r / (p + r), 3) if p + r else None
+
+
+def score_vs_bands(scores: dict[str, float], labels: dict[str, str]) -> dict:
+    """Does the continuous score order the labels the way the bands do?
+
+    Bands are three cuts through an ordering, so when there are twelve labels the
+    ordering is the part with signal in it. This reports the rank correlation
+    between the score and the label band, plus the mean score and percentile per
+    label band, so a reader can see whether "brief" labels really do score lower.
+    """
+    order = {"brief": 0, "standard": 1, "deep": 2}
+    paired = [(t, scores[t], order[b]) for t, b in labels.items() if t in scores and b in order]
+    if not paired:
+        return {"scored": 0}
+    rho = spearman([s for _, s, _ in paired], [float(b) for _, _, b in paired])
+    by_band: dict[str, list[float]] = {}
+    for _, score, band in paired:
+        by_band.setdefault(["brief", "standard", "deep"][band], []).append(score)
+    return {
+        "scored": len(paired),
+        "spearman_score_vs_band": rho,
+        "mean_score_by_label_band": {b: round(sum(v) / len(v), 3) for b, v in sorted(by_band.items())},
+        "labels_per_band": {b: len(v) for b, v in sorted(by_band.items())},
+    }

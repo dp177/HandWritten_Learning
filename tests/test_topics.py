@@ -182,3 +182,85 @@ def test_evaluation_scores_the_same_labels_at_both_granularities(tmp_path):
     assert "tercile_composite" in result["by_rule"]
     assert json.dumps(result["by_rule"])  # serialisable into the report
     store.close()
+
+
+# -- the frozen reference ---------------------------------------------------
+
+
+def _nodes_with_scores():
+    return measure_topic_tree(two_page_notes(), HINTS, TITLES)
+
+
+def test_reference_freezes_bands_so_a_later_topic_cannot_move_them():
+    from notes_after_midterms.topics import apply_reference, build_reference, segment_topics
+
+    base = segment_topics(two_page_notes(), HINTS, TITLES)
+    reference = build_reference(base)
+    apply_reference(base, reference)
+    before = {n.topic_id: (n.band, n.features["score"]) for n in base}
+
+    # A new, much larger topic arrives after the reference was frozen.
+    extra_blocks = list(two_page_notes()) + [
+        block("n09", 0, "heading", "2.3 Hash tables"),
+        block("n09", 1, "subheading", "open addressing"),
+        block("n09", 2, "example", "ex: linear probe trace"),
+        block("n09", 3, "prose", "load factor above 0.7 needs resizing"),
+        block("n09", 4, "bullet", "worst case O(n)"),
+        block("n09", 5, "bullet", "average O(1)"),
+    ]
+    later = segment_topics(extra_blocks, {**HINTS, "n09": "2.3"}, {**TITLES, "2.3": "Trees"})
+    apply_reference(later, reference)
+    after = {n.topic_id: (n.band, n.features["score"]) for n in later if n.topic_id in before}
+    assert after == before
+
+    new_node = next(n for n in later if n.label == "Hash tables")
+    assert new_node.band in {"brief", "standard", "deep"}
+    assert 0.0 <= new_node.features["percentile"] <= 1.0
+
+
+def test_scores_outside_the_frozen_range_are_clamped():
+    from notes_after_midterms.topics import apply_reference, build_reference, segment_topics
+
+    base = segment_topics(two_page_notes(), HINTS, TITLES)
+    reference = build_reference(base)
+    huge = [
+        block("n10", 0, "heading", "2.4 Enormous topic"),
+        block("n10", 1, "example", "ex one"),
+        block("n10", 2, "example", "ex two"),
+        block("n10", 3, "prose", "aside"),
+        block("n10", 4, "subheading", "nested"),
+        block("n10", 5, "bullet", "detail"),
+    ]
+    nodes = segment_topics(huge, {"n10": "2.4"}, {"2.4": "Enormous topic"})
+    apply_reference(nodes, reference)
+    top = max(nodes, key=lambda n: n.features["score"])
+    assert top.features["score"] <= 1.0
+    assert all(0.0 <= n.features[f"norm_{f}"] <= 1.0 for n in nodes for f in
+               ("page_equivalents", "subheading_depth", "worked_examples", "digressions"))
+
+
+def test_reference_round_trips_through_storage(tmp_path):
+    from notes_after_midterms.topics import build_reference, segment_topics
+
+    store = Store(tmp_path / "ref.db")
+    reference = build_reference(segment_topics(two_page_notes(), HINTS, TITLES), "2026-12-13T00:00:00+00:00")
+    store.save_emphasis_reference(reference)
+    back = store.latest_emphasis_reference()
+    assert back.ref_id == reference.ref_id
+    assert back.cut_points == reference.cut_points
+    assert back.ranges == reference.ranges
+    assert back.scores == reference.scores
+    store.close()
+
+
+def test_continuous_score_orders_the_labels_it_cannot_band():
+    from eval.metrics import score_vs_bands
+
+    scores = {"a": 0.0, "b": 0.2, "c": 0.4, "d": 0.9}
+    labels = {"a": "brief", "b": "standard", "c": "standard", "d": "deep"}
+    result = score_vs_bands(scores, labels)
+    assert result["scored"] == 4
+    assert result["spearman_score_vs_band"] == pytest.approx(0.949, abs=0.05)
+    assert result["mean_score_by_label_band"]["brief"] == 0.0
+    assert result["labels_per_band"]["standard"] == 2
+    assert score_vs_bands({}, {})["scored"] == 0
