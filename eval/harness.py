@@ -22,7 +22,8 @@ from pathlib import Path
 from notes_after_midterms import retrieve as R
 from notes_after_midterms.agents.verifier import verify_claim
 from notes_after_midterms.config import Settings
-from notes_after_midterms.emphasis import page_count_only_bands, uniform_bands
+from notes_after_midterms.emphasis import band_from_score, page_count_only_bands, uniform_bands
+from notes_after_midterms.topics import band_for_topic, band_from_tercile, band_from_threshold
 from notes_after_midterms.ingest.notes import ingest_page
 from notes_after_midterms.ingest.ocr.synthetic import SyntheticSidecarRecognizer
 from notes_after_midterms.models import Claim, PageSpan, RunTrace
@@ -122,45 +123,106 @@ def _cer_self_test(settings: Settings) -> dict:
 
 
 def eval_emphasis(settings: Settings, store: Store) -> dict:
-    labels = load_json(settings.fixtures / "heldout" / "emphasis_labels.json")["topics"]
-    topics = store.topics()
-    by_section = {t.section_id: t.band for t in topics if t.section_id}
-    sections = _sections(settings)
-    section_by_id = {s["section_id"]: s for s in sections}
+    """Does the depth signal match the labels, at the unit the labels are written in?
 
-    label_map = {}
-    skipped = []
+    Scored three ways on the same twelve labels: at topic granularity (the unit
+    this build measures), at section granularity (the unit it used to measure),
+    and against baselines that use the same banding rule on thinner inputs. The
+    banding rule is held fixed across the model and the baselines so the
+    comparison is about inputs, and the rule itself is then varied in a
+    sensitivity table, because a rule chosen by its score is not a result.
+    """
+    labels = load_json(settings.fixtures / "heldout" / "emphasis_labels.json")["topics"]
+    nodes = store.topics()
+    blocks = {b.block_id: b for b in store.note_blocks()}
+    first_half = {s["section_id"] for s in _sections(settings) if s["half"] == "first"}
+    population = [n for n in nodes if n.status == "observed" and (n.section_id in first_half or n.section_id is None)]
+    section_nodes = [n for n in population if n.level == "section"]
+
+    resolved: dict[str, dict] = {}
+    abstained: list[dict] = []
+    skipped: list[str] = []
     for item in labels:
         if item["band"] == "dont_know":
             skipped.append(item["topic_id"])
             continue
-        if item["section_id"] and item["section_id"] in by_section:
-            label_map[item["topic_id"]] = item["band"]
+        found = band_for_topic(nodes, item["topic"], item["section_id"], blocks)
+        if found["status"] != "observed":
+            abstained.append({"topic_id": item["topic_id"], "topic": item["topic"], "reason": found["reason"]})
+            continue
+        resolved[item["topic_id"]] = {"label": item["band"], "topic": item["topic"],
+                                      "section_id": item["section_id"], **found}
+    label_map = {tid: r["label"] for tid, r in resolved.items()}
 
-    predicted = {tid: by_section[labels_by_id["section_id"]] for tid, labels_by_id in
-                 ((i["topic_id"], i) for i in labels) if tid in label_map}
+    def bands_by(rule: str) -> dict[str, str]:
+        if rule == "tercile_composite":
+            return band_from_tercile({n.topic_id: n.features["score"] for n in population})
+        if rule == "fixed_threshold_composite":
+            return {n.topic_id: band_from_threshold(n.features["score"]) for n in population}
+        if rule == "tercile_page_equivalents":
+            return band_from_tercile({n.topic_id: n.features["page_equivalents"] for n in population})
+        if rule == "tercile_block_count":
+            return band_from_tercile({n.topic_id: float(n.raw["block_count"]) for n in population})
+        if rule == "tercile_page_count":
+            return band_from_tercile({n.topic_id: float(len(n.notebook_page_ids)) for n in population})
+        if rule == "uniform_standard":
+            return {n.topic_id: "standard" for n in population}
+        raise ValueError(rule)
 
-    # Baselines over the same labels.
-    first_half_topics = [t for t in topics if t.section_id in {s["section_id"] for s in sections if s["half"] == "first"}]
-    uniform = uniform_bands(first_half_topics)
-    page_only = page_count_only_bands(first_half_topics)
-    uniform_pred = {tid: uniform.get(i["section_id"], "standard") for tid, i in
-                    ((i["topic_id"], i) for i in labels) if tid in label_map}
-    page_pred = {tid: page_only.get(i["section_id"], "standard") for tid, i in
-                 ((i["topic_id"], i) for i in labels) if tid in label_map}
+    rules = ["tercile_composite", "fixed_threshold_composite", "tercile_page_equivalents",
+             "tercile_block_count", "tercile_page_count", "uniform_standard"]
+    scores = {}
+    for rule in rules:
+        table = bands_by(rule)
+        scores[rule] = band_agreement({tid: table[r["topic_id"]] for tid, r in resolved.items()}, label_map)
+
+    # The same labels scored at the old unit: one band per section, the band of
+    # the section node the matched topic sits in.
+    section_band = {n.section_id: n.band for n in section_nodes if n.section_id}
+    section_pred = {tid: section_band.get(r["section_id"], "standard") for tid, r in resolved.items()}
+    section_level = band_agreement(section_pred, label_map)
+
+    # How good could any section-level predictor be on these labels? Best single
+    # band per section, chosen with the labels in hand.
+    ceiling = {"scored": len(label_map), "best_exact": 0}
+    by_section: dict[str, list[str]] = {}
+    for tid, band in label_map.items():
+        by_section.setdefault(resolved[tid]["section_id"] or "none", []).append(band)
+    for section, bands in by_section.items():
+        ceiling["best_exact"] += max(bands.count(b) for b in set(bands))
+    ceiling["rate"] = round(ceiling["best_exact"] / ceiling["scored"], 3) if ceiling["scored"] else None
+    ceiling["rule"] = ("best single band per section, chosen after seeing the labels: no section-level "
+                       "predictor can exceed this on these labels, because the labels disagree inside a section")
+
+    audit = [
+        {"topic_id": tid, "topic": r["topic"], "label": r["label"], "matched_node": r["node_label"],
+         "node_level": r["node_level"], "predicted": scores["tercile_composite"]["per_label"][tid]["predicted"],
+         "band_gap": scores["tercile_composite"]["per_label"][tid]["band_gap"]}
+        for tid, r in sorted(resolved.items())
+    ]
 
     return {
-        "full_model": band_agreement(predicted, label_map),
-        "baseline_uniform_standard": band_agreement(uniform_pred, label_map),
-        "baseline_page_count_only": band_agreement(page_pred, label_map),
-        "abstained_labels": skipped,
-        "coverage": rate(len(label_map), len([l for l in labels if l["band"] != "dont_know"])),
-        "section_bands": {t.section_id: {"band": t.band, "reason": t.band_reason} for t in topics},
-        "coarseness": (
-            "Several labels share one section, so every topic in a section receives the same "
-            "predicted band. The fixture supports a section-level measurement, not a topic-level one."
-        ),
-        "transfer_note": "Second-half sections receive a transferred band only when two earlier observations agree; otherwise standard with a reason.",
+        "granularity": "topic (section nodes and the child topic nodes their subheadings open)",
+        "primary_rule": "tercile_composite",
+        "primary": scores["tercile_composite"],
+        "by_rule": {rule: {k: v for k, v in scores[rule].items() if k != "per_label"} for rule in rules},
+        "section_level_same_rule": {k: v for k, v in section_level.items() if k != "per_label"},
+        "section_level_ceiling": ceiling,
+        "resolved": len(resolved),
+        "abstained": abstained,
+        "skipped_dont_know": skipped,
+        "coverage": rate(len(resolved), len([l for l in labels if l["band"] != "dont_know"])),
+        "node_counts": {
+            "section_nodes": len(section_nodes),
+            "topic_nodes": len([n for n in population if n.level == "topic"]),
+            "bands": {b: len([n for n in population if n.band == b]) for b in ("brief", "standard", "deep")},
+        },
+        "audit": audit,
+        "banding_note": ("Bands come from this fixture's own terciles: the bottom third of the earlier nodes is "
+                         "brief, the top third deep. The model and every baseline share that rule, so they differ "
+                         "only in what they measure. The rule is varied in by_rule because agreement moves a lot "
+                         "with it, and a rule picked for its score would not be a measurement."),
+        "transfer_note": "Second-half sections inherit a band only when two earlier section observations agree; otherwise standard with a reason.",
     }
 
 
@@ -398,11 +460,25 @@ def summary_text(report: dict) -> str:
         f"- {e['caveat']}",
         "",
         "## Emphasis",
-        f"- full model exact band agreement {m['full_model']['exact_rate']} ({m['full_model']['exact']}/{m['full_model']['scored']})",
-        f"- uniform-standard baseline {m['baseline_uniform_standard']['exact_rate']} ({m['baseline_uniform_standard']['exact']}/{m['baseline_uniform_standard']['scored']})",
-        f"- page-count-only baseline {m['baseline_page_count_only']['exact_rate']} ({m['baseline_page_count_only']['exact']}/{m['baseline_page_count_only']['scored']})",
-        f"- abstained labels: {', '.join(m['abstained_labels']) or 'none'}",
-        f"- {m['coarseness']}",
+        f"- scored at {m['granularity']}: {m['resolved']}/{m['resolved'] + len(m['abstained'])} labels matched a node, "
+        f"{len(m['abstained'])} abstained, {len(m['skipped_dont_know'])} were labelled dont_know",
+        f"- primary rule ({m['primary_rule']}): exact {m['primary']['exact']}/{m['primary']['scored']} "
+        f"({m['primary']['exact_rate']}), weighted {m['primary']['weighted']}, "
+        f"mean absolute band error {m['primary']['mean_absolute_band_error']}, "
+        f"spearman {m['primary']['spearman']}",
+        f"- same labels at section granularity: exact {m['section_level_same_rule']['exact']}/{m['section_level_same_rule']['scored']} "
+        f"({m['section_level_same_rule']['exact_rate']})",
+        f"- section-level ceiling on these labels: {m['section_level_ceiling']['best_exact']}/{m['section_level_ceiling']['scored']} "
+        f"({m['section_level_ceiling']['rate']})",
+    ]
+    for rule, stats in m["by_rule"].items():
+        lines.append(
+            f"- rule {rule}: exact {stats['exact']}/{stats['scored']} ({stats['exact_rate']}), "
+            f"weighted {stats['weighted']}, MAE {stats['mean_absolute_band_error']}, spearman {stats['spearman']}"
+        )
+    lines += [
+        f"- abstained: " + (", ".join(f"{a['topic_id']} {a['topic']}" for a in m["abstained"]) or "none"),
+        f"- {m['banding_note']}",
         "",
         "## Retrieval",
         f"- {r['prompts']} prompts: {r['single_page_prompts']} single-page, {r['cross_section_prompts']} cross-section",
@@ -458,8 +534,13 @@ def write_csv(report: dict, path: Path) -> None:
     rows.append(("extraction", "line_precision", e["line_detection"]["tp"], e["line_detection"]["tp"] + e["line_detection"]["fp"], e["line_detection"]["precision"]))
     rows.append(("extraction", "line_recall", e["line_detection"]["tp"], e["line_detection"]["tp"] + e["line_detection"]["fn"], e["line_detection"]["recall"]))
     m = report["emphasis"]
-    for name in ["full_model", "baseline_uniform_standard", "baseline_page_count_only"]:
-        rows.append(("emphasis", name, m[name]["exact"], m[name]["scored"], m[name]["exact_rate"]))
+    rows.append(("emphasis", "topic_primary", m["primary"]["exact"], m["primary"]["scored"], m["primary"]["exact_rate"]))
+    rows.append(("emphasis", "section_same_rule", m["section_level_same_rule"]["exact"], m["section_level_same_rule"]["scored"],
+                 m["section_level_same_rule"]["exact_rate"]))
+    rows.append(("emphasis", "section_ceiling", m["section_level_ceiling"]["best_exact"], m["section_level_ceiling"]["scored"],
+                 m["section_level_ceiling"]["rate"]))
+    for rule, stats in m["by_rule"].items():
+        rows.append(("emphasis", f"rule_{rule}", stats["exact"], stats["scored"], stats["exact_rate"]))
     r = report["retrieval"]
     for mode, stats in r["modes"].items():
         rows.append(("retrieval", f"{mode}_single_recall", stats["single_page_recall"]["n"], stats["single_page_recall"]["d"], stats["single_page_recall"]["value"]))

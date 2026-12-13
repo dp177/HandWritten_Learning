@@ -39,7 +39,8 @@ CREATE TABLE IF NOT EXISTS style_profiles (
 CREATE TABLE IF NOT EXISTS topics (
   topic_id TEXT PRIMARY KEY, label TEXT NOT NULL, section_id TEXT, features TEXT NOT NULL,
   raw TEXT NOT NULL, band TEXT NOT NULL, band_reason TEXT NOT NULL, support INTEGER NOT NULL,
-  status TEXT NOT NULL, notebook_page_ids TEXT NOT NULL DEFAULT '[]'
+  status TEXT NOT NULL, notebook_page_ids TEXT NOT NULL DEFAULT '[]',
+  level TEXT NOT NULL DEFAULT 'section', parent_id TEXT, block_ids TEXT NOT NULL DEFAULT '[]'
 );
 CREATE TABLE IF NOT EXISTS edges (
   edge_id TEXT PRIMARY KEY, src TEXT NOT NULL, dst TEXT NOT NULL, kind TEXT NOT NULL,
@@ -78,6 +79,16 @@ class Store:
         self.conn = sqlite3.connect(str(self.path))
         self.conn.row_factory = sqlite3.Row
         self.conn.executescript(SCHEMA)
+        self._migrate()
+
+    def _migrate(self) -> None:
+        """Add columns that later decisions introduced, so an old database still opens."""
+        have = {r[1] for r in self.conn.execute("PRAGMA table_info(topics)")}
+        for column, decl in (("level", "TEXT NOT NULL DEFAULT 'section'"), ("parent_id", "TEXT"),
+                             ("block_ids", "TEXT NOT NULL DEFAULT '[]'")):
+            if column not in have:
+                self.conn.execute(f"ALTER TABLE topics ADD COLUMN {column} {decl}")
+        self.conn.commit()
         self.conn.commit()
 
     def close(self) -> None:
@@ -195,19 +206,22 @@ class Store:
     def upsert_topics(self, topics: list[TopicSignal]) -> None:
         for t in topics:
             self.conn.execute(
-                "INSERT OR REPLACE INTO topics VALUES (?,?,?,?,?,?,?,?,?,?)",
+                "INSERT OR REPLACE INTO topics VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (t.topic_id, t.label, t.section_id, json.dumps(t.features), json.dumps(t.raw), t.band,
-                 t.band_reason, t.support, t.status, json.dumps(t.notebook_page_ids)),
+                 t.band_reason, t.support, t.status, json.dumps(t.notebook_page_ids), t.level,
+                 t.parent_id, json.dumps(t.block_ids)),
             )
         self.conn.commit()
 
-    def topics(self) -> list[TopicSignal]:
-        rows = self.conn.execute("SELECT * FROM topics ORDER BY topic_id").fetchall()
+    def topics(self, level: str | None = None) -> list[TopicSignal]:
+        sql = "SELECT * FROM topics" + (" WHERE level = ?" if level else "") + " ORDER BY topic_id"
+        rows = self.conn.execute(sql, (level,) if level else ()).fetchall()
         return [
             TopicSignal(topic_id=r["topic_id"], label=r["label"], section_id=r["section_id"],
                         features=json.loads(r["features"]), raw=json.loads(r["raw"]), band=r["band"],
                         band_reason=r["band_reason"], support=r["support"], status=r["status"],
-                        notebook_page_ids=json.loads(r["notebook_page_ids"]))
+                        notebook_page_ids=json.loads(r["notebook_page_ids"]), level=r["level"],
+                        parent_id=r["parent_id"], block_ids=json.loads(r["block_ids"]))
             for r in rows
         ]
 

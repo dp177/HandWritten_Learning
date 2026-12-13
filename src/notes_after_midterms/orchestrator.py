@@ -18,7 +18,8 @@ from .agents.verifier import verify_blocks
 from .agents.writer import get_writer
 from .config import Settings
 from .embed import VectorIndex, get_embedder
-from .emphasis import measure_topics, transfer_band
+from .emphasis import transfer_band
+from .topics import measure_topic_tree
 from .graph import build_edges, neighbours
 from .ingest.book import ingest_book
 from .ingest.notes import ingest_page
@@ -93,7 +94,7 @@ def ingest_all(settings: Settings, ocr: str = "synthetic", noise_rate: float = 0
     blocks = store.note_blocks()
     profile = infer_profile(blocks, store.note_page_ids())
     store.save_style_profile(profile)
-    topics = measure_topics(blocks, hints, titles)
+    topics = measure_topic_tree(blocks, hints, titles)
     store.upsert_topics(topics)
 
     index, embedder_name = build_index(store, settings)
@@ -103,7 +104,8 @@ def ingest_all(settings: Settings, ocr: str = "synthetic", noise_rate: float = 0
         "book": {k: v for k, v in book_summary.items() if k != "failures"},
         "note_pages": page_summaries,
         "edges": len(edges),
-        "topics": [{"section": t.section_id, "band": t.band, "reason": t.band_reason} for t in topics],
+        "topics": [{"level": t.level, "label": t.label, "section": t.section_id, "band": t.band,
+                    "reason": t.band_reason} for t in topics],
         "style_profile": profile.__dict__,
         "embedder": embedder_name,
         "failures": trace.failures,

@@ -51,13 +51,47 @@ def recall_at_k(retrieved_pages: list[int], gold_pages: list[int], k: int) -> di
     return {"hit": hit, "all_hit": all_hit, "top": top, "gold": gold_pages}
 
 
+def _ranks(values: list[float]) -> list[float]:
+    """Average ranks, so ties do not tilt the correlation."""
+    order = sorted(range(len(values)), key=lambda i: values[i])
+    ranks = [0.0] * len(values)
+    i = 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and values[order[j + 1]] == values[order[i]]:
+            j += 1
+        shared = (i + j) / 2 + 1
+        for k in range(i, j + 1):
+            ranks[order[k]] = shared
+        i = j + 1
+    return ranks
+
+
+def spearman(xs: list[float], ys: list[float]) -> float | None:
+    """Rank correlation, so a mostly-right ordering is not scored as a total miss."""
+    if len(xs) < 2 or len(xs) != len(ys):
+        return None
+    rx, ry = _ranks(xs), _ranks(ys)
+    n = len(rx)
+    mx, my = sum(rx) / n, sum(ry) / n
+    num = sum((a - mx) * (b - my) for a, b in zip(rx, ry))
+    den = (sum((a - mx) ** 2 for a in rx) * sum((b - my) ** 2 for b in ry)) ** 0.5
+    return round(num / den, 3) if den else None
+
+
 def band_agreement(predicted: dict[str, str], labels: dict[str, str]) -> dict:
-    """Exact agreement, plus the weighted version that punishes a two-step miss."""
+    """Exact agreement, the weighted version that punishes a two-step miss, MAE and rank order.
+
+    Exact agreement alone hides a predictor that is off by one band everywhere,
+    which is a different failure from one that is wrong in both directions. The
+    four numbers together say which one happened.
+    """
     order = {"brief": 0, "standard": 1, "deep": 2}
     exact = 0
     weighted = 0.0
     scored = 0
     per_label = {}
+    gaps: list[float] = []
     for topic, label in labels.items():
         if label not in order:
             continue
@@ -66,13 +100,18 @@ def band_agreement(predicted: dict[str, str], labels: dict[str, str]) -> dict:
         same = pred == label
         exact += int(same)
         gap = abs(order.get(pred, 1) - order[label])
+        gaps.append(float(gap))
         weighted += 1.0 if gap == 0 else (0.5 if gap == 1 else 0.0)
-        per_label[topic] = {"predicted": pred, "label": label, "exact": same}
+        per_label[topic] = {"predicted": pred, "label": label, "exact": same, "band_gap": gap}
+    truth = [order[labels[t]] for t in per_label]
+    guess = [order[per_label[t]["predicted"]] for t in per_label]
     return {
         "scored": scored,
         "exact": exact,
         "exact_rate": round(exact / scored, 3) if scored else None,
         "weighted": round(weighted / scored, 3) if scored else None,
+        "mean_absolute_band_error": round(sum(gaps) / len(gaps), 3) if gaps else None,
+        "spearman": spearman([float(v) for v in truth], [float(v) for v in guess]),
         "per_label": per_label,
     }
 

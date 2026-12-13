@@ -85,6 +85,9 @@ class TopicSignal:
     support: int
     status: str              # observed | unknown | low_confidence
     notebook_page_ids: list[str] = field(default_factory=list)
+    level: str = "section"    # section | topic
+    parent_id: str | None = None
+    block_ids: list[str] = field(default_factory=list)
 
 
 @dataclass
