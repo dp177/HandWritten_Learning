@@ -423,3 +423,39 @@ page, delete a line, add a line, or accept an upload. A review records a verdict
 and, at most, a replacement for the generated line; the claim id, the span id and
 the quote are read from the stored claim and never from the request, so an edit
 cannot detach a line from its source.
+
+---
+
+## D19 · A third page set, measured once and not tuned against
+
+**Date:** 2026-12-13 · **Status:** accepted
+
+**Choice:** `scripts/make_third_pages.py` draws three more pages from a third
+renderer: condensed sans glyphs, leading of 1.6 body sizes, the markers "o", "(a)"
+and "=>", a 1200 x 1600 page, no ruled lines, no margin rule, and one underlined
+heading so the underline detector has something to find. The set is measured once
+and its number published as it comes out.
+
+**Why:** the second set has been used for two rounds of fixes, so its number is a
+regression number, not a hold-out. A layout number that has only ever been measured
+on pages the rules were adjusted against says nothing about the next page.
+
+**Result, first and only measurement:** line detection 20/20, block typing 12/20
+(0.600), against 42/46 on the fitted pages and 27/33 on the second set.
+
+**What the misses are, before any fix:** the marker vocabulary. Every line on the
+second page is typed as an example because "(a) " is a wide marker and the
+example-versus-numbered rule is a width cut fitted to "ex)" against "1)". The
+"=>" example markers are typed as bullets because they are narrow. A symbol line
+that begins with a single letter and a space is typed as a bullet because the gap
+after the letter looks like a marker. None of that is handwriting difficulty; it
+is a rule that learned three marker shapes and met three others.
+
+**Rejected:** tuning the marker rules on this set tonight (it would produce a
+better number and a worse measurement); withholding the number until it looked
+better (the whole point of a third set is that its number is not negotiable).
+
+**Next step it implies:** marker identity has to come from something other than
+width — a marker that is a written token rather than a glyph, read from the shape
+of its ink and its position relative to the text baseline, not from how wide it
+happens to be.
