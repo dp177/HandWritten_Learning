@@ -523,3 +523,32 @@ Both reverted. The rule that would actually fix it is a gap model: find the page
 median word gap, require a marker gap to be wider than that, and require the marker
 strip to be ink-dense relative to its width. That is the next attempt, not another
 threshold.
+
+## ChatGPT's view, 2026-12-14 (markers and the gap model)
+
+Asked how to decide whether a line has a marker when the marker gap and a word
+space are both about six pixels. Its answer, marked as its view:
+
+* Stop letting the first qualifying gap define the boundary. Estimate four things
+  from the page: the median body height, the median inter-word gap from interior
+  gaps, the recurring marker-start positions and the recurring text-start
+  positions, clustering starts with a tolerance of about 0.3 body heights.
+* For each line, enumerate every candidate split within the first 2.5 body heights
+  of the ink, down to one-pixel gaps, and score each candidate on alignment with
+  the recurring positions (0.35), marker-shape compatibility (0.30), width
+  compatibility (0.25) and gap evidence relative to the page's gap distribution
+  (0.10). Gap width deliberately carries the least weight, because it is the
+  signal that is failing.
+* Cheap per-strip features for shape, all normalised by body height rather than in
+  pixels: width-to-height ratio, ink density, row and column projections,
+  connected components, enclosed background (a ring has one, an asterisk has
+  several strokes from a dense centre, a dash is wide and short, a word has
+  several components or repeated column peaks).
+* Three states rather than two: marker present, absent, or uncertain, with a
+  runner-up margin, and no default to numbering when nothing is recognised. Its
+  closing point is the one that matters: "improving shape recognition after
+  committing to an incorrect strip boundary cannot solve your failure case".
+
+Not implemented this round. It is a redesign of segmentation and classification as
+one joint decision, not a threshold change, and it needs its own cycle with the
+three page sets measured before and after.
