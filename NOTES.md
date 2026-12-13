@@ -245,3 +245,42 @@ What would make this a result: topic-level labels written before the features
 were computed, at least three labelled topics per section, and content features
 (derivation, comparison, cost table, worked trace) instead of counts of lines,
 pages and examples.
+
+## ChatGPT's view, 2026-12-13
+
+One question about the topic-level depth measurement, asked in his ChatGPT
+account (conversation: https://chatgpt.com/c/6b1ed898-01f8-83ee-b81f-6b63787adb2c).
+What follows is its answer, not a measurement of this system.
+
+* Tercile banding is **not** label leakage: the labels do not set the thresholds.
+  Three problems remain: a forced distribution when the student treats most
+  topics alike, population dependence (adding an unrelated topic can move an
+  existing topic's band without its content changing), and a deployment mismatch
+  (recomputing terciles on second-half topics changes the reference population
+  the band was defined against).
+* Its rule for a relative claim: keep empirical terciles for a retrospective
+  description, but freeze the first-half normalisation parameters and the
+  33rd/67th percentile thresholds per level before applying them to anything
+  prospective, and fix tie handling in advance. With a sample this small it says
+  to report continuous scores and percentile ranks instead of pretending the
+  bands are distinct categories.
+* Drop the predictive claim for now and do not add features against twelve
+  labels. Its diagnosis is a construct-validity gap: the features measure
+  structural allocation while the labels partly measure semantic depth. The
+  realloc label is its example.
+* Four things it says a senior engineer would challenge: equal feature weights
+  are assumed rather than validated; label reliability is unknown without
+  independent annotation; twelve correlated observations cannot support feature
+  selection; and measuring observed first-half depth does not establish an
+  ability to predict second-half depth.
+* What it recommends instead: describe the component as a descriptive
+  structural-emphasis estimator, keep page count as the default baseline, treat
+  the composite as experimental, collect independently annotated examples across
+  several notebooks, evaluate on held-out notebooks, and measure whether
+  generated second-half notes actually reproduce the student's allocation
+  preferences.
+
+Acting on this next: freeze the first-half thresholds instead of recomputing
+them per run, report continuous scores and percentile ranks beside the bands, and
+call the component structural emphasis rather than depth prediction in the README
+and the module docstrings.
