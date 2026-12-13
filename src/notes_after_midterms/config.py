@@ -1,0 +1,69 @@
+"""Runtime configuration.
+
+The defaults are the local, private path: everything runs on the machine, no
+material leaves it. The cloud path is opt-in and refuses to run on material that
+is not marked shareable, because the free API tier may use inputs to improve
+products.
+"""
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+FIXTURES = ROOT / "fixtures"
+VAR = ROOT / "var"
+RUNS = ROOT / "runs"
+
+# Depth budgets from the design: brief / standard / deep factual lines.
+DEPTH_BUDGET = {
+    "brief": (2, 3),
+    "standard": (4, 5),
+    "deep": (6, 8),
+}
+
+# Retrieval budget, identical in every mode so the comparison is fair.
+EVIDENCE_TOKEN_CAP = 2000
+TOP_K = 6
+GRAPH_SLOT_RESERVE = 2  # at most two of the six slots may be graph-only evidence
+GRAPH_MAX_HOPS = 1
+
+# Emphasis transfer rule: two reliable earlier observations that agree in band.
+TRANSFER_MIN_SUPPORT = 2
+
+# Equal feature weights, locked before evaluation (design: do not tune after).
+EMPHASIS_WEIGHTS = {
+    "page_equivalents": 0.25,
+    "subheading_depth": 0.25,
+    "worked_examples": 0.25,
+    "digressions": 0.25,
+}
+
+BAND_ORDER = ["brief", "standard", "deep"]
+
+
+@dataclass
+class Settings:
+    db_path: Path = field(default_factory=lambda: VAR / "notes.db")
+    index_dir: Path = field(default_factory=lambda: VAR / "index")
+    runs_dir: Path = field(default_factory=lambda: RUNS)
+    fixtures: Path = field(default_factory=lambda: FIXTURES)
+
+    # Cloud model path. Off unless explicitly allowed.
+    allow_cloud: bool = field(default_factory=lambda: os.environ.get("NOTES_ALLOW_CLOUD") == "1")
+    gemini_api_key: str = field(default_factory=lambda: os.environ.get("GEMINI_API_KEY", ""))
+    vision_model: str = field(default_factory=lambda: os.environ.get("NOTES_VISION_MODEL", "gemini-3.1-flash-lite"))
+    writer_model: str = field(default_factory=lambda: os.environ.get("NOTES_WRITER_MODEL", "gemini-3.1-flash-lite"))
+    allow_private_upload: bool = field(default_factory=lambda: os.environ.get("NOTES_ALLOW_PRIVATE_UPLOAD") == "1")
+
+    embedder: str = field(default_factory=lambda: os.environ.get("NOTES_EMBEDDER", "auto"))
+
+    def ensure_dirs(self) -> None:
+        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        self.index_dir.mkdir(parents=True, exist_ok=True)
+        self.runs_dir.mkdir(parents=True, exist_ok=True)
+
+
+def load_settings() -> Settings:
+    return Settings()
