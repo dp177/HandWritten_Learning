@@ -552,3 +552,32 @@ space are both about six pixels. Its answer, marked as its view:
 Not implemented this round. It is a redesign of segmentation and classification as
 one joint decision, not a threshold change, and it needs its own cycle with the
 three page sets measured before and after.
+
+## The joint split-and-classify attempt, measured and reverted, 2026-12-14
+
+Implemented the reviewer's plan in the shape this code can hold: for each line,
+enumerate every column gap within the first 2.5 body heights, score each candidate
+split on alignment with the page's usual text column, strip shape, width
+compatibility and gap evidence (gap weight lowest), and decide present, absent or
+uncertain, with no default to numbering.
+
+Measured on the three sets, it did not beat the rules it replaced: fitted pages
+42/46 to 41/46, second renderer 27/33 to 26/33, third renderer 12/20 to 13/20. The
+first version put almost every marked line into "uncertain", because the alignment
+term needs a text column and the column has two or three pixels of line-to-line
+jitter, so a 0.3-body tolerance (about 3 px at these sizes) missed nearly every
+line and the block type fell back to prose. Widening the tolerance to the page's own
+measured jitter made it worse again on the third set (10/20), because then strips
+that are not markers cleared the bar.
+
+Reverted. What this says is not that the plan is wrong but that this is a partial
+implementation of it: the reviewer's version segments and classifies jointly over
+connected components, with an enclosed-background test for rings and a component
+count for asterisks, and it calibrates the alignment term against annotated pages.
+What was built here uses column gaps only, no component labelling, and a tolerance
+picked from the data at run time. The next attempt should start from component
+labelling, because the strip-shape features the plan relies on are all component
+features.
+
+Numbers in the README are unchanged and correct: nothing that lowered them was
+kept.
