@@ -192,3 +192,56 @@ dimensions (sentence-transformers was not installed).
 
 None of these are results about my notebook. They are results about six pages this
 repository drew for itself.
+
+## Topic-level depth, 2026-12-13
+
+The depth signal used to be one value per textbook section, because a note page
+carries a section hint and every block on that page inherited it. That made the
+measurement unanswerable: twelve labelled topics sit on three sections, the labels
+disagree inside a section, and a predictor that emits one band per section cannot
+score above 8 of 12 however its weights are set. Measuring the weights was never
+going to fix a ceiling in the labels.
+
+`topics.py` measures at the unit the notes themselves mark. A numbered heading
+opens or confirms a section node. Any other heading or subheading opens a child
+topic node that owns the blocks after it, and child topics restart on each page,
+so a subheading at the top of a new page is a new topic rather than a
+continuation. A page with no heading at all, like the revision page, keeps its
+blocks on the section node. A section node counts everything under it, including
+its children, because that is the space the section got; its own blocks are kept
+separately so a topic name can be matched against a section without matching all
+of its children's words.
+
+Structure is deliberately not read off a single block type. The pixel classifier
+is wrong on 5 of the 46 fixture lines, and two of those errors are a subheading
+promoted to a heading. Segmenting on the type alone would have opened a phantom
+section in the middle of page one and swallowed the rest of the page.
+
+Bands come from the earlier nodes' own terciles: the bottom third of the topic
+population is brief, the top third deep. The design's rule is relative, "spend
+space the way my earlier notes did", so a constant cut point would smuggle in an
+assumption about how much writing counts as deep. The model and every baseline
+share this rule, so they differ only in what they measure.
+
+Measured on the fixture: 12 of 12 labels matched a node, none abstained. The four
+features banded by terciles agree with the labels on 7 of 12, all five misses one
+band off, mean absolute band error 0.417, spearman 0.667. The same rule applied
+per section gets 6 of 12; the section ceiling is 8 of 12. Counting the notebook
+pages a topic touched, with the same tercile rule, gets 8 of 12. Counting blocks
+or page equivalents gets 5 of 12. So topic granularity removed the structural
+ceiling and the composite still does not separate from a one-feature baseline on
+twelve labels.
+
+Two artefacts are worth knowing about. First, the recogniser types the formula
+line "depth d => space O(d)" as a subheading, so it opens a topic node of its own
+with one bullet under it; the node is visible in the report and it is a faithful
+record of a wrong block type, not a segmentation bug. Second, the matching
+between a label's topic name and a node is evaluation glue: it prefers the child
+topic on a tie, uses prefix overlap so "insertion" reaches "insert", and reports
+every match it made in the run report, because a matching rule chosen by its
+score would be as untrustworthy as a threshold chosen that way.
+
+What would make this a result: topic-level labels written before the features
+were computed, at least three labelled topics per section, and content features
+(derivation, comparison, cost table, worked trace) instead of counts of lines,
+pages and examples.
