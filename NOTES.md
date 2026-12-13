@@ -418,3 +418,31 @@ recorded and a fallback when it is thin. Not taken yet: the multi-signal heading
 score, and the page-level baseline estimate. Both are the next step in layout, and
 the abstention advice is already how the harness reports what geometry cannot
 decide.
+
+## The review screen, 2026-12-13
+
+The screen exists because a generated line is only useful if a person can check
+it. It shows one run's lines in order; each carries the exact sentence it was
+built from and the page that sentence sits on. Three actions: keep it, edit it, or
+mark it wrong.
+
+The design decision that matters is that an edit is stored beside the original,
+not over it. The claim id, the span id and the quote come from the stored claim and
+never from the request, so nothing the screen sends can detach a line from its
+source. `review_payload` reads the claim, its span and its block and returns the
+line, the quote, the viewer page, the heading path and the verifier's verdict; the
+review table holds only a verdict, an optional replacement text and a timestamp.
+The tests check exactly that: after an edit the effective text changes, the
+writer's line does not, and the quote and page are identical.
+
+It is one HTML file with inline JavaScript, served by the existing FastAPI service,
+with a JSON endpoint to read a run and one to record a verdict. The original plan
+named React; the screen's job turned out to be small enough that a framework would
+have added a build step and a second way for the demo to fail without buying
+anything. The decision log says so plainly.
+
+Verified end to end against a real run: five lines, one edited, one marked wrong,
+the citation unchanged on both, counts updating in the header, and the page
+inspected as a screenshot rather than trusted from the API alone. What is not
+proven is a second reviewer: nothing has been through the screen except my own
+clicking, so there is no inter-annotator number and none is claimed.

@@ -46,8 +46,9 @@ python -m notes_after_midterms ingest     # fixtures -> SQLite + vector index
 python -m notes_after_midterms run --section 3.1
 python -m notes_after_midterms eval       # the harness, writes runs/eval-<date>/
 python -m notes_after_midterms serve      # HTTP service on 127.0.0.1:8000
+# then open http://127.0.0.1:8000/review/<run_id> to review a run
 
-python -m pytest -q                       # 45 tests
+python -m pytest -q                       # 50 tests
 ```
 
 `run` produces a section of notes where every factual line carries a page
@@ -184,6 +185,20 @@ What still fails, and why it is not a quick fix:
   longer a clean hold-out. A third set, drawn again from a different renderer, or
   real notebook pages, is what an unbiased number needs.
 
+## Reviewing a section
+
+`python -m notes_after_midterms serve` then open `/review/<run_id>` for any run.
+The screen lists the generated lines in order. Each one shows the exact sentence it
+was built from and the page that sentence is on, and the person reviewing it can
+keep it, edit it, or mark it wrong.
+
+An edit stores a replacement beside the original line. The claim, the span id and
+the quote are read from the stored claim and never from the request, so a
+corrected line still points at the page it came from, and the difference between
+what the writer said and what the person wrote stays on the record. The screen
+cannot edit a quote, change a page, delete a line or add one: it records a
+judgement about a line, not a new document.
+
 ## How it is put together
 
 ```
@@ -235,6 +250,6 @@ material not marked shareable.
   labels encode content judgements the features cannot see.
 * The blind style preference test, and the classmate audit of claim/citation
   pairs. Both need people.
-* The split-view review screen: the HTML run page exists, the React screen does
-  not.
-* A deploy. Nothing is deployed, published or pushed.
+* Review by more than one person: the screen exists and works, but nothing has
+  been through it except my own clicking, so there is no inter-annotator number.
+* A deploy. The repository is public, but nothing is deployed; the demo runs locally.
