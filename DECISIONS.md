@@ -459,3 +459,26 @@ better (the whole point of a third set is that its number is not negotiable).
 width — a marker that is a written token rather than a glyph, read from the shape
 of its ink and its position relative to the text baseline, not from how wide it
 happens to be.
+
+---
+
+## D20 · Marker identity waits for a gap model, not another threshold
+
+**Date:** 2026-12-14 · **Status:** accepted
+
+**Choice:** leave the marker rules as they are and record the two failed attempts
+rather than ship either. The next attempt at marker identity starts with a page
+level gap model: the median word gap measured on the page, a marker gap required
+to be wider than it, and the marker strip required to be ink-dense relative to its
+width.
+
+**Why:** both shape-based attempts lowered every page set (fitted 42/46 to 40/46,
+second 27/33 to 24/33, third 12/20 to 8/20). The diagnosis is not the shape test:
+it is that the code decides whether a marker exists at all from the first gap of
+five pixels, which is below a word space on these pages, so the decision is made on
+noise before shape is ever consulted. Adding shape tests on top of a noisy
+"is there a marker" question cannot work.
+
+**Rejected:** shipping the version that helped one page set and hurt the others
+(there was no such version); reading the marker's kind from the recognised text
+(the recogniser's text already has the marker stripped, so that is circular).

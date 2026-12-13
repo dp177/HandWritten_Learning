@@ -491,3 +491,35 @@ looks exactly like a marker, so it reads as a bullet.
 Published as measured. The fix this implies is not a wider width cut: a marker's
 identity has to come from the shape of its ink and its position relative to the
 baseline, because width only worked while the marker set was known in advance.
+
+## Marker identity from shape, tried twice and reverted, 2026-12-14
+
+The third page set says the marker rules are the weak point: they are width cuts
+fitted to three marker shapes. Two attempts at reading marker identity from the
+shape of the ink instead of its width both made things worse, and both are worth
+recording because they show what the actual obstacle is.
+
+Attempt one: classify the marker as a symbol when its ink is short, or when it is
+full height but starts below the cap line, and as a written token otherwise, then
+let the recognised characters say whether a token is an example or a step number.
+Fitted pages 42/46 to 41/46, second set 27/33 to 24/33, third set 12/20 to 8/20.
+Cause: a symbol marker whose gap after it is five or six pixels wide is not found
+as a marker at all; the first gap the code sees is after the first *word*, so the
+"marker" is a whole word, full height, and every bullet becomes a numbered step.
+
+Attempt two: add a scale-free width test (marker width against the line's own glyph
+height) so a single narrow glyph stays a symbol. Fitted pages 40/46, third set
+13/20. Cause: a heading's own first token ("2.1", "3.2") passes the same test, so
+headings became bullets.
+
+The obstacle both attempts hit is the same one: the code decides *whether* there is
+a marker before it decides *what kind*, and it does that from the first gap of at
+least five pixels. Five pixels is below a word space on these pages, so the
+decision is made on noise. Reading the marker from the recognised characters cannot
+rescue it either, because the recogniser's line text already has the marker
+stripped: asking the text which marker it saw is circular.
+
+Both reverted. The rule that would actually fix it is a gap model: find the page's
+median word gap, require a marker gap to be wider than that, and require the marker
+strip to be ink-dense relative to its width. That is the next attempt, not another
+threshold.
