@@ -612,3 +612,69 @@ Acted on: the uncertainty is now visible per line in the review screen (block
 type confidence and the layout flags travel with the claim), and the README states
 that none of the three page sets is independent. Not acted on: the demo video and
 the deploy, which need his host choice.
+
+## The two-minute demo, in full, 2026-12-14
+
+He records this himself, so every beat is written out: what is on screen, what to
+click, and the words to say. The README carries the same script as a table.
+
+Before recording, from a clean clone:
+
+```
+pip install -r requirements.txt
+export PYTHONPATH=src
+python -m notes_after_midterms serve        # http://127.0.0.1:8000
+```
+
+Leave one tab on the repository README and one on `http://127.0.0.1:8000/`. A fresh
+database is better: the first `/demo` call ingests the fixtures and takes a couple
+of seconds, which is fine on camera, and it means the review screen starts with no
+earlier edits in it.
+
+**0:00 to 0:15, problem.** On screen: the README, top. Say: "My notes stop at
+mid-terms. A summary of the rest of the textbook is useless to me: it does not
+continue my notes, it does not look like them, and it gives every topic the same
+weight. Mine do not: recursion got two pages and a worked example, stacks got five
+lines."
+
+**0:15 to 0:35, input and inference.** Click into the service tab and go to
+`/demo`. It writes section 3.1 and lands on the review screen. Say: "One URL. It
+reads six synthetic note pages in the shape of my handwriting, works out how much
+space each topic got, and writes a section from the textbook in that shape." Then,
+optionally, a terminal running `python -m notes_after_midterms ingest` to show the
+topic bands: "Four counts per topic: page share, nested subheadings, worked
+examples, free-standing lines. The scale is frozen at ingest, so a band cannot move
+later. It measures space, not importance, and it says so."
+
+**0:35 to 1:05, generation with citations.** Scroll the five lines slowly. Say:
+"Every line carries the exact sentence it was built from and the page that sentence
+is on. Not a citation that exists somewhere: the quote, with the page, so I can
+check it in one glance."
+
+**1:05 to 1:25, review.** Click line 1. Read the source quote aloud, then edit the
+line in the box and press **Save edit**. Say: "I disagree with this line. I rewrite
+it. The citation stays attached: same claim, same page, same quote. The screen keeps
+my words next to the writer's." Point at the badge: it now says EDITED.
+
+**1:25 to 1:35, a wrong line.** Click line 3 and press **Mark wrong**. Say: "And
+when a line is simply wrong, I mark it wrong rather than fixing it, so the failure
+stays in the record."
+
+**1:35 to 1:50, the numbers.** Back to the README table. Say: "Line detection is
+perfect on three sets of synthetic pages. Block typing is 42 of 46 on the pages I
+tuned on, 27 of 33 on a second renderer, 12 of 20 on a third. The emphasis signal
+beats uniform guessing and does not beat counting pages."
+
+**1:50 to 2:00, the limitation.** Hold on the last lines. Say: "Two facts I will
+not hide. The layout code has never seen a page a person wrote. And none of those
+three page sets is independent any more, because their results shaped the code.
+Real handwriting is the next thing it has to survive."
+
+Two things not to do on camera: do not open the segmentation internals or the
+threshold configuration, and do not claim an edited line is still supported by its
+quote. Keeping the citation attached is not the same as keeping the claim true, and
+the screen says so in as many words.
+
+If a beat goes wrong: `/demo` on a warm database opens an older run with earlier
+edits in it. Delete `var/notes.db` and call `/demo` again; it re-ingests and the
+screen starts clean.

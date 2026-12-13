@@ -1,9 +1,15 @@
 # Notes After Midterms
 
 My notes for this course stop at mid-terms. The teaching continued from a
-textbook I own. This project reads the notes I actually wrote, works out the
-shape they are written in and how much depth each topic got, and then writes the
-second half from the textbook in that shape, with a page reference on every line.
+textbook I own. This project reads note pages, works out the shape they are
+written in and how much space each topic got, and then writes the second half from
+the textbook in that shape, with a page reference on every line.
+
+One thing to be clear about before anything else: the pages it has read so far are
+synthetic pages this repository drew, in the style of handwritten notes. It has
+never seen a page a person wrote. Everything measured below is measured on those
+synthetic pages, and the layout path is the part that will meet real handwriting
+first.
 
 It is a checkpoint, not a finished product. What runs, what is measured and what
 is still missing are all listed below, including the numbers that are bad.
@@ -46,9 +52,9 @@ python -m notes_after_midterms ingest     # fixtures -> SQLite + vector index
 python -m notes_after_midterms run --section 3.1
 python -m notes_after_midterms eval       # the harness, writes runs/eval-<date>/
 python -m notes_after_midterms serve      # HTTP service on 127.0.0.1:8000
-# then open http://127.0.0.1:8000/review/<run_id> to review a run
+# then open http://127.0.0.1:8000/demo  (writes a section and opens it for review)
 
-python -m pytest -q                       # 51 tests
+python -m pytest -q                       # 52 tests
 ```
 
 `run` produces a section of notes where every factual line carries a page
@@ -59,7 +65,7 @@ Requires Python 3.10+, `numpy`, `Pillow`, `pypdf`, `reportlab`, `jinja2`,
 `fastapi`, `uvicorn`, `pytest`. `sentence-transformers` is optional; without it
 the embedder falls back and the run report names the encoder it actually used.
 
-## Measured, 2026-12-13
+## Measured, 2026-12-14
 
 All of this is on synthetic fixtures, not my notebook. Read the caveats.
 
@@ -127,7 +133,8 @@ Three things are true at once, and all three belong here:
    classification.
 2. The four-feature score is not better than counting the pages a topic touched.
    All five misses are one band off, and the ordering is only moderately right
-   (spearman 0.667), so the features rank topics roughly and then cut them badly.
+   (spearman 0.652 against the label bands), so the features rank topics roughly
+   and then cut them badly.
 3. Twelve labels cannot separate 7/12 from 8/12. Every number in that table is
    within noise of every other one.
 
@@ -145,7 +152,7 @@ experimental, and nothing here is ever labelled exam-important.
 
 ### Layout on pages it did not draw
 
-The 46/46 and 0.891 above are measured on the six pages the marker and size
+The 46/46 and 0.913 above are measured on the six pages the marker and size
 thresholds were fitted to, so they say the rules fit those pages and nothing more.
 `scripts/make_heldout_pages.py` draws a second set with a different renderer:
 upright sans glyphs instead of an italic serif hand, leading of 1.42 body sizes
@@ -195,7 +202,11 @@ and met three others.
 
 It is not tuned against. The fix it implies is that a marker's identity should come
 from the shape of its ink and where it sits relative to the text baseline, not from
-how wide it happens to be.
+how wide it happens to be. That fix was attempted four times (shape tests, position
+tests, a joint split-and-classify scorer with abstention, and connected-component
+counting); every attempt lowered at least one page set and every one was reverted.
+The classifier is frozen, and the review screen shows where its block type is not
+trusted rather than pretending otherwise.
 
 What still fails, and why it is not a quick fix:
 
@@ -217,6 +228,27 @@ upload and the cloud path stays off.
 
 `Dockerfile` runs the same thing on a host: the image ships the fixtures, so it
 needs no data of its own, and `$PORT` is honoured.
+
+## The two-minute demo
+
+He records this himself, so it has to be followable without me. Start the service
+(`python -m notes_after_midterms serve`, or the container) and keep one browser tab
+on `http://127.0.0.1:8000/`.
+
+| Time | On screen | Say |
+| --- | --- | --- |
+| 0:00 | This README, scrolled to the top | "My notes stop at mid-terms. A summary of the rest of the textbook is useless to me: it does not continue my notes, it does not look like them, and it gives every topic the same weight. Mine do not." |
+| 0:15 | Open `/demo`. It writes section 3.1 and lands on the review screen. | "One URL. It reads six note pages, works out how much space each topic got, and writes a section from the textbook in that shape." |
+| 0:25 | The browser console, or a terminal running `python -m notes_after_midterms ingest` | "The emphasis signal is four counts per topic: page share, nested subheadings, worked examples, free-standing lines. Frozen at ingest, so a band cannot move later. It measures space, not importance, and it says so." |
+| 0:35 | The review screen, scrolled slowly down the five lines | "Every line carries the exact sentence it was built from and the page that sentence is on. Not a citation that exists: the quote, with the page." |
+| 1:05 | Click line 1, read the source quote, edit the text, press **Save edit** | "I disagree with this line. I rewrite it. The citation stays attached: same claim, same page, same quote. The screen keeps my words next to the writer's." |
+| 1:25 | Click line 3, press **Mark wrong** | "And when a line is simply wrong, I mark it wrong rather than fixing it, so the failure stays visible in the record." |
+| 1:35 | Back to this README's numbers table | "The honest part. Line detection is perfect on three sets of synthetic pages. Block typing is 42 of 46 on the pages I tuned on, 27 of 33 on a second renderer, 12 of 20 on a third. The emphasis signal beats uniform guessing and does not beat counting pages." |
+| 1:50 | Hold on the last two lines of this section | "Two facts I will not hide. The layout code has never seen a page a person wrote. And none of those three page sets is independent any more, because their results shaped the code. Real handwriting is the next thing it has to survive." |
+
+Two things not to do in the recording: do not open the segmentation internals, and
+do not claim that an edited line is still supported by its quote. Keeping the
+citation attached is not the same as keeping the claim true, and the screen says so.
 
 ## Reviewing a section
 
@@ -250,6 +282,9 @@ src/notes_after_midterms/
   agents/writer.py       extractive by default, plus a deliberately bad baseline
   agents/verifier.py     hard citation gate, then an evidence check
   orchestrator.py        the bounded controller
+  review.py              a run's lines, their citations, and a person's verdict
+  api.py                 the service: demo, runs, review
+  web/review.html        the review screen, one file, no build step
   render.py              typed blocks to markdown and HTML
   storage.py             SQLite, FTS5, one NumPy matrix
 eval/                    the harness, metrics, report
@@ -265,8 +300,10 @@ textbook unit on linear structures and trees, six synthetic handwritten-style no
 pages rendered from a known transcription, a 20-outcome syllabus, and hand-written
 label files. `scripts/make_fixtures.py` regenerates all of it.
 
-`fixtures/heldout/pages/` is a second, separately drawn set used to measure layout
-robustness; it is authored the same way, by a different renderer.
+`fixtures/heldout/pages/` and `fixtures/third/pages/` are a second and third set,
+each drawn by its own renderer, used to measure layout robustness. They are
+authored the same way and are not independent test sets: their results shaped the
+implementation.
 
 No page from my notebook is in this repository and none is sent anywhere. The
 cloud vision path only runs with `NOTES_ALLOW_CLOUD=1` and a key, and it refuses
@@ -274,8 +311,8 @@ material not marked shareable.
 
 ## What is not built yet
 
-* Real notebook pages have never been through this. The layout code has seen two
-  sets of pages this repo drew, by two different renderers, and nothing else.
+* Real notebook pages have never been through this. The layout code has seen three
+  sets of pages this repo drew, by three different renderers, and nothing else.
 * Character recognition on real handwriting: the cloud path is written but has
   not been run against a page, because that needs my approval and a key.
 * An emphasis signal that beats a one-feature baseline. It is measured per topic
@@ -285,4 +322,5 @@ material not marked shareable.
   pairs. Both need people.
 * Review by more than one person: the screen exists and works, but nothing has
   been through it except my own clicking, so there is no inter-annotator number.
-* A deploy. The repository is public, but nothing is deployed; the demo runs locally.
+* A deploy. The repository is public and the container runs, but nothing is
+  deployed: the demo runs locally or in a container he starts.
