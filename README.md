@@ -47,7 +47,7 @@ python -m notes_after_midterms run --section 3.1
 python -m notes_after_midterms eval       # the harness, writes runs/eval-<date>/
 python -m notes_after_midterms serve      # HTTP service on 127.0.0.1:8000
 
-python -m pytest -q                       # 42 tests
+python -m pytest -q                       # 45 tests
 ```
 
 `run` produces a section of notes where every factual line carries a page
@@ -66,6 +66,8 @@ All of this is on synthetic fixtures, not my notebook. Read the caveats.
 | --- | --- | --- | --- |
 | Line detection | precision 1.00, recall 1.00 | 46 lines on 6 pages | Clean synthetic pages. Real pages will be worse. |
 | Block-type agreement | 0.891 | 41/46 lines | The thresholds were fitted on these six pages, so this is an upper bound. |
+| Line detection, pages drawn by a second renderer | precision 1.00, recall 0.879 | 29/33 lines on 4 pages | A different font, leading, marker set, indent unit, paper and page size. See below. |
+| Block-type agreement, pages drawn by a second renderer | 0.724 | 21/29 lines on 4 pages | Was 0.345 before the marker and formula rules were fixed. Still well below the fitted number. |
 | Character error rate | not measured | — | Characters come from the fixture sidecar. The metric itself is self-tested at 0.15 injected noise and returns 0.10–0.12. |
 | Emphasis band, exact agreement, per topic | 0.583 | 7/12 labelled topics | All 5 misses are one band off. A one-feature page-count baseline scores 8/12 on the same labels. See below. |
 | Emphasis band, exact agreement, per section | 0.50 | 6/12 labelled topics | The unit this used to measure. No section-level predictor can exceed 8/12 on these labels. |
@@ -138,6 +140,41 @@ counts. Until then the signal is reported as a ranking that is directionally rig
 numerically unproven, page count stays the default baseline, the composite stays
 experimental, and nothing here is ever labelled exam-important.
 
+### Layout on pages it did not draw
+
+The 46/46 and 0.891 above are measured on the six pages the marker and size
+thresholds were fitted to, so they say the rules fit those pages and nothing more.
+`scripts/make_heldout_pages.py` draws a second set with a different renderer:
+upright sans glyphs instead of an italic serif hand, leading of 1.42 body sizes
+instead of a fixed rhythm, five marker styles instead of one dash, a 24 px indent
+unit instead of 34, one unruled page, one page with a margin-note column, a larger
+page and heavier speckle.
+
+On that set the first measurement was line detection 29/33 and block typing
+10/29. Two of the causes were defects, not handwriting:
+
+* the bullet rule compared the marker's height with the line's stroke height, so a
+  dot or an asterisk, which is as tall as half the x-height, was read as a written
+  token and every bullet became a numbered step;
+* the symbol rule asked for the absence of letters, so a formula like
+  `T(n) = 2T(n/2) + Theta(n)` was read as prose, or as a numbered line when the
+  bracket looked like a marker.
+
+Fixing both takes block typing to 21/29 with the fitted number unchanged. A third
+attempt, counting the ink groups inside the marker, made both sets worse and was
+reverted rather than kept.
+
+What still fails, and why it is not a quick fix:
+
+* a margin column is invisible to row banding: the annotation and the body line
+  beside it occupy the same rows, so the annotation is never its own line. Recall
+  on that page is 7/11. Separating columns is a real piece of work.
+* size is measured by median ink rows, which follows the letters in the line as
+  much as the font: a subheading whose words have no ascenders ("cost") reads
+  smaller than the body, and a body line full of tall letters reads as a
+  subheading. A better size estimate is the next fix, and the honest statement
+  today is that a short subheading can be missed.
+
 ## How it is put together
 
 ```
@@ -171,14 +208,17 @@ textbook unit on linear structures and trees, six synthetic handwritten-style no
 pages rendered from a known transcription, a 20-outcome syllabus, and hand-written
 label files. `scripts/make_fixtures.py` regenerates all of it.
 
+`fixtures/heldout/pages/` is a second, separately drawn set used to measure layout
+robustness; it is authored the same way, by a different renderer.
+
 No page from my notebook is in this repository and none is sent anywhere. The
 cloud vision path only runs with `NOTES_ALLOW_CLOUD=1` and a key, and it refuses
 material not marked shareable.
 
 ## What is not built yet
 
-* Real notebook pages have never been through this. The pixel layout code has
-  only seen pages this repo drew.
+* Real notebook pages have never been through this. The layout code has seen two
+  sets of pages this repo drew, by two different renderers, and nothing else.
 * Character recognition on real handwriting: the cloud path is written but has
   not been run against a page, because that needs my approval and a key.
 * An emphasis signal that beats a one-feature baseline. It is measured per topic

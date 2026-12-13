@@ -313,3 +313,43 @@ the README and the decision log. It counts space: page share, nested subheadings
 worked examples, free-standing commentary. It does not measure semantic depth, and
 the labels partly do, which is the construct gap review named and the reason page
 count stays the default baseline while the composite stays experimental.
+
+## Layout on a second renderer, 2026-12-13
+
+The layout numbers in the README were measured on the pages their own thresholds
+were fitted to. To find out whether the rules generalise, `make_heldout_pages.py`
+draws four more pages with no shared code or constants: upright sans glyphs,
+leading of 1.42 body sizes, five marker styles, a 24 px indent unit, unruled
+paper on two pages, a margin-note column on one, a larger page and heavier
+speckle. Every line's text, box and block type is recorded, so line detection and
+block typing are measurable without a recogniser reading a glyph.
+
+First run: line detection 29/33 (precision 1.00), block typing 10/29 against
+41/46 on the fixture pages. Two causes were defects in the classifier rather than
+difficulty in the handwriting.
+
+The bullet rule compared the marker's height to the line's stroke height. That
+works for the fixture's dash, which is two pixels tall, and fails for any marker
+as tall as half the x-height: a dot and an asterisk both became "numbered", which
+is where most of the 19 misses came from. It now compares the marker to the line
+band and treats a marker narrower than 14 px as a single glyph, which is what a
+dash, a dot, an arrow and an asterisk are.
+
+The symbol rule asked for the absence of letters, so a formula with variables in
+it could never be a symbol line. It now asks for a low share of letters among the
+non-space characters, which keeps prose prose and reads `T(n) = 2T(n/2)` as a
+formula.
+
+Together: block typing 10/29 to 21/29, fixture number unchanged at 41/46. A third
+attempt counted the separate ink groups inside the marker strip, on the theory
+that a word has five or six and a marker has one or two; it made both sets worse
+(fixture 40/46, held-out 19/29) and was reverted rather than kept.
+
+What is left is real. Margin notes are invisible to row banding, because the
+annotation and the body line beside it share their rows; recall on that page is
+7/11 and no threshold change fixes it. And size is measured by median ink rows,
+which follows the letters in the line: "cost" as a subheading reads smaller than
+the body text because it has no ascenders, while a body line full of tall letters
+reads as a subheading. A size estimate that does not depend on which letters
+happen to be in the line is the next piece of work, and until then a short
+subheading can be missed.
