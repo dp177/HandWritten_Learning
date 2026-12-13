@@ -1,0 +1,29 @@
+{
+  "synthetic": true,
+  "provenance": "Drawn by scripts/make_third_pages.py. A third renderer, measured once and reported as it comes out; not tuned against. No real notebook page is used.",
+  "renderer": "scripts/make_third_pages.py",
+  "differs_from_fixtures": [
+    "condensed sans glyphs instead of an italic serif hand",
+    "leading of 1.6 body sizes, looser than either earlier set",
+    "o, (a) and => markers, none of which appear in the other sets",
+    "1200 x 1600 page, 30 px indent unit, no ruled lines, no margin rule",
+    "one underlined heading, so the underline detector has something to find"
+  ],
+  "pages": [
+    {
+      "page_id": "t01",
+      "png": "t01.png",
+      "lines": 6
+    },
+    {
+      "page_id": "t02",
+      "png": "t02.png",
+      "lines": 7
+    },
+    {
+      "page_id": "t03",
+      "png": "t03.png",
+      "lines": 7
+    }
+  ]
+}

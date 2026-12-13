@@ -1,0 +1,95 @@
+{
+  "page_id": "t03",
+  "section_hint": null,
+  "synthetic": true,
+  "generator": "scripts/make_third_pages.py",
+  "paper": "plain",
+  "marker": "o, (a), =>",
+  "lines": [
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "hash function maps a key to a bucket index",
+      "bbox": [
+        96,
+        156,
+        457,
+        177
+      ],
+      "line_height": 21
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "collisions are resolved by chaining or by probing",
+      "bbox": [
+        96,
+        196,
+        495,
+        217
+      ],
+      "line_height": 21
+    },
+    {
+      "block_type": "subheading",
+      "indent_level": 0,
+      "text": "load factor",
+      "bbox": [
+        95,
+        236,
+        198,
+        256
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "load factor = entries / buckets",
+      "bbox": [
+        96,
+        275,
+        347,
+        291
+      ],
+      "line_height": 16
+    },
+    {
+      "block_type": "example",
+      "indent_level": 0,
+      "text": "resizing at 0.75 costs one amortised copy per entry",
+      "bbox": [
+        97,
+        310,
+        531,
+        331
+      ],
+      "line_height": 21
+    },
+    {
+      "block_type": "prose",
+      "indent_level": 0,
+      "text": "worst case stays linear if every key collides",
+      "bbox": [
+        94,
+        348,
+        439,
+        369
+      ],
+      "line_height": 21
+    },
+    {
+      "block_type": "uncertain",
+      "indent_level": 0,
+      "text": "does the course want open addressing or chaining?",
+      "bbox": [
+        96,
+        386,
+        509,
+        407
+      ],
+      "line_height": 21
+    }
+  ],
+  "sha256": "f027f8c738af31ec93eda967b53baab90431cb43edd4f9d8730fc01768a9d556"
+}

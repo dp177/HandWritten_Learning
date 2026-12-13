@@ -1,0 +1,95 @@
+{
+  "page_id": "t02",
+  "section_hint": null,
+  "synthetic": true,
+  "generator": "scripts/make_third_pages.py",
+  "paper": "plain",
+  "marker": "o, (a), =>",
+  "lines": [
+    {
+      "block_type": "subheading",
+      "indent_level": 0,
+      "text": "avl balance",
+      "bbox": [
+        95,
+        156,
+        207,
+        176
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "balance factor = height(left) - height(right)",
+      "bbox": [
+        96,
+        193,
+        442,
+        214
+      ],
+      "line_height": 21
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "a factor of plus or minus two needs a rotation",
+      "bbox": [
+        97,
+        232,
+        472,
+        253
+      ],
+      "line_height": 21
+    },
+    {
+      "block_type": "numbered",
+      "indent_level": 0,
+      "text": "single rotation when the heavy side is outer",
+      "bbox": [
+        97,
+        272,
+        470,
+        293
+      ],
+      "line_height": 21
+    },
+    {
+      "block_type": "numbered",
+      "indent_level": 0,
+      "text": "double rotation when the heavy side is inner",
+      "bbox": [
+        97,
+        310,
+        476,
+        331
+      ],
+      "line_height": 21
+    },
+    {
+      "block_type": "symbol",
+      "indent_level": 0,
+      "text": "h <= 1.44 log2(n+2) - 0.33",
+      "bbox": [
+        97,
+        350,
+        306,
+        371
+      ],
+      "line_height": 21
+    },
+    {
+      "block_type": "prose",
+      "indent_level": 0,
+      "text": "the bound is what makes lookup logarithmic in the worst case",
+      "bbox": [
+        96,
+        390,
+        586,
+        411
+      ],
+      "line_height": 21
+    }
+  ],
+  "sha256": "62fa7552685cb25621c56a4e8a3057ae4529df8d52d188d9fb85d1cf80386f96"
+}

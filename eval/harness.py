@@ -94,10 +94,11 @@ def eval_extraction(settings: Settings, store: Store) -> dict:
         },
         "caveat": "Thresholds for marker and size rules were set on these six pages, so agreement here is an upper bound, not a held-out measurement.",
         "heldout_layout": eval_heldout_layout(settings),
+        "third_layout": eval_heldout_layout(settings, "third/pages"),
     }
 
 
-def eval_heldout_layout(settings: Settings) -> dict:
+def eval_heldout_layout(settings: Settings, subdir: str = "heldout/pages") -> dict:
     """Line detection and block typing on pages drawn by a different renderer.
 
     These pages share no drawing code or constants with the fixture pages: an
@@ -108,7 +109,7 @@ def eval_heldout_layout(settings: Settings) -> dict:
     """
     from notes_after_midterms.ingest.ocr.layout import body_reference, classify, segment
 
-    page_dir = settings.fixtures / "heldout" / "pages"
+    page_dir = settings.fixtures / subdir
     manifest = load_json(page_dir / "MANIFEST.json")
     per_page = []
     failures = []
@@ -559,6 +560,13 @@ def summary_text(report: dict) -> str:
         f"{e['heldout_layout']['block_type_agreement']['value']} "
         f"({e['heldout_layout']['block_type_agreement']['n']}/{e['heldout_layout']['block_type_agreement']['d']}) "
         f"over {e['heldout_layout']['pages']} pages",
+        f"- third renderer, measured once and not tuned against: line detection precision "
+        f"{e['third_layout']['line_detection']['precision']}, recall {e['third_layout']['line_detection']['recall']} "
+        f"(tp {e['third_layout']['line_detection']['tp']}, fp {e['third_layout']['line_detection']['fp']}, "
+        f"fn {e['third_layout']['line_detection']['fn']}), block-type agreement "
+        f"{e['third_layout']['block_type_agreement']['value']} "
+        f"({e['third_layout']['block_type_agreement']['n']}/{e['third_layout']['block_type_agreement']['d']}) "
+        f"over {e['third_layout']['pages']} pages",
         "",
         "## Emphasis",
         f"- scored at {m['granularity']}: {m['resolved']}/{m['resolved'] + len(m['abstained'])} labels matched a node, "

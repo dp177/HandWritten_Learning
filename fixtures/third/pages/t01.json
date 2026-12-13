@@ -1,0 +1,83 @@
+{
+  "page_id": "t01",
+  "section_hint": null,
+  "synthetic": true,
+  "generator": "scripts/make_third_pages.py",
+  "paper": "plain",
+  "marker": "o, (a), =>",
+  "lines": [
+    {
+      "block_type": "heading",
+      "indent_level": 0,
+      "text": "3.2 Binary search trees",
+      "bbox": [
+        96,
+        158,
+        400,
+        192
+      ],
+      "line_height": 34
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "every node keeps keys smaller on the left, larger on the right",
+      "bbox": [
+        97,
+        219,
+        595,
+        240
+      ],
+      "line_height": 21
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "an in-order walk therefore visits keys in sorted order",
+      "bbox": [
+        97,
+        257,
+        526,
+        278
+      ],
+      "line_height": 21
+    },
+    {
+      "block_type": "subheading",
+      "indent_level": 0,
+      "text": "search cost",
+      "bbox": [
+        96,
+        297,
+        209,
+        317
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "cost is the height of the tree, so a skewed tree costs n",
+      "bbox": [
+        95,
+        335,
+        540,
+        356
+      ],
+      "line_height": 21
+    },
+    {
+      "block_type": "example",
+      "indent_level": 0,
+      "text": "=> twelve keys inserted in order give a chain of twelve",
+      "bbox": [
+        96,
+        374,
+        554,
+        395
+      ],
+      "line_height": 21
+    }
+  ],
+  "sha256": "6a47b73efdef5cae6768d816944910dd53bf0a304d7290fcd9e8e0a28be0a0f8"
+}
