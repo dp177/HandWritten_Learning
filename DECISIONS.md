@@ -395,3 +395,31 @@ lines on the second page set, and the three margin notes are typed correctly.
 same writer); a fixed right-margin fraction of the page width (the margin moves
 with the writing, not with the paper); ignoring margin notes as decoration (they
 carry content: "asked in tut", "check p.41").
+
+---
+
+## D18 · The review screen is one page of plain JavaScript, not a React app
+
+**Date:** 2026-12-13 · **Status:** accepted
+
+**Choice:** the review screen is a single HTML file with inline JavaScript, served
+by the existing FastAPI service at `/review/<run_id>`, with two JSON endpoints
+behind it: one to read a run's lines and one to record a verdict or an edit. No
+build step, no framework, no bundler.
+
+**Why:** the screen has one job and about a hundred lines of interaction: show a
+line, show the sentence it came from and its page, let the person edit it or mark
+it wrong, keep the citation attached. A React app would add a toolchain, a build
+artefact and a second way for the demo to fail on a machine that has Python and
+nothing else, and it would buy nothing the page does not already do. The earlier
+plan named React before the screen's job was this small.
+
+**Rejected:** a React app with Vite (build step and node_modules for one page);
+server-rendered HTML with form posts (a full page reload per line, which loses the
+selected line and makes correcting five lines feel like five page loads).
+
+**What the screen deliberately does not do:** it cannot edit a quote, change a
+page, delete a line, add a line, or accept an upload. A review records a verdict
+and, at most, a replacement for the generated line; the claim id, the span id and
+the quote are read from the stored claim and never from the request, so an edit
+cannot detach a line from its source.
