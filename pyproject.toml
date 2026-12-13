@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "notes-after-midterms"
+version = "0.1.0"
+description = "Continue a course notebook from the textbook, in the shape of the notes already written"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "Pillow>=10.0",
+  "pypdf>=4.0",
+  "reportlab>=4.0",
+  "jinja2>=3.1",
+  "fastapi>=0.110",
+  "uvicorn>=0.27",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+minilm = ["sentence-transformers>=2.7"]
+
+[project.scripts]
+notes-after-midterms = "notes_after_midterms.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

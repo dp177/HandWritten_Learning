@@ -32,11 +32,15 @@ from your notes", never "exam-important".
 ## What runs right now
 
 ```
+pip install -r requirements.txt      # or: pip install -e .
+
+export PYTHONPATH=src
 python -m notes_after_midterms ingest     # fixtures -> SQLite + vector index
 python -m notes_after_midterms run --section 3.1
 python -m notes_after_midterms eval       # the harness, writes runs/eval-<date>/
 python -m notes_after_midterms serve      # HTTP service on 127.0.0.1:8000
-python -m pytest tests -q                 # 26 tests
+
+python -m pytest -q                       # 26 tests
 ```
 
 `run` produces a section of notes where every factual line carries a page

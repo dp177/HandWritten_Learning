@@ -10,8 +10,9 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from pathlib import Path
 
-from .config import load_settings
+from .config import ROOT, load_settings
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -60,8 +61,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "eval":
-        from pathlib import Path
-
+        # The harness lives beside the package rather than inside it, because it
+        # is development tooling and not part of what ships.
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
         from eval.harness import run_harness
 
         report = run_harness(settings, out_dir=Path(args.out) if args.out else None)
