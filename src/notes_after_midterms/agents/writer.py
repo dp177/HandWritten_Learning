@@ -1,0 +1,192 @@
+"""Writer: turn an approved plan into notes, with a source on every factual line.
+
+Two implementations, both producing the same records:
+
+* `ExtractiveWriter` builds each line from an exact sentence of a supplied span.
+  It cannot state anything the evidence does not contain, so it is the honest
+  default and the path for material that must not leave the machine.
+* `NaiveWriter` deliberately drops conditions, changes quantities and adds
+  "always". It exists so the faithfulness harness has a failure to catch; a
+  harness that has never failed anything proves nothing.
+
+Neither can widen the scope, choose a source, or write a line without a span id.
+"""
+from __future__ import annotations
+
+import re
+
+from ..models import Claim, DraftBlock, PageSpan, SectionPlan, StyleProfile, stable_id
+
+STOP = set("the a an of to in and or for is are was were be been with that this it its as at by from on into than then when if each every all not no".split())
+CLAUSE_CUT = re.compile(r",\s+(?=(?:because|so|which|while|but)\b)")
+SENTENCE = re.compile(r"(?<=[.!?])\s+")
+
+
+def _content_words(text: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in STOP and len(w) > 2}
+
+
+def _sentences(text: str) -> list[str]:
+    return [s.strip() for s in SENTENCE.split(text) if s.strip()]
+
+
+def _trim(text: str, max_words: int = 22) -> str:
+    """Shorten at a clause boundary so the line stays a prefix of the quote."""
+    if len(text.split()) <= max_words:
+        return text
+    cut = CLAUSE_CUT.split(text, maxsplit=1)[0]
+    if len(cut.split()) <= max_words:
+        return cut
+    words = text.split()
+    return " ".join(words[:max_words]).rstrip(",;:") + "."
+
+
+HEADING_SPAN = re.compile(r"^\d+(?:\.\d+)+\s")
+
+
+def _pick_sentences(spans: list[PageSpan], outcomes: list[dict], limit: int) -> list[tuple[PageSpan, str]]:
+    """Sentences that best cover the required outcomes, in page order.
+
+    A span that is only a subsection heading is structure, not evidence, so it is
+    never offered to the writer as a sentence to cite.
+    """
+    wanted: list[set[str]] = [_content_words(o["text"]) for o in outcomes]
+    scored: list[tuple[float, int, PageSpan, str]] = []
+    for order, span in enumerate(spans):
+        if HEADING_SPAN.match(span.text.strip()):
+            continue
+        for sent in _sentences(span.text):
+            words = _content_words(sent)
+            if not words:
+                continue
+            best = max((len(words & w) / max(1, len(w)) for w in wanted), default=0.0)
+            scored.append((best, order, span, sent))
+    scored.sort(key=lambda x: (-x[0], x[1]))
+    chosen: list[tuple[PageSpan, str]] = []
+    covered: set[int] = set()
+    for score, order, span, sent in scored:
+        if len(chosen) >= limit:
+            break
+        words = _content_words(sent)
+        target = max(range(len(wanted)), key=lambda i: len(words & wanted[i]) / max(1, len(wanted[i])))
+        if target in covered and score < 0.34:
+            continue
+        chosen.append((span, sent))
+        covered.add(target)
+    return chosen
+
+
+class ExtractiveWriter:
+    name = "extractive"
+
+    def write(self, plan: SectionPlan, spans: list[PageSpan], outcomes: list[dict], style: StyleProfile | None, trace=None) -> list[DraftBlock]:
+        lo, hi = plan.retrieval_budget["min_factual_lines"], plan.retrieval_budget["max_factual_lines"]
+        picked = _pick_sentences(spans, [o for o in outcomes if o["outcome_id"] in plan.required_outcomes], hi)
+        if len(picked) < lo:
+            picked = _pick_sentences(spans, [o for o in outcomes if o["outcome_id"] in plan.required_outcomes], lo)
+
+        blocks: list[DraftBlock] = []
+        heading = next((s.heading_path[0] for s in spans if s.heading_path), plan.section_id)
+        blocks.append(
+            DraftBlock(
+                block_id=stable_id("dblk", plan.plan_id, "h"),
+                block_type="heading",
+                indent_level=0,
+                text=heading,
+                claims=[],
+                section_id=plan.section_id,
+                depth_band=plan.depth_band,
+            )
+        )
+        seen_subsections: set[str] = set()
+        for i, (span, sent) in enumerate(picked):
+            subsection = span.heading_path[-1] if len(span.heading_path) > 1 else None
+            if subsection and subsection not in seen_subsections and not HEADING_SPAN.match(subsection) is None:
+                seen_subsections.add(subsection)
+                blocks.append(
+                    DraftBlock(
+                        block_id=stable_id("dblk", plan.plan_id, "sub", subsection),
+                        block_type="subheading",
+                        indent_level=0,
+                        text=subsection,
+                        claims=[],
+                        section_id=plan.section_id,
+                        depth_band=plan.depth_band,
+                    )
+                )
+            text = _trim(sent)
+            claim = Claim(
+                claim_id=stable_id("clm", plan.plan_id, span.span_id, str(i)),
+                block_id=stable_id("dblk", plan.plan_id, str(i)),
+                text=text,
+                span_id=span.span_id,
+                quote=sent,
+                kind="fact",
+            )
+            blocks.append(
+                DraftBlock(
+                    block_id=claim.block_id,
+                    block_type="bullet",
+                    indent_level=1,
+                    text=text,
+                    claims=[claim],
+                    section_id=plan.section_id,
+                    depth_band=plan.depth_band,
+                )
+            )
+        for cb in plan.callbacks:
+            blocks.append(
+                DraftBlock(
+                    block_id=stable_id("dblk", plan.plan_id, "cb", cb.get("to", "")),
+                    block_type="bullet",
+                    indent_level=1,
+                    text=cb.get("text", ""),
+                    claims=[
+                        Claim(
+                            claim_id=stable_id("clm", plan.plan_id, "cb", cb.get("to", "")),
+                            block_id=stable_id("dblk", plan.plan_id, "cb", cb.get("to", "")),
+                            text=cb.get("text", ""),
+                            span_id=cb.get("span_id", ""),
+                            quote=cb.get("quote", ""),
+                            kind="bridge",
+                        )
+                    ],
+                    section_id=plan.section_id,
+                    depth_band=plan.depth_band,
+                )
+            )
+        if trace is not None:
+            trace.decide("writer", "draft_written", {"section_id": plan.section_id, "writer": self.name,
+                                                     "blocks": len(blocks), "claims": sum(len(b.claims) for b in blocks)})
+        return blocks
+
+
+class NaiveWriter(ExtractiveWriter):
+    """Produces plausible, unfaithful lines on purpose."""
+
+    name = "naive"
+
+    def _mutate(self, text: str) -> str:
+        out = text
+        out = re.sub(r",?\s+(?:when|if|while|assuming|provided)\s+[^,.;]+", "", out)
+        out = re.sub(r"\bIn a balanced\b", "In a", out)
+        out = out.replace("O(log n)", "O(1)").replace("O(n log n)", "O(n)")
+        out = out.replace("requires O(n) extra space", "sorts in place")
+        if "costs O(1)" in out and "always" not in out:
+            out = out.replace("costs O(1)", "always costs O(1)")
+        return out
+
+    def write(self, plan: SectionPlan, spans: list[PageSpan], outcomes: list[dict], style: StyleProfile | None, trace=None) -> list[DraftBlock]:
+        blocks = super().write(plan, spans, outcomes, style, trace)
+        for block in blocks:
+            for claim in block.claims:
+                claim.text = self._mutate(claim.text)
+            if block.claims:
+                block.text = block.claims[0].text
+        if trace is not None:
+            trace.decide("writer", "draft_mutated", {"section_id": plan.section_id, "writer": self.name})
+        return blocks
+
+
+def get_writer(name: str):
+    return {"extractive": ExtractiveWriter, "naive": NaiveWriter}[name]()

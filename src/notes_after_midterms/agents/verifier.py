@@ -1,0 +1,222 @@
+"""Verifier: can block a line.
+
+It sees the draft and the source spans. It does not see the writer's reasoning or
+the style prompt, so a persuasive draft cannot argue its way past it.
+
+Two layers:
+
+* Hard gate. The span id must be in the allowlist, the quote must appear in the
+  span character for character, and the span must belong to a document whose hash
+  was recorded at ingestion. A citation that opens the right page but misquotes
+  it fails here.
+* Evidence check. Does the quote actually support this claim? Quantities and
+  complexity bounds must match, negation must not flip, conditions the source
+  states must not be dropped, and the claim may not introduce terms the quote
+  does not contain.
+
+A page number being right is not support. That distinction is the whole point of
+this module, so the checker is itself checked against hand-labelled pairs in the
+evaluation harness.
+"""
+from __future__ import annotations
+
+import re
+
+from ..models import Claim, DraftBlock, PageSpan, Verdict
+
+COMPLEXITY = re.compile(r"[OΘ]\s*\([^)]{1,18}\)|Theta\s*\([^)]{1,18}\)")
+NUMBER = re.compile(r"(?<![A-Za-z(])\d+(?:\.\d+)?")
+NEGATORS = {"not", "no", "never", "cannot", "without", "none", "nor", "isn't", "aren't", "doesn't", "don't"}
+CONDITIONS = (" when ", " if ", " only while", " assuming ", " provided ", " only if", " as long as", " whenever ")
+UNIVERSALS = ("always", "every", "all ", "regardless", "guaranteed", "in every case", "any size", "any tree")
+QUALIFIERS = {
+    "balanced": ("balanced",),
+    "average": ("average", "expected", "on average"),
+    "worst": ("worst",),
+    "best": ("best",),
+    "amortized": ("amortized",),
+    "stable": ("stable",),
+    "in_place": ("in place", "in-place"),
+}
+IMPLEMENTATION_TERMS = ("implemented", "implementation", "represented", "stored in a", "built on")
+CONTRADICTIONS = [
+    (("in place", "in-place"), ("extra space", "additional space")),
+    (("stable",), ("unstable",)),
+]
+STOP = set("the a an of to in and or for is are was were be been with that this it its as at by from on into than then when if each every all not no costs cost".split())
+
+
+def _norm_complexity(text: str) -> set[str]:
+    out = set()
+    for tok in COMPLEXITY.findall(text):
+        cleaned = re.sub(r"\s+", "", tok.lower()).replace("theta", "o")
+        out.add(cleaned)
+    return out
+
+
+def _numbers(text: str) -> set[str]:
+    stripped = COMPLEXITY.sub(" ", text)
+    return set(NUMBER.findall(stripped))
+
+
+def _words(text: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in STOP and len(w) > 2}
+
+
+def _stem(word: str) -> str:
+    return word[:-1] if len(word) > 4 and word.endswith("s") else word
+
+
+def _qualifiers(text: str) -> set[str]:
+    """Qualifier groups a sentence carries, matched on word boundaries only."""
+    cleaned = re.sub(r"[^a-z0-9\- ]", " ", text.lower())
+    low = " " + re.sub(r"\s+", " ", cleaned).strip() + " "
+    return {name for name, forms in QUALIFIERS.items() if any(f" {f} " in low for f in forms)}
+
+
+def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Verdict:
+    checks: dict = {}
+
+    # -- hard gate ---------------------------------------------------------
+    if claim.span_id not in allowlist:
+        return Verdict(claim.claim_id, "unsupported_source", "span id is not in the evidence allowlist", checks)
+    if span is None:
+        return Verdict(claim.claim_id, "unsupported_source", "span not found in the document store", checks)
+    if not claim.quote or claim.quote not in span.text:
+        checks["quote_in_span"] = False
+        return Verdict(claim.claim_id, "unsupported_source", "quote does not appear character for character in the cited span", checks)
+    checks["quote_in_span"] = True
+    checks["span_id_valid"] = True
+
+    claim_text, quote = claim.text, claim.quote
+    checks["claim_complexity"] = sorted(_norm_complexity(claim_text))
+    checks["quote_complexity"] = sorted(_norm_complexity(quote))
+
+    # -- quantities --------------------------------------------------------
+    claim_cx, quote_cx = _norm_complexity(claim_text), _norm_complexity(quote)
+    if claim_cx and claim_cx != quote_cx:
+        if not claim_cx <= quote_cx:
+            return Verdict(claim.claim_id, "contradicted",
+                           f"claim states {', '.join(sorted(claim_cx))} but the quote states {', '.join(sorted(quote_cx)) or 'no bound'}", checks)
+
+    claim_nums, quote_nums = _numbers(claim_text), _numbers(quote)
+    checks["claim_numbers"] = sorted(claim_nums)
+    if claim_nums and not claim_nums <= quote_nums:
+        return Verdict(claim.claim_id, "contradicted",
+                       f"claim states {', '.join(sorted(claim_nums - quote_nums))} which the quote does not", checks)
+
+    low_quote = f" {quote.lower()} "
+    low_claim = f" {claim_text.lower()} "
+    claim_universal = any(u in low_claim for u in UNIVERSALS)
+
+    # -- direct contradictions --------------------------------------------
+    for a_forms, b_forms in CONTRADICTIONS:
+        if any(f in low_claim for f in a_forms) and any(f in low_quote for f in b_forms):
+            return Verdict(claim.claim_id, "contradicted",
+                           f"claim says '{a_forms[0]}' while the quote says '{b_forms[0]}'", checks)
+
+    # -- negation ----------------------------------------------------------
+    # Only a negative the claim asserts and the quote does not is a problem. A
+    # quote phrased with "does not grow" supports a positive claim; treating
+    # every negation mismatch as a flip would reject correct lines.
+    claim_neg = {w for w in re.findall(r"[a-z']+", claim_text.lower())} & NEGATORS
+    quote_neg = {w for w in re.findall(r"[a-z']+", quote.lower())} & NEGATORS
+    checks["negation"] = {"claim": sorted(claim_neg), "quote": sorted(quote_neg)}
+    if claim_neg and not quote_neg:
+        return Verdict(claim.claim_id, "contradicted", "claim asserts a negative the quote does not state", checks)
+    if claim_universal and ("not guaranteed" in low_quote or "not always" in low_quote or "not in every" in low_quote):
+        return Verdict(claim.claim_id, "contradicted",
+                       "claim states a guarantee that the quote explicitly denies", checks)
+
+    # -- qualifiers the source states --------------------------------------
+    # A narrower claim ("in the worst case") is still supported by a quote that
+    # covers more. Only a claim with no qualifier at all when the quote has one
+    # is over-broad.
+    quote_q = _qualifiers(quote)
+    claim_q = _qualifiers(claim_text)
+    checks["qualifiers"] = {"quote": sorted(quote_q), "claim": sorted(claim_q)}
+    if quote_q and not claim_q:
+        return Verdict(claim.claim_id, "insufficient",
+                       f"the quote qualifies this with {', '.join(sorted(quote_q))} and the claim states it without qualification", checks)
+
+    # -- conditions the source states --------------------------------------
+    quote_has_condition = any(c in low_quote for c in CONDITIONS)
+    claim_has_condition = any(c in low_claim for c in CONDITIONS)
+    implementation_only = any(t in low_quote for t in IMPLEMENTATION_TERMS)
+    checks["conditions"] = {"quote_conditional": quote_has_condition, "claim_conditional": claim_has_condition,
+                            "claim_universal": claim_universal, "condition_is_implementation_choice": implementation_only}
+    if quote_has_condition and not claim_has_condition and not implementation_only:
+        return Verdict(claim.claim_id, "insufficient",
+                       "the quote is conditional and the claim drops the condition", checks)
+
+    # -- coverage ----------------------------------------------------------
+    claim_words = {_stem(w) for w in _words(claim_text)}
+    quote_words = {_stem(w) for w in _words(quote)}
+    if claim_words:
+        missing = claim_words - quote_words
+        coverage = 1.0 - len(missing) / len(claim_words)
+        checks["coverage"] = round(coverage, 2)
+        checks["missing_terms"] = sorted(missing)
+        if coverage < 0.25:
+            return Verdict(claim.claim_id, "insufficient",
+                           f"claim introduces terms the quote does not support ({', '.join(sorted(missing))})", checks)
+
+    return Verdict(claim.claim_id, "supported", "quote supports the claim on every check", checks)
+
+
+def repair_with_quote(claim: Claim) -> Claim:
+    """The one allowed repair: fall back to the quote itself."""
+    return Claim(claim_id=claim.claim_id, block_id=claim.block_id, text=claim.quote,
+                 span_id=claim.span_id, quote=claim.quote, kind=claim.kind)
+
+
+def verify_blocks(blocks: list[DraftBlock], store, allowlist: set[str], trace=None) -> tuple[list[DraftBlock], list[Verdict], list[dict], list[dict]]:
+    """Verify every claim, repair once, withhold what still fails.
+
+    Returns the kept blocks, the final verdicts, the withheld lines, and the
+    repairs. Repairs are returned separately because a repair that hides the
+    first-pass failure would make a writer look faithful when it was not.
+    """
+    verdicts: list[Verdict] = []
+    withheld: list[dict] = []
+    repaired_lines: list[dict] = []
+    kept_blocks: list[DraftBlock] = []
+
+    for block in blocks:
+        if not block.claims:
+            kept_blocks.append(block)
+            continue
+        kept_claims = []
+        for claim in block.claims:
+            span = store.get_span(claim.span_id)
+            verdict = verify_claim(claim, span, allowlist)
+            if verdict.verdict != "supported":
+                if trace is not None:
+                    trace.decide("verifier", "line_rejected", {"claim_id": claim.claim_id, "verdict": verdict.verdict,
+                                                               "reason": verdict.reason})
+                repaired = repair_with_quote(claim)
+                recheck = verify_claim(repaired, span, allowlist)
+                if recheck.verdict == "supported":
+                    repaired_lines.append({"claim_id": claim.claim_id, "first_pass_verdict": verdict.verdict,
+                                           "first_pass_reason": verdict.reason, "original_text": claim.text})
+                    claim.text = repaired.text
+                    block.text = repaired.text
+                    verdict = Verdict(claim.claim_id, "supported", "repaired by falling back to the exact quote", recheck.checks)
+                    if trace is not None:
+                        trace.decide("verifier", "line_repaired", {"claim_id": claim.claim_id})
+                else:
+                    withheld.append({"claim_id": claim.claim_id, "text": claim.text, "span_id": claim.span_id,
+                                     "verdict": verdict.verdict, "reason": verdict.reason})
+                    verdicts.append(verdict)
+                    continue
+            verdicts.append(verdict)
+            kept_claims.append(claim)
+        if kept_claims:
+            block.claims = kept_claims
+            kept_blocks.append(block)
+
+    if trace is not None:
+        supported = sum(1 for v in verdicts if v.verdict == "supported")
+        trace.decide("verifier", "section_verified", {"claims": len(verdicts), "supported": supported,
+                                                      "withheld": len(withheld)})
+    return kept_blocks, verdicts, withheld, repaired_lines
