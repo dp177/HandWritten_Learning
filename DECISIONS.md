@@ -506,3 +506,31 @@ tier may train on inputs, which is the reason the default is local).
 
 **What a deploy still needs:** his choice of host and, if the host needs an
 account, his account. Nothing is signed up for on his behalf.
+
+---
+
+## D22 · Freeze the layout classifier and surface its uncertainty instead
+
+**Date:** 2026-12-14 · **Status:** accepted
+
+**Choice:** no fifth attempt at marker classification. The four attempts are in
+NOTES with their numbers, and the classifier stays as it is. What changes is that
+the uncertainty travels: every line in the review screen shows its block type and,
+when it is not trusted, says so, and the screen tells the reviewer that keeping a
+citation does not mean the sentence they write is supported by it.
+
+**Why:** four attempts, each principled and each measured, lowered at least one
+page set (shape tests 41/46 and 24/33, joint scoring 41/46 and 26/33, component
+counting 41/46 and 26/33). That is the signature of trading renderer-specific
+errors, not of improving generalisation, and the demo needs a demo more than it
+needs a fifth classifier. The remaining risk is not a wrong number in the README,
+which is stated; it is a person trusting a block type that was guessed.
+
+**Rejected:** one more classifier attempt (no evidence it would generalise); hiding
+the uncertainty so the screen looks cleaner (the screen exists to let a person
+disagree with the machine).
+
+**Open, and recorded rather than fixed:** the confidence of the layout line does
+not reach the claim, because a draft block does not carry it, so today the flag
+fires only on block types that are themselves "uncertain". Carrying the note
+block's confidence through to the claim is the follow-up.
