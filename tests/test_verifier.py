@@ -1,0 +1,47 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from notes_after_midterms.agents.verifier import verify_claim, verify_blocks
+from notes_after_midterms.models import Claim, DraftBlock, PageSpan
+
+ROOT = Path(__file__).resolve().parents[1]
+AUDIT = json.loads((ROOT / "fixtures" / "heldout" / "claim_audit.json").read_text())["pairs"]
+
+
+def span_for(quote: str, section: str = "2.1") -> PageSpan:
+    return PageSpan("span-t", "doc-t", 0, 1, None, section, ["t"], 0, len(quote), quote, 10)
+
+
+@pytest.mark.parametrize("item", AUDIT, ids=[a["audit_id"] for a in AUDIT])
+def test_checker_matches_hand_labels(item):
+    verdict = verify_claim(
+        Claim("c", "b", item["claim"], "span-t", item["quote"]),
+        span_for(item["quote"], item["section_id"]),
+        {"span-t"},
+    )
+    assert verdict.verdict == item["label"], verdict.reason
+
+
+def test_quote_must_appear_in_span():
+    span = span_for("Reading or writing element i of an array costs O(1).")
+    verdict = verify_claim(Claim("c", "b", "Arrays are fast.", "span-t", "Arrays are fast."), span, {"span-t"})
+    assert verdict.verdict == "unsupported_source"
+
+
+def test_unknown_span_id_is_refused():
+    span = span_for("Anything at all.")
+    verdict = verify_claim(Claim("c", "b", "Anything.", "span-missing", "Anything."), span, {"span-t"})
+    assert verdict.verdict == "unsupported_source"
+
+
+def test_wrong_citation_is_withheld_not_repaired():
+    good = span_for("Inserting at the front of an array costs O(n).")
+    other = PageSpan("span-other", "doc-t", 1, 2, None, "2.2", ["t"], 0, 30, "A stack is last in first out.", 8)
+    store = type("S", (), {"get_span": staticmethod(lambda sid: {"span-t": good, "span-other": other}.get(sid))})()
+    block = DraftBlock("b1", "bullet", 1, "x", [Claim("c1", "b1", "Stacks are last in first out.", "span-other", good.text)])
+    kept, verdicts, withheld, repaired = verify_blocks([block], store, {"span-t", "span-other"})
+    assert len(withheld) == 1
+    assert withheld[0]["verdict"] == "unsupported_source"
+    assert repaired == []
