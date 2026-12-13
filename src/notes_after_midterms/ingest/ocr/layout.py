@@ -44,6 +44,11 @@ class LineBox:
     has_marker: bool
     marker_width: int
     marker_extent: float
+    glyph_height: float
+    glyph_support: int
+    column: str
+    size_confident: bool
+    gap_above: int
     underline: bool
     trailing_ink: bool
     confidence: float
@@ -116,6 +121,49 @@ def _longest_continuous_run(row: np.ndarray) -> int:
     return best
 
 
+def _modal_glyph_height(band: np.ndarray) -> tuple[float, int, bool]:
+    """The glyph height most characters in a line agree on, in pixels.
+
+    The band is split into glyph groups wherever a column carries no ink, and each
+    group's height is measured from its own top to its own bottom. Most letters are
+    x-height, so the most common group height is the line's x-height, which scales
+    with the font rather than with which letters happen to be in the line. A few
+    tall letters cannot move it, which is what the old median-ink-rows measure got
+    wrong: that counted rows of ink, so a line of tall letters read as a heading
+    and a word like "cost" read as smaller than the body text around it.
+
+    Returns (height, support, confident). Support is how many glyph groups voted
+    for the winner; a line with too few, or with its votes spread wide, is not
+    measured and the caller falls back to the stroke height.
+    """
+    if band.size == 0:
+        return 0.0, 0, False
+    mask = band.astype(bool)
+    ink_columns = mask.sum(axis=0) > 0
+    heights: list[int] = []
+    start = None
+    for x, inked in enumerate(list(ink_columns) + [False]):
+        if inked and start is None:
+            start = x
+        elif not inked and start is not None:
+            group = mask[:, start:x]
+            rows = np.where(group.any(axis=1))[0]
+            if rows.size and (x - start) >= 2:
+                heights.append(int(rows[-1] - rows[0] + 1))
+            start = None
+    if not heights:
+        return 0.0, 0, False
+    counts: dict[int, int] = {}
+    for h in heights:
+        counts[h] = counts.get(h, 0) + 1
+    winner = max(counts, key=lambda h: (counts[h], -h))
+    support = sum(count for h, count in counts.items() if abs(h - winner) <= 1)
+    near = [h for h in heights if abs(h - winner) <= 1]
+    mean = sum(near) / len(near)
+    spread = sum(abs(h - mean) for h in near) / len(near) / max(1.0, mean)
+    return round(mean, 2), support, bool(support >= 5 and spread <= 0.2)
+
+
 def _first_gap(col_counts: np.ndarray, min_gap: int = 5) -> tuple[int, int] | None:
     """Return (gap_start, gap_width) for the first ink gap of at least min_gap."""
     cols = np.where(col_counts > 0)[0]
@@ -138,6 +186,81 @@ def segment(image_path: str) -> tuple[list[LineBox], dict]:
     mask = gray < max(90, min(thresh - 8, 200))
     mask, angle = _deskew(mask)
 
+    regions = _split_columns(mask)
+    lines: list[LineBox] = []
+    for x0, x1, name in regions:
+        region_lines, _ = _region_lines(mask[:, x0:x1], x0, name)
+        lines.extend(region_lines)
+    lines.sort(key=lambda l: (l.top, l.left))
+    return lines, {
+        "angle": angle,
+        "threshold": int(thresh),
+        "lines": len(lines),
+        "width": width,
+        "height": height,
+        "columns": [{"name": name, "left": x0, "right": x1} for x0, x1, name in regions],
+    }
+
+
+def _split_columns(mask: np.ndarray) -> list[tuple[int, int, str]]:
+    """Separate a margin column from the body text, when the page has one.
+
+    A margin note and the body line beside it sit on the same rows, so row banding
+    alone can never see the note: it becomes part of the body line and is lost. The
+    two columns are separated by a tall empty strip, which is what this looks for:
+    an empty run of columns at least 30 px wide, at least 60% of the page's text
+    height, and inside the outer third of the written area. Anything else is one
+    column, because a gap in the middle of a line is a word space, not a column
+    boundary.
+    """
+    width = mask.shape[1]
+    # Speckle puts a pixel or two in almost every column, so a column counts as
+    # empty when it carries no more ink than noise would.
+    column_ink = mask.sum(axis=0)
+    ink_columns = np.where(column_ink > 2)[0]
+    if ink_columns.size < 4:
+        return [(0, width, "main")]
+    left_edge, right_edge = int(ink_columns[0]), int(ink_columns[-1])
+    span = max(1, right_edge - left_edge)
+    text_rows = np.where(mask.sum(axis=1) > 0)[0]
+    text_height = int(text_rows[-1] - text_rows[0] + 1) if text_rows.size else 0
+
+    best = None
+    start = None
+    for x in range(left_edge, right_edge + 2):
+        empty = x <= right_edge and column_ink[x] <= 2
+        if empty and start is None:
+            start = x
+        elif not empty and start is not None:
+            gap = (start, x - 1)
+            if x - start >= 30 and text_height:
+                column = mask[:, gap[0]:gap[1] + 1]
+                coverage = 1.0 - float((column.sum(axis=0) > 2).mean())
+                # The strip on the near side of the gap is the margin column, so it
+                # has to be a narrow strip and not half the page.
+                side = min(gap[0] - left_edge, right_edge - gap[1])
+                narrow = 0.05 * span <= side <= 0.35 * span
+                if coverage >= 0.6 and narrow and (best is None or gap[1] - gap[0] > best[1] - best[0]):
+                    best = gap
+            start = None
+    if best is None:
+        return [(0, width, "main")]
+
+    cut = (best[0] + best[1]) // 2
+    left_ink = int(mask[:, :cut].sum())
+    right_ink = int(mask[:, cut:].sum())
+    # A margin column is sparse by nature: three short notes against a page of
+    # body text. It only has to be more than speckle.
+    if min(left_ink, right_ink) < 200:
+        return [(0, width, "main")]
+    left_name = "margin" if (best[0] - left_edge) < (right_edge - best[1]) else "main"
+    right_name = "main" if left_name == "margin" else "margin"
+    return [(0, cut, left_name), (cut, width, right_name)]
+
+
+def _region_lines(mask: np.ndarray, x_offset: int, column: str) -> tuple[list[LineBox], dict]:
+    """Line boxes for one column of the page, with x coordinates in page space."""
+    width = mask.shape[1]
     row_profile = mask.sum(axis=1)
     bands = [b for b in _bands(row_profile, max(3.0, 0.004 * width)) if b[1] - b[0] >= 6]
 
@@ -172,6 +295,7 @@ def segment(image_path: str) -> tuple[list[LineBox], dict]:
         width_of_line = max(1, int(ink_cols[-1]) - int(ink_cols[0]))
         longest = max(_longest_continuous_run(row) for row in band.astype(bool))
         underline = bool(longest >= 0.70 * width_of_line)
+        glyph_height, glyph_support, size_confident = _modal_glyph_height(band)
         trailing = False
         after = np.where(col_counts[text_start:] > 0)[0]
         if after.size:
@@ -183,16 +307,21 @@ def segment(image_path: str) -> tuple[list[LineBox], dict]:
                     trailing = True
         raw.append(
             {
-                "top": top, "bottom": bottom, "left": int(ink_cols[0]), "right": int(ink_cols[-1]),
+                "top": top, "bottom": bottom, "left": int(ink_cols[0]) + x_offset,
+                "right": int(ink_cols[-1]) + x_offset,
                 "height": bottom - top, "stroke": stroke, "ink": int(band.sum()),
                 "has_marker": has_marker, "marker_width": marker_width, "marker_extent": marker_extent,
-                "text_start": text_start, "trailing": trailing, "underline": underline,
+                "text_start": text_start + x_offset, "trailing": trailing, "underline": underline,
+                "glyph_height": glyph_height, "glyph_support": glyph_support,
+                "size_confident": size_confident,
             }
         )
 
     if not raw:
-        return [], {"angle": angle, "threshold": int(thresh), "lines": 0, "width": width, "height": height}
+        return [], {"lines": 0}
 
+    for i, r in enumerate(raw):
+        r["gap_above"] = 0 if i == 0 else max(0, r["top"] - raw[i - 1]["bottom"])
     base_text = float(np.percentile([r["text_start"] for r in raw], 5))
     lines: list[LineBox] = []
     for r in raw:
@@ -210,13 +339,14 @@ def segment(image_path: str) -> tuple[list[LineBox], dict]:
                 top=r["top"], bottom=r["bottom"], left=r["left"], right=r["right"], height=r["height"],
                 stroke_height=round(r["stroke"], 2), ink=r["ink"], indent_level=indent,
                 has_marker=r["has_marker"], marker_width=r["marker_width"],
-                marker_extent=round(r["marker_extent"], 2),
+                marker_extent=round(r["marker_extent"], 2), glyph_height=r["glyph_height"],
+                glyph_support=r["glyph_support"], column=column,
+                size_confident=r["size_confident"], gap_above=r["gap_above"],
                 underline=r["underline"], trailing_ink=r["trailing"],
                 confidence=max(0.05, round(confidence, 2)), flags=flags,
             )
         )
-    meta = {"angle": angle, "threshold": int(thresh), "lines": len(lines), "width": width, "height": height}
-    return lines, meta
+    return lines, {"lines": len(lines)}
 
 
 def classify(line: LineBox, text: str, body_stroke: float) -> str:
@@ -238,18 +368,23 @@ def classify(line: LineBox, text: str, body_stroke: float) -> str:
     Uncertainty is not decided here: a recogniser that cannot read a mark reports
     it, and that report wins.
     """
+    if line.column == "margin":
+        return "margin"
     if line.has_marker and (
         line.marker_width <= SYMBOL_MARKER_WIDTH
         or line.marker_extent <= 0.55 * max(1.0, float(line.height))
     ):
         return "bullet"
-    ratio = line.stroke_height / max(0.1, body_stroke)
+    size = line.glyph_height if line.glyph_height > 0 else line.stroke_height
+    ratio = size / max(0.1, body_stroke)
+    # A formula is a formula at any size: brackets and capitals make its glyph
+    # heights tall, so the size bands would read it as a heading.
+    if text and _math_share(text) >= 0.5:
+        return "symbol"
     if ratio >= 1.50:
         return "heading"
     if ratio >= 1.15:
         return "subheading"
-    if text and _math_share(text) >= 0.5:
-        return "symbol"
     if line.has_marker:
         return "example" if line.marker_width >= 20 else "numbered"
     return "prose"
@@ -272,10 +407,11 @@ def _math_share(text: str) -> float:
 def body_reference(lines: list[LineBox]) -> float:
     """Median stroke height of the bullet lines, which are always body text."""
     bullets = [
-        l.stroke_height for l in lines
+        (l.glyph_height if l.glyph_height > 0 else l.stroke_height) for l in lines
         if l.has_marker and (l.marker_width <= SYMBOL_MARKER_WIDTH
                              or l.marker_extent <= 0.55 * max(1.0, float(l.height)))
     ]
     if bullets:
         return float(np.median(bullets))
-    return float(np.median([l.stroke_height for l in lines])) if lines else 1.0
+    heights = [(l.glyph_height if l.glyph_height > 0 else l.stroke_height) for l in lines]
+    return float(np.median(heights)) if heights else 1.0

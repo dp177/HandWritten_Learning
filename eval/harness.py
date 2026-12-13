@@ -128,6 +128,12 @@ def eval_heldout_layout(settings: Settings) -> dict:
                 if idx in used:
                     continue
                 ty = (item["bbox"][1] + item["bbox"][3]) / 2
+                # A margin note and a body line share rows, so a match also has to
+                # overlap horizontally or the two swap places.
+                left, right = item["bbox"][0], item["bbox"][2]
+                overlap = min(line.right, right) - max(line.left, left)
+                if overlap < 0.5 * max(1, right - left):
+                    continue
                 if abs(ty - cy) < best_d:
                     best, best_d = idx, abs(ty - cy)
             if best is None or best_d > 42:

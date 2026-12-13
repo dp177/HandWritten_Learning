@@ -79,7 +79,7 @@ def test_layout_measures_line_detection_and_block_typing_on_the_heldout_pages():
     # The margin column is the documented blind spot: those lines are never
     # detected as their own lines, so recall on the page that has them is lower.
     page = next(p for p in result["per_page"] if p["page"] == "h03")
-    assert page["matched"] < page["labelled"]
+    assert page["matched"] == page["labelled"]  # the margin column is found, not lost
 
 
 def test_classify_reads_a_marker_by_width_and_a_formula_by_its_letters():
@@ -88,7 +88,8 @@ def test_classify_reads_a_marker_by_width_and_a_formula_by_its_letters():
     def line(**kw):
         base = dict(top=0, bottom=22, left=0, right=300, height=22, stroke_height=6.0, ink=200,
                     indent_level=0, has_marker=False, marker_width=0, marker_extent=0.0,
-                    underline=False, trailing_ink=False, confidence=0.95)
+                    glyph_height=0.0, glyph_support=0, column="main", size_confident=False,
+                    gap_above=0, underline=False, trailing_ink=False, confidence=0.95)
         base.update(kw)
         return LineBox(**base)
 
