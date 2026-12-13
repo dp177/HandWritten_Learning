@@ -72,19 +72,21 @@ def render_html(blocks: list[DraftBlock], store, section_id: str, title: str, ba
  body{{font:16px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#faf9f6;color:#1c2234}}
  header{{padding:18px 24px;background:#fff;border-bottom:1px solid #e2e5ec}}
  h1{{margin:0;font-size:20px}} .band{{color:#6b7280;font-size:13px}}
- main{{display:grid;grid-template-columns:1fr 1fr;gap:0}}
- .notes{{padding:20px 24px}} .row{{display:contents}}
- .line{{padding:6px 0 6px 24px;position:relative;border-bottom:1px solid #f0f0f2}}
+ main{{padding:8px 0}}
+ .notes{{padding:0 24px}}
+ .row{{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #f0f0f2}}
+ .line{{padding:8px 12px 8px 24px;position:relative}}
  .marker{{position:absolute;left:4px;color:#8b93a7}}
  .ref{{display:block;font-size:12px;color:#8b93a7}}
- .evidence{{padding:6px 24px;border-left:1px solid #e2e5ec;border-bottom:1px solid #f0f0f2;font-size:13px;color:#3b4256;background:#fdfdfb}}
+ .evidence{{padding:8px 24px;border-left:1px solid #e2e5ec;font-size:13px;color:#3b4256;background:#fdfdfb}}
  .chars{{display:block;font-size:11px;color:#9aa2b1}}
  footer{{padding:18px 24px;font-size:13px;color:#4b5265;background:#fff;border-top:1px solid #e2e5ec}}
- h2{{font-size:17px;margin:18px 0 6px}} h3{{font-size:15px;margin:14px 0 4px}}
+ h2{{font-size:17px;margin:18px 0 6px;padding-left:24px}}
+ h3{{font-size:15px;margin:14px 0 4px;padding-left:24px;color:#3b4256}}
 </style></head><body>
 <header><h1>{html_mod.escape(section_id)} {html_mod.escape(title)}</h1>
 <div class="band">depth: {html_mod.escape(band)} · mode: {html_mod.escape(evidence.get('mode',''))} · evidence {evidence.get('tokens',0)} tokens</div></header>
-<main><section class="notes"><h2 style="grid-column:1">Notes</h2>{''.join(rows)}</section></main>
+<main><section class="notes">{''.join(rows)}</section></main>
 <footer><b>Graph trail</b><ul>{trail}</ul><b>Decisions</b><ul>{decisions}</ul></footer>
 </body></html>
 """

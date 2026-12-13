@@ -31,14 +31,19 @@ def _sentences(text: str) -> list[str]:
 
 
 def _trim(text: str, max_words: int = 22) -> str:
-    """Shorten at a clause boundary so the line stays a prefix of the quote."""
+    """Shorten only at a real clause boundary.
+
+    Cutting at a word count is how a note ends up saying "in the set minus one,
+    zero" when the source said "minus one, zero and one". A prefix is still a
+    substring of the quote, so a substring check would pass it. If there is no
+    clause boundary the sentence stays whole and the line is longer.
+    """
     if len(text.split()) <= max_words:
         return text
     cut = CLAUSE_CUT.split(text, maxsplit=1)[0]
     if len(cut.split()) <= max_words:
         return cut
-    words = text.split()
-    return " ".join(words[:max_words]).rstrip(",;:") + "."
+    return text
 
 
 HEADING_SPAN = re.compile(r"^\d+(?:\.\d+)+\s")
