@@ -390,3 +390,31 @@ The second page set has now been used for two rounds of fixes, so it is a
 regression set, not a hold-out. The README says so. A third set drawn from another
 renderer, or real notebook pages once he clears them, is what an unbiased layout
 number would need.
+
+## ChatGPT's view, 2026-12-13 (text size from a page image)
+
+Asked which per-line size estimate is most robust on a binary page image, given
+that median ink rows follows the letters rather than the font. Its answer, marked
+as its view:
+
+* Modal glyph height is the best per-line starting point; cap height alone fails on
+  a line with no ascenders, and baseline-to-cap over a line group smooths away the
+  size difference a heading is supposed to show. It also said plainly that the
+  existing measure tracks vertical ink occupancy, not handwriting scale.
+* Its algorithm: components, a page-level bootstrap scale, a baseline from the
+  dominant cluster of component bottoms, then the dominant baseline-to-top distance
+  for components near that baseline, with a confidence check (at least five
+  components, median absolute deviation under 20%) and an explicit "size
+  uncertain" instead of a silent substitution of bounding-box height.
+* For headings it recommends several independent signals rather than size alone:
+  size ratio, extra whitespace above, an underline, a short line, centring or
+  indentation, against paragraph alignment and spacing. And it warns that a
+  same-sized unmarked heading is geometrically indistinguishable from a short body
+  line, so the honest output is an abstention.
+
+Taken: the modal-glyph-height measure, computed per glyph group rather than per
+connected component because the pipeline has no component labeller, with the vote
+recorded and a fallback when it is thin. Not taken yet: the multi-signal heading
+score, and the page-level baseline estimate. Both are the next step in layout, and
+the abstention advice is already how the harness reports what geometry cannot
+decide.
