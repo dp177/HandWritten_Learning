@@ -8,12 +8,25 @@ from __future__ import annotations
 
 import json
 
+from pathlib import Path
+
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse, JSONResponse
+from pydantic import BaseModel
 
 from .config import Settings, load_settings
 from .orchestrator import ingest_all, run_section
+from .review import record_review, review_payload
 from .storage import Store
+
+REVIEW_PAGE = Path(__file__).parent / "web" / "review.html"
+
+
+class ReviewMark(BaseModel):
+    claim_id: str
+    verdict: str
+    edited_text: str | None = None
+    note: str | None = None
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -40,6 +53,34 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if not path.exists():
             raise HTTPException(status_code=404, detail="run not found")
         return path.read_text()
+
+    @app.get("/review/{run_id}.json")
+    def review_data(run_id: str) -> JSONResponse:
+        store = Store(settings.db_path)
+        try:
+            payload = review_payload(store, run_id)
+        finally:
+            store.close()
+        if not payload["found"]:
+            raise HTTPException(status_code=404, detail="no claims for that run")
+        return JSONResponse(payload)
+
+    @app.get("/review/{run_id}", response_class=HTMLResponse)
+    def review_screen(run_id: str) -> str:
+        return REVIEW_PAGE.read_text()
+
+    @app.post("/review/{run_id}/line")
+    def review_line(run_id: str, mark: ReviewMark) -> JSONResponse:
+        store = Store(settings.db_path)
+        try:
+            result = record_review(store, run_id, mark.claim_id, mark.verdict, mark.edited_text, mark.note)
+        except KeyError:
+            raise HTTPException(status_code=404, detail="claim not in that run")
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=f"unknown verdict: {exc}")
+        finally:
+            store.close()
+        return JSONResponse(result)
 
     @app.get("/runs")
     def runs() -> list[dict]:

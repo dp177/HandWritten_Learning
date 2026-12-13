@@ -42,6 +42,9 @@ CREATE TABLE IF NOT EXISTS topics (
   status TEXT NOT NULL, notebook_page_ids TEXT NOT NULL DEFAULT '[]',
   level TEXT NOT NULL DEFAULT 'section', parent_id TEXT, block_ids TEXT NOT NULL DEFAULT '[]'
 );
+CREATE TABLE IF NOT EXISTS review_edits (
+  claim_id TEXT PRIMARY KEY, edited_text TEXT, verdict TEXT NOT NULL, note TEXT, updated_at TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS emphasis_reference (
   ref_id TEXT PRIMARY KEY, created_at TEXT NOT NULL, payload TEXT NOT NULL
 );
@@ -276,6 +279,44 @@ class Store:
             (claim_id, run_id, block_id, text, span_id, quote, kind, verdict, reason, repair_count),
         )
         self.conn.commit()
+
+    def save_review_edit(self, claim_id: str, verdict: str, edited_text: str | None, note: str | None = None) -> None:
+        self.conn.execute(
+            "INSERT OR REPLACE INTO review_edits(claim_id, edited_text, verdict, note, updated_at) VALUES (?,?,?,?,?)",
+            (claim_id, edited_text, verdict, note, now()),
+        )
+        self.conn.commit()
+
+    def review_edits(self, claim_ids: list[str]) -> dict[str, dict]:
+        if not claim_ids:
+            return {}
+        marks = ",".join("?" for _ in claim_ids)
+        rows = self.conn.execute(
+            f"SELECT * FROM review_edits WHERE claim_id IN ({marks})", claim_ids
+        ).fetchall()
+        return {r["claim_id"]: {"edited_text": r["edited_text"], "verdict": r["verdict"],
+                                "note": r["note"], "updated_at": r["updated_at"]} for r in rows}
+
+    def claims_for_run(self, run_id: str) -> list[sqlite3.Row]:
+        return self.conn.execute("SELECT * FROM claims WHERE run_id = ? ORDER BY rowid", (run_id,)).fetchall()
+
+    def span(self, span_id: str) -> PageSpan | None:
+        row = self.conn.execute("SELECT * FROM page_spans WHERE span_id = ?", (span_id,)).fetchone()
+        return PageSpan(
+            span_id=row["span_id"], doc_id=row["doc_id"], page_index=row["page_index"],
+            viewer_page=row["viewer_page"], printed_label=row["printed_label"], section_id=row["section_id"],
+            heading_path=json.loads(row["heading_path"]), char_start=row["char_start"], char_end=row["char_end"],
+            text=row["text"], token_estimate=row["token_estimate"],
+        ) if row else None
+
+    def block(self, block_id: str) -> NoteBlock | None:
+        row = self.conn.execute("SELECT * FROM note_blocks WHERE block_id = ?", (block_id,)).fetchone()
+        if not row:
+            return None
+        return NoteBlock(block_id=row["block_id"], page_id=row["page_id"], ord=row["ord"],
+                         block_type=row["block_type"], indent_level=row["indent_level"], text=row["text"],
+                         corrected_text=row["corrected_text"], confidence=row["confidence"],
+                         bbox=json.loads(row["bbox"]), ocr_source=row["ocr_source"], flags=json.loads(row["flags"]))
 
     def run_events(self, run_id: str) -> list[sqlite3.Row]:
         return self.conn.execute("SELECT * FROM run_events WHERE run_id = ? ORDER BY seq", (run_id,)).fetchall()

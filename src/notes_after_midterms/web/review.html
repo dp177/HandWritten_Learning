@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Review a generated section</title>
+<style>
+  :root { --ink:#1c2234; --muted:#5b6478; --line:#e3e6ee; --bg:#fbfaf7; --accent:#2f5bd7; --bad:#b4232a; --good:#1f7a4d; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:16px 22px; border-bottom:1px solid var(--line); display:flex; gap:18px; align-items:baseline; flex-wrap:wrap; background:#fff; }
+  header h1 { font-size:16px; margin:0; font-weight:600; }
+  header .meta { color:var(--muted); font-size:13px; }
+  main { display:grid; grid-template-columns: 1.15fr .85fr; gap:0; min-height: calc(100vh - 62px); }
+  #list { padding:18px 22px 60px; }
+  #detail { border-left:1px solid var(--line); padding:18px 22px 60px; background:#fff; position:sticky; top:0; height:calc(100vh - 62px); overflow:auto; }
+  .line { border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:10px; background:#fff; cursor:pointer; }
+  .line.selected { border-color:var(--accent); box-shadow:0 0 0 2px rgba(47,91,215,.12); }
+  .line .body { font-size:15px; }
+  .line .quote { color:var(--muted); font-size:13px; margin-top:6px; border-left:2px solid var(--line); padding-left:8px; }
+  .badge { display:inline-block; font-size:11px; text-transform:uppercase; letter-spacing:.04em; padding:2px 6px; border-radius:5px; margin-right:6px; }
+  .badge.supported { background:#e8f5ee; color:var(--good); }
+  .badge.wrong { background:#fbe9ea; color:var(--bad); }
+  .badge.edited { background:#eaf0ff; color:var(--accent); }
+  .badge.unreviewed { background:#f0f0f2; color:var(--muted); }
+  textarea { width:100%; min-height:74px; font:inherit; padding:8px; border:1px solid var(--line); border-radius:8px; }
+  button { font:inherit; padding:7px 12px; border-radius:8px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button.danger { color:var(--bad); border-color:#f0c9cb; }
+  button:disabled { opacity:.5; cursor:default; }
+  .row { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+  .cite { font-size:13px; color:var(--muted); margin-top:10px; }
+  .cite b { color:var(--ink); font-weight:600; }
+  .quote-box { border-left:3px solid var(--accent); padding:8px 10px; background:#f7f9ff; font-size:14px; margin-top:10px; }
+  .hint { color:var(--muted); font-size:13px; }
+  #status { font-size:13px; color:var(--muted); margin-top:8px; min-height:18px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Review a generated section</h1>
+  <span class="meta" id="head-meta">loading…</span>
+  <span class="meta" id="head-counts"></span>
+</header>
+<main>
+  <section id="list"></section>
+  <aside id="detail"><p class="hint">Pick a line to see its source quote and correct it.</p></aside>
+</main>
+<script>
+const runId = decodeURIComponent(location.pathname.split("/").filter(Boolean).pop());
+let state = { lines: [], selected: null };
+
+function esc(s) {
+  return (s == null ? "" : String(s)).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
+}
+function badge(line) {
+  const v = line.review_verdict;
+  const label = v === "wrong" ? "marked wrong" : v === "edited" ? "edited" : v === "supported" ? "supported" : v;
+  const cls = v === "wrong" ? "wrong" : v === "edited" ? "edited" : v === "supported" ? "supported" : "unreviewed";
+  return `<span class="badge ${cls}">${esc(label)}</span>`;
+}
+function pageRef(line) {
+  const p = line.page || {};
+  const bits = [];
+  if (p.viewer_page != null) bits.push("page " + p.viewer_page);
+  if (p.heading) bits.push(p.heading);
+  return bits.join(" · ");
+}
+
+function renderList() {
+  const el = document.getElementById("list");
+  el.innerHTML = state.lines.map(l => `
+    <div class="line ${state.selected === l.claim_id ? "selected" : ""}" data-claim="${esc(l.claim_id)}">
+      <div class="body">${badge(l)}${esc(l.effective_text)}</div>
+      <div class="quote">“${esc(l.quote)}” — ${esc(pageRef(l))}</div>
+    </div>`).join("") || `<p class="hint">No lines in this run.</p>`;
+  el.querySelectorAll(".line").forEach(node => node.addEventListener("click", () => select(node.dataset.claim)));
+}
+
+function renderDetail() {
+  const line = state.lines.find(l => l.claim_id === state.selected);
+  const el = document.getElementById("detail");
+  if (!line) { el.innerHTML = `<p class="hint">Pick a line to see its source quote and correct it.</p>`; return; }
+  el.innerHTML = `
+    <div class="hint">Line ${state.lines.indexOf(line) + 1} of ${state.lines.length}${line.block_type ? " · " + esc(line.block_type) : ""}</div>
+    <p><b>Generated line</b></p>
+    <div>${esc(line.text)}</div>
+    <p style="margin-top:14px"><b>Source quote</b></p>
+    <div class="quote-box">“${esc(line.quote)}”</div>
+    <div class="cite">${esc(pageRef(line))}${line.page && line.page.section_id ? " · section " + esc(line.page.section_id) : ""}</div>
+    <div class="cite">verifier: <b>${esc(line.verifier_verdict || "unknown")}</b>${line.verifier_reason ? " — " + esc(line.verifier_reason) : ""}</div>
+    <p style="margin-top:16px"><b>Edit this line</b></p>
+    <textarea id="edit" placeholder="Rewrite the line in your own words. The quote and page stay attached.">${esc(line.effective_text)}</textarea>
+    <div class="row">
+      <button class="primary" id="save">Save edit</button>
+      <button class="danger" id="wrong">Mark wrong</button>
+      <button id="keep">Keep as supported</button>
+    </div>
+    <div id="status"></div>
+    <div class="cite">${line.reviewed_at ? "last reviewed " + esc(line.reviewed_at) : "not reviewed yet"}</div>`;
+  document.getElementById("save").addEventListener("click", () => submit(line, "edited", document.getElementById("edit").value));
+  document.getElementById("wrong").addEventListener("click", () => submit(line, "wrong", document.getElementById("edit").value));
+  document.getElementById("keep").addEventListener("click", () => submit(line, "supported", null));
+}
+
+async function submit(line, verdict, text) {
+  const status = document.getElementById("status");
+  status.textContent = "saving…";
+  const res = await fetch(`/review/${encodeURIComponent(runId)}/line`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ claim_id: line.claim_id, verdict, edited_text: text })
+  });
+  if (!res.ok) { status.textContent = "could not save: " + res.status; return; }
+  await load();
+  status.textContent = "saved";
+}
+
+function select(claimId) { state.selected = claimId; renderList(); renderDetail(); }
+
+async function load() {
+  const res = await fetch(`/review/${encodeURIComponent(runId)}.json`);
+  if (!res.ok) { document.getElementById("head-meta").textContent = "run not found"; return; }
+  const data = await res.json();
+  state.lines = data.lines || [];
+  document.getElementById("head-meta").textContent = `run ${data.run_id}`;
+  const c = data.counts || {};
+  document.getElementById("head-counts").textContent =
+    `${c.lines || 0} lines · ${c.edited || 0} edited · ${c.wrong || 0} marked wrong · ${c.unreviewed || 0} unreviewed`;
+  if (!state.selected && state.lines.length) state.selected = state.lines[0].claim_id;
+  renderList(); renderDetail();
+}
+
+load();
+</script>
+</body>
+</html>
