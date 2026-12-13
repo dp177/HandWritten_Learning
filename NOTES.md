@@ -470,3 +470,24 @@ if the idea is sound. What the next attempt needs is a page-level size estimate
 that does not come from the bullet lines (the reviewer's own recommendation), so
 the ratio is measured against a stable body size; the vote can then be retried on
 top of it.
+
+## A third renderer, measured once, 2026-12-13
+
+Three pages drawn by `scripts/make_third_pages.py`: condensed sans glyphs, leading
+of 1.6 body sizes, the markers "o", "(a)" and "=>", a 1200 x 1600 page, no ruled
+lines, no margin rule, and one underlined heading. Different from both earlier
+sets, and measured once so the number means something.
+
+Result: line detection 20/20, block typing 12/20 (0.600). For comparison, 42/46 on
+the fitted pages and 27/33 on the second set, which has had two rounds of fixes.
+
+Every miss is a marker misread, and they share one cause: the marker rules are
+width cuts fitted to the three markers the fixture happened to use. "(a) " is about
+thirty pixels wide, so the example-versus-numbered cut reads all five of that
+page's numbered and subheading lines as examples; "=>" is narrow, so examples read
+as bullets; a symbol line beginning "h " has a gap after the first letter that
+looks exactly like a marker, so it reads as a bullet.
+
+Published as measured. The fix this implies is not a wider width cut: a marker's
+identity has to come from the shape of its ink and its position relative to the
+baseline, because width only worked while the marker set was known in advance.

@@ -69,6 +69,8 @@ All of this is on synthetic fixtures, not my notebook. Read the caveats.
 | Block-type agreement | 0.913 | 42/46 lines | The thresholds were fitted on these six pages, so this is an upper bound. |
 | Line detection, pages drawn by a second renderer | precision 1.00, recall 1.00 | 33/33 lines on 4 pages | A different font, leading, marker set, indent unit, paper and page size. See below. |
 | Block-type agreement, pages drawn by a second renderer | 0.818 | 27/33 lines on 4 pages | Was 0.345 at first measurement. This set has now been used for two rounds of fixes, so it is no longer a clean hold-out. |
+| Line detection, third renderer | precision 1.00, recall 1.00 | 20/20 lines on 3 pages | Measured once, never tuned against. See below. |
+| Block-type agreement, third renderer | 0.600 | 12/20 lines on 3 pages | The marker rules do not generalise: `(a)` reads as an example marker, `=>` as a bullet. Published as measured, not fixed yet. |
 | Character error rate | not measured | — | Characters come from the fixture sidecar. The metric itself is self-tested at 0.15 injected noise and returns 0.10–0.12. |
 | Emphasis band, exact agreement, per topic | 0.583 | 7/12 labelled topics | All 5 misses are one band off. A one-feature page-count baseline scores 8/12 on the same labels. See below. |
 | Emphasis band, exact agreement, per section | 0.50 | 6/12 labelled topics | The unit this used to measure. No section-level predictor can exceed 8/12 on these labels. |
@@ -175,6 +177,25 @@ at 42/46. Two attempts that failed are recorded rather than hidden: counting the
 ink groups inside the marker made both sets worse and was reverted, and measuring
 the most common ink run per column (rather than per glyph group) made the fitted
 pages worse because it measures stroke thickness, not glyph height.
+
+### A third renderer, measured once
+
+The second set has been through two rounds of fixes, so its number is a regression
+number. `scripts/make_third_pages.py` draws three pages under assumptions neither
+earlier generator used: condensed sans glyphs, leading of 1.6 body sizes, the
+markers `o`, `(a)` and `=>`, a larger page, no ruled lines, and one underlined
+heading.
+
+Measured once, published as it came out: line detection 20/20, block typing 12/20.
+The misses are the marker vocabulary, not the handwriting. `(a) ` is wide enough
+that the example-versus-numbered rule reads every line on that page as an example,
+`=>` is narrow enough that examples read as bullets, and a symbol line beginning
+with a letter and a space reads as a bullet. That rule learned three marker shapes
+and met three others.
+
+It is not tuned against. The fix it implies is that a marker's identity should come
+from the shape of its ink and where it sits relative to the text baseline, not from
+how wide it happens to be.
 
 What still fails, and why it is not a quick fix:
 
