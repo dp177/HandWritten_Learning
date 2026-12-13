@@ -236,3 +236,43 @@ share one section, so the fixture cannot support topic-level depth at all.
 
 **Rejected:** dropping the baseline comparison; adjusting the weights after seeing
 the labels.
+
+---
+
+## D13 · Depth is measured per topic, and banded by the notes' own distribution
+
+**Date:** 2026-12-13 · **Status:** accepted
+
+**Choice:** a written heading opens a section node; a subheading opens a child
+topic node that owns the blocks under it until the next heading or subheading.
+Both levels carry the same four features (page equivalents, subheading depth,
+worked examples, free-standing commentary), each feature is normalised inside its
+own level, and bands come from the terciles of the earlier nodes themselves
+rather than from fixed cut points.
+
+**Why:** twelve labelled topics sit on three sections, and the labels disagree
+inside a section, so a section-level predictor cannot exceed 8 of 12 on those
+labels whatever its weights are. That is a ceiling in the measurement, not a
+tuning failure: reweighting inside it would have produced a number that could not
+move. Terciles replace the fixed 0.34/0.67 cuts because the design's own rule is
+relative, "spend space the way my earlier notes did"; a constant cut point
+encodes an assumption about how much writing counts as deep that one course
+cannot support.
+
+**Rejected:** keeping section granularity and tuning the weights (cannot pass the
+ceiling); fitting the thresholds to the twelve labels (a number chosen by its own
+score is not a measurement); segmenting on the recogniser's block types alone
+(the types are wrong on 5 of 46 lines, so a single mis-promoted heading would
+open a phantom section and swallow the rest of the page).
+
+**Consequence to watch:** structure now comes from position in the page flow
+rather than from one block type. A formula line the recogniser types as a
+subheading therefore becomes a topic node of its own; it is visible in the run
+report, and it is the reason layout robustness is the next item rather than a
+later one.
+
+**How it is scored:** the same twelve labels are scored at both granularities
+with the same banding rule, next to baselines that share the rule and differ only
+in their inputs, plus a sensitivity table over the rule itself. A rule picked
+because it scored well would not be a measurement, so the rule is reported with
+its variants rather than chosen by its number.
