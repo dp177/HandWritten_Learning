@@ -276,3 +276,32 @@ with the same banding rule, next to baselines that share the rule and differ onl
 in their inputs, plus a sensitivity table over the rule itself. A rule picked
 because it scored well would not be a measurement, so the rule is reported with
 its variants rather than chosen by its number.
+
+---
+
+## D14 · Freeze the emphasis scale, publish the score beside the band
+
+**Date:** 2026-12-13 · **Status:** accepted
+
+**Choice:** the normalisation ranges per level and the two tercile cut points are
+computed once from the earlier notes at ingest, stored in their own table, and
+applied to anything scored afterwards. Every node also carries its continuous
+composite and its percentile in that frozen reference, next to its band. The
+component is described as a structural-emphasis estimator, not a depth predictor.
+
+**Why:** recomputing the cut points per run makes a topic's band depend on which
+unrelated topics happened to be in the same run: add a long topic elsewhere and an
+existing band can move without its content changing. That is a defect in a number
+that gets published, and it showed up in review before it showed up in use.
+Publishing the continuous score matters because three bands are three cuts through
+a noisy ordering; with twelve labels the ordering is the part with signal, and a
+band agreement rate hides it.
+
+**Rejected:** keeping per-run terciles and documenting the instability (a
+documented defect is still a defect); switching to fixed cut points at 0.34/0.67
+(that is the assumption the distribution rule exists to avoid); reporting bands
+alone because the README already has a caveat.
+
+**Also rejected, on the name:** continuing to call this "depth" in the docs while
+the features count space and the labels partly measure meaning. The gap is now
+stated once, plainly, in the README, and the module docstring says the same thing.
