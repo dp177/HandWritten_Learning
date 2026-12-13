@@ -663,7 +663,8 @@ stays in the record."
 **1:35 to 1:50, the numbers.** Back to the README table. Say: "Line detection is
 perfect on three sets of synthetic pages. Block typing is 42 of 46 on the pages I
 tuned on, 27 of 33 on a second renderer, 12 of 20 on a third. The emphasis signal
-beats uniform guessing and does not beat counting pages."
+ranks topics roughly right, and its bands are no better than guessing, and no
+better than counting pages."
 
 **1:50 to 2:00, the limitation.** Hold on the last lines. Say: "Two facts I will
 not hide. The layout code has never seen a page a person wrote. And none of those

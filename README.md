@@ -78,9 +78,9 @@ All of this is on synthetic fixtures, not my notebook. Read the caveats.
 | Line detection, third renderer | precision 1.00, recall 1.00 | 20/20 lines on 3 pages | Measured once, never tuned against. See below. |
 | Block-type agreement, third renderer | 0.600 | 12/20 lines on 3 pages | The marker rules do not generalise: `(a)` reads as an example marker, `=>` as a bullet. Published as measured, not fixed yet. |
 | Character error rate | not measured | — | Characters come from the fixture sidecar. The metric itself is self-tested at 0.15 injected noise and returns 0.10–0.12. |
-| Emphasis band, exact agreement, per topic | 0.583 | 7/12 labelled topics | All 5 misses are one band off. A one-feature page-count baseline scores 8/12 on the same labels. See below. |
+| Emphasis band, exact agreement, per topic | 0.50 | 6/12 labelled topics | The same as the old section-level unit and the same as guessing "standard" everywhere. A one-feature page-count baseline scores 8/12. See below. |
 | Emphasis band, exact agreement, per section | 0.50 | 6/12 labelled topics | The unit this used to measure. No section-level predictor can exceed 8/12 on these labels. |
-| Emphasis score, ordering | spearman 0.652 against the label bands; mean score brief 0.00, standard 0.35, deep 0.53 | 12 labelled topics | The ordering is the part with signal; the three cuts are not. |
+| Emphasis score, ordering | spearman 0.691 against the label bands; mean score brief 0.00, standard 0.30, deep 0.57 | 12 labelled topics | The ordering is the part with signal; the three cuts are not. |
 | Retrieval, single-page recall@6 | 1.00 | 20/20 prompts | Every mode ties; the fixture is too easy here. |
 | Retrieval, cross-section all-pages recall@6 | dense 0.50, hybrid 0.75, graph 1.00 | 4/4 prompts | Four prompts. This is a hint, not a result. |
 | Faithfulness, extractive writer | 16/16 supported on first pass | 16 claims | Extractive lines are built from the quote, so this is expected. |
@@ -114,8 +114,8 @@ What it does not do is beat the trivial baselines:
 
 | How the band is produced | Exact | Weighted | Mean abs. band error |
 | --- | --- | --- | --- |
-| Four features, frozen cut points (the model) | 7/12 | 0.792 | 0.417 |
-| Four features, recomputed terciles per run | 7/12 | 0.792 | 0.417 |
+| Four features, frozen cut points (the model) | 6/12 | 0.750 | 0.500 |
+| Four features, recomputed terciles per run | 6/12 | 0.750 | 0.500 |
 | Four features, fixed cuts at 0.34/0.67 | 7/12 | 0.750 | 0.500 |
 | Page count per topic, same tercile rule | 8/12 | 0.833 | 0.333 |
 | Block count per topic, same tercile rule | 5/12 | 0.708 | 0.583 |
@@ -125,18 +125,20 @@ What it does not do is beat the trivial baselines:
 
 Three things are true at once, and all three belong here:
 
-1. Topic granularity is the right unit. It is the only one that can score above
-   the 8/12 ceiling, and it already improves on the same rule applied per
-   section (7/12 against 6/12). The continuous score orders the labels better
-   than the bands do (spearman 0.652, mean score 0.00 for brief labels against
-   0.53 for deep), which is the honest form of the result: a ranking, not a
-   classification.
-2. The four-feature score is not better than counting the pages a topic touched.
-   All five misses are one band off, and the ordering is only moderately right
-   (spearman 0.652 against the label bands), so the features rank topics roughly
-   and then cut them badly.
-3. Twelve labels cannot separate 7/12 from 8/12. Every number in that table is
-   within noise of every other one.
+1. Topic granularity is the right unit in principle: it is the only one that can
+   score above the 8/12 ceiling, because a topic-level predictor may differ
+   inside a section. It does not get there. Under the current code it scores 6/12,
+   the same as the old section-level unit and the same as guessing "standard"
+   everywhere.
+2. The four-feature score is not better than counting the pages a topic touched
+   (8/12), and it is not better than a single fixed cut on the same features
+   (7/12). All six misses are one band off. What the score does do is
+   order the labels: spearman 0.691, mean score 0.00 for labels banded brief
+   against 0.57 for deep. That ordering is the honest form of the result: a
+   ranking, not a classification.
+3. Twelve labels cannot separate 6/12 from 8/12. Every number in that table is
+   within noise of every other one, which is why page count stays the default
+   baseline and the composite stays experimental.
 
 The labels also encode judgements the features cannot see. "Array insertion cost"
 is labelled deep because of *three bullets including the realloc case*, which is
@@ -243,7 +245,7 @@ on `http://127.0.0.1:8000/`.
 | 0:35 | The review screen, scrolled slowly down the five lines | "Every line carries the exact sentence it was built from and the page that sentence is on. Not a citation that exists: the quote, with the page." |
 | 1:05 | Click line 1, read the source quote, edit the text, press **Save edit** | "I disagree with this line. I rewrite it. The citation stays attached: same claim, same page, same quote. The screen keeps my words next to the writer's." |
 | 1:25 | Click line 3, press **Mark wrong** | "And when a line is simply wrong, I mark it wrong rather than fixing it, so the failure stays visible in the record." |
-| 1:35 | Back to this README's numbers table | "The honest part. Line detection is perfect on three sets of synthetic pages. Block typing is 42 of 46 on the pages I tuned on, 27 of 33 on a second renderer, 12 of 20 on a third. The emphasis signal beats uniform guessing and does not beat counting pages." |
+| 1:35 | Back to this README's numbers table | "The honest part. Line detection is perfect on three sets of synthetic pages. Block typing is 42 of 46 on the pages I tuned on, 27 of 33 on a second renderer, 12 of 20 on a third. The emphasis signal ranks topics roughly right and its bands are no better than guessing, and no better than counting pages." |
 | 1:50 | Hold on the last two lines of this section | "Two facts I will not hide. The layout code has never seen a page a person wrote. And none of those three page sets is independent any more, because their results shaped the code. Real handwriting is the next thing it has to survive." |
 
 Two things not to do in the recording: do not open the segmentation internals, and
