@@ -959,3 +959,34 @@ the UI (it would advertise a path he has not agreed to).
 
 **Open:** nothing in the UI points at the cloud path, and nothing will until he says
 yes out loud. Route 2, a local recogniser, stays off the table until real pages exist.
+
+## D35 · The upload writes a unit, not a section
+
+**Date:** 2026-12-14 · **Status:** accepted
+
+**Choice:** the upload request takes a list of sections (the page still accepts one),
+ingests the pages once, runs each section, and returns a single PDF with a contents
+page, one page per section, and the "does not touch" block at the end of each. The
+upload page now labels the text files as required and explains why, and offers a
+picker of the textbook's sections from a new `GET /sections` endpoint instead of a
+free-text box.
+
+**Why:** a section is a third of a page; a unit is what a student prints, and a stack
+of single-section sheets is not a document. Two details from the owner's read of the
+page mattered as much as the feature: a field labelled "optional" that the tool
+requires is a trap, and a free-text section box with no hint tells a stranger nothing.
+
+**Measured:** a three-section upload from six pages returns a four-page PDF (contents
+plus three sections, 5,589 bytes) whose extracted text carries the contents line, each
+section's heading, its lines with page references, the borrowed-heading label and the
+"does not touch" block. 74 tests passing, including the contents and the page count,
+the sections endpoint, and the required label on the page.
+
+**Rejected:** one PDF per section (a download per section is worse than one document);
+concatenating single-section sheets (no contents, repeated footers); a section picker
+built from the upload's own text files (the textbook is the source of truth for which
+sections exist, and the upload may cover only some of them).
+
+**Open:** page numbers on the sheet ("page 2 of 4") are not printed yet; the contents
+line names sections but not pages. That is the next small piece, and it is what makes
+a printed unit navigable.
