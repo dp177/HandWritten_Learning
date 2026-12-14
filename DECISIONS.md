@@ -861,3 +861,32 @@ section, one sheet).
 student prints is a unit, so the next step is several sections in one document with
 one table of contents, and that is exactly where the upload workflow and a real
 store become necessary.
+
+## D32 · A borrowed heading is printed with the section it came from
+
+**Date:** 2026-12-14 · **Status:** accepted
+
+**Choice:** a line whose span belongs to a different section than the one being
+printed keeps its place in the sheet, and its heading is printed with the section it
+came from: "2.3.1 Base case and recursive case (from section 2.3)". Lines whose span
+belongs to the printed section are unchanged.
+
+**Why:** the line is a deliberate bridge to an earlier section, which is a feature of
+this system rather than an accident, so dropping it would hide real behaviour and
+would make the printed sheet disagree with the screen. But printing a 2.3 heading
+inside 3.1 with no note reads as a mistake on paper, and a student would notice in
+the first second. Labelling it costs five words and keeps both truths: the line is
+borrowed, and here is where from.
+
+**Measured:** the printed sheet now shows "2.3.1 Base case and recursive case (from
+section 2.3)" under the 3.1 lines; a test builds a two-claim sheet and asserts both
+the local heading and the labelled borrowed heading appear in the extracted text.
+Suite 67 passing.
+
+**Rejected:** dropping foreign lines from the print (it would hide the callback and
+disagree with the review screen); printing the foreign heading as if it were local
+(the defect being fixed); moving borrowed lines into a separate appendix (they are
+part of the section's argument and belong where they are used).
+
+**Open:** nothing on this path. The next piece is the upload workflow on the
+no-store design: one request in, one PDF out, nothing kept.
