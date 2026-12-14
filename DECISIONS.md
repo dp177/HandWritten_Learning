@@ -673,3 +673,44 @@ miss).
 question is whether those are budget misses (a section with five outcomes and a
 five-line budget), retrieval misses, or wording again. That is next cycle's
 diagnosis, not this one's.
+
+## D27 · Score coverage against frozen atomic requirements, not whole outcomes
+
+**Date:** 2026-12-14 · **Status:** accepted
+
+**Choice:** coverage is now also measured against 24 atomic requirements covering
+the ten second-half outcomes (`fixtures/syllabus/requirements.json`), with each
+requirement satisfied only by a single cited line. Reported alongside the two
+keyword proxies, which stay as they are.
+
+**Why:** the whole-outcome proxy turns "Describe the three traversals and the cost
+of each" into a single 0 or 1, and it does so on words the note need not contain.
+The atomic version says what is actually missing. First result: 23 of 24
+requirements satisfied and 9 of 10 outcomes fully covered, with the one miss being
+"a rotation named or described" in section 3.2. That is a real gap and it has a
+cause: 3.2 carries five outcomes and the standard band allows five lines, so there
+is exactly enough budget to touch each outcome once and no room to say anything
+twice.
+
+**Measured:** 23/24 requirements (0.958), 9/10 outcomes fully covered. Before this
+measure existed there was no way to tell a notes gap from a wording artifact; the
+first run under it separated the two, and the only remaining gap is a budget
+question rather than a matching question.
+
+**Corrections made to the requirements, recorded rather than hidden:** two word
+groups were wrong in a way that had nothing to do with the notes. "o(n)" can never
+match, because tokenisation splits it into "o" and "n", and "balance" does not
+match the word "balanced". The first score was 21/24 with those two failing; the
+corrections are listed in the fixture's own metadata with the date, and both scores
+are in NOTES. This is the one place a label was touched after seeing a score, and
+it was a matcher defect, not a threshold.
+
+**Rejected:** replacing the keyword proxies with this number (they measure
+different things, and the old one is the only coverage number comparable with
+earlier versions of the README); editing a requirement because the notes missed it
+(that would be fitting the ruler to the object).
+
+**Open:** the requirements are hand labels by the person who built the pipeline,
+so this is a better denominator, not an independent judgement. The budget question
+(should the line budget scale with the number of outcomes a section carries?) is
+next cycle's work, measured the same way.

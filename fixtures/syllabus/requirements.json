@@ -1,0 +1,392 @@
+{
+  "meta": {
+    "authored": "2026-12-14",
+    "source": "Derived from the syllabus outcome text and the fixture book, not from the generated notes.",
+    "caveat": "Written by the same person who built the pipeline, so it is a hand label, not an independent one. Frozen: do not edit after seeing a score.",
+    "matching": "Each requirement lists all_of groups; every group is satisfied when any one of its folded words appears in the cited line. A requirement counts only if one single line satisfies it, because every line carries its own quote.",
+    "corrections": [
+      "2026-12-14: O12.3 and O13.1 word groups corrected after the first score. 'o(n)' can never match a word, because tokenisation splits it into 'o' and 'n', and 'balance' does not match 'balanced'. Both are matcher defects, not notes defects. First score was 21/24 with these two failing; the corrected score is recorded in NOTES beside it."
+    ]
+  },
+  "outcomes": [
+    {
+      "outcome_id": "O11",
+      "requirements": [
+        {
+          "id": "O11.1",
+          "text": "height of a tree defined or bounded below",
+          "all_of": [
+            [
+              "height"
+            ],
+            [
+              "least",
+              "lower",
+              "floor",
+              "log"
+            ]
+          ]
+        },
+        {
+          "id": "O11.2",
+          "text": "upper bound on height",
+          "all_of": [
+            [
+              "height",
+              "node"
+            ],
+            [
+              "most",
+              "upper",
+              "minus",
+              "n-1",
+              "degenerate",
+              "chain"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "outcome_id": "O12",
+      "requirements": [
+        {
+          "id": "O12.1",
+          "text": "names an order of traversal",
+          "all_of": [
+            [
+              "inorder",
+              "in",
+              "preorder",
+              "pre",
+              "postorder",
+              "post",
+              "traversal"
+            ]
+          ]
+        },
+        {
+          "id": "O12.2",
+          "text": "visits or enumerates every node",
+          "all_of": [
+            [
+              "visit",
+              "enumerate",
+              "left",
+              "root",
+              "right"
+            ],
+            [
+              "node",
+              "subtree"
+            ]
+          ]
+        },
+        {
+          "id": "O12.3",
+          "text": "cost of a traversal",
+          "all_of": [
+            [
+              "cost"
+            ],
+            [
+              "linear",
+              "every",
+              "node"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "outcome_id": "O13",
+      "requirements": [
+        {
+          "id": "O13.1",
+          "text": "height balance at a node defined by subtree heights",
+          "all_of": [
+            [
+              "balance",
+              "balanced"
+            ],
+            [
+              "height",
+              "heights"
+            ],
+            [
+              "subtree",
+              "subtrees",
+              "left",
+              "right"
+            ]
+          ]
+        },
+        {
+          "id": "O13.2",
+          "text": "the allowed difference",
+          "all_of": [
+            [
+              "one",
+              "1",
+              "difference",
+              "differ"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "outcome_id": "O14",
+      "requirements": [
+        {
+          "id": "O14.1",
+          "text": "left subtree keys smaller",
+          "all_of": [
+            [
+              "left",
+              "smaller",
+              "key"
+            ]
+          ]
+        },
+        {
+          "id": "O14.2",
+          "text": "right subtree keys larger",
+          "all_of": [
+            [
+              "right",
+              "larger",
+              "key"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "outcome_id": "O15",
+      "requirements": [
+        {
+          "id": "O15.1",
+          "text": "search cost logarithmic in the balanced case",
+          "all_of": [
+            [
+              "search",
+              "lookup"
+            ],
+            [
+              "log",
+              "o(log n)"
+            ]
+          ]
+        },
+        {
+          "id": "O15.2",
+          "text": "the condition it depends on",
+          "all_of": [
+            [
+              "balance",
+              "height",
+              "skew",
+              "worst"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "outcome_id": "O16",
+      "requirements": [
+        {
+          "id": "O16.1",
+          "text": "balance factor defined",
+          "all_of": [
+            [
+              "balance",
+              "factor"
+            ]
+          ]
+        },
+        {
+          "id": "O16.2",
+          "text": "the allowed range of the factor",
+          "all_of": [
+            [
+              "minus",
+              "one",
+              "zero",
+              "1",
+              "-1",
+              "0"
+            ]
+          ]
+        },
+        {
+          "id": "O16.3",
+          "text": "a rotation named or described",
+          "all_of": [
+            [
+              "rotation",
+              "rotate",
+              "single",
+              "double"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "outcome_id": "O17",
+      "requirements": [
+        {
+          "id": "O17.1",
+          "text": "AVL height bounded logarithmically",
+          "all_of": [
+            [
+              "height",
+              "avl"
+            ],
+            [
+              "log",
+              "1.44",
+              "log2"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "outcome_id": "O18",
+      "requirements": [
+        {
+          "id": "O18.1",
+          "text": "nodes coloured red or black",
+          "all_of": [
+            [
+              "red",
+              "black"
+            ],
+            [
+              "node",
+              "colour",
+              "color",
+              "mark"
+            ]
+          ]
+        },
+        {
+          "id": "O18.2",
+          "text": "no red node has a red child",
+          "all_of": [
+            [
+              "red"
+            ],
+            [
+              "child"
+            ]
+          ]
+        },
+        {
+          "id": "O18.3",
+          "text": "equal black height on every root-to-leaf path",
+          "all_of": [
+            [
+              "black",
+              "root"
+            ],
+            [
+              "path",
+              "leaf"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "outcome_id": "O19",
+      "requirements": [
+        {
+          "id": "O19.1",
+          "text": "hash function maps a key to a bucket",
+          "all_of": [
+            [
+              "hash"
+            ],
+            [
+              "bucket",
+              "index",
+              "slot"
+            ]
+          ]
+        },
+        {
+          "id": "O19.2",
+          "text": "a good hash function distributes evenly",
+          "all_of": [
+            [
+              "good",
+              "evenly",
+              "distribute",
+              "spread"
+            ]
+          ]
+        },
+        {
+          "id": "O19.3",
+          "text": "collision named",
+          "all_of": [
+            [
+              "collision",
+              "collide",
+              "chain",
+              "probe"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "outcome_id": "O20",
+      "requirements": [
+        {
+          "id": "O20.1",
+          "text": "load factor named",
+          "all_of": [
+            [
+              "load",
+              "factor"
+            ]
+          ]
+        },
+        {
+          "id": "O20.2",
+          "text": "average case constant",
+          "all_of": [
+            [
+              "average",
+              "expected"
+            ],
+            [
+              "o(1)",
+              "constant",
+              "1"
+            ]
+          ]
+        },
+        {
+          "id": "O20.3",
+          "text": "worst case linear",
+          "all_of": [
+            [
+              "worst"
+            ],
+            [
+              "o(n)",
+              "linear",
+              "n"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
