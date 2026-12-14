@@ -666,7 +666,7 @@ fixed the page-number false positive it exposed. Block typing is 42 of 46 on the
 pages I tuned on, 27 of 33 on a second renderer, 12 of 20 on a third, and 19 of 26
 on a fourth I had never seen before I measured it, and that last one is the only
 number nothing was ever tuned against. The emphasis signal ranks topics roughly right, and its bands are
-no better than guessing, and no better than counting pages."
+no better than guessing, and no better than counting pages. Coverage against 24 atomic requirements I wrote down before scoring is 23 of 24."
 
 **1:50 to 2:00, the limitation.** Hold on the last lines. Say: "Two facts I will
 not hide. The layout code has never seen a page a person wrote. And the first three
@@ -894,3 +894,44 @@ What I take from it: the selector change stays, keyword tuning stops, and the ne
 cycle's work is an atomic-requirement evaluator with its questions written down and
 frozen before anything is measured against them. That also gives the coverage
 number a denominator a reader can argue with, which is the point.
+
+## 2026-12-14 · Coverage, second cycle: the proxy was hiding where the notes fail
+
+First cycle got coverage from 4/10 to 5/10 on the old proxy and 6/10 to 7/10 on the
+content proxy by selecting one sentence per outcome. This cycle asked the next
+question: which of the remaining uncovered outcomes are a notes gap and which are a
+measurement artifact.
+
+Reading the rendered sections answers it. Section 3.1's notes do carry "Each
+traversal visits every node exactly once and costs O(n)", which is the traversal
+outcome's subject matter, and the outcome still scored zero on the old proxy because
+it wants the word "three". Section 3.2's notes carry the AVL height bound and the
+red-black properties, and both outcomes score low because the outcome text says
+"bound" and "properties" and the notes say the thing instead of naming it. Those are
+the ruler, not the notes.
+
+So the ruler changed, and the old numbers stayed. Coverage is now also scored
+against 24 atomic requirements across the ten outcomes, each requirement satisfied
+only by one cited line (a requirement split across two lines is not covered by
+either). The requirements were written from the syllabus and the book, not from the
+notes, and frozen in `fixtures/syllabus/requirements.json`.
+
+Result: 23/24 requirements satisfied, 9/10 outcomes fully covered. The single miss
+is O16.3, "a rotation named or described", in section 3.2.
+
+Two things had to be corrected in the requirements, and they are recorded in the
+fixture's metadata rather than quietly fixed. "o(n)" can never match a word, because
+tokenisation splits it into "o" and "n". And "balance" does not match "balanced".
+The first score was 21/24 with those two failing; 23/24 is the corrected one. That
+is the only place I touched a label after seeing a score, and it was a matcher
+defect, not a threshold.
+
+The remaining gap is a budget question, and it is a real one. Section 3.2 carries
+five outcomes. The standard depth band allows five lines. So there is exactly enough
+budget to touch each outcome once and no room to say anything twice, which is why
+rotations never get a line even though the book explains them. Whether the budget
+should scale with the number of outcomes is next cycle's question, measured against
+these same 24 requirements.
+
+Faithfulness is unchanged at 17/17 first pass for the extractive writer, 14/17 for
+the deliberately bad one, 17/17 after repair. Nothing here weakens a citation.
