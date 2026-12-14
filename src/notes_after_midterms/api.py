@@ -10,12 +10,17 @@ import json
 
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+import base64
+import shutil
+import tempfile
+
+from fastapi import FastAPI, HTTPException, Response
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from pydantic import BaseModel
 
 from .config import Settings, load_settings
 from .orchestrator import ingest_all, run_section
+from .render import render_print_pdf
 from .review import record_review, review_payload
 from .storage import Store
 
@@ -50,6 +55,17 @@ def _outcome_named(outcome_text: str, written: str) -> bool:
         if stem in flat:
             hits += 1
     return hits >= 1
+
+
+class UploadedPage(BaseModel):
+    name: str
+    image_b64: str
+    text: dict | None = None
+
+
+class UploadRequest(BaseModel):
+    section: str = "3.1"
+    pages: list[UploadedPage]
 
 
 class ReviewMark(BaseModel):
@@ -129,6 +145,77 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         finally:
             store.close()
         return JSONResponse(result)
+
+    @app.post("/upload")
+    def upload(request: UploadRequest):
+        """One request in, one PDF out, nothing kept.
+
+        Pages arrive base64-encoded in this request's body and are written only to
+        this request's own temporary directory, which is deleted before the response
+        is returned: nothing is written to the repo, nothing is stored, and the cloud
+        vision path stays off. A page with no text is refused with a plain reason
+        rather than guessed at, because this build has no handwriting recogniser of
+        its own and reading a photo is not something to fake.
+        """
+        work = Path(tempfile.mkdtemp(prefix="notes-upload-"))
+        try:
+            pages = []
+            for page in request.pages:
+                page_id = Path(page.name).stem
+                if not page.text:
+                    raise HTTPException(
+                        status_code=422,
+                        detail=(f"no text for {page_id}. This build reads layout from a photo but not "
+                                "characters: the cloud vision path is off and there is no local recogniser, "
+                                "so a page needs its text alongside it."),
+                    )
+                try:
+                    image = base64.b64decode(page.image_b64, validate=True)
+                except Exception:
+                    raise HTTPException(status_code=400, detail=f"{page_id}: image is not valid base64")
+                png = work / f"{page_id}.png"
+                png.write_bytes(image)
+                side = work / f"{page_id}.json"
+                side.write_text(json.dumps(page.text))
+                pages.append({"page_id": page_id, "png": str(png), "sidecar": str(side)})
+            if not pages:
+                raise HTTPException(status_code=400, detail="no pages in the request")
+            request_settings = Settings(
+                db_path=work / "notes.db",
+                index_dir=work / "index",
+                runs_dir=work / "runs",
+                fixtures=settings.fixtures,
+            )
+            request_settings.ensure_dirs()
+            ingest_all(request_settings, pages=pages)
+            result = run_section(request_settings, request.section, save=True)
+            store = Store(request_settings.db_path)
+            try:
+                rows = store.claims_for_run(result["run_id"])
+                claims = []
+                for row in rows:
+                    span = store.span(row["span_id"])
+                    claims.append({
+                        "claim_id": row["claim_id"], "text": row["text"], "effective_text": row["text"],
+                        "block_type": row["block_type"],
+                        "viewer_page": span.viewer_page if span else None,
+                        "heading": span.heading_path[-1] if span and span.heading_path else None,
+                        "span_section": span.section_id if span else None,
+                    })
+            finally:
+                store.close()
+            if not claims:
+                raise HTTPException(status_code=422, detail="the pages produced no citable lines")
+            out = work / "sheet.pdf"
+            book = json.loads((settings.fixtures / "book" / "book_manifest.json").read_text())
+            title = next((b["title"] for b in book["sections"] if b["section_id"] == request.section), request.section)
+            render_print_pdf(claims, request.section, title, result.get("depth_band", "standard"), out,
+                             missing_outcomes=[])
+            return Response(content=out.read_bytes(), media_type="application/pdf",
+                            headers={"content-disposition": 'attachment; filename="notes.pdf"',
+                                     "cache-control": "no-store"})
+        finally:
+            shutil.rmtree(work, ignore_errors=True)
 
     @app.get("/review/{run_id}/print.pdf")
     def print_pdf(run_id: str):

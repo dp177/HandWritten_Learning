@@ -170,3 +170,50 @@ def test_a_borrowed_heading_is_labelled_with_its_own_section(tmp_path):
     assert "3.1.1 Definitions" in text
     assert "2.3.1 Base case and recursive case" in text
     assert "(from section 2.3)" in text
+
+
+def _upload_body(page_ids=("n01", "n02", "n03", "n04", "n05", "n06"), section="3.1"):
+    import base64
+    import json
+    from pathlib import Path
+
+    fixtures = Path(__file__).resolve().parents[1] / "fixtures"
+    pages = []
+    for page_id in page_ids:
+        png = fixtures / "notes" / f"{page_id}.png"
+        side = json.loads((fixtures / "notes" / f"{page_id}.json").read_text())
+        pages.append({"name": f"{page_id}.png",
+                      "image_b64": base64.b64encode(png.read_bytes()).decode(),
+                      "text": side})
+    return {"section": section, "pages": pages}
+
+
+def test_upload_returns_a_sheet_and_keeps_nothing(tmp_path, monkeypatch):
+    import glob
+
+    from fastapi.testclient import TestClient
+
+    from notes_after_midterms.api import create_app
+
+    monkeypatch.setenv("NOTES_RUNS_DIR", str(tmp_path / "runs"))
+    before = set(glob.glob("/tmp/notes-upload-*"))
+    client = TestClient(create_app())
+    response = client.post("/upload", json=_upload_body())
+    assert response.status_code == 200, response.text
+    assert response.content[:5] == b"%PDF-"
+    assert response.headers["cache-control"] == "no-store"
+    after = set(glob.glob("/tmp/notes-upload-*"))
+    assert after == before, "the request's temporary directory was not deleted"
+
+
+def test_upload_without_page_text_is_refused_with_a_reason():
+    from fastapi.testclient import TestClient
+
+    from notes_after_midterms.api import create_app
+
+    body = _upload_body(page_ids=("n01",))
+    body["pages"][0]["text"] = None
+    response = TestClient(create_app()).post("/upload", json=body)
+    assert response.status_code == 422
+    assert "no text for" in response.json()["detail"]
+    assert "cloud vision path is off" in response.json()["detail"]

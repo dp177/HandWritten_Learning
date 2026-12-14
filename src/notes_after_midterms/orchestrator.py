@@ -51,7 +51,14 @@ def load_index(store: Store, settings: Settings) -> tuple[VectorIndex, str]:
     return index, embedder.name
 
 
-def ingest_all(settings: Settings, ocr: str = "synthetic", noise_rate: float = 0.0, trace: RunTrace | None = None) -> dict:
+def ingest_all(settings: Settings, ocr: str = "synthetic", noise_rate: float = 0.0, trace: RunTrace | None = None,
+               pages: list[dict] | None = None) -> dict:
+    """Ingest the fixtures, or a caller's own pages.
+
+    ``pages`` is a list of ``{"page_id", "png", "sidecar"}`` where the paths are
+    absolute. An upload uses this so the same pipeline runs on material that never
+    touches the fixtures directory, and so nothing has to be copied into the repo.
+    """
     """Fixtures in: note pages, textbook, graph, style profile, topic signals."""
     settings.ensure_dirs()
     trace = trace or RunTrace(run_id=uuid.uuid4().hex[:12], mode="ingest", stage="ingest", started_at=now())
@@ -72,15 +79,21 @@ def ingest_all(settings: Settings, ocr: str = "synthetic", noise_rate: float = 0
 
     hints: dict[str, str | None] = {}
     page_summaries = []
-    manifest = load_json(fixtures / "MANIFEST.json")
-    for note in manifest["notes"]:
+    if pages is None:
+        manifest = load_json(fixtures / "MANIFEST.json")
+        pages = [
+            {"page_id": note["page_id"], "png": str(fixtures / "notes" / note["png"]),
+             "sidecar": str(fixtures / "notes" / f"{note['page_id']}.json")}
+            for note in manifest["notes"]
+        ]
+    for note in pages:
         page_id = note["page_id"]
-        side = load_json(fixtures / "notes" / f"{page_id}.json")
+        side = load_json(note["sidecar"]) if note.get("sidecar") else {}
         hints[page_id] = side.get("section_hint")
         page_summaries.append(
             ingest_page(
                 store,
-                fixtures / "notes" / note["png"],
+                Path(note["png"]),
                 page_id,
                 recognizer,
                 trace,
