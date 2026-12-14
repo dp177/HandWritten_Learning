@@ -534,3 +534,30 @@ disagree with the machine).
 not reach the claim, because a draft block does not carry it, so today the flag
 fires only on block types that are themselves "uncertain". Carrying the note
 block's confidence through to the claim is the follow-up.
+
+## D23 · Host the demo on Vercel, with state in /tmp and the cloud path off
+
+**Date:** 2026-12-14 · **Status:** accepted
+
+**Choice:** the demo runs as one Vercel Python function (`api/index.py`) on the
+user's existing account, reached through a rewrite so `/`, `/demo` and `/review/*`
+keep the paths the local container serves. State moves to `/tmp`: `NOTES_VAR_DIR`
+and `NOTES_RUNS_DIR` override the database, index and run directories, defaulting
+to the repo as before. The hosted deploy serves the synthetic fixtures only, keeps
+`NOTES_ALLOW_CLOUD=0`, and accepts no uploads.
+
+**Why:** the demo has to be openable by a stranger with one link, and the account
+already exists. The function's own directory is read-only, so a hosted instance
+cannot keep a database beside the code; rebuilding fixtures and one run on a cold
+start costs about two seconds and removes any writable-state assumption. Deploying
+the Docker image would need a container host, which is a new account for no gain.
+
+**Rejected:** a new hosting account (the user has one; a second one is another
+thing for him to own); committing a prebuilt database (it would go stale against
+the code, which is the exact failure that produced a wrong emphasis number in the
+README); a hosted upload path (someone else's notebook pages would land on a
+machine we do not control).
+
+**Open:** the hosted database is per-instance, so review marks left on a preview
+deployment do not persist across cold starts. That is acceptable for a demo whose
+point is the screen, and it is stated in the README rather than hidden.
