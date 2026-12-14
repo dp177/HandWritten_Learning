@@ -231,7 +231,8 @@ handwriting, which needs his pages and his clearance.
 **Which numbers are frozen, and how long the fourth set stays clean.** Frozen as of
 2026-12-14, at head 3cf8922 and after: line detection 46/46, 33/33, 20/20, 26/26;
 block typing 42/46, 27/33, 12/20, 19/26; faithfulness 17/17 extractive first pass;
-coverage 5/10 on the original word proxy and 7/10 on the content proxy; emphasis
+coverage 5/10 on the original word proxy, 7/10 on the content proxy and 23/24 atomic
+requirements with 9/10 outcomes fully covered; emphasis
 6/12 exact with spearman 0.691 against the label bands; retrieval cross-section 0.5
 dense, 0.75 hybrid, 1.0 graph. The fourth set's block typing, 19/26, is the only
 layout number nothing was ever tuned against, and it stays clean only while nothing
