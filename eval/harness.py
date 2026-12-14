@@ -99,8 +99,8 @@ def eval_extraction(settings: Settings, store: Store) -> dict:
         # The component rule is measured on every set, including the one nothing
         # was tuned against, before it is allowed to change the shipped decision.
         "component_rule": {
-            "fitted": eval_heldout_layout(settings, "heldout/pages", use_components=True)["block_type_agreement"],
-            "second": eval_heldout_layout(settings, "third/pages", use_components=True)["block_type_agreement"],
+            "second": eval_heldout_layout(settings, "heldout/pages", use_components=True)["block_type_agreement"],
+            "third": eval_heldout_layout(settings, "third/pages", use_components=True)["block_type_agreement"],
             "fourth": eval_heldout_layout(settings, "fourth/pages", use_components=True)["block_type_agreement"],
         },
     }
@@ -583,11 +583,10 @@ def summary_text(report: dict) -> str:
         f"{e['fourth_layout']['block_type_agreement']['value']} "
         f"({e['fourth_layout']['block_type_agreement']['n']}/{e['fourth_layout']['block_type_agreement']['d']}) "
         f"over {e['fourth_layout']['pages']} pages. This is the only layout number no fix was tuned against.",
-        f"- connected-component marker rule, measured and not adopted: fitted "
-        f"{e['component_rule']['fitted']['n']}/{e['component_rule']['fitted']['d']}, second "
-        f"{e['component_rule']['second']['n']}/{e['component_rule']['second']['d']}, fourth "
-        f"{e['component_rule']['fourth']['n']}/{e['component_rule']['fourth']['d']} "
-        f"against the current rule's 42/46, 27/33, 12/20 and 19/26",
+        f"- connected-component marker rule, measured and not adopted: second renderer "
+        f"{e['component_rule']['second']['n']}/{e['component_rule']['second']['d']} against 27/33, "
+        f"third {e['component_rule']['third']['n']}/{e['component_rule']['third']['d']} against 12/20, "
+        f"fourth {e['component_rule']['fourth']['n']}/{e['component_rule']['fourth']['d']} against 19/26",
         "",
         "## Emphasis",
         f"- scored at {m['granularity']}: {m['resolved']}/{m['resolved'] + len(m['abstained'])} labels matched a node, "

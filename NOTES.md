@@ -733,10 +733,13 @@ It does not work, and the numbers are the argument:
 
 | set | current rule | component rule |
 | --- | --- | --- |
-| fitted pages | 42/46 | 25/33 measured on the second set instead, see below |
 | second renderer | 27/33 | 25/33 |
 | third renderer | 12/20 | 7/20 |
 | fourth renderer | 19/26 | 19/26 |
+
+The fitted pages are left out of that table on purpose: the component rule was not
+run there, because a number on the pages that set every threshold would say
+nothing about whether the rule generalises.
 
 The diagnosis matters more than the table. In the second and third sets the bullet
 glyphs are `-`, `o` and `x`, which are letters: a letter-shaped bullet's ink is 0.57
