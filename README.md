@@ -90,7 +90,8 @@ All of this is on synthetic fixtures, not my notebook. Read the caveats.
 | Faithfulness, deliberately bad writer | 13/16 supported on first pass | 16 claims | 3 caught and repaired. The harness can fail things. |
 | Wrong-citation probe | 2/2 withheld | 2 cases | A quote from one span with another span's id is refused, not repaired. |
 | Evidence checker vs hand labels | 12/12 | 12 pairs | I wrote both the checker and the labels in one session. Consistency, not validation. |
-| Syllabus coverage | 0.40 | 4/10 second-half outcomes | Keyword-presence proxy. Weak. |
+| Syllabus coverage, original word proxy | 0.50 | 5/10 second-half outcomes | Every outcome word over four characters, exam verb included, must mostly appear. A note that answers "Describe the three traversals" without the words "describe" or "three" scores zero here. Weak, and kept for comparability. |
+| Syllabus coverage, content proxy | 0.70 | 7/10 second-half outcomes | Same notes, exam verb dropped and plurals folded, so it asks whether the subject matter is there. Still a keyword proxy. |
 | Style rubric | 0.75 | 3 of 4 structural items | No human preference test has been run. |
 
 ### Structural emphasis: the ceiling moved, the model did not clear it

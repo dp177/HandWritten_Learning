@@ -819,3 +819,47 @@ the two it is.
 The layout path is frozen after this. Five marker attempts, one component
 measurement, one defect fix. No sixth rule. The next honest measurement is a page
 a person wrote.
+
+## 2026-12-14 · Coverage: the evidence was there, the selector was not using it
+
+First cycle on generation quality, starting from the weakest published number.
+Coverage was 4/10 second-half outcomes. The question was whether that is a data
+limit, a retrieval limit or a writer limit, so I looked before changing anything.
+
+It is the writer. For section 3.1 the retrieved spans include
+"In-order traversal visits the left subtree, then the node, then the right subtree.
+Pre-order visits the node first..." and the height-bound sentence. The outcome
+"Describe the three traversals and the cost of each" scored zero anyway. The
+selector ranked sentences by their best overlap with any outcome and spent its
+five-line budget on the outcome with the highest overlap, so the traversal sentence
+was available, relevant, and never chosen.
+
+The fix is one rule: every required outcome that any retrieved sentence speaks to
+gets one sentence before any outcome gets a second, and the leftover budget goes to
+the best remaining sentences, which used to be the whole rule.
+
+The second thing found in the diagnosis is that the proxy itself is brittle. The
+same note answers "Describe the three traversals" while containing neither
+"describe" nor "three", so it scores zero on a test that requires the exam verb.
+That is a defect in the measurement, and the fix for a defect in a measurement is
+not to swap the number quietly. Coverage is now reported twice: the original word
+proxy, unchanged and still the number in the README's history, and a content proxy
+that drops the exam verb and folds plurals.
+
+Same harness, both metrics, before and after:
+
+| | original word proxy | content proxy |
+| --- | --- | --- |
+| before (score-first selection) | 4/10 | 6/10 |
+| after (outcome-first selection) | 5/10 | 7/10 |
+
+Faithfulness after: 17/17 extractive claims supported on the first pass (16/16
+before, one more claim now), and 17/17 after repair for the deliberately bad
+writer. Nothing about the citation guarantee moved: same exact quotes, same
+verifier, same withholding.
+
+So the honest reading is +1 outcome from a real change in the notes, +2 from a
+measurement that no longer requires the exam verb. Neither is a big number, and the
+content proxy still leaves three outcomes uncovered. Next diagnosis is whether
+those are budget misses (section 3.2 has five outcomes and a five-line budget),
+retrieval misses, or wording again.
