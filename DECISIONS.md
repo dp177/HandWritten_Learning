@@ -755,3 +755,39 @@ the budget question was about).
 makes the outcome-first rule pick a weaker sentence for an outcome, and whether the
 sentence scoring can use the requirement groups as evidence of fit rather than as a
 greedy objective.
+
+## D29 · An edited line is re-verified, and loses its badge if the quote cannot support it
+
+**Date:** 2026-12-14 · **Status:** accepted
+
+**Choice:** saving an edit now re-runs the verifier on the edited text against the
+same quote, and the result is stored beside the edit (`recheck_verdict`,
+`recheck_reason`, `recheck_at`). The review payload carries it, and the badge is
+decided by it: an edited line shows "supported, re-checked" only when the verifier
+passes the new text, and "edited, not re-verified" when it does not, whatever the
+person pressed. The screen also separates "verifier on the generated line" from
+"verifier on the edited line", and says when a person kept a line the machine did
+not check.
+
+**Why:** this is the one claim the project rests on. The screen said, honestly,
+that keeping a citation is not support, but the code kept showing a supported badge
+next to words the quote had never been checked against. A disclaimer under a green
+badge is a contradiction, and the badge wins in a reader's eye. A person's own
+judgement is still recorded, but it is labelled as their call rather than as a
+verified claim.
+
+**Measured:** the faithfulness harness is unchanged (17/17 extractive first pass,
+17/17 after repair) because it measures generation, not review. The review tests now
+cover both directions: an edit that the quote cannot support ends as `unverified`
+with basis `recheck_failed`, and an edit that is the quote itself ends as
+`supported` with basis `recheck`. Suite 64 passing.
+
+**Rejected:** dropping the edit when it fails the re-check (the person's words and
+the reason they wrote them are the record, and deleting them is the one thing a
+review screen must not do); showing the person's verdict as supported because they
+pressed the button (that is the bug, not the fix).
+
+**Open:** the re-check runs the same verifier that generated the line, so it inherits
+its blind spots; a quote that supports the edited line to that checker is not a
+promise that it supports it to a reader. The next honest step for this path is a
+second, differently-written check, not a stronger badge.
