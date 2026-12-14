@@ -474,25 +474,73 @@ def eval_faithfulness(settings: Settings, store: Store) -> dict:
 # ---------------------------------------------------------------------------
 
 
+EXAM_VERBS = {
+    "state", "define", "describe", "explain", "give", "compare", "derive", "relate",
+    "match", "list", "identify", "apply", "compute", "show", "prove", "discuss",
+}
+
+
+def _fold(word: str) -> str:
+    """Crude plural fold, so "traversals" and "traversal" are the same keyword."""
+    if len(word) > 5 and word.endswith("ies"):
+        return word[:-3] + "y"
+    if len(word) > 4 and word.endswith("s") and not word.endswith("ss"):
+        return word[:-1]
+    return word
+
+
 def eval_coverage(settings: Settings, store: Store) -> dict:
+    """How many second-half outcomes the generated notes speak to.
+
+    Two counts, because one of them is the number this project has always
+    published and the other is the honest reading of the same notes.
+
+    The published count asks whether the words of the outcome appear in the
+    notes, including the exam verb. An outcome written as "Describe the three
+    traversals" can be fully answered by a line that names in-order and
+    pre-order traversal and says what each costs, and still score zero, because
+    the note does not contain the word "describe" or the word "three". That is a
+    defect in the proxy, not a gap in the notes.
+
+    The second count drops the exam verb and folds plurals, so it asks whether
+    the subject matter is there. Both are reported; neither replaces the other,
+    and the first is never quietly dropped from the README.
+    """
     outcomes = load_json(settings.fixtures / "syllabus" / "syllabus.json")["outcomes"]
     second = [o for o in outcomes if o["half"] == "second"]
-    covered, detail = 0, []
+    covered = content_covered = 0
+    detail = []
     for outcome in second:
         result = run_section(settings, outcome["section_id"], writer_name="extractive", mode="hybrid", save=False)
         text = result["markdown"].lower()
+        flat = "".join(c if c.isalnum() else " " for c in text)
         words = [w for w in "".join(c if c.isalnum() else " " for c in outcome["text"].lower()).split() if len(w) > 4]
         hits = sum(1 for w in words if w in text)
         is_covered = hits >= max(2, len(words) // 2)
+
+        content_words = [w for w in words if w not in EXAM_VERBS]
+        folded_text = " ".join(_fold(w) for w in flat.split())
+        content_hits = sum(1 for w in content_words if _fold(w) in folded_text)
+        is_content_covered = content_hits >= max(2, len(content_words) // 2)
+
         covered += int(is_covered)
+        content_covered += int(is_content_covered)
         detail.append({"outcome_id": outcome["outcome_id"], "section": outcome["section_id"],
-                       "covered": is_covered, "keyword_hits": hits, "keywords": len(words)})
+                       "covered": is_covered, "keyword_hits": hits, "keywords": len(words),
+                       "content_covered": is_content_covered, "content_hits": content_hits,
+                       "content_keywords": len(content_words)})
     return {
         "outcomes_total": len(second),
         "covered": covered,
         "coverage_rate": rate(covered, len(second)),
+        "content_covered": content_covered,
+        "content_coverage_rate": rate(content_covered, len(second)),
         "detail": detail,
-        "note": "Coverage is checked by keyword presence in the rendered section, which is a weak proxy for a human reading it.",
+        "note": ("Two counts of the same notes. 'coverage' is the original proxy: every outcome word longer "
+                 "than four characters, exam verb included, must mostly appear. 'content_coverage' drops the "
+                 "exam verb (state, define, describe, explain, give, compare, derive, relate, match, list, "
+                 "identify, apply, compute, show, prove, discuss) and folds plurals, so it asks whether the "
+                 "subject matter is present. Both are keyword proxies for a human reading the notes."),
     }
 
 
@@ -648,7 +696,10 @@ def summary_text(report: dict) -> str:
         f"{f['checker_vs_human']['caveat']}",
         "",
         "## Coverage",
-        f"- {c['covered']}/{c['outcomes_total']} second-half syllabus outcomes covered ({c['coverage_rate']['value']})",
+        f"- {c['covered']}/{c['outcomes_total']} second-half syllabus outcomes covered ({c['coverage_rate']['value']}), "
+        f"the original word proxy with the exam verb required",
+        f"- {c['content_covered']}/{c['outcomes_total']} on the same notes with the exam verb dropped and plurals "
+        f"folded ({c['content_coverage_rate']['value']})",
         f"- {c['note']}",
         "",
         "## Style",

@@ -52,11 +52,17 @@ HEADING_SPAN = re.compile(r"^\d+(?:\.\d+)+\s")
 def _pick_sentences(spans: list[PageSpan], outcomes: list[dict], limit: int) -> list[tuple[PageSpan, str]]:
     """Sentences that best cover the required outcomes, in page order.
 
+    Outcome first, not score first. Every required outcome that any sentence
+    speaks to gets one sentence before any outcome gets a second, because a
+    section that explains one outcome five times has not covered the section.
+    Whatever budget is left over goes to the best remaining sentences, which is
+    what used to be the whole rule.
+
     A span that is only a subsection heading is structure, not evidence, so it is
     never offered to the writer as a sentence to cite.
     """
     wanted: list[set[str]] = [_content_words(o["text"]) for o in outcomes]
-    scored: list[tuple[float, int, PageSpan, str]] = []
+    candidates: list[tuple[float, int, PageSpan, str]] = []
     for order, span in enumerate(spans):
         if HEADING_SPAN.match(span.text.strip()):
             continue
@@ -64,20 +70,46 @@ def _pick_sentences(spans: list[PageSpan], outcomes: list[dict], limit: int) -> 
             words = _content_words(sent)
             if not words:
                 continue
-            best = max((len(words & w) / max(1, len(w)) for w in wanted), default=0.0)
-            scored.append((best, order, span, sent))
-    scored.sort(key=lambda x: (-x[0], x[1]))
+            scores = [len(words & w) / max(1, len(w)) for w in wanted]
+            candidates.append((max(scores, default=0.0), order, span, sent))
+
     chosen: list[tuple[PageSpan, str]] = []
-    covered: set[int] = set()
-    for score, order, span, sent in scored:
+    taken: set[int] = set()
+
+    def take(index: int) -> None:
+        _, order, span, sent = candidates[index]
+        chosen.append((span, sent))
+        taken.add(index)
+
+    # One sentence per outcome, best first, so a shared sentence is not spent on
+    # an outcome that a later one needs more.
+    per_outcome: list[tuple[float, int]] = []
+    for target in range(len(wanted)):
+        best = None
+        for index, (_, _, _, sent) in enumerate(candidates):
+            if index in taken:
+                continue
+            words = _content_words(sent)
+            score = len(words & wanted[target]) / max(1, len(wanted[target]))
+            if score <= 0.0:
+                continue
+            if best is None or score > best[0]:
+                best = (score, index)
+        if best is not None:
+            per_outcome.append(best)
+    for score, index in sorted(per_outcome, key=lambda x: -x[0]):
         if len(chosen) >= limit:
             break
-        words = _content_words(sent)
-        target = max(range(len(wanted)), key=lambda i: len(words & wanted[i]) / max(1, len(wanted[i])))
-        if target in covered and score < 0.34:
-            continue
-        chosen.append((span, sent))
-        covered.add(target)
+        if index not in taken:
+            take(index)
+
+    for index in sorted(range(len(candidates)), key=lambda i: (-candidates[i][0], candidates[i][1])):
+        if len(chosen) >= limit:
+            break
+        if index not in taken:
+            take(index)
+
+    chosen.sort(key=lambda x: x[0].span_id)
     return chosen
 
 
