@@ -863,3 +863,33 @@ measurement that no longer requires the exam verb. Neither is a big number, and 
 content proxy still leaves three outcomes uncovered. Next diagnosis is whether
 those are budget misses (section 3.2 has five outcomes and a five-line budget),
 retrieval misses, or wording again.
+
+### ChatGPT's view, 2026-12-14
+
+Asked whether outcome-first selection is the right lever or whether I am optimising
+a keyword proxy, and whether two coverage metrics is a mistake. Its answer, as its
+view rather than as a finding:
+
+* Keep the outcome-first selector. Allocating a fixed budget to an untouched outcome
+  before deepening one already covered is sensible. But a one-outcome gain does not
+  establish that the notes improved, so freeze keyword-driven tuning.
+* Two metrics is not a mistake, but keyword coverage is the wrong primary. Replace
+  it with atomic requirement coverage: decompose each outcome into independently
+  checkable requirements ("Describe the three traversals" becomes three), score
+  partial coverage (2 of 3 = 0.67 rather than a misleading 0 or 1), and do not give
+  full credit for merely naming a traversal. Different exam verbs imply different
+  required content: define wants meaning and properties, describe wants components
+  or steps, compare wants differences along shared dimensions, explain wants
+  mechanism, calculate wants formula and application, prove wants assumptions and
+  derivation.
+* Automate it QAEval-style: generate atomic questions with source-backed answers
+  from the syllabus and the book, freeze the questions, then answer them from the
+  generated notes only, judging correct, incorrect or insufficient evidence, with a
+  separate pass that must cite the supporting note text. Insufficient counts as
+  uncovered and abstentions are tracked separately. Freeze the questions before
+  comparing selectors, or the evaluation target moves with the change.
+
+What I take from it: the selector change stays, keyword tuning stops, and the next
+cycle's work is an atomic-requirement evaluator with its questions written down and
+frozen before anything is measured against them. That also gives the coverage
+number a denominator a reader can argue with, which is the point.
