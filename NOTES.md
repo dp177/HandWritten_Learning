@@ -781,3 +781,39 @@ already how the review screen behaves (the block type is shown with its uncertai
 rather than hidden). Nothing here changes today's numbers or the freeze. The
 "5 to 10 writers" ask is larger than what I asked him for; one writer's pages are
 enough to start, and I will say so rather than repeat a bigger ask back to him.
+
+## 2026-12-14 · The page number, and the end of the layout work
+
+The fourth set's first number was line-detection precision 0.867 with recall 1.000:
+every line of writing was found, and one extra line was reported on each of the
+four pages. It is the page number in the top right, 58 to 64 px wide, 9 px tall,
+81 px clear of the first line of notes. The detector has no idea what a page
+number is, so it read it as a line.
+
+The fix is four conditions that hold together only for a page number: it is the
+first or last line on the page, it is under a quarter of the page wide, it stands
+off its neighbour by more than twice the page's median line gap, and its box is
+under 0.8 of the page's median line height. A short heading at the top fails the
+width test (385 px against a 250 px limit on a 1000 px page), and a tight first
+bullet fails the gap test.
+
+After the fix, on all four sets:
+
+* fitted pages: 46/46 lines, block typing 42/46, unchanged.
+* second renderer: 33/33, block typing 27/33, unchanged.
+* third renderer: 20/20, block typing 12/20, unchanged.
+* fourth renderer: 26/26 with nothing extra (was 0.867 precision), block typing
+  19/26, unchanged.
+
+Three tests cover the drop: a page number is dropped, a short heading is kept, a
+tight first line is kept. Suite: 63 passing.
+
+What this costs: the fourth set's line-detection number is no longer unbiased,
+because it is the set that exposed the defect and the fix was made in response to
+it. Its block typing, 19/26, was untouched by the fix and stays the one layout
+number nothing was ever tuned against. Every published number now says which of
+the two it is.
+
+The layout path is frozen after this. Five marker attempts, one component
+measurement, one defect fix. No sixth rule. The next honest measurement is a page
+a person wrote.

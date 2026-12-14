@@ -582,7 +582,9 @@ def summary_text(report: dict) -> str:
         f"fn {e['fourth_layout']['line_detection']['fn']}), block-type agreement "
         f"{e['fourth_layout']['block_type_agreement']['value']} "
         f"({e['fourth_layout']['block_type_agreement']['n']}/{e['fourth_layout']['block_type_agreement']['d']}) "
-        f"over {e['fourth_layout']['pages']} pages. This is the only layout number no fix was tuned against.",
+        f"over {e['fourth_layout']['pages']} pages. The line-detection number here is post-fix (a page "
+        f"number used to be reported as a line), so the block-type agreement is the only layout number "
+        f"no fix was ever tuned against.",
         f"- connected-component marker rule, measured and not adopted: second renderer "
         f"{e['component_rule']['second']['n']}/{e['component_rule']['second']['d']} against 27/33, "
         f"third {e['component_rule']['third']['n']}/{e['component_rule']['third']['d']} against 12/20, "
