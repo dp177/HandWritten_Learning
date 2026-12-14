@@ -22,6 +22,8 @@ from dataclasses import dataclass, field
 import numpy as np
 from PIL import Image
 
+from .components import looks_like_bullet, marker_shape
+
 INDENT_UNIT = 30.0
 MARKER_MAX_OFFSET = 42      # a marker must end within this many px of the line start
 MARKER_MAX_WIDTH = 42
@@ -52,6 +54,11 @@ class LineBox:
     underline: bool
     trailing_ink: bool
     confidence: float
+    # Marker shape, measured as connected components rather than as a bounding
+    # box: a bullet is one short blob, a written token is two or more blobs with
+    # one of them as tall as the line's letters.
+    marker_components: int = 0
+    marker_tallest: int = 0
     flags: list[str] = field(default_factory=list)
 
     @property
@@ -276,6 +283,8 @@ def _region_lines(mask: np.ndarray, x_offset: int, column: str) -> tuple[list[Li
         marker_width = 0
         marker_extent = 0.0
         has_marker = False
+        marker_components = 0
+        marker_tallest = 0
         text_start = int(ink_cols[0])
         if gap is not None:
             gap_start, gap_w = gap
@@ -288,6 +297,9 @@ def _region_lines(mask: np.ndarray, x_offset: int, column: str) -> tuple[list[Li
                     has_marker = True
                     marker_width = offset
                     marker_extent = extent
+                    shape = marker_shape(seg)
+                    marker_components = shape.components
+                    marker_tallest = shape.tallest
                     text_start = gap_start + gap_w + 1
         # A long thin horizontal run inside the band is an underline, which is how
         # a heading is marked in the notes. It is a convention, so it only fires
@@ -311,6 +323,7 @@ def _region_lines(mask: np.ndarray, x_offset: int, column: str) -> tuple[list[Li
                 "right": int(ink_cols[-1]) + x_offset,
                 "height": bottom - top, "stroke": stroke, "ink": int(band.sum()),
                 "has_marker": has_marker, "marker_width": marker_width, "marker_extent": marker_extent,
+                "marker_components": marker_components, "marker_tallest": marker_tallest,
                 "text_start": text_start + x_offset, "trailing": trailing, "underline": underline,
                 "glyph_height": glyph_height, "glyph_support": glyph_support,
                 "size_confident": size_confident,
@@ -343,13 +356,14 @@ def _region_lines(mask: np.ndarray, x_offset: int, column: str) -> tuple[list[Li
                 glyph_support=r["glyph_support"], column=column,
                 size_confident=r["size_confident"], gap_above=r["gap_above"],
                 underline=r["underline"], trailing_ink=r["trailing"],
+                marker_components=r["marker_components"], marker_tallest=r["marker_tallest"],
                 confidence=max(0.05, round(confidence, 2)), flags=flags,
             )
         )
     return lines, {"lines": len(lines)}
 
 
-def classify(line: LineBox, text: str, body_stroke: float) -> str:
+def classify(line: LineBox, text: str, body_stroke: float, use_components: bool = False) -> str:
     """Block type from geometry first, then from the characters inside.
 
     Order of evidence, strongest first:
@@ -370,6 +384,23 @@ def classify(line: LineBox, text: str, body_stroke: float) -> str:
     """
     if line.column == "margin":
         return "margin"
+    if use_components and line.has_marker and line.marker_components:
+        # The component rule answers only the bullet-or-written-token question,
+        # so everything below it is left alone. It is opt-in until it has been
+        # measured on a page set that was not tuned against.
+        reference = line.glyph_height if line.glyph_height > 0 else float(line.height)
+        shape = _shape(line)
+        if looks_like_bullet(shape, float(line.height), reference):
+            return "bullet"
+        size = reference
+        ratio = size / max(0.1, body_stroke)
+        if text and _math_share(text) >= 0.5:
+            return "symbol"
+        if ratio >= 1.50:
+            return "heading"
+        if ratio >= 1.15:
+            return "subheading"
+        return "example" if line.marker_width >= 20 else "numbered"
     if line.has_marker and (
         line.marker_width <= SYMBOL_MARKER_WIDTH
         or line.marker_extent <= 0.55 * max(1.0, float(line.height))
@@ -388,6 +419,13 @@ def classify(line: LineBox, text: str, body_stroke: float) -> str:
     if line.has_marker:
         return "example" if line.marker_width >= 20 else "numbered"
     return "prose"
+
+
+def _shape(line: LineBox):
+    from .components import MarkerShape
+
+    return MarkerShape(components=line.marker_components, tallest=line.marker_tallest,
+                       widest=line.marker_width, ink=0)
 
 
 def _math_share(text: str) -> float:

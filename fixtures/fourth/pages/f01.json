@@ -1,0 +1,95 @@
+{
+  "page_id": "f01",
+  "section_hint": null,
+  "synthetic": true,
+  "generator": "scripts/make_fourth_pages.py",
+  "paper": "ruled",
+  "marker": "x, 1), eg",
+  "lines": [
+    {
+      "block_type": "heading",
+      "indent_level": 0,
+      "text": "4.1 Greedy scheduling",
+      "bbox": [
+        70,
+        132,
+        458,
+        165
+      ],
+      "line_height": 33
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "sort jobs by finishing time, then take each one that fits",
+      "bbox": [
+        71,
+        188,
+        672,
+        208
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "the exchange argument is what makes the sort provable",
+      "bbox": [
+        69,
+        217,
+        688,
+        237
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "subheading",
+      "indent_level": 0,
+      "text": "why the earliest finish wins",
+      "bbox": [
+        71,
+        247,
+        433,
+        272
+      ],
+      "line_height": 25
+    },
+    {
+      "block_type": "numbered",
+      "indent_level": 0,
+      "text": "the first job that ends leaves the most room after it",
+      "bbox": [
+        71,
+        281,
+        644,
+        301
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "numbered",
+      "indent_level": 0,
+      "text": "swapping it for a later job cannot free more room",
+      "bbox": [
+        70,
+        310,
+        626,
+        330
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "example",
+      "indent_level": 0,
+      "text": "eg three jobs in one room finish in two slots",
+      "bbox": [
+        70,
+        339,
+        570,
+        359
+      ],
+      "line_height": 20
+    }
+  ],
+  "sha256": "75ac919644ba10c405df5e4399dc5a20c75df29fde132b06c39ac59a3bf318fa"
+}

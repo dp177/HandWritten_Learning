@@ -1,0 +1,95 @@
+{
+  "page_id": "f03",
+  "section_hint": null,
+  "synthetic": true,
+  "generator": "scripts/make_fourth_pages.py",
+  "paper": "ruled",
+  "marker": "x, 1), eg",
+  "lines": [
+    {
+      "block_type": "heading",
+      "indent_level": 0,
+      "text": "4.2 Shortest paths",
+      "bbox": [
+        71,
+        132,
+        389,
+        165
+      ],
+      "line_height": 33
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "dijkstra settles the nearest unsettled vertex each round",
+      "bbox": [
+        71,
+        188,
+        682,
+        208
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "negative edges break the settling argument",
+      "bbox": [
+        71,
+        217,
+        557,
+        237
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "subheading",
+      "indent_level": 0,
+      "text": "bellman ford",
+      "bbox": [
+        69,
+        247,
+        237,
+        267
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "relax every edge, n minus one times",
+      "bbox": [
+        70,
+        276,
+        474,
+        296
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "uncertain",
+      "indent_level": 0,
+      "text": "is the exam asking for the proof or just the bound?",
+      "bbox": [
+        71,
+        305,
+        612,
+        325
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "prose",
+      "indent_level": 0,
+      "text": "the bound follows from the longest simple path length",
+      "bbox": [
+        70,
+        334,
+        648,
+        354
+      ],
+      "line_height": 20
+    }
+  ],
+  "sha256": "9977b2cedeae1911520ef7fddb0d242016b803c9051706a270f38faecbd9780b"
+}

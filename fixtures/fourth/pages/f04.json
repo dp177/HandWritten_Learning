@@ -1,0 +1,83 @@
+{
+  "page_id": "f04",
+  "section_hint": null,
+  "synthetic": true,
+  "generator": "scripts/make_fourth_pages.py",
+  "paper": "ruled",
+  "marker": "x, 1), eg",
+  "lines": [
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "spanning tree keeps every vertex and no cycles",
+      "bbox": [
+        69,
+        130,
+        593,
+        150
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "prim grows one tree, kruskal grows a forest",
+      "bbox": [
+        71,
+        159,
+        559,
+        179
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "subheading",
+      "indent_level": 0,
+      "text": "cut property",
+      "bbox": [
+        69,
+        192,
+        234,
+        214
+      ],
+      "line_height": 22
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "the lightest edge across a cut is in some minimum tree",
+      "bbox": [
+        70,
+        223,
+        674,
+        243
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "example",
+      "indent_level": 0,
+      "text": "eg ties give more than one minimum tree",
+      "bbox": [
+        69,
+        252,
+        542,
+        272
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "prose",
+      "indent_level": 0,
+      "text": "kruskal needs a union find to avoid cycles",
+      "bbox": [
+        70,
+        281,
+        515,
+        301
+      ],
+      "line_height": 20
+    }
+  ],
+  "sha256": "46e07935d662180b1c32c10ff80caa7aae6841904519855c5b3a816964de2a24"
+}

@@ -95,10 +95,19 @@ def eval_extraction(settings: Settings, store: Store) -> dict:
         "caveat": "Thresholds for marker and size rules were set on these six pages, so agreement here is an upper bound, not a held-out measurement.",
         "heldout_layout": eval_heldout_layout(settings),
         "third_layout": eval_heldout_layout(settings, "third/pages"),
+        "fourth_layout": eval_heldout_layout(settings, "fourth/pages"),
+        # The component rule is measured on every set, including the one nothing
+        # was tuned against, before it is allowed to change the shipped decision.
+        "component_rule": {
+            "fitted": eval_heldout_layout(settings, "heldout/pages", use_components=True)["block_type_agreement"],
+            "second": eval_heldout_layout(settings, "third/pages", use_components=True)["block_type_agreement"],
+            "fourth": eval_heldout_layout(settings, "fourth/pages", use_components=True)["block_type_agreement"],
+        },
     }
 
 
-def eval_heldout_layout(settings: Settings, subdir: str = "heldout/pages") -> dict:
+def eval_heldout_layout(settings: Settings, subdir: str = "heldout/pages",
+                        use_components: bool = False) -> dict:
     """Line detection and block typing on pages drawn by a different renderer.
 
     These pages share no drawing code or constants with the fixture pages: an
@@ -143,7 +152,7 @@ def eval_heldout_layout(settings: Settings, subdir: str = "heldout/pages") -> di
             matched += 1
             item = truth[best]
             block_total += 1
-            predicted = classify(line, item["text"], body)
+            predicted = classify(line, item["text"], body, use_components=use_components)
             if predicted == item["block_type"]:
                 block_ok += 1
             elif len(failures) < 15:
@@ -567,6 +576,18 @@ def summary_text(report: dict) -> str:
         f"{e['third_layout']['block_type_agreement']['value']} "
         f"({e['third_layout']['block_type_agreement']['n']}/{e['third_layout']['block_type_agreement']['d']}) "
         f"over {e['third_layout']['pages']} pages",
+        f"- fourth renderer, never seen before this run: line detection precision "
+        f"{e['fourth_layout']['line_detection']['precision']}, recall {e['fourth_layout']['line_detection']['recall']} "
+        f"(tp {e['fourth_layout']['line_detection']['tp']}, fp {e['fourth_layout']['line_detection']['fp']}, "
+        f"fn {e['fourth_layout']['line_detection']['fn']}), block-type agreement "
+        f"{e['fourth_layout']['block_type_agreement']['value']} "
+        f"({e['fourth_layout']['block_type_agreement']['n']}/{e['fourth_layout']['block_type_agreement']['d']}) "
+        f"over {e['fourth_layout']['pages']} pages. This is the only layout number no fix was tuned against.",
+        f"- connected-component marker rule, measured and not adopted: fitted "
+        f"{e['component_rule']['fitted']['n']}/{e['component_rule']['fitted']['d']}, second "
+        f"{e['component_rule']['second']['n']}/{e['component_rule']['second']['d']}, fourth "
+        f"{e['component_rule']['fourth']['n']}/{e['component_rule']['fourth']['d']} "
+        f"against the current rule's 42/46, 27/33, 12/20 and 19/26",
         "",
         "## Emphasis",
         f"- scored at {m['granularity']}: {m['resolved']}/{m['resolved'] + len(m['abstained'])} labels matched a node, "

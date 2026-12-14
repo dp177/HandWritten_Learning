@@ -1,0 +1,83 @@
+{
+  "page_id": "f02",
+  "section_hint": null,
+  "synthetic": true,
+  "generator": "scripts/make_fourth_pages.py",
+  "paper": "ruled",
+  "marker": "x, 1), eg",
+  "lines": [
+    {
+      "block_type": "subheading",
+      "indent_level": 0,
+      "text": "interval partitioning",
+      "bbox": [
+        71,
+        131,
+        337,
+        156
+      ],
+      "line_height": 25
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "the depth of the overlap is the number of rooms needed",
+      "bbox": [
+        71,
+        165,
+        685,
+        185
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "greedy never opens a room it does not have to",
+      "bbox": [
+        69,
+        194,
+        582,
+        214
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "symbol",
+      "indent_level": 0,
+      "text": "rooms = max overlap at any point",
+      "bbox": [
+        69,
+        223,
+        431,
+        243
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "prose",
+      "indent_level": 0,
+      "text": "the lower bound is a counting argument, not a construction",
+      "bbox": [
+        70,
+        252,
+        706,
+        272
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "example",
+      "indent_level": 0,
+      "text": "eg five lectures overlapping at noon need five rooms",
+      "bbox": [
+        69,
+        281,
+        661,
+        301
+      ],
+      "line_height": 20
+    }
+  ],
+  "sha256": "a80e9ceb7e956e0d9104588894f56d8dd88c88a50189ed97362fa2c17f38203b"
+}

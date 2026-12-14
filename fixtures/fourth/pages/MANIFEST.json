@@ -1,0 +1,34 @@
+{
+  "synthetic": true,
+  "provenance": "Drawn by scripts/make_fourth_pages.py. A fourth renderer, measured once and reported as it comes out; nothing is tuned against it. No real notebook page is used.",
+  "renderer": "scripts/make_fourth_pages.py",
+  "differs_from_fixtures": [
+    "serif typewriter glyphs instead of a condensed sans or italic serif",
+    "ruled paper, so the rule is ink in every band's neighbourhood",
+    "tight leading, 1.25 body sizes, where the third set was loose at 1.6",
+    "x, 1) and eg markers, none of which appear in the other sets",
+    "1000 x 1400 page, 24 px indent unit, a page number in the corner"
+  ],
+  "pages": [
+    {
+      "page_id": "f01",
+      "png": "f01.png",
+      "lines": 7
+    },
+    {
+      "page_id": "f02",
+      "png": "f02.png",
+      "lines": 6
+    },
+    {
+      "page_id": "f03",
+      "png": "f03.png",
+      "lines": 7
+    },
+    {
+      "page_id": "f04",
+      "png": "f04.png",
+      "lines": 6
+    }
+  ]
+}
