@@ -282,3 +282,37 @@ def test_upload_writes_several_sections_into_one_sheet_with_contents():
     assert "Contents" in text
     assert "3.1" in text and "3.2" in text
     assert len(reader.pages) >= 3   # contents plus one page per section
+
+
+def test_subsections_print_in_number_order_and_borrowed_lines_come_last(tmp_path):
+    from pypdf import PdfReader
+
+    from notes_after_midterms.render import render_unit_pdf
+
+    claims = [
+        {"claim_id": "a", "text": "rotation line", "block_type": "bullet", "viewer_page": 5,
+         "heading": "3.2.3 AVL rotations", "span_section": "3.2", "printed_section": "3.2"},
+        {"claim_id": "b", "text": "cost line", "block_type": "bullet", "viewer_page": 5,
+         "heading": "3.2.2 Cost of search", "span_section": "3.2", "printed_section": "3.2"},
+        {"claim_id": "c", "text": "borrowed line", "block_type": "bullet", "viewer_page": 3,
+         "heading": "2.3.1 Base case and recursive case", "span_section": "2.3", "printed_section": "3.2"},
+    ]
+    unit = [{"section_id": "3.2", "title": "Balanced Search Trees", "band": "standard",
+             "claims": claims, "missing_outcomes": []}]
+    out = tmp_path / "unit.pdf"
+    render_unit_pdf(unit, out)
+    text = "".join((page.extract_text() or "") for page in PdfReader(str(out)).pages)
+    assert text.index("3.2.2 Cost of search") < text.index("3.2.3 AVL rotations")
+    assert text.index("3.2.3 AVL rotations") < text.index("2.3.1 Base case and recursive case")
+    assert "page 2" in text          # contents entry points at the section's page
+    assert "page 1 of 2" in text     # contents page footer
+
+
+def test_the_upload_page_status_line_does_not_call_the_text_optional():
+    from fastapi.testclient import TestClient
+
+    from notes_after_midterms.api import create_app
+
+    body = TestClient(create_app()).get("/upload").text
+    assert "if you have them" not in body
+    assert "add the text file for each one" in body

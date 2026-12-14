@@ -8,6 +8,7 @@ a click is a check rather than a gesture.
 from __future__ import annotations
 
 import html as html_mod
+import re
 
 from .models import DraftBlock
 
@@ -120,7 +121,20 @@ def render_unit_pdf(units: list[dict], out_path, unit_title: str = "Generated no
     from reportlab.pdfgen import canvas
 
     out_path = str(out_path)
-    c = canvas.Canvas(out_path, pagesize=A4)
+    # Two passes: the first finds where each section starts and how many pages there
+    # are, the second prints the contents with those page numbers and a "page n of m"
+    # footer. A printed unit that cannot be navigated by page number is half a unit.
+    starts, total = _draw_unit(units, None, unit_title, {}, None)
+    _draw_unit(units, out_path, unit_title, starts, total)
+    return out_path
+
+
+def _draw_unit(units: list[dict], out_path, unit_title: str, starts: dict, total: int | None):
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.units import mm
+    from reportlab.pdfgen import canvas
+
+    c = canvas.Canvas(out_path, pagesize=A4) if out_path else canvas.Canvas(None, pagesize=A4)
     width, height = A4
     left, right = 20 * mm, width - 20 * mm
 
@@ -142,6 +156,12 @@ def render_unit_pdf(units: list[dict], out_path, unit_title: str = "Generated no
             lines.append(current)
         return lines or [""]
 
+    def footer():
+        font, size, _ = style("small")
+        c.setFont(font, size)
+        label = f"page {c.getPageNumber()}" + (f" of {total}" if total else "")
+        c.drawRightString(right, 14 * mm, label)
+
     # Contents page.
     font, size, leading = style("title")
     c.setFont(font, size)
@@ -159,14 +179,20 @@ def render_unit_pdf(units: list[dict], out_path, unit_title: str = "Generated no
     font, size, leading = style("body")
     c.setFont(font, size)
     for unit in units:
-        c.drawString(left + 4 * mm, y, f"{unit['section_id']}  {unit['title']}")
+        label = f"{unit['section_id']}  {unit['title']}"
+        c.drawString(left + 4 * mm, y, label)
+        page_label = starts.get(unit["section_id"])
+        if page_label:
+            c.drawRightString(right - 4 * mm, y, f"page {page_label}")
         y -= leading
+    footer()
     font, size, leading = style("small")
     c.setFont(font, size)
     c.drawString(left, 18 * mm, "A page number is where the sentence came from, not proof that it supports the line.")
     c.showPage()
 
     for unit in units:
+        starts.setdefault(unit["section_id"], c.getPageNumber())
         y = height - 22 * mm
         font, size, leading = style("title")
         c.setFont(font, size)
@@ -179,10 +205,53 @@ def render_unit_pdf(units: list[dict], out_path, unit_title: str = "Generated no
         c.drawString(left, y, f"Depth: {unit['band']}. Every line below carries the page it came from. {source_line}.")
         y -= leading + 2 * mm
         y = _draw_claims(c, unit["claims"], unit.get("missing_outcomes"), left, right, y, height, style, wrap)
+        footer()
         c.showPage()
 
-    c.save()
-    return out_path
+    total_pages = c.getPageNumber() - 1   # the trailing showPage opens a blank page
+    if out_path:
+        c.save()
+    return starts, total_pages
+
+
+def _heading_key(heading: str, position: int) -> tuple:
+    """Order subsections by their own number, not by the order lines were selected.
+
+    "3.2.3 AVL rotations" sorts before "3.2.2 Cost of search" only if the numbers are
+    read as numbers. A heading with no number keeps its position, after the numbered
+    ones, so an unnumbered heading never jumps to the front of a section.
+    """
+    match = re.match(r"^\s*(\d+(?:\.\d+)*)", heading or "")
+    if not match:
+        return (1, (), position)
+    return (0, tuple(int(part) for part in match.group(1).split(".")), position)
+
+
+def _ordered_groups(claims: list) -> list[tuple[str | None, list]]:
+    """Group consecutive lines by heading, then order the groups by heading number.
+
+    Only the printed section's own headings are sorted. A borrowed heading belongs to
+    another section, so it is not ordered by its own number, which would put "2.3.1"
+    in front of "3.1.1"; borrowed groups keep their order and follow the section's own.
+    """
+    groups: list[tuple[str | None, list]] = []
+    for claim in claims:
+        heading = claim.get("heading")
+        if groups and groups[-1][0] == heading:
+            groups[-1][1].append(claim)
+        else:
+            groups.append((heading, [claim]))
+    own, borrowed = [], []
+    for position, pair in enumerate(groups):
+        heading, group = pair
+        claim_section = group[0].get("span_section")
+        printed = group[0].get("printed_section")
+        if claim_section and printed and claim_section != printed:
+            borrowed.append(pair)
+        else:
+            own.append((position, pair))
+    own.sort(key=lambda item: _heading_key(item[1][0] or "", item[0]))
+    return [pair for _, pair in own] + borrowed
 
 
 def _draw_claims(c, claims, missing_outcomes, left, right, y, height, style, wrap) -> float:
@@ -190,7 +259,10 @@ def _draw_claims(c, claims, missing_outcomes, left, right, y, height, style, wra
     from reportlab.lib.units import mm
 
     current_heading = None
-    for claim in claims:
+    ordered: list = []
+    for heading, group in _ordered_groups(claims):
+        ordered.extend(group)
+    for claim in ordered:
         heading = claim.get("heading")
         claim_section = claim.get("span_section")
         section_id = claim.get("printed_section")
