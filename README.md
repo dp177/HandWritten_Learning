@@ -324,9 +324,11 @@ citation attached is not the same as keeping the claim true, and the screen says
 
 ## Uploading pages
 
-`/upload` is the page a student uses: pick the photos, pick one text file per page,
-choose the section, get a PDF back. It says in the page itself why a page needs its
-text, and it says that nothing uploaded is stored.
+`/upload` is the page a student uses: pick the photos, pick one text file per page
+(required, and labelled required), pick one or more sections from a list of the
+textbook's own sections, and get a single PDF back with a contents page and one page
+per section. It says in the page itself why a page needs its text, and it says that
+nothing uploaded is stored.
 
 `POST /upload` takes JSON: a section id and a list of pages, each with a base64
 image and its text. It writes them only to a temporary directory created for that

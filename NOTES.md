@@ -2166,3 +2166,26 @@ nothing will until he says yes out loud.
 
 72 tests passing, including the page's explanation, the 409, the 400, and the
 temporary-directory check that proves the upload keeps nothing.
+
+## 2026-12-14 · A unit, not a section
+
+Two things the owner caught on the upload page were worth more than the feature I was
+about to build next: the text files were labelled "(optional)" while the tool requires
+them, and "Section 3.1" was a free-text box with no hint. Both are fixed. The label
+now says required and the same block says why (this build cannot read handwriting, so
+the text has to arrive with the photo), and the section box is a picker fed by a new
+`GET /sections` endpoint that lists the textbook's own sections.
+
+Then the unit: the upload takes a list of sections, ingests the pages once, runs each
+section, and returns one PDF with a contents page, one page per section, and the
+"does not touch" block at the end of each. Six pages to three sections gives a
+four-page document. I looked at the extracted text of the rendered PDF rather than
+trusting the call, which caught a trailing page that held nothing but a footer line;
+the footer now sits on the contents page instead.
+
+74 tests passing: the contents line and page count, the sections endpoint, the
+required label, the 409 on the cloud flag, the 400 on an unknown mode, and the
+temporary-directory check that keeps proving the upload stores nothing.
+
+Still open and small: page numbers on the sheet and page numbers beside the contents
+entries. A printed unit that cannot be navigated by page number is half a document.
