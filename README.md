@@ -297,6 +297,11 @@ He records this himself, so it has to be followable without me. Start the servic
 (`python -m notes_after_midterms serve`, or the container) and keep one browser tab
 on `http://127.0.0.1:8000/`.
 
+The table below is the narration of the delivered cut, word for word, recorded at
+head `c74a8ca`. It is not updated when a result moves: newer numbers go in the
+numbers table and the sections above, and the script changes only if the video is
+re-cut.
+
 | Time | On screen | Say |
 | --- | --- | --- |
 | 0:00 | This README, scrolled to the top | "My notes stop at mid-terms. A summary of the rest of the textbook is useless to me: it does not continue my notes, it does not look like them, and it gives every topic the same weight. Mine do not." |
@@ -305,7 +310,7 @@ on `http://127.0.0.1:8000/`.
 | 0:35 | The review screen, scrolled slowly down the five lines | "Every line carries the exact sentence it was built from and the page that sentence is on. Not a citation that exists: the quote, with the page." |
 | 1:05 | Click line 1, read the source quote, edit the text, press **Save edit** | "I disagree with this line. I rewrite it. The citation stays attached: same claim, same page, same quote. The screen keeps my words next to the writer's." |
 | 1:25 | Click line 3, press **Mark wrong** | "And when a line is simply wrong, I mark it wrong rather than fixing it, so the failure stays visible in the record." |
-| 1:35 | Back to this README's numbers table | "The honest part. Line detection is perfect on all four sets of synthetic pages; the fourth found all 26 lines once I fixed the page-number false positive it exposed. Block typing is 42 of 46 on the pages I tuned on, 27 of 33 on a second renderer, 12 of 20 on a third, and 19 of 26 on a fourth I had never seen before I measured it, and that last one is the only number nothing was ever tuned against. The emphasis signal ranks topics roughly right and its bands are no better than guessing, and no better than counting pages. Coverage against 24 atomic requirements I wrote down before scoring is 23 of 24." |
+| 1:35 | Back to this README's numbers table | "The honest part. Line detection is perfect on all four sets of synthetic pages; the fourth found all 26 lines once I fixed the page-number false positive it exposed. Block typing is 42 of 46 on the pages I tuned on, 27 of 33 on a second renderer, 12 of 20 on a third, and 19 of 26 on a fourth I had never seen before I measured it, and that last one is the only number nothing was ever tuned against. The emphasis signal ranks topics roughly right and its bands are no better than guessing, and no better than counting pages." |
 | 1:50 | Hold on the last two lines of this section | "Two facts I will not hide. The layout code has never seen a page a person wrote. And the first three page sets are spent: their results shaped the code, and the fourth stops counting the moment I change something because of it. Real handwriting is the next thing it has to survive." |
 
 Two things not to do in the recording: do not open the segmentation internals, and
