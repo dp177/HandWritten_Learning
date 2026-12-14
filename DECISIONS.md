@@ -990,3 +990,32 @@ sections exist, and the upload may cover only some of them).
 **Open:** page numbers on the sheet ("page 2 of 4") are not printed yet; the contents
 line names sections but not pages. That is the next small piece, and it is what makes
 a printed unit navigable.
+
+## D36 · Subsections print in number order, borrowed lines last, and the unit is navigable
+
+**Date:** 2026-12-14 · **Status:** accepted
+
+**Choice:** within a printed section, subsections are ordered by their own number
+("3.2.2" before "3.2.3") rather than by the order the selector produced them.
+Borrowed headings are never re-ordered by their own number, because that would put
+"2.3.1" in front of "3.1.1"; they keep their order and follow the section's own
+subsections. The unit is rendered twice: the first pass finds where each section
+starts and how many pages there are, the second prints the contents entries with
+page numbers and a "page n of m" footer on every page.
+
+**Why:** the owner read the sheet and found 3.2 printing 3.2.1, 3.2.3, 3.2.2,
+3.2.4. On the page that is meant to be the product, that reads as unreliable, and
+the cause was selection order leaking into print order. Page numbers are the other
+half of the same problem: a printed unit you cannot navigate is half a document.
+
+**Measured:** the three-section unit now prints 3.2.1, 3.2.2, 3.2.3, 3.2.4 in order,
+the borrowed 2.3.1 line last, contents entries reading "page 2 / page 3 / page 4",
+and a footer "page 1 of 4". 76 tests passing, including the order assertion, the
+borrowed-last assertion, the contents page number and the footer.
+
+**Rejected:** sorting every heading by number including borrowed ones (it moved a
+2.3 heading above 3.1.1, which is worse than the original bug); dropping borrowed
+lines to make the ordering simple (they are part of the section's argument).
+
+**Open:** the sheet still prints no page number on the lines themselves, only the
+source page reference, which is a different thing and correctly different.
