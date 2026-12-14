@@ -545,6 +545,79 @@ def eval_coverage(settings: Settings, store: Store) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# 5b. Atomic requirement coverage
+# ---------------------------------------------------------------------------
+
+
+def _fold(word: str) -> str:
+    """Crude plural fold, so "traversals" and "traversal" are the same keyword."""
+    if len(word) > 5 and word.endswith("ies"):
+        return word[:-3] + "y"
+    if len(word) > 4 and word.endswith("s") and not word.endswith("ss"):
+        return word[:-1]
+    return word
+
+
+def _flat_words(text: str) -> set[str]:
+    flat = "".join(c if c.isalnum() else " " for c in text.lower())
+    return {_fold(w) for w in flat.split()}
+
+
+def eval_requirement_coverage(settings: Settings, store: Store) -> dict:
+    """Coverage against atomic requirements, not whole outcomes.
+
+    An outcome like "Describe the three traversals and the cost of each" is three
+    or four separate things to get right, and a whole-outcome keyword test turns
+    that into a single misleading 0 or 1. Each requirement here is satisfied only
+    if one rendered line carries the words it needs, which is the strict reading:
+    the line has its own quote, so a requirement split across two lines is not
+    covered by either.
+
+    The requirements are hand labels (fixtures/syllabus/requirements.json), written
+    from the syllabus and the book rather than from the notes, and frozen: they are
+    not to be edited after seeing a score. They are still one person's labels, the
+    same person who built the pipeline, so this is a better denominator, not an
+    independent judgement.
+    """
+    spec = load_json(settings.fixtures / "syllabus" / "requirements.json")
+    syllabus = load_json(settings.fixtures / "syllabus" / "syllabus.json")["outcomes"]
+    second = {o["outcome_id"] for o in syllabus if o["half"] == "second"}
+    per_outcome = []
+    total = satisfied_total = 0
+    fully = 0
+    for outcome in spec["outcomes"]:
+        if outcome["outcome_id"] not in second:
+            continue
+        section_id = next(o["section_id"] for o in syllabus if o["outcome_id"] == outcome["outcome_id"])
+        result = run_section(settings, section_id, writer_name="extractive", mode="hybrid", save=False)
+        lines = [_flat_words(line) for line in result["markdown"].splitlines() if line.strip().startswith("- ")]
+        satisfied = 0
+        detail = []
+        for requirement in outcome["requirements"]:
+            ok = any(all({_fold(w) for w in group} & line for group in requirement["all_of"]) for line in lines)
+            satisfied += int(ok)
+            detail.append({"requirement_id": requirement["id"], "text": requirement["text"], "satisfied": ok})
+        total += len(outcome["requirements"])
+        satisfied_total += satisfied
+        fully += int(satisfied == len(outcome["requirements"]))
+        per_outcome.append({"outcome_id": outcome["outcome_id"], "section": section_id,
+                            "satisfied": satisfied, "requirements": len(outcome["requirements"]),
+                            "partial_rate": rate(satisfied, len(outcome["requirements"])),
+                            "detail": detail})
+    return {
+        "requirements_total": total,
+        "satisfied": satisfied_total,
+        "requirement_rate": rate(satisfied_total, total),
+        "outcomes_fully_covered": fully,
+        "outcomes_total": len(per_outcome),
+        "per_outcome": per_outcome,
+        "note": ("Hand-written atomic requirements, frozen before scoring. Each must be satisfied by a single "
+                 "cited line. The author of the requirements is the author of the pipeline, so treat this as a "
+                 "better denominator than a whole-outcome keyword test, not as an independent measurement."),
+    }
+
+
+# ---------------------------------------------------------------------------
 # 6. Style
 # ---------------------------------------------------------------------------
 
@@ -579,6 +652,7 @@ def run_harness(settings: Settings, out_dir: Path | None = None) -> dict:
         "retrieval": eval_retrieval(settings, store),
         "faithfulness": eval_faithfulness(settings, store),
         "coverage": eval_coverage(settings, store),
+        "requirement_coverage": eval_requirement_coverage(settings, store),
         "style": eval_style(settings, store),
     }
     report["summary_text"] = summary_text(report)
@@ -738,6 +812,7 @@ def write_csv(report: dict, path: Path) -> None:
                  report["faithfulness"]["checker_vs_human"]["agreement"]["d"],
                  report["faithfulness"]["checker_vs_human"]["agreement"]["value"]))
     c = report["coverage"]
+    q = report["requirement_coverage"]
     rows.append(("coverage", "outcomes_covered", c["covered"], c["outcomes_total"], c["coverage_rate"]["value"]))
     if report["style"].get("measured"):
         rows.append(("style", "rubric", report["style"]["rubric"]["score"], report["style"]["rubric"]["scored_items"],

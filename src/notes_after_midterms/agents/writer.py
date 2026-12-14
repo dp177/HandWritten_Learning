@@ -22,8 +22,19 @@ CLAUSE_CUT = re.compile(r",\s+(?=(?:because|so|which|while|but)\b)")
 SENTENCE = re.compile(r"(?<=[.!?])\s+")
 
 
+def _fold(word: str) -> str:
+    """Fold a plural, so an outcome asking about "traversals" can match a sentence
+    that says "traversal". Without this the traversal sentence in section 3.1 was
+    retrieved, relevant, and scored zero against the outcome that needed it."""
+    if len(word) > 5 and word.endswith("ies"):
+        return word[:-3] + "y"
+    if len(word) > 4 and word.endswith("s") and not word.endswith("ss"):
+        return word[:-1]
+    return word
+
+
 def _content_words(text: str) -> set[str]:
-    return {w for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in STOP and len(w) > 2}
+    return {_fold(w) for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in STOP and len(w) > 2}
 
 
 def _sentences(text: str) -> list[str]:
