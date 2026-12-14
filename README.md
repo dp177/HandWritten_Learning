@@ -324,6 +324,10 @@ citation attached is not the same as keeping the claim true, and the screen says
 
 ## Uploading pages
 
+`/upload` is the page a student uses: pick the photos, pick one text file per page,
+choose the section, get a PDF back. It says in the page itself why a page needs its
+text, and it says that nothing uploaded is stored.
+
 `POST /upload` takes JSON: a section id and a list of pages, each with a base64
 image and its text. It writes them only to a temporary directory created for that
 request, runs the same pipeline, returns the printable sheet as a PDF
@@ -335,7 +339,10 @@ What is stored, and for how long: nothing, and no time at all. The pages live in
 request's temporary directory and are removed in the same request. The response is
 the only thing that survives it.
 
-What it refuses: a page with no text comes back as a 422 that says so. This build
+What it refuses: a page with no text comes back as a 422 that says so, and the page
+tells you before you press the button. The request may carry `"ocr": "cloud"`; that is
+refused with a 409 on any deployment without a configured key and with the cloud path
+off, which is every deployment today. This build
 reads layout from a photo but not characters, because the cloud vision path is off by
 the owner's instruction and there is no local handwriting recogniser. Text has to
 arrive with the page, from a browser-side OCR or a phone's own text extraction, or

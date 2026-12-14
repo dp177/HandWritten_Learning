@@ -2146,3 +2146,23 @@ extraction can hand over.
 Also fixed while wiring this: `ingest_all` now accepts an explicit page list, so the
 pipeline runs on material that never touches the fixtures directory and nothing has to
 be copied into the repo to be processed.
+
+## 2026-12-14 · The upload page, and a flag that stays off
+
+Route 0 built end to end. `/upload` is a browser page: pick page photos, pick one text
+file per page, choose a section, get a PDF back. It disables its button when a page
+has no text and explains, per page, why: this build reads layout from a photo but not
+handwriting, the cloud vision path is off, there is no local recogniser, so the page
+needs its text alongside it. A student who reads that learns what the tool is; a
+student who gets a bare 422 learns nothing.
+
+The upload contract also gained an explicit `ocr` field, defaulting to `local`. Asking
+for `cloud` returns a 409 on any deployment without a configured key and with the
+cloud path off, which is every deployment today, and an unknown value is a 400. The
+flag exists so turning the cloud path on later is a switch rather than a rewrite, and
+it is refused by default so no deployment can drift into sending someone's pages off
+the machine because a request asked politely. Nothing in the UI mentions it, and
+nothing will until he says yes out loud.
+
+72 tests passing, including the page's explanation, the 409, the 400, and the
+temporary-directory check that proves the upload keeps nothing.
