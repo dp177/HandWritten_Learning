@@ -151,3 +151,22 @@ def test_an_outcome_is_named_only_when_its_subject_appears():
     assert _outcome_named("Define height balance at a node.", "a tree is height balanced at every node") is True
     assert _outcome_named("Describe stack push and pop and their cost.", "stack push and pop each cost o(1)") is True
     assert _outcome_named("State the red-black properties and the resulting height bound.", "hash tables map keys to buckets") is False
+
+
+def test_a_borrowed_heading_is_labelled_with_its_own_section(tmp_path):
+    from notes_after_midterms.render import render_print_pdf
+
+    claims = [
+        {"claim_id": "c1", "text": "A single-node tree has height 0.", "block_type": "bullet",
+         "viewer_page": 4, "heading": "3.1.1 Definitions", "span_section": "3.1"},
+        {"claim_id": "c2", "text": "A recursive procedure calls itself on a smaller input.", "block_type": "bullet",
+         "viewer_page": 3, "heading": "2.3.1 Base case and recursive case", "span_section": "2.3"},
+    ]
+    out = tmp_path / "sheet.pdf"
+    render_print_pdf(claims, "3.1", "Binary Trees", "standard", out, missing_outcomes=[])
+    from pypdf import PdfReader
+
+    text = "".join((page.extract_text() or "") for page in PdfReader(str(out)).pages)
+    assert "3.1.1 Definitions" in text
+    assert "2.3.1 Base case and recursive case" in text
+    assert "(from section 2.3)" in text

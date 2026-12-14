@@ -153,6 +153,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     "indent_level": 1,
                     "viewer_page": span.viewer_page if span else None,
                     "heading": span.heading_path[-1] if span and span.heading_path else None,
+                    "span_section": span.section_id if span else None,
                 })
             first_span = store.span(rows[0]["span_id"])
             section_id = first_span.section_id if first_span else ""

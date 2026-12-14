@@ -159,6 +159,14 @@ def render_print_pdf(claims: list, section_id: str, title: str, band: str, out_p
     current_heading = None
     for claim in claims:
         heading = claim.get("heading")
+        # A line can be a deliberate bridge to an earlier section. Its own heading
+        # path then names a section other than the one being printed, and printing
+        # that as if it belonged here reads as a mistake on paper. It is borrowed,
+        # so it says so, and the line stays: the callback is the point of it.
+        claim_section = claim.get("span_section")
+        borrowed = bool(heading and claim_section and section_id and claim_section != section_id)
+        if borrowed:
+            heading = f"{heading}  (from section {claim_section})"
         if heading and heading != current_heading:
             current_heading = heading
             font, size, leading = style("subheading")
