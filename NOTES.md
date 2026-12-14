@@ -2120,3 +2120,29 @@ the code and on the sheet; it is not allowed to read as a strong claim.
 Store: option 1, no store, chosen. Upload, process, return the PDF, keep nothing.
 The Blob store stays untouched, and if accounts and history ever matter, the store
 adapter is the seam a real database slots into.
+
+## 2026-12-14 · The upload path, and the thing it cannot do
+
+Built the request-scoped pipeline the no-store design asks for. `POST /upload` takes
+JSON: a section id and a list of pages, each a base64 image plus its text. It writes
+them only into a temporary directory made for that request, runs the same ingest and
+section pipeline against it, renders the printable sheet, and deletes the directory
+before responding with `cache-control: no-store`. A test compares the
+`/tmp/notes-upload-*` set before and after a six-page upload and asserts it is
+unchanged, so "nothing kept" is measured rather than claimed. Six pages in produce a
+2,488-byte sheet with the same lines, page references and borrowed-heading label as
+the fixture demo.
+
+The part worth saying plainly: this build cannot read a photographed page's text. The
+layout code reads pixels, but the characters come either from a fixture sidecar or
+from the cloud vision path, which is off by instruction. So a page with no text is
+refused with a 422 that names the reason instead of being guessed at. Two honest
+routes out, both needing a decision rather than a cycle of work: turn the cloud vision
+path on for material he clears and supplies a key for, or run a local recogniser,
+which is a research project. Until then the upload works for pages that arrive with
+their text, which is exactly what a browser-side OCR or the phone's own text
+extraction can hand over.
+
+Also fixed while wiring this: `ingest_all` now accepts an explicit page list, so the
+pipeline runs on material that never touches the fixtures directory and nothing has to
+be copied into the repo to be processed.

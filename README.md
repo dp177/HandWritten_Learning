@@ -322,6 +322,25 @@ Two things not to do in the recording: do not open the segmentation internals, a
 do not claim that an edited line is still supported by its quote. Keeping the
 citation attached is not the same as keeping the claim true, and the screen says so.
 
+## Uploading pages
+
+`POST /upload` takes JSON: a section id and a list of pages, each with a base64
+image and its text. It writes them only to a temporary directory created for that
+request, runs the same pipeline, returns the printable sheet as a PDF
+(`cache-control: no-store`), and deletes the directory before responding. Nothing is
+written to the repo, nothing is stored, no database is touched, and the cloud vision
+path stays off.
+
+What is stored, and for how long: nothing, and no time at all. The pages live in the
+request's temporary directory and are removed in the same request. The response is
+the only thing that survives it.
+
+What it refuses: a page with no text comes back as a 422 that says so. This build
+reads layout from a photo but not characters, because the cloud vision path is off by
+the owner's instruction and there is no local handwriting recogniser. Text has to
+arrive with the page, from a browser-side OCR or a phone's own text extraction, or
+from a recogniser that is turned on deliberately.
+
 ## Printing a section
 
 `GET /review/<run_id>/print.pdf` renders the same lines as an A4 sheet: subsection
