@@ -1019,3 +1019,34 @@ lines to make the ordering simple (they are part of the section's argument).
 
 **Open:** the sheet still prints no page number on the lines themselves, only the
 source page reference, which is a different thing and correctly different.
+
+## D37 · The sample unit is made by the running pipeline, not shipped as a file
+
+**Date:** 2026-12-14 · **Status:** accepted
+
+**Choice:** `GET /sample` runs the repository's own fixture pages through the same
+ingest, selection and render path that `/upload` uses, and returns the PDF it just
+made, inline and `no-store`, with its temporary directory deleted before the
+response. No PDF is committed to the repository for this.
+
+**Why:** the point of a sample is that a stranger can see what the tool produces
+from them today. A checked-in PDF is a photograph of a past run: it keeps looking
+right after the code has moved, and it hides exactly the defects a reader is being
+asked to judge. It also cannot answer the obvious question, "is this what I would
+get?" — only the pipeline can.
+
+**Measured:** the endpoint returns a 5.8 KB A4 PDF with a contents page, three
+sections and page numbers, built in about a second from `fixtures/book` and
+`fixtures/notes`. 78 tests passing, including one that asserts the response is a
+PDF, carries `cache-control: no-store`, contains the contents page and the section
+numbers, and leaves no temporary directory behind.
+
+**Rejected:** committing a generated `sample.pdf` (drifts from the code, and the
+first thing a reader would ask is which version it is); generating the sample at
+build time into the deploy bundle (same drift, one layer down, and it would be
+served as a static file with no sign of when it was made).
+
+**Open:** the sample uses the synthetic fixture pages, not a real notebook, so it
+shows the format and the citation behaviour but not how the tool copes with real
+handwriting. The page says so in its subtitle rather than leaving a reader to
+assume otherwise.
