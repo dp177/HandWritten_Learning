@@ -926,3 +926,36 @@ needing his decision: turn the cloud vision path on for material he clears, with
 key; or run a local recogniser, which is a research project, not a cycle. Until one
 of those exists the upload path works for pages that arrive with their text, which is
 exactly what a browser-side OCR or a phone's own text extraction could supply.
+
+## D34 · The upload page, and a cloud flag that exists but is off
+
+**Date:** 2026-12-14 · **Status:** accepted
+
+**Choice:** `/upload` serves a browser page: pick page photos, pick one text file per
+page, choose a section, get a PDF. It disables the button and explains, per missing
+page, why a page needs its text ("this build reads layout from a photo but not
+handwriting: the cloud vision path is off and there is no local recogniser, so each
+page needs its text alongside it"). The upload contract gained an explicit `ocr`
+field, defaulting to `local`; `cloud` is refused with a 409 when no key is configured
+or the cloud path is off, and an unknown value is a 400. Nothing in the page mentions
+the cloud path.
+
+**Why:** route 0 keeps the privacy line intact and makes the workflow real now, and
+the refusal has to teach rather than bark: a student who gets a 422 learns nothing,
+one who reads "we cannot read your handwriting here, and here is why" learns what the
+tool is. The flag exists so that turning the cloud path on later is a switch rather
+than a rewrite, and it is refused by default so no deployment can drift into sending
+pages off the machine because a request asked nicely.
+
+**Measured:** 72 tests passing. New coverage: the page renders and carries its
+explanation and its "nothing you upload is stored" line; `ocr: "cloud"` with no key
+returns 409 naming the reason; an unknown mode returns 400. The existing test still
+proves the request's temporary directory is deleted.
+
+**Rejected:** enabling the cloud path behind an environment variable alone (a request
+could then turn it on; the owner's clearance is about his pages, not a flag); hiding
+the flag entirely (route 1 would then be a rewrite); showing the option greyed out in
+the UI (it would advertise a path he has not agreed to).
+
+**Open:** nothing in the UI points at the cloud path, and nothing will until he says
+yes out loud. Route 2, a local recogniser, stays off the table until real pages exist.
