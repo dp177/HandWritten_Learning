@@ -102,6 +102,7 @@ function renderDetail() {
     <div class="cite">verifier on the generated line: <b>${esc(line.verifier_verdict || "unknown")}</b>${line.verifier_reason ? " — " + esc(line.verifier_reason) : ""}</div>
     ${line.recheck_verdict ? `<div class="cite">verifier on the edited line: <b>${esc(line.recheck_verdict)}</b>${line.recheck_reason ? " — " + esc(line.recheck_reason) : ""}${line.support_basis === "user" ? " · you kept it, the machine did not check it" : ""}</div>` : ""}
     <div class="cite">layout: <b>${esc(line.block_type || "untyped")}</b>${line.block_confidence != null ? " · confidence " + esc(line.block_confidence) : ""}${line.layout_uncertain ? " · <span style=\"color:#8a5a00\">uncertain</span>" : ""}</div>
+    <div class="hint" style="margin-top:8px">This hosted copy keeps nothing on the server: your marks are stored in this browser, and the generated notes are rebuilt whenever the instance changes. Run it locally and the same marks are written to the database.</div>
     <div class="hint" style="margin-top:8px">Editing a line keeps its citation attached. The verifier then re-checks your words against that quote: if they are not supported by it, the line loses its supported badge and stays on the record as unverified.</div>
     <p style="margin-top:16px"><b>Edit this line</b></p>
     <textarea id="edit" placeholder="Rewrite the line in your own words. The quote and page stay attached.">${esc(line.effective_text)}</textarea>
@@ -117,30 +118,93 @@ function renderDetail() {
   document.getElementById("keep").addEventListener("click", () => submit(line, "supported", null));
 }
 
+// Marks are written to this browser first and to the server second. A hosted
+// copy of the demo keeps its database per instance, so a save can land on an
+// instance that no longer has the run; the mark still has to be visible to the
+// person who made it, and the screen has to say which copy it is in.
+function localMarks() {
+  try { return JSON.parse(localStorage.getItem("review:" + runId) || "{}"); } catch (e) { return {}; }
+}
+function saveLocal(claimId, mark) {
+  try {
+    const all = localMarks();
+    all[claimId] = mark;
+    localStorage.setItem("review:" + runId, JSON.stringify(all));
+  } catch (e) { /* private mode: the server copy is the only one */ }
+}
+function applyLocalMarks(lines) {
+  const marks = localMarks();
+  return lines.map(l => {
+    const m = marks[l.claim_id];
+    if (!m) return l;
+    return Object.assign({}, l, {
+      effective_text: m.edited_text || l.effective_text,
+      edited: Boolean(m.edited_text),
+      review_verdict: m.review_verdict,
+      support_basis: m.support_basis,
+      recheck_verdict: m.recheck_verdict,
+      recheck_reason: m.recheck_reason,
+      reviewed_at: m.at,
+      kept_in_browser: true
+    });
+  });
+}
+
 async function submit(line, verdict, text) {
   const status = document.getElementById("status");
   status.textContent = "saving…";
-  const res = await fetch(`/review/${encodeURIComponent(runId)}/line`, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ claim_id: line.claim_id, verdict, edited_text: text })
+  let body = null;
+  let failed = false;
+  try {
+    const res = await fetch(`/review/${encodeURIComponent(runId)}/line`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ claim_id: line.claim_id, verdict, edited_text: text })
+    });
+    if (res.ok) body = await res.json();
+    else failed = true;
+  } catch (e) { failed = true; }
+  const recheck = body && body.recheck ? body.recheck : null;
+  const localVerdict = text && !(recheck && recheck.verdict === "supported") ? "unverified"
+    : text ? "supported" : verdict;
+  saveLocal(line.claim_id, {
+    edited_text: text || null,
+    review_verdict: localVerdict,
+    support_basis: text ? (recheck && recheck.verdict === "supported" ? "recheck" : "recheck_failed")
+      : verdict === "supported" ? "user" : "verifier",
+    recheck_verdict: recheck ? recheck.verdict : null,
+    recheck_reason: recheck ? recheck.reason : null,
+    at: new Date().toISOString()
   });
-  if (!res.ok) { status.textContent = "could not save: " + res.status; return; }
   await load();
-  status.textContent = "saved";
+  status.textContent = failed
+    ? "saved in this browser only: the server copy of this run is gone"
+    : "saved";
 }
 
 function select(claimId) { state.selected = claimId; renderList(); renderDetail(); }
 
 async function load() {
   const res = await fetch(`/review/${encodeURIComponent(runId)}.json`);
-  if (!res.ok) { document.getElementById("head-meta").textContent = "run not found"; return; }
+  if (!res.ok) {
+    // The hosted demo keeps its database per instance, so a tab that has been
+    // open a while can point at a run this instance has never seen. Rebuild.
+    document.getElementById("head-meta").textContent = "run not on this instance, rebuilding…";
+    window.location.replace("/demo");
+    return;
+  }
   const data = await res.json();
-  state.lines = data.lines || [];
+  state.lines = applyLocalMarks(data.lines || []);
   document.getElementById("head-meta").textContent = `run ${data.run_id}`;
-  const c = data.counts || {};
+  const lines = state.lines;
+  const counts = {
+    lines: lines.length,
+    edited: lines.filter(l => l.edited).length,
+    wrong: lines.filter(l => l.review_verdict === "wrong").length,
+    unreviewed: lines.filter(l => !l.reviewed_at).length
+  };
   document.getElementById("head-counts").textContent =
-    `${c.lines || 0} lines · ${c.edited || 0} edited · ${c.wrong || 0} marked wrong · ${c.unreviewed || 0} unreviewed`;
+    `${counts.lines} lines · ${counts.edited} edited · ${counts.wrong} marked wrong · ${counts.unreviewed} unreviewed`;
   if (!state.selected && state.lines.length) state.selected = state.lines[0].claim_id;
   renderList(); renderDetail();
 }
