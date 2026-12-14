@@ -1050,3 +1050,38 @@ served as a static file with no sign of when it was made).
 shows the format and the citation behaviour but not how the tool copes with real
 handwriting. The page says so in its subtitle rather than leaving a reader to
 assume otherwise.
+
+## D38 · A page's text can arrive as plain lines, and a count mismatch is refused
+
+**Date:** 2026-12-14 · **Status:** accepted
+
+**Choice:** the text that arrives with a page may be plain lines, one per line of the
+page, in reading order, as well as the sidecar structure with a box per line. Geometry
+always comes from the pixels. For a plain-text page the i-th non-empty line of the
+text belongs to the i-th line the layout pass found. If the two counts disagree, the
+request is refused with both numbers and nothing is guessed, padded or truncated.
+
+**Why:** the upload page asked for a JSON sidecar with a bounding box per line, and no
+student can produce that. The README already said the text could come "from your
+phone's text extraction or another OCR", which was false: a phone gives you a `.txt`.
+The tool's whole claim is that a photo plus the text alongside it becomes a printable
+unit, and until now the second half of that was a file format only this repository
+could write. That is the difference between a workflow and a demo.
+
+**Measured:** a six-page upload whose text arrives as plain `.txt` produces the same
+two-page sheet, with the same five lines and the same page references, as the same six
+pages sent as sidecars. A page whose text has one line more than the photo shows is
+refused with "the text for n01 has 15 lines and the photo shows 14" rather than being
+paired up to the shorter of the two. 83 tests passing.
+
+**Rejected:** padding the shorter side with empty lines (silently moves every
+character on the page onto the wrong line, which is the worst failure this tool can
+have); trusting the text's own blank lines as line breaks (a phone's extraction wraps
+long lines, so blank-line counting is not line counting); asking the person to supply
+boxes (back to the format nobody can write).
+
+**Open:** plain text assumes the text file has one line per printed line. A phone's
+OCR that wraps a long line into two will be refused rather than mis-paired, which is
+honest but means a real page may need its text tidied before it goes in. Nothing here
+measures how often that happens, because no page written by a person has been through
+it yet.
