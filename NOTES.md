@@ -2035,3 +2035,30 @@ basis `recheck`. Suite 64 passing, faithfulness unchanged at 17/17 first pass.
 The limit is stated rather than hidden: the re-check is the same verifier that wrote
 the line, so it inherits the same blind spots. A second, differently written check
 is the honest next step for this path; a stronger badge is not.
+
+## 2026-12-14 · The hosted demo stops pretending it has a database
+
+Verifying the re-check on the live URL turned up a bug I had documented rather than
+fixed: the hosted function keeps SQLite in `/tmp`, which is per instance, so two
+requests can land on different instances. I hit it directly. A run created on one
+instance answered 404 for its own data from another, and a save appeared to do
+nothing at all.
+
+Checked the store options before choosing: his Vercel account already has a Blob
+store (public, created June, attached to another project), and a marketplace
+database would mean a third-party account. Neither is worth it for state that is
+synthetic and regenerable in two seconds, and the owner's rule is free tier only.
+
+So the hosted copy is stateless by design now: a mark is written to this browser's
+local storage first and to the server second, the screen renders the server's lines
+merged with the browser's marks, the counts come from the merged set, a run the
+instance has not seen rebuilds through `/demo` instead of 404ing, and the screen
+says in one line that the hosted copy keeps nothing. Locally nothing changed: marks
+go to the database.
+
+Verified live after the change: an unsupported edit shows "edited, not re-verified",
+an edit that is its own quote shows "supported, re-checked", and the counts update
+in the browser even when the POST cannot reach the run. Suite 64 passing.
+
+The real workflow needs a real store, because uploaded pages are not regenerable.
+That is the next decision, not this one.

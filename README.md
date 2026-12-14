@@ -289,7 +289,10 @@ needs no data of its own, and `$PORT` is honoured.
 A hosted copy runs at **https://hand-written-learning.vercel.app**. Open `/demo` there.
 It is one serverless function (`api/index.py`) serving the same code, so the paths
 are the same as local. Its state lives in `/tmp`, which means a cold start rebuilds
-the fixtures and one run (about two seconds) and review marks do not survive it.
+the fixtures and one run (about two seconds) and nothing survives it: the hosted
+demo keeps nothing on the server. A review mark made there is stored in your own
+browser, the screen says so, and a run the current instance has not seen is rebuilt
+rather than shown as an error. Run it locally for marks that go to a database.
 It serves the synthetic pages only, accepts no uploads and keeps the cloud path
 off. That deploy is a link someone can open, not a service with a database.
 
