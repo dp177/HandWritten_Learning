@@ -335,6 +335,12 @@ citation attached is not the same as keeping the claim true, and the screen says
 
 ## Uploading pages
 
+If you would rather read before you upload anything, `GET /sample` needs no files: it
+runs the repository's own fixture pages through the same pipeline and returns the same
+printable PDF, made at the moment you ask for it. It is not a stored file, so what you
+read is what the tool produces now. It uses synthetic pages rather than a real
+notebook, and the sheet says so.
+
 `/upload` is the page a student uses: pick the photos, pick one text file per page
 (required, and labelled required), pick one or more sections from a list of the
 textbook's own sections, and get a single PDF back with a contents page and one page
