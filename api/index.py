@@ -24,4 +24,33 @@ os.environ.setdefault("NOTES_ALLOW_CLOUD", "0")
 
 from notes_after_midterms.api import app  # noqa: E402
 
+PREFIX = "/api/index"
+
+
+class StripFunctionPrefix:
+    """Undo the rewrite.
+
+    Vercel sends every rewritten request to this function as ``/api/index``, so
+    the service would see a path it never routes. The prefix is removed here and
+    the original path restored before the app looks at it.
+    """
+
+    def __init__(self, inner):
+        self.inner = inner
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] == "http":
+            path = scope.get("path") or "/"
+            if path == PREFIX:
+                path = "/"
+            elif path.startswith(PREFIX + "/"):
+                path = path[len(PREFIX):]
+            scope = dict(scope)
+            scope["path"] = path
+            scope["raw_path"] = path.encode()
+        await self.inner(scope, receive, send)
+
+
+app = StripFunctionPrefix(app)
+
 __all__ = ["app"]
