@@ -967,3 +967,41 @@ requirements with a bounded ceiling (five lines becomes a ceiling of six at the
 standard band), measured against the same 24 requirements. The single-line rule
 stays until the budget question is settled, because changing both at once would
 make the result unattributable.
+
+## 2026-12-14 · Coverage, third cycle: the budget was not the wall
+
+Last cycle ended with a clean-sounding diagnosis: section 3.2 carries five outcomes,
+the standard band allows five lines, so rotations never get a line. This cycle was
+meant to test it with greedy set cover over the frozen requirements.
+
+Set cover as the selector did not work, twice. Covering requirements and stopping
+gave 22/24 requirements, 9/10 outcomes and 3/10 on the original keyword proxy.
+Covering and then filling to the band budget gave 23/24, 9/10 and 4/10, with the
+single miss moving from rotations to the worst-case lookup. The outcome-first rule
+it replaced sits at 5/10 and 7/10 on the keyword proxies with the same 23/24. The
+output shows why: the requirement matcher is coarse enough that greedy cover prefers
+a cheap sentence containing the right nouns over the sentence that explains the
+thing. Section 3.2 lost "In a balanced binary search tree, search, insertion and
+deletion each cost O(log n)" to "Its height is at most twice log2 of n plus one", and
+3.3 pulled in an array line from section 2.1 as fill.
+
+So set cover stays as a measurement, not a selector. What it measures answers the
+budget question and overturns last cycle's conclusion:
+
+| section | requirements | lines a cover needs | band budget |
+| --- | --- | --- | --- |
+| 3.1 | 7 | 3 | 5 |
+| 3.2 | 11 | 4 | 5 |
+| 3.3 | 6 | 3 | 5 |
+
+A cover fits inside the budget in every section, with room to spare. The budget was
+never the wall. The one uncovered requirement is a selection-quality problem: the
+sentence that would satisfy it is in the evidence and the rule does not pick it.
+That is now recorded in the run trace on every run, and the ceiling added to the
+planner is never reached, which is itself the evidence that the budget question is
+closed.
+
+Numbers after this cycle: requirements 23/24, outcomes fully covered 9/10, keyword
+proxies 5/10 and 7/10, faithfulness 17/17 first pass for the extractive writer and
+17/17 after repair for the bad one. Nothing moved except the understanding, and that
+is committed rather than dressed up as an improvement.
