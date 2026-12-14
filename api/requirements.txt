@@ -1,0 +1,8 @@
+# Dependencies for the hosted function. Vercel installs the requirements file
+# beside the entry point; the root requirements.txt covers the whole repo.
+fastapi>=0.110
+numpy>=1.26
+Pillow>=10.0
+pypdf>=4.0
+reportlab>=4.0
+jinja2>=3.1

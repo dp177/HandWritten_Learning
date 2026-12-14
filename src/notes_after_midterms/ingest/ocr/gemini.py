@@ -15,8 +15,6 @@ import base64
 import json
 from pathlib import Path
 
-import httpx
-
 from .base import OcrUnavailable, Recognizer, RecognizedLine
 
 SOURCE = "gemini-vision"
@@ -98,6 +96,11 @@ class GeminiVisionRecognizer(Recognizer):
             "generationConfig": {"responseMimeType": "application/json", "responseSchema": BLOCK_SCHEMA, "temperature": 0},
         }
         self.requests += 1
+        # Imported here, not at module load: the offline path never needs the
+        # client, and a host that installs only the serving dependencies should
+        # still be able to import this module and refuse the cloud path cleanly.
+        import httpx
+
         try:
             resp = httpx.post(
                 ENDPOINT.format(model=self.model),
