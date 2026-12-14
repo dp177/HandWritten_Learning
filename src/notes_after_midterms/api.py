@@ -20,7 +20,7 @@ from pydantic import BaseModel
 
 from .config import Settings, load_settings
 from .orchestrator import ingest_all, run_section
-from .render import render_print_pdf
+from .render import render_print_pdf, render_unit_pdf
 from .review import record_review, review_payload
 from .storage import Store
 
@@ -66,11 +66,13 @@ class UploadedPage(BaseModel):
 
 class UploadRequest(BaseModel):
     section: str = "3.1"
+    sections: list[str] | None = None
     # "local" reads the page text that arrives with the page. "cloud" would route the
     # image through the vision model instead, and is refused unless this deployment
     # is configured for it: the flag exists so turning it on is a switch, not a
     # rewrite, and it stays off until the owner clears his pages for it.
     ocr: str = "local"
+    title: str | None = None
     pages: list[UploadedPage]
 
 
@@ -152,6 +154,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             store.close()
         return JSONResponse(result)
 
+    @app.get("/sections")
+    def sections() -> list[dict]:
+        """The textbook's sections, so the upload page can offer a picker."""
+        book = json.loads((settings.fixtures / "book" / "book_manifest.json").read_text())
+        return [{"section_id": b["section_id"], "title": b["title"]} for b in book["sections"]]
+
     @app.get("/upload", response_class=HTMLResponse)
     def upload_page() -> str:
         return UPLOAD_PAGE.read_text()
@@ -207,29 +215,43 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             )
             request_settings.ensure_dirs()
             ingest_all(request_settings, ocr="gemini" if request.ocr == "cloud" else "synthetic", pages=pages)
-            result = run_section(request_settings, request.section, save=True)
+            wanted = request.sections or [request.section]
+            book = json.loads((settings.fixtures / "book" / "book_manifest.json").read_text())
+            titles = {b["section_id"]: b["title"] for b in book["sections"]}
+            syllabus = json.loads((settings.fixtures / "syllabus" / "syllabus.json").read_text())["outcomes"]
+            units = []
             store = Store(request_settings.db_path)
             try:
-                rows = store.claims_for_run(result["run_id"])
-                claims = []
-                for row in rows:
-                    span = store.span(row["span_id"])
-                    claims.append({
-                        "claim_id": row["claim_id"], "text": row["text"], "effective_text": row["text"],
-                        "block_type": row["block_type"],
-                        "viewer_page": span.viewer_page if span else None,
-                        "heading": span.heading_path[-1] if span and span.heading_path else None,
-                        "span_section": span.section_id if span else None,
-                    })
+                for section_id in wanted:
+                    result = run_section(request_settings, section_id, save=True)
+                    rows = store.claims_for_run(result["run_id"])
+                    claims = []
+                    written = " ".join((row["text"] or "").lower() for row in rows)
+                    for row in rows:
+                        span = store.span(row["span_id"])
+                        claims.append({
+                            "claim_id": row["claim_id"], "text": row["text"], "effective_text": row["text"],
+                            "block_type": row["block_type"],
+                            "viewer_page": span.viewer_page if span else None,
+                            "heading": span.heading_path[-1] if span and span.heading_path else None,
+                            "span_section": span.section_id if span else None,
+                            "printed_section": section_id,
+                        })
+                    missing = [
+                        f"{o['outcome_id']}: {o['text']}"
+                        for o in syllabus
+                        if o["section_id"] == section_id and not _outcome_named(o["text"], written)
+                    ]
+                    if claims:
+                        units.append({"section_id": section_id, "title": titles.get(section_id, section_id),
+                                      "band": result.get("depth_band", "standard"), "claims": claims,
+                                      "missing_outcomes": missing})
             finally:
                 store.close()
-            if not claims:
+            if not units:
                 raise HTTPException(status_code=422, detail="the pages produced no citable lines")
-            out = work / "sheet.pdf"
-            book = json.loads((settings.fixtures / "book" / "book_manifest.json").read_text())
-            title = next((b["title"] for b in book["sections"] if b["section_id"] == request.section), request.section)
-            render_print_pdf(claims, request.section, title, result.get("depth_band", "standard"), out,
-                             missing_outcomes=[])
+            out = work / "unit.pdf"
+            render_unit_pdf(units, out, unit_title=request.title or "Generated notes")
             return Response(content=out.read_bytes(), media_type="application/pdf",
                             headers={"content-disposition": 'attachment; filename="notes.pdf"',
                                      "cache-control": "no-store"})
@@ -241,7 +263,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         """The printable sheet: same lines, on paper, with what is missing named."""
         from fastapi.responses import FileResponse
 
-        from .render import render_print_pdf
+        from .render import render_print_pdf, render_unit_pdf
 
         store = Store(settings.db_path)
         try:

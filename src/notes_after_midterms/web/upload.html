@@ -31,10 +31,13 @@
   <div class="card">
     <label for="images">Page photos</label>
     <input type="file" id="images" accept="image/*" multiple>
-    <label for="texts">Text for those pages (optional, one .json per page with the same name)</label>
+    <label for="texts">Text for those pages (required: one .json per page, named after the page)</label>
     <input type="file" id="texts" accept="application/json" multiple>
+    <p class="hint">Required, not optional: this build cannot read handwriting, so the text has to arrive with the photo.</p>
     <p class="hint">This build reads layout from a photo but not handwriting. Each page needs its text alongside it, from your phone's text extraction or another OCR. Nothing you upload is stored: the pages exist only while the request runs, and the PDF you get back is the only thing that survives it.</p>
-    <p><label for="section">Section</label><input type="text" id="section" value="3.1"></p>
+    <p><label for="sections">Sections to write</label>
+    <select id="sections" multiple size="6"></select></p>
+    <p class="hint">Hold shift or command to pick more than one. The sheet comes back as one PDF with a contents line.</p>
     <button id="go">Make the sheet</button>
     <div id="explain" class="explain" hidden></div>
     <ul id="list"></ul>
@@ -50,6 +53,13 @@ const listEl = document.getElementById("list");
 const explainEl = document.getElementById("explain");
 const statusEl = document.getElementById("status");
 const goEl = document.getElementById("go");
+const sectionsEl = document.getElementById("sections");
+
+fetch("/sections").then(r => r.json()).then(rows => {
+  sectionsEl.innerHTML = rows.map(row => `<option value="${row.section_id}">${row.section_id} · ${row.title}</option>`).join("");
+  const first = rows.find(row => row.section_id === "3.1") || rows[0];
+  if (first) first.selected = true;
+}).catch(() => { sectionsEl.innerHTML = "<option value='3.1'>3.1</option>"; });
 
 function stem(name) { return name.replace(/\.[^.]+$/, ""); }
 
@@ -101,11 +111,16 @@ goEl.addEventListener("click", async () => {
       text: row.text ? JSON.parse(await row.text.text()) : null
     });
   }
+  if (![...sectionsEl.selectedOptions].length) { statusEl.textContent = "pick at least one section."; return; }
   statusEl.textContent = "making the sheet…";
   const response = await fetch("/upload", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ section: document.getElementById("section").value.trim() || "3.1", ocr: "local", pages })
+    body: JSON.stringify({
+      sections: [...sectionsEl.selectedOptions].map(o => o.value),
+      ocr: "local",
+      pages
+    })
   });
   if (!response.ok) {
     let detail = response.status;

@@ -254,3 +254,31 @@ def test_an_unknown_ocr_mode_is_refused():
     body["ocr"] = "magic"
     response = TestClient(create_app()).post("/upload", json=body)
     assert response.status_code == 400
+
+
+def test_sections_lists_the_textbook_for_the_picker():
+    from fastapi.testclient import TestClient
+
+    from notes_after_midterms.api import create_app
+
+    rows = TestClient(create_app()).get("/sections").json()
+    assert {"3.1", "3.2", "3.3"} <= {row["section_id"] for row in rows}
+    assert all(row["title"] for row in rows)
+
+
+def test_upload_writes_several_sections_into_one_sheet_with_contents():
+    from fastapi.testclient import TestClient
+    from pypdf import PdfReader
+
+    from notes_after_midterms.api import create_app
+
+    body = _upload_body()
+    body["sections"] = ["3.1", "3.2"]
+    response = TestClient(create_app()).post("/upload", json=body)
+    assert response.status_code == 200, response.text
+    open("/tmp/unit-sheet.pdf", "wb").write(response.content)
+    reader = PdfReader("/tmp/unit-sheet.pdf")
+    text = "".join((page.extract_text() or "") for page in reader.pages)
+    assert "Contents" in text
+    assert "3.1" in text and "3.2" in text
+    assert len(reader.pages) >= 3   # contents plus one page per section

@@ -106,6 +106,158 @@ PRINT_CSS = {
 }
 
 
+def render_unit_pdf(units: list[dict], out_path, unit_title: str = "Generated notes") -> str:
+    """Several sections in one document, with a contents line and a page break each.
+
+    A student prints a unit, not a section. One section is a third of a page, and a
+    stack of single-section sheets is not a document. Each unit is the same shape as
+    a single sheet: subsection headings from each line's own heading path, page
+    references per line, borrowed headings labelled, and the outcomes that section
+    does not touch named at its end.
+    """
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.units import mm
+    from reportlab.pdfgen import canvas
+
+    out_path = str(out_path)
+    c = canvas.Canvas(out_path, pagesize=A4)
+    width, height = A4
+    left, right = 20 * mm, width - 20 * mm
+
+    def style(name):
+        font, size, leading = PRINT_CSS[name]
+        return font, size, leading
+
+    def wrap(text: str, font_name: str, font_size: float, max_width: float) -> list[str]:
+        words, lines, current = text.split(), [], ""
+        for word in words:
+            probe = (current + " " + word).strip()
+            if c.stringWidth(probe, font_name, font_size) <= max_width:
+                current = probe
+            else:
+                if current:
+                    lines.append(current)
+                current = word
+        if current:
+            lines.append(current)
+        return lines or [""]
+
+    # Contents page.
+    font, size, leading = style("title")
+    c.setFont(font, size)
+    y = height - 28 * mm
+    c.drawString(left, y, unit_title)
+    y -= leading
+    font, size, leading = style("meta")
+    c.setFont(font, size)
+    c.drawString(left, y, "Generated from your pages and the textbook. Every line carries the page it came from.")
+    y -= leading + 4 * mm
+    font, size, leading = style("subheading")
+    c.setFont(font, size)
+    c.drawString(left, y, "Contents")
+    y -= leading
+    font, size, leading = style("body")
+    c.setFont(font, size)
+    for unit in units:
+        c.drawString(left + 4 * mm, y, f"{unit['section_id']}  {unit['title']}")
+        y -= leading
+    font, size, leading = style("small")
+    c.setFont(font, size)
+    c.drawString(left, 18 * mm, "A page number is where the sentence came from, not proof that it supports the line.")
+    c.showPage()
+
+    for unit in units:
+        y = height - 22 * mm
+        font, size, leading = style("title")
+        c.setFont(font, size)
+        c.drawString(left, y, f"{unit['section_id']}  {unit['title']}")
+        y -= leading
+        font, size, leading = style("meta")
+        c.setFont(font, size)
+        pages = sorted({claim["viewer_page"] for claim in unit["claims"] if claim.get("viewer_page") is not None})
+        source_line = ("Textbook pages " + ", ".join(str(p) for p in pages)) if pages else "No source pages"
+        c.drawString(left, y, f"Depth: {unit['band']}. Every line below carries the page it came from. {source_line}.")
+        y -= leading + 2 * mm
+        y = _draw_claims(c, unit["claims"], unit.get("missing_outcomes"), left, right, y, height, style, wrap)
+        c.showPage()
+
+    c.save()
+    return out_path
+
+
+def _draw_claims(c, claims, missing_outcomes, left, right, y, height, style, wrap) -> float:
+    """Draw a section's lines from a starting baseline; returns the baseline after."""
+    from reportlab.lib.units import mm
+
+    current_heading = None
+    for claim in claims:
+        heading = claim.get("heading")
+        claim_section = claim.get("span_section")
+        section_id = claim.get("printed_section")
+        borrowed = bool(heading and claim_section and section_id and claim_section != section_id)
+        if borrowed:
+            heading = f"{heading}  (from section {claim_section})"
+        if heading and heading != current_heading:
+            current_heading = heading
+            font, size, leading = style("subheading")
+            c.setFont(font, size)
+            if y < 32 * mm:
+                c.showPage()
+                y = height - 22 * mm
+                c.setFont(font, size)
+            c.drawString(left, y, heading)
+            y -= leading + 1 * mm
+        kind = claim.get("block_type") or "bullet"
+        text = claim.get("effective_text") or claim.get("text") or ""
+        if kind in ("heading", "subheading"):
+            font, size, leading = style("heading" if kind == "heading" else "subheading")
+            c.setFont(font, size)
+            for line in wrap(text, font, size, right - left):
+                c.drawString(left, y, line)
+                y -= leading
+            y -= 1.5 * mm
+            continue
+        font, size, leading = style("body")
+        marker = BULLET.get(kind, "-")
+        indent = 6 * mm + 4 * mm * min(2, claim.get("indent_level") or 0)
+        page = claim.get("viewer_page")
+        sup = f"  (p.{page})" if page is not None else ""
+        lines = wrap(f"{text}{sup}", font, size, right - left - indent)
+        first_baseline = y
+        for line in lines:
+            if y < 30 * mm:
+                c.showPage()
+                y = height - 22 * mm
+                c.setFont(font, size)
+            c.drawString(left + indent, y, line)
+            y -= leading
+        c.setFont(font, size)
+        c.drawString(left + 2 * mm, first_baseline, "\u2022" if marker == "-" else marker)
+        y -= 1.2 * mm
+
+    if missing_outcomes is not None:
+        if y < 45 * mm:
+            c.showPage()
+            y = height - 22 * mm
+        font, size, leading = style("subheading")
+        c.setFont(font, size)
+        y -= 3 * mm
+        c.drawString(left, y, "Syllabus outcomes this section does not touch")
+        y -= leading
+        font, size, leading = style("body")
+        c.setFont(font, size)
+        rows = missing_outcomes or ["None: every outcome for this section appears in at least one line."]
+        for outcome in rows:
+            for line in wrap("- " + outcome, font, size, right - left):
+                if y < 25 * mm:
+                    c.showPage()
+                    y = height - 22 * mm
+                    c.setFont(font, size)
+                c.drawString(left, y, line)
+                y -= leading
+    return y
+
+
 def render_print_pdf(claims: list, section_id: str, title: str, band: str, out_path,
                      missing_outcomes: list[str] | None = None) -> str:
     """A4 sheet a student can print and revise from.
