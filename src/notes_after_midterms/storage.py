@@ -43,7 +43,8 @@ CREATE TABLE IF NOT EXISTS topics (
   level TEXT NOT NULL DEFAULT 'section', parent_id TEXT, block_ids TEXT NOT NULL DEFAULT '[]'
 );
 CREATE TABLE IF NOT EXISTS review_edits (
-  claim_id TEXT PRIMARY KEY, edited_text TEXT, verdict TEXT NOT NULL, note TEXT, updated_at TEXT NOT NULL
+  claim_id TEXT PRIMARY KEY, edited_text TEXT, verdict TEXT NOT NULL, note TEXT, updated_at TEXT NOT NULL,
+  recheck_verdict TEXT, recheck_reason TEXT, recheck_at TEXT
 );
 CREATE TABLE IF NOT EXISTS emphasis_reference (
   ref_id TEXT PRIMARY KEY, created_at TEXT NOT NULL, payload TEXT NOT NULL
@@ -95,6 +96,10 @@ class Store:
         for column, decl in (("block_type", "TEXT"), ("block_confidence", "REAL"), ("block_flags", "TEXT")):
             if column not in claims_have:
                 self.conn.execute(f"ALTER TABLE claims ADD COLUMN {column} {decl}")
+        edits_have = {r[1] for r in self.conn.execute("PRAGMA table_info(review_edits)")}
+        for column in ("recheck_verdict", "recheck_reason", "recheck_at"):
+            if column not in edits_have:
+                self.conn.execute(f"ALTER TABLE review_edits ADD COLUMN {column} TEXT")
         for column, decl in (("level", "TEXT NOT NULL DEFAULT 'section'"), ("parent_id", "TEXT"),
                              ("block_ids", "TEXT NOT NULL DEFAULT '[]'")):
             if column not in have:
@@ -288,10 +293,14 @@ class Store:
         )
         self.conn.commit()
 
-    def save_review_edit(self, claim_id: str, verdict: str, edited_text: str | None, note: str | None = None) -> None:
+    def save_review_edit(self, claim_id: str, verdict: str, edited_text: str | None, note: str | None = None,
+                         recheck: dict | None = None) -> None:
+        recheck = recheck or {}
         self.conn.execute(
-            "INSERT OR REPLACE INTO review_edits(claim_id, edited_text, verdict, note, updated_at) VALUES (?,?,?,?,?)",
-            (claim_id, edited_text, verdict, note, now()),
+            "INSERT OR REPLACE INTO review_edits(claim_id, edited_text, verdict, note, updated_at, "
+            "recheck_verdict, recheck_reason, recheck_at) VALUES (?,?,?,?,?,?,?,?)",
+            (claim_id, edited_text, verdict, note, now(),
+             recheck.get("verdict"), recheck.get("reason"), recheck.get("at")),
         )
         self.conn.commit()
 
@@ -303,6 +312,8 @@ class Store:
             f"SELECT * FROM review_edits WHERE claim_id IN ({marks})", claim_ids
         ).fetchall()
         return {r["claim_id"]: {"edited_text": r["edited_text"], "verdict": r["verdict"],
+                                "recheck_verdict": r["recheck_verdict"],
+                                "recheck_reason": r["recheck_reason"], "recheck_at": r["recheck_at"],
                                 "note": r["note"], "updated_at": r["updated_at"]} for r in rows}
 
     def claims_for_run(self, run_id: str) -> list[sqlite3.Row]:

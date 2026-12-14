@@ -56,8 +56,17 @@ function esc(s) {
 }
 function badge(line) {
   const v = line.review_verdict;
-  const label = v === "wrong" ? "marked wrong" : v === "edited" ? "edited" : v === "supported" ? "supported" : v;
-  const cls = v === "wrong" ? "wrong" : v === "edited" ? "edited" : v === "supported" ? "supported" : "unreviewed";
+  // An edited line only keeps a supported badge if the verifier passed the new
+  // text against the same quote. Otherwise it is unverified, whatever the person
+  // pressed, and the label says so.
+  const label = v === "wrong" ? "marked wrong"
+    : v === "unverified" ? "edited, not re-verified"
+    : v === "supported" ? (line.support_basis === "recheck" ? "supported, re-checked" : "supported")
+    : v === "edited" ? "edited" : v;
+  const cls = v === "wrong" ? "wrong"
+    : v === "unverified" ? "wrong"
+    : v === "supported" ? "supported"
+    : v === "edited" ? "edited" : "unreviewed";
   return `<span class="badge ${cls}">${esc(label)}</span>`;
 }
 function pageRef(line) {
@@ -90,9 +99,10 @@ function renderDetail() {
     <p style="margin-top:14px"><b>Source quote</b></p>
     <div class="quote-box">“${esc(line.quote)}”</div>
     <div class="cite">${esc(pageRef(line))}${line.page && line.page.section_id ? " · section " + esc(line.page.section_id) : ""}</div>
-    <div class="cite">verifier: <b>${esc(line.verifier_verdict || "unknown")}</b>${line.verifier_reason ? " — " + esc(line.verifier_reason) : ""}</div>
+    <div class="cite">verifier on the generated line: <b>${esc(line.verifier_verdict || "unknown")}</b>${line.verifier_reason ? " — " + esc(line.verifier_reason) : ""}</div>
+    ${line.recheck_verdict ? `<div class="cite">verifier on the edited line: <b>${esc(line.recheck_verdict)}</b>${line.recheck_reason ? " — " + esc(line.recheck_reason) : ""}${line.support_basis === "user" ? " · you kept it, the machine did not check it" : ""}</div>` : ""}
     <div class="cite">layout: <b>${esc(line.block_type || "untyped")}</b>${line.block_confidence != null ? " · confidence " + esc(line.block_confidence) : ""}${line.layout_uncertain ? " · <span style=\"color:#8a5a00\">uncertain</span>" : ""}</div>
-    <div class="hint" style="margin-top:8px">Editing a line keeps its citation attached; it does not mean the sentence you write is supported by that quote. Check the quote before you save.</div>
+    <div class="hint" style="margin-top:8px">Editing a line keeps its citation attached. The verifier then re-checks your words against that quote: if they are not supported by it, the line loses its supported badge and stays on the record as unverified.</div>
     <p style="margin-top:16px"><b>Edit this line</b></p>
     <textarea id="edit" placeholder="Rewrite the line in your own words. The quote and page stay attached.">${esc(line.effective_text)}</textarea>
     <div class="row">

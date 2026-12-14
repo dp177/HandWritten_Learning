@@ -45,7 +45,10 @@ def test_an_edit_keeps_the_citation_and_records_the_verdict(run):
     assert after["effective_text"] == "a corrected line"
     assert after["text"] == first["text"]          # the writer's line is untouched
     assert after["edited"] is True
-    assert after["review_verdict"] == "edited"
+    # An edit that the verifier cannot support keeps the citation but loses the badge.
+    assert after["review_verdict"] == "unverified"
+    assert after["support_basis"] == "recheck_failed"
+    assert after["recheck_verdict"] and after["recheck_verdict"] != "supported"
     assert after["quote"] == first["quote"]
     assert after["page"]["viewer_page"] == first["page"]["viewer_page"]
 
@@ -101,3 +104,14 @@ def test_every_line_carries_the_layout_confidence_behind_its_type(run):
         assert "block_confidence" in line
         assert "layout_uncertain" in line
         assert isinstance(line["layout_flags"], list)
+
+
+def test_an_edit_that_the_quote_does_support_keeps_a_supported_badge(run):
+    store, run_id = run
+    first = review_payload(store, run_id)["lines"][0]
+    record_review(store, run_id, first["claim_id"], "edited", first["quote"], None)
+    after = next(l for l in review_payload(store, run_id)["lines"] if l["claim_id"] == first["claim_id"])
+    assert after["edited"] is True
+    assert after["support_basis"] == "recheck"
+    assert after["review_verdict"] == "supported"
+    assert after["recheck_verdict"] == "supported"

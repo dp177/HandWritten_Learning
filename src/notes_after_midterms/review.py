@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import json
 
-from .storage import Store
+from .storage import Store, now
 
 
 def review_payload(store: Store, run_id: str) -> dict:
@@ -34,6 +34,21 @@ def review_payload(store: Store, run_id: str) -> dict:
         flags = json.loads(raw_flags) if raw_flags else []
         edit = edits.get(claim["claim_id"], {})
         verdict = edit.get("verdict") or ("supported" if claim["verdict"] == "supported" else claim["verdict"] or "unsupported")
+        # An edited line is only supported if the verifier passed the new text
+        # against the same quote. A human saying "keep it" is recorded, but it is
+        # labelled as their call rather than as a verified claim.
+        recheck_verdict = edit.get("recheck_verdict")
+        if edit.get("edited_text"):
+            if recheck_verdict == "supported":
+                basis = "recheck"
+                verdict = "supported"
+            else:
+                basis = "recheck_failed"
+                verdict = "unverified"
+        elif edit.get("verdict") == "supported":
+            basis = "user"
+        else:
+            basis = "verifier"
         lines.append(
             {
                 "claim_id": claim["claim_id"],
@@ -59,6 +74,10 @@ def review_payload(store: Store, run_id: str) -> dict:
                 },
                 "verifier_verdict": claim["verdict"],
                 "verifier_reason": claim["reason"],
+                "recheck_verdict": recheck_verdict,
+                "recheck_reason": edit.get("recheck_reason"),
+                "recheck_at": edit.get("recheck_at"),
+                "support_basis": basis,
                 "review_verdict": verdict,
                 "review_note": edit.get("note"),
                 "reviewed_at": edit.get("updated_at"),
@@ -79,7 +98,8 @@ def record_review(store: Store, run_id: str, claim_id: str, verdict: str, edited
     if verdict not in {"supported", "wrong", "edited"}:
         raise ValueError(verdict)
     clean = (edited_text or "").strip() or None
-    store.save_review_edit(claim_id, verdict, clean, (note or "").strip() or None)
+    recheck = _recheck_edit(store, claim, clean) if clean else None
+    store.save_review_edit(claim_id, verdict, clean, (note or "").strip() or None, recheck)
     return {
         "claim_id": claim_id,
         "verdict": verdict,
@@ -87,4 +107,29 @@ def record_review(store: Store, run_id: str, claim_id: str, verdict: str, edited
         "span_id": claim["span_id"],
         "quote": claim["quote"],
         "kept_citation": True,
+        "recheck": recheck,
     }
+
+
+def _recheck_edit(store: Store, claim, edited_text: str) -> dict:
+    """Re-run the verifier on the edited line, against the same quote.
+
+    An edit keeps its citation, which is the point of the screen, but a citation
+    that is still attached is not evidence that the new sentence is supported by
+    it. The edited line is a new claim, so it is verified as one: same span, same
+    quote, new text. If it fails, the line does not keep a supported badge.
+    """
+    from .agents.verifier import verify_claim
+    from .models import Claim
+
+    span = store.span(claim["span_id"])
+    probe = Claim(
+        claim_id=claim["claim_id"],
+        block_id=claim["block_id"],
+        text=edited_text,
+        span_id=claim["span_id"],
+        quote=claim["quote"],
+        kind=claim["kind"],
+    )
+    verdict = verify_claim(probe, span, store.span_ids())
+    return {"verdict": verdict.verdict, "reason": verdict.reason, "at": now()}
