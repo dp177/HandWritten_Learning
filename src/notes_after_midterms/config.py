@@ -13,8 +13,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = ROOT / "fixtures"
-VAR = ROOT / "var"
-RUNS = ROOT / "runs"
+# State directories. A hosted run has no writable working directory, so both are
+# overridable; the local default stays inside the repo.
+VAR = Path(os.environ.get("NOTES_VAR_DIR") or (ROOT / "var"))
+RUNS = Path(os.environ.get("NOTES_RUNS_DIR") or (ROOT / "runs"))
 
 # Depth budgets from the design: brief / standard / deep factual lines.
 DEPTH_BUDGET = {
