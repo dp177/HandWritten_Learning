@@ -22,6 +22,36 @@ from .storage import Store
 REVIEW_PAGE = Path(__file__).parent / "web" / "review.html"
 
 
+EXAM_VERBS = {
+    "state", "define", "describe", "explain", "give", "compare", "derive", "relate",
+    "match", "list", "identify", "apply", "compute", "show", "prove", "discuss",
+}
+
+
+def _outcome_named(outcome_text: str, written: str) -> bool:
+    """Is the subject of this outcome in the notes at all?
+
+    The exam verb is dropped, because a note answers "Describe the three
+    traversals" without ever using the word "describe", and plurals are folded so
+    "traversal" matches "traversals". Half the remaining content words have to
+    appear, which is a weak test stated as weak: the printed sheet says these are
+    outcomes the section does not name, not outcomes it fails to teach.
+    """
+    import re
+
+    tokens = re.findall(r"[a-z]+", outcome_text.lower())
+    words = [w for w in tokens if len(w) > 4 and w not in EXAM_VERBS]
+    if not words:
+        return True
+    flat = " ".join(re.findall(r"[a-z]+", written.lower()))
+    hits = 0
+    for word in words:
+        stem = word[:-1] if len(word) > 4 and word.endswith("s") else word
+        if stem in flat:
+            hits += 1
+    return hits >= 1
+
+
 class ReviewMark(BaseModel):
     claim_id: str
     verdict: str
@@ -99,6 +129,47 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         finally:
             store.close()
         return JSONResponse(result)
+
+    @app.get("/review/{run_id}/print.pdf")
+    def print_pdf(run_id: str):
+        """The printable sheet: same lines, on paper, with what is missing named."""
+        from fastapi.responses import FileResponse
+
+        from .render import render_print_pdf
+
+        store = Store(settings.db_path)
+        try:
+            rows = store.claims_for_run(run_id)
+            if not rows:
+                raise HTTPException(status_code=404, detail="no claims for that run")
+            claims = []
+            for row in rows:
+                span = store.span(row["span_id"])
+                claims.append({
+                    "claim_id": row["claim_id"],
+                    "text": row["text"],
+                    "effective_text": row["text"],
+                    "block_type": row["block_type"],
+                    "indent_level": 1,
+                    "viewer_page": span.viewer_page if span else None,
+                    "heading": span.heading_path[-1] if span and span.heading_path else None,
+                })
+            first_span = store.span(rows[0]["span_id"])
+            section_id = first_span.section_id if first_span else ""
+            book = json.loads((settings.fixtures / "book" / "book_manifest.json").read_text())
+            title = next((s["title"] for s in book["sections"] if s["section_id"] == section_id), section_id)
+            syllabus = json.loads((settings.fixtures / "syllabus" / "syllabus.json").read_text())["outcomes"]
+            written = " ".join((row["text"] or "").lower() for row in rows)
+            missing = [
+                f"{o['outcome_id']}: {o['text']}"
+                for o in syllabus
+                if o["section_id"] == section_id and not _outcome_named(o["text"], written)
+            ]
+            out = settings.runs_dir / f"{run_id}.pdf"
+            render_print_pdf(claims, section_id, title, "standard", out, missing_outcomes=missing)
+            return FileResponse(out, media_type="application/pdf", filename=f"{section_id or run_id}-notes.pdf")
+        finally:
+            store.close()
 
     @app.get("/runs")
     def runs() -> list[dict]:

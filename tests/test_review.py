@@ -115,3 +115,39 @@ def test_an_edit_that_the_quote_does_support_keeps_a_supported_badge(run):
     assert after["support_basis"] == "recheck"
     assert after["review_verdict"] == "supported"
     assert after["recheck_verdict"] == "supported"
+
+
+def test_the_printable_sheet_carries_every_line_and_names_what_is_missing(run, tmp_path):
+    from notes_after_midterms.render import render_print_pdf
+
+    store, run_id = run
+    claims = []
+    for row in store.claims_for_run(run_id):
+        span = store.span(row["span_id"])
+        claims.append({"claim_id": row["claim_id"], "text": row["text"], "block_type": row["block_type"],
+                       "viewer_page": span.viewer_page if span else None,
+                       "heading": span.heading_path[-1] if span and span.heading_path else None})
+    out = tmp_path / "sheet.pdf"
+    render_print_pdf(claims, "3.1", "Binary Trees", "standard", out,
+                     missing_outcomes=["O12: Describe the three traversals and the cost of each."])
+    data = out.read_bytes()
+    assert data[:5] == b"%PDF-"
+    from pypdf import PdfReader
+
+    text = "".join((page.extract_text() or "") for page in PdfReader(str(out)).pages)
+    assert "Syllabus outcomes this section does not touch" in text
+    assert "not proof that it supports the line" in text
+    assert claims[0]["text"][:20] in text
+
+
+def test_an_outcome_is_named_only_when_its_subject_appears():
+    from notes_after_midterms.api import _outcome_named
+
+    written = "each traversal visits every node exactly once and costs o(n)"
+    # "traversals" appears, so the subject is touched even though the three are never enumerated.
+    assert _outcome_named("Describe the three traversals and the cost of each.", written) is True
+    # "height" appears, so the section touches this outcome even if it never says "balance".
+    assert _outcome_named("Define height balance at a node.", "a single-node tree has height 0") is True
+    assert _outcome_named("Define height balance at a node.", "a tree is height balanced at every node") is True
+    assert _outcome_named("Describe stack push and pop and their cost.", "stack push and pop each cost o(1)") is True
+    assert _outcome_named("State the red-black properties and the resulting height bound.", "hash tables map keys to buckets") is False
