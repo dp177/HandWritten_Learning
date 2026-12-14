@@ -8,6 +8,10 @@ jinja2>=3.1
 # Service and tests
 fastapi>=0.110
 uvicorn>=0.27
+
+# The cloud vision path imports this at module load, so it must be installed even
+# when the path is off (NOTES_ALLOW_CLOUD=0, which every deploy sets).
+httpx>=0.27
 pytest>=8.0
 
 # Optional: the embedder the design specifies. Without it the pipeline falls
