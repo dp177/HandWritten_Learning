@@ -2189,3 +2189,33 @@ temporary-directory check that keeps proving the upload stores nothing.
 
 Still open and small: page numbers on the sheet and page numbers beside the contents
 entries. A printed unit that cannot be navigated by page number is half a document.
+
+## 2026-12-14 · The unit becomes navigable, and the README catches up
+
+Three things from the owner's read of the four-page unit, all fixed.
+
+The real defect was subsection order: 3.2 printed 3.2.1, 3.2.3, 3.2.2, 3.2.4, because
+selection order was leaking into print order. Subsections now sort by their own
+numbers. The first fix I wrote sorted every heading by number, which moved the borrowed
+2.3.1 line above 3.1.1 and made a worse bug than the one I was fixing; borrowed
+headings are now excluded from the sort and follow the section's own subsections.
+
+The status line on the upload page still said "add the text files if you have them",
+which contradicted the required label two lines above it. Fixed, and a test now asserts
+that the phrase cannot come back.
+
+Page numbers: the unit is rendered twice. The first pass finds where each section
+starts and how many pages there are; the second prints contents entries with their
+page ("3.2 Balanced Search Trees ... page 3") and a "page n of m" footer on every page.
+The first version counted one page too many because the trailing showPage opens a blank
+page, which I only caught by reading the extracted text of the output rather than
+trusting the call.
+
+README brought in line with what the tool is now: the opening now says what `/upload`
+does, what the printed unit contains, that nothing uploaded is stored, and that it
+cannot read handwriting so the text has to arrive with the page. The demo script table
+stays the delivered cut's narration, with a note above it saying what the cut does not
+show, because the product has moved since it was recorded: upload page, printable unit,
+nothing stored.
+
+76 tests passing.

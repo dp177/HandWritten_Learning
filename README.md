@@ -11,6 +11,15 @@ never seen a page a person wrote. Everything measured below is measured on those
 synthetic pages, and the layout path is the part that will meet real handwriting
 first.
 
+**What it is now, as a tool.** `/upload` takes photographs of note pages, each with
+its text alongside, and returns one printable PDF for the sections you pick: a
+contents page with page numbers, then one page per section with subsection headings
+in order, a page reference on every line, borrowed lines labelled with the section
+they came from, and a block naming the syllabus outcomes that section does not touch.
+Nothing you upload is stored: the pages live only while the request runs, and the PDF
+is the only thing that survives it. It cannot read handwriting yet, so the text has to
+arrive with the page, and the page says so before you press the button.
+
 It is a checkpoint, not a finished product. What runs, what is measured and what
 is still missing are all listed below, including the numbers that are bad.
 
@@ -305,7 +314,9 @@ on `http://127.0.0.1:8000/`.
 The table below is the narration of the delivered cut, word for word, recorded at
 head `c74a8ca`. It is not updated when a result moves: newer numbers go in the
 numbers table and the sections above, and the script changes only if the video is
-re-cut.
+re-cut. Note what the cut does not show, because the product has moved since it was
+recorded: the upload page, the printable unit with its contents page, and the fact
+that nothing uploaded is stored. Those are described in the sections above.
 
 | Time | On screen | Say |
 | --- | --- | --- |
