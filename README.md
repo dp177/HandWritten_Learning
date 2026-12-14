@@ -231,6 +231,13 @@ upload and the cloud path stays off.
 `Dockerfile` runs the same thing on a host: the image ships the fixtures, so it
 needs no data of its own, and `$PORT` is honoured.
 
+A hosted copy runs at **https://hand-written-learning.vercel.app**. Open `/demo` there.
+It is one serverless function (`api/index.py`) serving the same code, so the paths
+are the same as local. Its state lives in `/tmp`, which means a cold start rebuilds
+the fixtures and one run (about two seconds) and review marks do not survive it.
+It serves the synthetic pages only, accepts no uploads and keeps the cloud path
+off. That deploy is a link someone can open, not a service with a database.
+
 ## The two-minute demo
 
 He records this himself, so it has to be followable without me. Start the service
@@ -324,5 +331,6 @@ material not marked shareable.
   pairs. Both need people.
 * Review by more than one person: the screen exists and works, but nothing has
   been through it except my own clicking, so there is no inter-annotator number.
-* A deploy. The repository is public and the container runs, but nothing is
-  deployed: the demo runs locally or in a container he starts.
+* A deploy with a database behind it. The hosted copy above is one serverless
+  function with `/tmp` state, so review marks reset on a cold start; a version
+  that remembers them needs a store this demo does not have.

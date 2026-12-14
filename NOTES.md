@@ -679,3 +679,25 @@ the screen says so in as many words.
 If a beat goes wrong: `/demo` on a warm database opens an older run with earlier
 edits in it. Delete `var/notes.db` and call `/demo` again; it re-ingests and the
 screen starts clean.
+
+## 2026-12-14 · Deployed, and what the deploy cost
+
+Live at https://hand-written-learning.vercel.app (`/demo` opens the review screen).
+Three failures, in order, each found from the host's own runtime log:
+
+1. `ModuleNotFoundError: httpx` at import. The vision module imported the client at
+   module load even with the cloud path off. The import moved into the call that
+   uses it, and the function's dependencies are now declared beside the entry point.
+2. A catch-all rewrite handed the function the path `/api/index`, so every page
+   returned `{"detail":"Not Found"}` while the function itself looked healthy. The
+   rewrite now carries the original path in a query parameter and the entry point
+   lifts it back before the app sees the request.
+3. State went to the repo directory, which is read-only on a host. `NOTES_VAR_DIR`
+   and `NOTES_RUNS_DIR` override it; a hosted cold start rebuilds the fixtures and
+   one run in about two seconds.
+
+Three tests in `tests/test_hosted_entry.py` cover the path lift, the `/demo`
+redirect and a genuine 404, because failure 2 is invisible from the function's own
+health check. Suite: 55 passing. Verified in a browser: `/health` returns
+`{"ok":true}`, `/demo` lands on a review screen with five supported lines, the
+citation, the block type and the "keeping a citation is not support" line.
