@@ -825,3 +825,39 @@ deserves to know their mark is only in their browser).
 
 **Open:** the real workflow needs a real store, because uploaded pages and their
 notes are not regenerable. That arrives with the upload step, not before it.
+
+## D31 · The printable sheet comes before the upload, and it names what it does not touch
+
+**Date:** 2026-12-14 · **Status:** accepted
+
+**Choice:** `GET /review/{run_id}/print.pdf` renders an A4 sheet from the same
+claims the review screen shows: a title block stating the depth and which textbook
+pages the lines came from, subsection headings taken from each line's own heading
+path, one bullet per line with a page reference after it, a block naming the
+syllabus outcomes this section does not touch at all, and a footer that says the
+page number is where a sentence came from rather than proof that it supports the
+line.
+
+**Why:** the workflow is phone photo in, printed notes out, and a student who
+photographs ten pages and gets six bullets on a nearly empty sheet has been given a
+toy. The printed page is the product, so it gets designed before the upload path is
+built, not after. Two things make it worth printing rather than screenshotting: it
+is grouped the way notes are (subsections, bullets, page references in the margin of
+each line) and it says what it does not cover. A sheet that hides its gaps is worse
+than no sheet.
+
+**Measured:** the sheet renders from a real run and carries every claim; tests check
+the PDF opens, that the "does not touch" block is present, that the footer's warning
+is present, and that a line's text appears in the extracted page text. Suite 66
+passing. The outcome-touch test is deliberately weak and says so: one content word
+counts, because a stricter rule listed outcomes whose subject plainly appears.
+
+**Rejected:** printing only the lines and leaving the gaps to the screen (the paper
+travels, the screen does not); including the source quotes in the printed sheet
+(that is the audit trail, and it is on the screen); a title page or a cover (one
+section, one sheet).
+
+**Open, and the reason the upload is next:** a single section is a thin sheet. What a
+student prints is a unit, so the next step is several sections in one document with
+one table of contents, and that is exactly where the upload workflow and a real
+store become necessary.
