@@ -714,3 +714,44 @@ earlier versions of the README); editing a requirement because the notes missed 
 so this is a better denominator, not an independent judgement. The budget question
 (should the line budget scale with the number of outcomes a section carries?) is
 next cycle's work, measured the same way.
+
+## D28 · Greedy set cover is a budget diagnostic, not a selector
+
+**Date:** 2026-12-14 · **Status:** accepted (set cover rejected as the selector)
+
+**Choice:** the writer keeps outcome-first selection. Greedy set cover over the
+frozen requirements is computed on every run and recorded in the run trace as a
+measurement: how many lines a cover would need, against the band's budget and the
+band-plus-a-fifth ceiling. It does not choose the lines.
+
+**Why:** set cover was tried as the selector first, exactly as the previous
+decision proposed. It did not improve anything and it made the notes worse in
+words. Two runs: covering requirements and stopping there gave 22/24 requirements,
+9/10 outcomes and 3/10 on the original keyword proxy; covering and then filling to
+the band budget gave 23/24, 9/10 and 4/10, with a different single miss (the worst
+case lookup instead of rotations). Both were worse than the outcome-first rule's
+5/10 and 7/10 on the keyword proxies, and the requirement count did not move. The
+cause is visible in the output: the requirement matcher is coarse, so greedy cover
+prefers a cheap sentence that happens to contain the right nouns over the sentence
+that explains the thing. Section 3.2 lost the search-cost line to "Its height is at
+most twice log2 of n plus one", and section 3.3 picked up an unrelated array line
+from section 2.1 as fill.
+
+**The finding that matters more than the rejection:** the budget was not the wall.
+A greedy cover needs 4 lines for section 3.2, 3 for 3.3 and 3 for 3.1, against a
+band budget of 5. The cover fits with room to spare in every section, so the
+previous cycle's conclusion ("3.2 carries five outcomes and five lines, so there is
+no room for rotations") was wrong, and the trace now says so on every run. The
+remaining miss is selection quality, not line count, and the ceiling added to the
+planner is therefore never reached; it stays because it is the honest bound, not
+because anything uses it.
+
+**Rejected:** keeping set cover as the selector with a better matcher (that is a
+new matcher and a new evaluation at once, and the requirement labels would have to
+be re-frozen); removing the ceiling now that it is unused (it documents the bound
+the budget question was about).
+
+**Open:** selection quality is now the measured problem. The next question is what
+makes the outcome-first rule pick a weaker sentence for an outcome, and whether the
+sentence scoring can use the requirement groups as evidence of fit rather than as a
+greedy objective.
