@@ -935,3 +935,31 @@ these same 24 requirements.
 
 Faithfulness is unchanged at 17/17 first pass for the extractive writer, 14/17 for
 the deliberately bad one, 17/17 after repair. Nothing here weakens a citation.
+
+### ChatGPT's view, 2026-12-14 (second question, same day)
+
+Asked whether the line budget should scale with the number of outcomes, or whether
+that is how a note becomes padding, and whether one-line-per-requirement is too
+strict. Its answer, as its view:
+
+* Change the budget policy first, and leave the single-line evaluator alone. At
+  23/24 requirements the remaining failure is resource allocation, not evaluation.
+* Scale the budget with the minimum evidence needed for coverage, not with the
+  number of outcomes. Its ranking: depth band stays the default budget; the number
+  of outcomes is too coarse; the number of requirements is better but ignores
+  sentences that satisfy two requirements at once; the minimum number of cited
+  lines needed for coverage is the right driver; available textbook content is the
+  one that produces padding.
+* Implement it as greedy set cover: map each candidate sentence to the frozen
+  requirements it satisfies, take the sentence covering the most uncovered
+  requirements, repeat, and try replacing an existing line before adding one. Allow
+  a bounded overflow while requirements remain uncovered, with a ceiling of the
+  depth budget plus a fifth of it, as a hard ceiling rather than a target.
+* Its test for padding: an extra line that supplies a missing rotation is not
+  padding, an extra line that restates the AVL definition is.
+
+What I take from it: next cycle's work is greedy set cover over the frozen
+requirements with a bounded ceiling (five lines becomes a ceiling of six at the
+standard band), measured against the same 24 requirements. The single-line rule
+stays until the budget question is settled, because changing both at once would
+make the result unattributable.
