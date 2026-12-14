@@ -1005,3 +1005,1011 @@ Numbers after this cycle: requirements 23/24, outcomes fully covered 9/10, keywo
 proxies 5/10 and 7/10, faithfulness 17/17 first pass for the extractive writer and
 17/17 after repair for the bad one. Nothing moved except the understanding, and that
 is committed rather than dressed up as an improvement.
+
+## 2026-12-14 · What would take this from a portfolio project to something people use
+
+The owner's words after seeing the video were "it should be on next level, ask GPT what to do,
+how to make it best project of India". So the question went to ChatGPT in one message: who the
+user is beyond him, what distribution looks like, what is defensible, what is novel versus
+repackaging, what one student can build in weeks, and what it would cut.
+
+Below is its answer, recorded in full as its view rather than as a finding. What was removed is
+only page chrome from the chat interface; the prose is its own. It ran past its length limit
+mid-sentence at the end of section 7, and a follow-up asked it to finish the six weeks and the
+cut list, which it did. No claim in it about other products (NotebookLM, AskSia, Studey) has been
+checked by me, and I would not repeat those as verified.
+
+---
+
+The path to making this one of India's standout student-built projects is not building the most sophisticated note-generation engine. It is becoming the tool students reach for when their notes are incomplete and their exams are approaching.
+
+Right now, you have an interesting engineering prototype, not a validated product. Your 23/24 requirement coverage demonstrates that the pipeline can work under controlled conditions. It does not yet establish that students would choose it over NotebookLM, ChatGPT or their class WhatsApp group.
+
+That distinction should determine everything you build next.
+
+1. Who is the actual user?
+
+Don't target every student in India. Start with undergraduate engineering students preparing for university-specific semester examinations.
+
+Your ideal initial user:
+
+Has attended some lectures but has incomplete handwritten notes.
+
+Has access to textbooks, professor-provided PDFs and a syllabus.
+
+Studies from their own notes or a reliable classmate's notes.
+
+Has an examination in the next three to seven days.
+
+Wants exam-relevant material rather than comprehensive textbook explanations.
+
+What you are replacing is an existing workflow.
+
+What students do today
+
+What your product should replace it with
+
+Ask classmates for missing notes
+
+Identify and complete missing topics
+
+Search through WhatsApp and Drive
+
+Organise available course material
+
+Watch lengthy revision lectures
+
+Generate appropriately detailed notes
+
+Repeatedly prompt ChatGPT
+
+Automatically maintain consistent depth
+
+Cross-check AI-generated answers
+
+Inspect exact supporting textbook passages
+
+Manually combine different PDFs
+
+Export one coherent revision document
+
+The Indian market already has student-built platforms organising handwritten notes, previous-year papers and academic resources by college and semester. Platforms such as Assignate, DuExam and Notes Mates demonstrate that this distribution problem exists, although their reported adoption figures are not independently verified.
+
+Your opportunity is different: complete the notes a student already trusts, rather than merely helping them find somebody else's notes.
+
+That is a much stronger product identity than another AI study assistant.
+
+2. What distribution looks like if it works
+
+You should be thinking about distribution from the first real-user test, not after development finishes.
+
+Channel
+
+Execution
+
+Priority
+
+Class WhatsApp groups
+
+Generate revision notes for an actual upcoming exam
+
+Very high
+
+Class representatives
+
+Recruit one representative per branch or semester
+
+Very high
+
+Student clubs
+
+Recruit testers across different colleges
+
+Telegram communities
+
+Partner with existing university-specific study groups
+
+Existing notes platforms
+
+Offer cited note-completion functionality
+
+Medium
+
+Instagram Reels
+
+Demonstrate incomplete notebook → completed notes
+
+Medium
+
+LinkedIn
+
+Publish engineering results and adoption milestones
+
+Medium
+
+GitHub
+
+Publish benchmarks, architecture and reproducible evaluations
+
+Medium
+
+Paid advertising
+
+Avoid until organic adoption is demonstrated
+
+Low
+
+University partnerships
+
+Pursue after demonstrating student demand
+
+Low initially
+
+The natural growth mechanism should be built into the output.
+
+Each exported document should have a small, unobtrusive attribution link.
+
+You do not need students to publicly promote your product. You need them to share the useful material it produces, which is something they already do.
+
+Initial adoption targets
+First milestone
+30
+
+Real student testers
+
+Second milestone
+100
+
+Students completing a note set
+
+Third milestone
+5
+
+Colleges with organic usage
+
+Repeat usage target
+40%
+
+Return for another eligible topic or subject
+
+These are proposed validation milestones, not industry benchmarks or forecasts.
+
+500 students actually studying from generated notes would impress me considerably more than 10,000 registrations.
+
+3. What is defensible once anyone can call a model?
+
+Currently, very little is defensible.
+
+OCR, RAG, vector search, citations and prompt-based personalisation are widely available capabilities. Another competent developer could reproduce much of your feature set.
+
+Your defensibility would have to come from four places.
+
+Asset
+
+Defensibility
+
+Why
+
+Custom layout algorithm
+
+Low
+
+Models and OCR systems will improve
+
+Generation prompts
+
+Very low
+
+Easily replicated
+
+Student emphasis profiles
+
+Medium
+
+Become more useful through continued usage
+
+Real handwritten-note benchmark
+
+High potential
+
+Expensive and difficult to reproduce well
+
+Student correction dataset
+
+High potential
+
+Reveals what generated notes get wrong
+
+Campus distribution network
+
+High potential
+
+Cannot be replicated through an API call
+
+Provenance verification pipeline
+
+Medium
+
+Can earn trust through demonstrated reliability
+
+The most interesting technical asset is the student emphasis profile.
+
+Imagine the system gradually learns the following:
+
+Example: Student's study preferences
+Illustrative profile, inferred from notes and confirmed through corrections.
+
+Algorithm explanations
+
+Worked examples
+
+Complexity analysis
+
+Formal proofs
+
+Moderate
+
+Historical background
+
+Low
+
+The profile becomes useful when it reflects both observed behaviour and explicit corrections, rather than merely counting lines.
+
+Over time, consenting users could also help you understand where the system makes mistakes across handwriting styles, subjects and course structures.
+
+Collect correction data with explicit permission. Keep private notes private. The dataset should improve your system without requiring students to surrender ownership of their material.
+
+Your long-term advantage is not necessarily having a better model. It is knowing what to generate, how much to generate, what evidence supports it, and when not to generate it.
+
+4. What is genuinely novel versus repackaging?
+
+You need to be particularly careful about how you present novelty.
+
+Google's NotebookLM already supports source-grounded generation, citations and study guides. AskSia advertises handwritten-note summarisation with line-level citations, while Studey offers handwriting transcription review and source-grounded study notes.
+blog.google
+
+Therefore, claiming that your invention is cited AI-generated study notes would be weak.
+
+Feature
+
+Assessment
+
+Handwriting recognition
+
+Established technology
+
+Textbook ingestion
+
+Established technology
+
+RAG-based note generation
+
+Established technology
+
+Sentence-level citations
+
+Existing capability
+
+Human correction interface
+
+Established design pattern
+
+Inferring relative topic emphasis from existing handwritten notes
+
+Interesting differentiation
+
+Applying that emphasis to previously unwritten material
+
+Strongest differentiator
+
+Balancing syllabus coverage against personalised depth
+
+Interesting technical problem
+
+Revalidating provenance after human edits
+
+Valuable engineering differentiation
+
+Combining all of these into note continuation
+
+Potentially distinctive product
+
+Your strongest contribution is personalised, evidence-constrained note continuation.
+
+Conventional AI study tool
+
+Textbook
+
+Summarisation
+
+General study notes
+
+Your system
+
+Textbook + existing notes + syllabus
+
+Emphasis inference + coverage constraints
+
+Personalised continuation with verified evidence
+
+There is a legitimate research question underneath this:
+
+Can the relative emphasis observed in a student's existing notes predict their preferred level of detail for unseen course material, without sacrificing syllabus coverage or factual correctness?
+
+If you can demonstrate that empirically, your project becomes more than an application of existing AI technology.
+
+I would not claim that it is a world-first without a much more exhaustive prior-art review.
+
+5. What one student can realistically build in six weeks
+
+Do not build an entire EdTech platform. Build one exceptionally good workflow.
+
+01
+
+Week 1 — Real-world validation
+
+Recruit 10 students. Collect 100 real photographed notebook pages with permission, across at least three subjects. Label representative pages and keep some writers entirely outside development and tuning.
+
+Deliverable: real-world failure report and frozen test set.
+02
+
+Week 2 — Reliable ingestion
+
+Support mobile photographs, scanned PDFs, rotation correction and an established OCR or vision model. Allow manual correction of detected headings and topic boundaries.
+
+Deliverable: reliable notebook-to-structured-content pipeline.
+03
+
+Week 3 — Generation quality
+
+Improve retrieval, atomic requirement coverage, flexible depth budgets and evidence verification. Explicitly mark unsupported content instead of inventing explanations.
+
+Deliverable: trustworthy generation across three subjects.
+04
+
+Week 4 — Product experience
+
+Build a mobile-friendly browser interface, citation inspection, simple note editing and printable PDF export. Eliminate installation requirements for pilot users.
+
+Deliverable: upload-to-export workflow accessible through one URL.
+05
+
+Week 5 — Competitive evaluation
+
+Give NotebookLM, a general-purpose LLM and your system the same material and equivalent instructions. Conduct blinded comparisons with 30 students.
+
+Deliverable: comparative results, correction rates and preference data.
+06
+
+Week 6 — Campus launch
+
+Distribute through real class groups, observe actual examination usage, publish the evaluation and contact student representatives from other colleges.
+
+Deliverable: real usage, repeat users and a credible public case study.
+Engineering and product success criteria
+
+Metric
+
+Proposed target
+
+Real handwritten pages tested
+
+100+
+
+Independent student testers
+
+30+
+
+Exact source quote and page validity
+
+100%
+
+Semantic support of generated claims
+
+≥98%
+
+Atomic syllabus requirement coverage
+
+≥95%
+
+Student preference over generic notes
+
+≥70%
+
+Generated lines requiring correction
+
+Below 10%
+
+Median preparation time saved
+
+≥50%
+
+Time to generate a typical unit
+
+Under 2 minutes
+
+These are initial engineering and product targets, not claims about your existing system. Thirty testers would provide directional evidence, not establish nationwide superiority.
+
+Also, exact quotation validity and semantic correctness must remain separate metrics. A real quotation can still fail to support the generated claim. Editing a line must invalidate its verified status until the evidence is checked again.
+
+6. What I would cut immediately
+
+Component
+
+Decision
+
+Reason
+
+Further handcrafted bullet-detection heuristics
+
+Stop
+
+Synthetic improvements do not establish real-world reliability
+
+Custom OCR engine
+
+Cut
+
+Existing recognition systems are a better use of your time
+
+Complex prerequisite knowledge graph
+
+Defer
+
+A syllabus checklist handles initial coverage requirements
+
+Strict fixed-line budgets
+
+Replace
+
+Personalisation must not force omission of essential content
+
+Multiple keyword-based coverage metrics
+
+Demote
+
+Atomic content coverage is more meaningful
+
+Handwriting appearance generation
+
+Cut
+
+Visual imitation is not the core value
+
+AI chatbot
+
+Cut
+
+Extremely crowded feature category
+
+Flashcards and quizzes
+
+Defer
+
+Dilutes the central workflow
+
+Audio and video generation
+
+Cut
+
+Competing on feature breadth favours larger companies
+
+Native Android and iOS apps
+
+Defer
+
+Mobile-friendly web application is sufficient
+
+Training your own foundation model
+
+Cut
+
+Unnecessary cost and complexity
+
+Supporting every Indian language and course
+
+Defer
+
+Establish one market before expanding
+
+What I would protect at all costs
+
+The existing note-continuation mechanism, student emphasis inference, syllabus coverage, exact source provenance, correction interface, and honest evaluation framework.
+
+Everything else is negotiable.
+
+7. What would actually make India notice?
+
+Imagine publishing the following project results after several months:
+
+1,000 engineering students across 20 colleges.
+
+2,000 real handwritten pages evaluated.
+
+10,000 generated study-note pages.
+
+100% verifiable source references, with separately measured factual support.
+
+A publicly reproducible benchmark against established AI study tools.
+
+Students demonstrably spending less time preparing notes.
+
+Organic adoption across university communities.
+
+Those are aspirational results, not predictions. But achieving them would give you a compelling story for placement interviews, startup competitions, hackathons, research opportunities and technology publications.
+
+You would have evidence of engineering ability, research discipline, product judgement and execution.
+
+My final recommendation
+
+Position the product as:
+
+The AI that finishes your notebook, not another AI that summarises your textbook.
+
+Your biggest mistake right now would be spending another month improving synthetic layout scores before giving the product to real students.
+
+Your biggest opportunity is that you are a student yourself. You have direct access to your target users, their examination patterns, their course materials and their distribution networks. A large technology company cannot reproduce that local access simply by releasing a better model.
+
+Spend the next six weeks making something that 100 students would genuinely miss if you shut it down.
+
+That is a far better foundation for becoming one of India's best student-built projects than adding another twenty technical features.
+
+You said:
+Week 2 — Make real handwritten-note ingestion reliable
+
+Build:
+
+Mobile photograph and scanned PDF ingestion.
+
+Perspective correction, rotation correction and basic image preprocessing.
+
+Integrate an existing OCR or vision model rather than developing your own recognition engine.
+
+Editable topic boundaries and headings.
+
+Manual fallback when automatic layout recognition is uncertain.
+
+Measure:
+
+Heading detection F1 score on held-out writers.
+
+Block-type classification accuracy.
+
+Time required to correct a 10-page notebook.
+
+Recognition errors that affect downstream note generation.
+
+Success criteria: At least 85% heading detection F1 and less than two minutes of manual correction per 10 pages.
+
+Abandon condition: If automatic layout inference still requires substantial correction across different writers, stop trying to automate every block type. Let students confirm headings and topic boundaries manually. A reliable semi-automatic system is preferable to an unreliable automatic one.
+
+Your custom layout engine is not the product. It is an implementation detail.
+
+Week 3 — Make note continuation genuinely useful
+
+Build:
+
+Hybrid retrieval using keyword and semantic search.
+
+Atomic syllabus requirement tracking.
+
+Flexible depth budgets that preserve essential content.
+
+Exact source-span and page verification.
+
+Explicit warnings when supplied material cannot support a requirement.
+
+Citation revalidation after student corrections.
+
+Measure:
+
+Metric
+
+Target
+
+Atomic requirement coverage
+
+≥95%
+
+Exact quotation validity
+
+100%
+
+Correct page references
+
+100%
+
+Semantic support of generated claims
+
+≥98%
+
+Lines requiring substantive correction
+
+≤10%
+
+Evaluate on at least three subjects and 100 independently defined atomic requirements. Your existing 23/24 result becomes a regression test, not the primary benchmark.
+
+Abandon condition: If personalised depth allocation consistently reduces coverage or produces less useful notes than a simple syllabus-driven generator, remove it from the default pipeline until you can demonstrate its value.
+
+Personalisation is your hypothesis, not something you are obligated to defend.
+
+Week 4 — Turn the engineering demo into a usable product
+
+Build:
+
+1
+
+Upload textbook, syllabus and existing notes
+
+2
+
+Confirm detected topics
+
+3
+
+Select missing topics
+
+4
+
+Generate cited continuation
+
+5
+
+Inspect and correct generated notes
+
+6
+
+Export and share a printable PDF
+
+Make this workflow accessible through one URL, mobile-friendly and usable without your involvement. Keep document storage temporary by default and clearly disclose any external model processing.
+
+Measure:
+
+Percentage of students completing the workflow without assistance.
+
+Time from upload to usable notes.
+
+Generation failures.
+
+Generation cost per completed unit.
+
+Percentage of completed sessions resulting in an export.
+
+Success criteria: At least 8 out of 10 first-time users complete the workflow independently, with median time below five minutes for a typical unit.
+
+Abandon condition: If students consistently struggle with uploading and organising their material, abandon the multi-document setup as a mandatory first step. Allow textbook-only generation and introduce personalisation progressively.
+
+Do not build a dashboard full of features before this workflow works.
+
+Week 5 — Prove that the differentiation matters
+
+This is the most important week technically. You need to establish whether your central innovation produces better notes, not simply whether your implementation works.
+
+Build a controlled comparison involving four systems:
+
+System
+
+Purpose
+
+ChatGPT with equivalent source material and instructions
+
+General-purpose baseline
+
+NotebookLM
+
+Source-grounded product baseline
+
+Your system without emphasis inference
+
+Ablation baseline
+
+Your complete system
+
+Proposed improvement
+
+Give all systems equivalent source material, comparable length constraints and the same syllabus requirements. Give competing systems access to the existing notes where supported.
+
+Recruit 30 students and conduct blinded comparisons with randomised presentation order.
+
+Measure:
+
+Which output students would actually study from.
+
+Which output best resembles their preferred depth.
+
+Time required to correct each output.
+
+Atomic syllabus coverage.
+
+Citation correctness.
+
+Total preparation time saved.
+
+Success criteria: Your full system should win at least 70% of non-tied paired comparisons against its non-personalised version, without meaningfully reducing factual support or syllabus coverage.
+
+Abandon condition: If students cannot distinguish personalised continuation from generic summarisation, stop investing in sophisticated emphasis inference.
+
+If a basic prompt containing the student's previous notes performs equally well, use that instead.
+
+Thirty students provide directional evidence, not statistical proof of nationwide superiority. Report raw comparison counts, ties and uncertainty.
+
+Week 6 — Launch inside actual Indian college communities
+
+Build:
+
+Shareable, cited PDF exports.
+
+A simple referral link.
+
+Anonymous usage analytics.
+
+Feedback and error-reporting functionality.
+
+A public project page containing your architecture, evaluation methodology, results and limitations.
+
+Start at LNMIIT, where you have direct access to potential users. Then recruit students from four additional engineering colleges.
+
+Distribution channel
+
+Initial target
+
+Your own college
+
+50 students
+
+Four other colleges
+
+50 students combined
+
+Class representatives
+
+5–10 contacts
+
+WhatsApp and Telegram groups
+
+10 relevant groups
+
+LinkedIn
+
+One substantive technical case study
+
+GitHub
+
+Reproducible evaluation and documentation
+
+Distribute it before actual examinations. Do not merely ask students to test your project when they have no reason to use it.
+
+Measure:
+
+Students completing at least one note set.
+
+Students returning for another topic or subject.
+
+Students sharing exported notes.
+
+Users acquired through classmates rather than directly through you.
+
+Cost per successful generation.
+
+Success criteria: These are proposed initial validation thresholds, not established industry benchmarks.
+
+Activated students
+100
+Completed at least one note set
+Repeat usage
+40%
+Among students with another study need
+Organic acquisition
+25%
+Through classmates and referrals
+College reach
+5
+With genuine completed sessions
+
+Abandon condition: If 100 students try the product during exam preparation but fewer than 15% of those with another study need return, do not expand distribution. Investigate whether the problem is insufficient note quality, excessive setup friction or simply insufficient demand.
+
+Registrations are not validation. Repeat usage is much stronger evidence.
+
+6. What I would cut from the project
+Cut immediately
+
+Component
+
+Reason
+
+Further handcrafted bullet-classification heuristics
+
+Five unsuccessful experiments are enough justification to stop tuning synthetic fixtures.
+
+Custom handwriting recognition engine
+
+Existing recognition models are a better use of your time.
+
+Pixel-perfect handwriting imitation
+
+Students need useful content, not artificial handwriting.
+
+Complex prerequisite knowledge graph
+
+Atomic syllabus requirements and retrieval can handle the initial coverage problem.
+
+Rigid line budgets
+
+Essential content should never be omitted to satisfy an aesthetic constraint.
+
+Keyword-based coverage as the primary metric
+
+Measures wording rather than knowledge coverage.
+
+Elaborate synthetic fixture generation
+
+Real handwritten pages are now more valuable than additional synthetic examples.
+
+Fully automatic layout interpretation
+
+Allow manual confirmation instead of demanding perfect automation.
+
+Do not build yet
+
+Feature
+
+Reason
+
+AI chatbot
+
+Extremely crowded and does not differentiate you.
+
+Flashcards and quizzes
+
+Separate product functionality.
+
+AI-generated lectures
+
+Expensive distraction.
+
+Native mobile applications
+
+A responsive web application is sufficient.
+
+Social study platform
+
+Requires network effects you do not yet have.
+
+University administration dashboards
+
+Introduces an entirely different customer.
+
+Custom foundation model
+
+Beyond the resources and requirements of this project.
+
+Support for every Indian language
+
+Validate the initial student segment first.
+
+Automatic exam-question prediction
+
+Difficult to validate and risks undermining trust.
+
+What I would absolutely retain
+
+Student-specific emphasis inference
+
+Subject to proving that it improves the output.
+
+Atomic syllabus coverage
+
+Ensures personalisation does not remove essential knowledge.
+
+Exact sentence and page provenance
+
+Makes generated content independently verifiable.
+
+Human correction and evidence revalidation
+
+Gives students control without silently compromising correctness.
+
+Reproducible evaluation framework
+
+Distinguishes engineering evidence from marketing claims.
+
+Shareable study-note exports
+
+Provides immediate utility and an organic distribution mechanism.
+Where you should spend your time
+Recommended allocation over the next six weeks
+
+Real-user testing and evaluation
+
+30%
+
+Retrieval and generation quality
+
+25%
+
+Product experience
+
+20%
+
+Campus distribution
+
+15%
+
+Handwriting and layout engineering
+
+10%
+
+The direct answer
+
+If I were building this project, I would reduce the entire product to three promises:
+
+Your incomplete notes become complete.
+
+The generated material follows how you actually study.
+
+Every generated claim can be traced back to your course material.
+
+Everything that does not directly support one of those promises must justify its existence.
+
+Your biggest risk is not that someone builds a better handwriting classifier. It is that students discover they can get equally useful notes by uploading their PDFs to NotebookLM.
+
+Your next six weeks should be spent proving that they cannot get an equally useful outcome as easily elsewhere.
+
+A tool that 500 Indian
+
+---
+
+### My own read against it, 2026-12-14
+
+Opinionated, and separated from its answer on purpose.
+
+**What I agree with, and would act on tomorrow.**
+
+The reframe is right: "finishes your notebook" is the only framing that matches what the code
+actually does and that nobody else is doing, because everybody else summarises a source and
+this thing continues a person's own structure. The cut list is also right, and for my reasons
+rather than its: five hand-built marker rules failed and I have the numbers, so cutting layout
+heuristics is not a sacrifice, it is closing a hole. Real pages before more synthetic work is
+what I have been asking for across three cycles. And the atomic-requirement metric it pushed me
+to build last week is already the primary coverage number, so "demote keyword coverage" costs me
+nothing and I have already done half of it.
+
+**What I think is fantasy.**
+
+The milestone ladder (30, 100, then 500 students, five colleges) reads like a growth deck. One
+student in exam season gets ten users at his own college if the thing is good, and twenty if he
+is lucky and his friends are generous. I would rewrite every number there as "one branch, one
+subject, one exam cycle" and treat anything past that as a surprise.
+
+The "student emphasis profile" as a moat is the weakest idea in the answer. A profile needs
+repeat usage across subjects to exist at all, and the thing it is defending against (a better
+model arriving) is not what will actually happen: what will happen is that the user tries it
+once, gets notes that are fine, and does not come back. The real defensible asset is the thing
+the answer lists third and does not develop: a frozen set of real handwritten pages with
+per-requirement labels and published failure modes. That is expensive to reproduce, it is what a
+placement interviewer can actually inspect, and I already have the harness that consumes it.
+
+Week 5 as written ("blinded comparison with 30 students against NotebookLM") is a month of work
+with a consent process, not a week. I would cut it and say so rather than pretend a week holds it.
+
+**What I would do first, concretely.**
+
+1. Get the real pages. Ten to fifteen photographed pages from one course, frozen as a test set
+   with a note on where they came from and what I am allowed to do with them, and run the
+   existing harness on them unchanged. Every number in the README becomes real or becomes a
+   stated failure, and that is the one thing that changes the project's category. It needs his
+   clearance and his notebook; nothing else in this list does.
+2. Turn the deploy into the actual workflow: phone photo in, notes out, printable PDF, one URL,
+   pages deleted after the run and the cloud path still off. That is a week, it is the "product
+   experience" the answer asks for, and it is the difference between a demo and something a
+   classmate can use without me in the room.
+3. Write the research claim down as one sentence and test it on the real pages: does the
+   emphasis observed in a student's existing notes predict the depth they want for material they
+   have not written yet? I have twelve labelled topics and a harness that already says the bands
+   are no better than counting pages. Publishing that null result honestly is worth more than
+   another feature, and if it comes out positive it is the whole project.
+
+**What I would keep from its answer even though it did not emphasise it:** the line that exact
+quotation validity and semantic support must stay separate metrics, and that editing a line
+invalidates its verified status until the evidence is rechecked. The screen already says the
+first half of that; the second half is a real gap in my implementation, not in my honesty.
