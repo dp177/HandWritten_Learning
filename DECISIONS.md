@@ -561,3 +561,36 @@ machine we do not control).
 **Open:** the hosted database is per-instance, so review marks left on a preview
 deployment do not persist across cold starts. That is acceptable for a demo whose
 point is the screen, and it is stated in the README rather than hidden.
+
+## D24 · Measure the component marker rule on a fourth renderer, and do not adopt it
+
+**Date:** 2026-12-14 · **Status:** accepted (rule rejected)
+
+**Choice:** the marker's ink is now measured as connected components
+(`components.py`): component count, tallest component, widest component, ink.
+The decision that uses it (`classify(..., use_components=True)`) is behind a flag
+that stays off. A fourth page set, drawn by a fourth renderer that no earlier fix
+had seen (`scripts/make_fourth_pages.py`), is measured once and reported as it
+comes out: line detection precision 0.87, recall 1.00 (26 of 26 labelled lines
+found plus the page number on each page), block typing 19/26.
+
+**Why:** the third set's failures said the marker's identity should come from the
+shape of its ink rather than from the width of its bounding box, and a component
+is a different measurement from a box, so it was worth one honest test. It failed
+that test: 25/33 on the second set against 27/33, 7/20 on the third against
+12/20, 19/26 on the fourth against 19/26. The diagnosis is the useful part. The
+bullet glyphs in these sets are letters (`o`, `x`), so a letter-shaped bullet
+stands 0.57 to 0.62 of the line box tall, while a written token stands 0.85 to
+1.0. Any threshold low enough to call a full stop a bullet also calls every `o`
+a written token. Counting blobs answers a question these pages do not ask.
+
+**Rejected:** moving the threshold to 0.70, which would separate the two ranges
+on the data in hand. That number would be fitted on the third and fourth sets,
+and the fourth set's whole value is that nothing has been fitted to it. Fitting
+it would buy a better-looking table and destroy the only unbiased layout number
+this project has.
+
+**Open, recorded rather than fixed:** the honest next measurement is real pages,
+not a fifth synthetic set. A component rule fitted on a fifth set I draw myself
+would be the sixth attempt at the same question with the same blind spot: I would
+be choosing the generator and the labels.
