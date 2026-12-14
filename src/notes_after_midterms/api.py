@@ -25,6 +25,7 @@ from .review import record_review, review_payload
 from .storage import Store
 
 REVIEW_PAGE = Path(__file__).parent / "web" / "review.html"
+UPLOAD_PAGE = Path(__file__).parent / "web" / "upload.html"
 
 
 EXAM_VERBS = {
@@ -65,6 +66,11 @@ class UploadedPage(BaseModel):
 
 class UploadRequest(BaseModel):
     section: str = "3.1"
+    # "local" reads the page text that arrives with the page. "cloud" would route the
+    # image through the vision model instead, and is refused unless this deployment
+    # is configured for it: the flag exists so turning it on is a switch, not a
+    # rewrite, and it stays off until the owner clears his pages for it.
+    ocr: str = "local"
     pages: list[UploadedPage]
 
 
@@ -146,6 +152,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             store.close()
         return JSONResponse(result)
 
+    @app.get("/upload", response_class=HTMLResponse)
+    def upload_page() -> str:
+        return UPLOAD_PAGE.read_text()
+
     @app.post("/upload")
     def upload(request: UploadRequest):
         """One request in, one PDF out, nothing kept.
@@ -157,12 +167,21 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         rather than guessed at, because this build has no handwriting recogniser of
         its own and reading a photo is not something to fake.
         """
+        if request.ocr not in ("local", "cloud"):
+            raise HTTPException(status_code=400, detail="ocr must be 'local' or 'cloud'")
+        if request.ocr == "cloud" and not (settings.allow_cloud and settings.gemini_api_key):
+            raise HTTPException(
+                status_code=409,
+                detail=("the cloud vision path is not configured on this deployment: no key is set and "
+                        "NOTES_ALLOW_CLOUD is off. This upload runs locally and needs each page's text "
+                        "alongside the image."),
+            )
         work = Path(tempfile.mkdtemp(prefix="notes-upload-"))
         try:
             pages = []
             for page in request.pages:
                 page_id = Path(page.name).stem
-                if not page.text:
+                if not page.text and request.ocr == "local":
                     raise HTTPException(
                         status_code=422,
                         detail=(f"no text for {page_id}. This build reads layout from a photo but not "
@@ -187,7 +206,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 fixtures=settings.fixtures,
             )
             request_settings.ensure_dirs()
-            ingest_all(request_settings, pages=pages)
+            ingest_all(request_settings, ocr="gemini" if request.ocr == "cloud" else "synthetic", pages=pages)
             result = run_section(request_settings, request.section, save=True)
             store = Store(request_settings.db_path)
             try:

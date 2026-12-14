@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload note pages</title>
+<style>
+  :root { --ink:#1d1f24; --muted:#6b7280; --line:#e5e7eb; --accent:#2b5cff; --good:#0f7a3d; --bad:#b3261e; --warn:#8a5a00; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:#fbfbfc; }
+  header { padding:18px 22px; border-bottom:1px solid var(--line); background:#fff; }
+  h1 { margin:0; font-size:18px; }
+  main { max-width:760px; margin:0 auto; padding:22px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:16px; }
+  label { display:block; font-weight:600; margin-bottom:6px; }
+  input[type=file] { display:block; margin-bottom:10px; }
+  input[type=text] { padding:7px 9px; border:1px solid var(--line); border-radius:7px; width:110px; }
+  button { padding:9px 14px; border-radius:8px; border:1px solid var(--accent); background:var(--accent); color:#fff; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  ul { list-style:none; padding:0; margin:10px 0 0; }
+  li { padding:7px 0; border-top:1px solid var(--line); font-size:14px; }
+  .ok { color:var(--good); }
+  .missing { color:var(--bad); }
+  .hint { color:var(--muted); font-size:13px; }
+  .explain { background:#fff7ed; border:1px solid #fed7aa; color:#7c2d12; border-radius:8px; padding:12px; font-size:14px; margin-top:12px; }
+</style>
+</head>
+<body>
+<header><h1>Upload note pages, get a printable sheet</h1></header>
+<main>
+  <div class="card">
+    <label for="images">Page photos</label>
+    <input type="file" id="images" accept="image/*" multiple>
+    <label for="texts">Text for those pages (optional, one .json per page with the same name)</label>
+    <input type="file" id="texts" accept="application/json" multiple>
+    <p class="hint">This build reads layout from a photo but not handwriting. Each page needs its text alongside it, from your phone's text extraction or another OCR. Nothing you upload is stored: the pages exist only while the request runs, and the PDF you get back is the only thing that survives it.</p>
+    <p><label for="section">Section</label><input type="text" id="section" value="3.1"></p>
+    <button id="go">Make the sheet</button>
+    <div id="explain" class="explain" hidden></div>
+    <ul id="list"></ul>
+  </div>
+  <div class="card">
+    <p class="hint" id="status">Pick your pages, add the text files if you have them, then make the sheet.</p>
+  </div>
+</main>
+<script>
+const imagesEl = document.getElementById("images");
+const textsEl = document.getElementById("texts");
+const listEl = document.getElementById("list");
+const explainEl = document.getElementById("explain");
+const statusEl = document.getElementById("status");
+const goEl = document.getElementById("go");
+
+function stem(name) { return name.replace(/\.[^.]+$/, ""); }
+
+function currentFiles() {
+  const images = [...imagesEl.files];
+  const texts = [...textsEl.files];
+  return images.map(image => ({
+    image,
+    text: texts.find(t => stem(t.name) === stem(image.name)) || null
+  }));
+}
+
+function render() {
+  const rows = currentFiles();
+  const missing = rows.filter(r => !r.text);
+  listEl.innerHTML = rows.map(r => `
+    <li>${r.image.name} — ${r.text ? '<span class="ok">text found</span>' : '<span class="missing">no text</span>'}</li>
+  `).join("");
+  if (missing.length) {
+    explainEl.hidden = false;
+    explainEl.textContent = missing.length + " page(s) have no text file. This build reads layout from a photo but not handwriting: the cloud vision path is off and there is no local recogniser, so each page needs its text alongside it. Without it the tool would be guessing at your handwriting, which is the one thing it must never do.";
+  } else {
+    explainEl.hidden = true;
+  }
+  goEl.disabled = rows.length === 0 || missing.length > 0;
+}
+
+imagesEl.addEventListener("change", render);
+textsEl.addEventListener("change", render);
+
+function readAsDataURL(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(",")[1] || "");
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+goEl.addEventListener("click", async () => {
+  const rows = currentFiles();
+  if (!rows.length) return;
+  statusEl.textContent = "reading your pages…";
+  const pages = [];
+  for (const row of rows) {
+    pages.push({
+      name: row.image.name,
+      image_b64: await readAsDataURL(row.image),
+      text: row.text ? JSON.parse(await row.text.text()) : null
+    });
+  }
+  statusEl.textContent = "making the sheet…";
+  const response = await fetch("/upload", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ section: document.getElementById("section").value.trim() || "3.1", ocr: "local", pages })
+  });
+  if (!response.ok) {
+    let detail = response.status;
+    try { detail = (await response.json()).detail || detail; } catch (e) {}
+    statusEl.textContent = "could not make the sheet: " + detail;
+    return;
+  }
+  const blob = await response.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "notes.pdf";
+  a.click();
+  URL.revokeObjectURL(url);
+  statusEl.textContent = "sheet ready. Nothing was kept on the server: the pages lived only for that request.";
+});
+</script>
+</body>
+</html>

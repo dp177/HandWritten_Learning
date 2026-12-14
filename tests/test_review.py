@@ -217,3 +217,40 @@ def test_upload_without_page_text_is_refused_with_a_reason():
     assert response.status_code == 422
     assert "no text for" in response.json()["detail"]
     assert "cloud vision path is off" in response.json()["detail"]
+
+
+def test_the_upload_page_explains_what_it_needs():
+    from fastapi.testclient import TestClient
+
+    from notes_after_midterms.api import create_app
+
+    response = TestClient(create_app()).get("/upload")
+    assert response.status_code == 200
+    body = response.text
+    assert "reads layout from a photo but not handwriting" in body
+    assert "Nothing you upload is stored" in body
+
+
+def test_the_cloud_flag_is_refused_when_it_is_not_configured(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from notes_after_midterms.api import create_app
+
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("NOTES_ALLOW_CLOUD", raising=False)
+    body = _upload_body(page_ids=("n01",))
+    body["ocr"] = "cloud"
+    response = TestClient(create_app()).post("/upload", json=body)
+    assert response.status_code == 409
+    assert "not configured on this deployment" in response.json()["detail"]
+
+
+def test_an_unknown_ocr_mode_is_refused():
+    from fastapi.testclient import TestClient
+
+    from notes_after_midterms.api import create_app
+
+    body = _upload_body(page_ids=("n01",))
+    body["ocr"] = "magic"
+    response = TestClient(create_app()).post("/upload", json=body)
+    assert response.status_code == 400
