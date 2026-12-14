@@ -60,6 +60,59 @@ def _trim(text: str, max_words: int = 22) -> str:
 HEADING_SPAN = re.compile(r"^\d+(?:\.\d+)+\s")
 
 
+def _satisfies(words: set[str], requirement: dict) -> bool:
+    """A requirement is met by one sentence when every group in it has a hit."""
+    return all({_fold(w) for w in group} & words for group in requirement["all_of"])
+
+
+def _cover_requirements(spans: list[PageSpan], requirements: list[dict], limit: int,
+                        ceiling: int) -> tuple[list[tuple[PageSpan, str]], int]:
+    """Greedy set cover over the frozen requirements.
+
+    Each candidate sentence is mapped to the requirements it satisfies; the
+    sentence covering the most still-uncovered requirements is taken, repeatedly.
+    The band's line budget is spent first, and the ceiling is only reached while a
+    requirement that some remaining sentence could satisfy is still uncovered,
+    which is what keeps this from becoming padding.
+    """
+    candidates: list[tuple[int, PageSpan, str, set[str]]] = []
+    for order, span in enumerate(spans):
+        if HEADING_SPAN.match(span.text.strip()):
+            continue
+        for sent in _sentences(span.text):
+            words = _content_words(sent)
+            if words:
+                candidates.append((order, span, sent, words))
+
+    uncovered = {r["id"] for r in requirements}
+    by_id = {r["id"]: r for r in requirements}
+    chosen: list[tuple[PageSpan, str]] = []
+    used: set[int] = set()
+    extra = 0
+    while uncovered:
+        best = None
+        for index, (order, span, sent, words) in enumerate(candidates):
+            if index in used:
+                continue
+            hit = {rid for rid in uncovered if _satisfies(words, by_id[rid])}
+            if not hit:
+                continue
+            key = (len(hit), -order)
+            if best is None or key > best[0]:
+                best = (key, index, hit)
+        if best is None:
+            break
+        if len(chosen) >= ceiling:
+            break
+        _, index, hit = best
+        chosen.append((candidates[index][1], candidates[index][2]))
+        used.add(index)
+        uncovered -= hit
+        if len(chosen) >= limit:
+            extra += 1
+    return chosen, extra
+
+
 def _pick_sentences(spans: list[PageSpan], outcomes: list[dict], limit: int) -> list[tuple[PageSpan, str]]:
     """Sentences that best cover the required outcomes, in page order.
 
@@ -127,11 +180,30 @@ def _pick_sentences(spans: list[PageSpan], outcomes: list[dict], limit: int) -> 
 class ExtractiveWriter:
     name = "extractive"
 
-    def write(self, plan: SectionPlan, spans: list[PageSpan], outcomes: list[dict], style: StyleProfile | None, trace=None) -> list[DraftBlock]:
+    def write(self, plan: SectionPlan, spans: list[PageSpan], outcomes: list[dict], style: StyleProfile | None,
+              trace=None, requirements: list[dict] | None = None) -> list[DraftBlock]:
         lo, hi = plan.retrieval_budget["min_factual_lines"], plan.retrieval_budget["max_factual_lines"]
-        picked = _pick_sentences(spans, [o for o in outcomes if o["outcome_id"] in plan.required_outcomes], hi)
+        ceiling = plan.retrieval_budget.get("ceiling_factual_lines", hi)
+        required = [o for o in outcomes if o["outcome_id"] in plan.required_outcomes]
+        # Selection is the outcome-first rule. Greedy set cover over the requirements
+        # is measured here, not used: it swapped which requirement failed and lost a
+        # keyword-covered outcome on every section it touched, because the
+        # requirement matcher is coarse enough to prefer a cheap sentence that
+        # happens to contain the right nouns. What it is good for is the budget
+        # question, so the trace records how many lines a cover would need.
+        cover: list[tuple[PageSpan, str]] = []
+        if requirements:
+            cover, _ = _cover_requirements(spans, requirements, hi, ceiling)
+        picked = _pick_sentences(spans, required, hi)
         if len(picked) < lo:
-            picked = _pick_sentences(spans, [o for o in outcomes if o["outcome_id"] in plan.required_outcomes], lo)
+            picked = _pick_sentences(spans, required, lo)
+        if trace is not None:
+            trace.decide("writer", "requirements_measured", {
+                "section_id": plan.section_id, "requirements": len(requirements or []),
+                "lines_used": len(picked), "band_budget": hi, "ceiling": ceiling,
+                "lines_a_cover_needs": len(cover),
+                "cover_exceeds_budget": bool(requirements) and len(cover) > hi,
+            })
 
         blocks: list[DraftBlock] = []
         heading = next((s.heading_path[0] for s in spans if s.heading_path), plan.section_id)
@@ -224,8 +296,9 @@ class NaiveWriter(ExtractiveWriter):
             out = out.replace("costs O(1)", "always costs O(1)")
         return out
 
-    def write(self, plan: SectionPlan, spans: list[PageSpan], outcomes: list[dict], style: StyleProfile | None, trace=None) -> list[DraftBlock]:
-        blocks = super().write(plan, spans, outcomes, style, trace)
+    def write(self, plan: SectionPlan, spans: list[PageSpan], outcomes: list[dict], style: StyleProfile | None,
+              trace=None, requirements: list[dict] | None = None) -> list[DraftBlock]:
+        blocks = super().write(plan, spans, outcomes, style, trace, requirements=requirements)
         for block in blocks:
             for claim in block.claims:
                 claim.text = self._mutate(claim.text)

@@ -27,7 +27,12 @@ def plan_section(
         required = [o["outcome_id"] for o in outcomes]
 
     lo, hi = DEPTH_BUDGET.get(band, DEPTH_BUDGET["standard"])
-    budget = {"top_k": 6, "token_cap": 2000, "max_factual_lines": hi, "min_factual_lines": lo}
+    # The band sets the length a student asked for; the ceiling is the most the
+    # writer may use when requirements would otherwise go uncovered. A fifth of the
+    # band, rounded up, and a hard ceiling rather than a target.
+    ceiling = hi + -(-hi // 5)
+    budget = {"top_k": 6, "token_cap": 2000, "max_factual_lines": hi,
+              "ceiling_factual_lines": ceiling, "min_factual_lines": lo}
 
     abstain = False
     abstain_reason = None

@@ -202,7 +202,15 @@ def run_section(
     })
 
     writer = get_writer(writer_name)
-    draft = writer.write(plan, evidence["spans"], syllabus, store.latest_style_profile(), trace)
+    requirements_spec = load_json(settings.fixtures / "syllabus" / "requirements.json")
+    requirements = [
+        requirement
+        for outcome in requirements_spec["outcomes"]
+        if outcome["outcome_id"] in plan.required_outcomes
+        for requirement in outcome["requirements"]
+    ]
+    draft = writer.write(plan, evidence["spans"], syllabus, store.latest_style_profile(), trace,
+                         requirements=requirements)
     kept, verdicts, withheld, repaired = verify_blocks(draft, store, allowed, trace)
 
     for v in verdicts:
