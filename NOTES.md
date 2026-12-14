@@ -661,10 +661,11 @@ when a line is simply wrong, I mark it wrong rather than fixing it, so the failu
 stays in the record."
 
 **1:35 to 1:50, the numbers.** Back to the README table. Say: "Line detection is
-perfect on all four sets of synthetic pages. Block typing is 42 of 46 on the pages
-I tuned on, 27 of 33 on a second renderer, 12 of 20 on a third, and 19 of 26 on a
-fourth I had never seen before I measured it, which is the one number nothing was
-tuned against. The emphasis signal ranks topics roughly right, and its bands are
+perfect on all four sets of synthetic pages; the fourth found all 26 lines once I
+fixed the page-number false positive it exposed. Block typing is 42 of 46 on the
+pages I tuned on, 27 of 33 on a second renderer, 12 of 20 on a third, and 19 of 26
+on a fourth I had never seen before I measured it, and that last one is the only
+number nothing was ever tuned against. The emphasis signal ranks topics roughly right, and its bands are
 no better than guessing, and no better than counting pages."
 
 **1:50 to 2:00, the limitation.** Hold on the last lines. Say: "Two facts I will

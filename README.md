@@ -227,6 +227,19 @@ measurement, one defect fix, and that is the end of it. No sixth rule and no new
 signals, whatever a future page set shows. The next honest measurement is real
 handwriting, which needs his pages and his clearance.
 
+**Which numbers are frozen, and how long the fourth set stays clean.** Frozen as of
+2026-12-14, at head 3cf8922 and after: line detection 46/46, 33/33, 20/20, 26/26;
+block typing 42/46, 27/33, 12/20, 19/26; faithfulness 17/17 extractive first pass;
+coverage 5/10 on the original word proxy and 7/10 on the content proxy; emphasis
+6/12 exact with spearman 0.691 against the label bands; retrieval cross-section 0.5
+dense, 0.75 hybrid, 1.0 graph. The fourth set's block typing, 19/26, is the only
+layout number nothing was ever tuned against, and it stays clean only while nothing
+is changed because of it: the day a change is made in response to this set, that
+number becomes a regression number like the other three, and the README has to say
+so in the same commit that changes it. Coverage, retrieval and faithfulness are not
+frozen: those are the numbers still being worked, and every change to them lands in
+this table in the same commit that causes it.
+
 The marker question was then attacked the way the third set's failures implied: a
 marker's ink was labelled as connected components instead of being measured as a
 bounding box, on the theory that a bullet is one short blob while a written token
@@ -291,8 +304,8 @@ on `http://127.0.0.1:8000/`.
 | 0:35 | The review screen, scrolled slowly down the five lines | "Every line carries the exact sentence it was built from and the page that sentence is on. Not a citation that exists: the quote, with the page." |
 | 1:05 | Click line 1, read the source quote, edit the text, press **Save edit** | "I disagree with this line. I rewrite it. The citation stays attached: same claim, same page, same quote. The screen keeps my words next to the writer's." |
 | 1:25 | Click line 3, press **Mark wrong** | "And when a line is simply wrong, I mark it wrong rather than fixing it, so the failure stays visible in the record." |
-| 1:35 | Back to this README's numbers table | "The honest part. Line detection is perfect on all four sets of synthetic pages. Block typing is 42 of 46 on the pages I tuned on, 27 of 33 on a second renderer, 12 of 20 on a third, and 19 of 26 on a fourth I had never seen before I measured it, which is the one number nothing was tuned against. The emphasis signal ranks topics roughly right and its bands are no better than guessing, and no better than counting pages." |
-| 1:50 | Hold on the last two lines of this section | "Two facts I will not hide. The layout code has never seen a page a person wrote. And none of those three page sets is independent any more, because their results shaped the code. Real handwriting is the next thing it has to survive." |
+| 1:35 | Back to this README's numbers table | "The honest part. Line detection is perfect on all four sets of synthetic pages; the fourth found all 26 lines once I fixed the page-number false positive it exposed. Block typing is 42 of 46 on the pages I tuned on, 27 of 33 on a second renderer, 12 of 20 on a third, and 19 of 26 on a fourth I had never seen before I measured it, and that last one is the only number nothing was ever tuned against. The emphasis signal ranks topics roughly right and its bands are no better than guessing, and no better than counting pages." |
+| 1:50 | Hold on the last two lines of this section | "Two facts I will not hide. The layout code has never seen a page a person wrote. And the first three page sets are spent: their results shaped the code, and the fourth stops counting the moment I change something because of it. Real handwriting is the next thing it has to survive." |
 
 Two things not to do in the recording: do not open the segmentation internals, and
 do not claim that an edited line is still supported by its quote. Keeping the
