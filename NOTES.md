@@ -701,3 +701,52 @@ redirect and a genuine 404, because failure 2 is invisible from the function's o
 health check. Suite: 55 passing. Verified in a browser: `/health` returns
 `{"ok":true}`, `/demo` lands on a review screen with five supported lines, the
 citation, the block type and the "keeping a citation is not support" line.
+
+## 2026-12-14 · A fourth renderer, and the component rule it was drawn to test
+
+The fourth page set exists because the first three were spent: the first set the
+thresholds, the second took two rounds of fixes, and the third named the marker
+defect. `scripts/make_fourth_pages.py` draws four pages with a serif typewriter
+hand, ruled paper, leading of 1.25 body sizes, the markers `x`, `1)` and `eg`, a
+1000 x 1400 page and a page number in the corner. Nothing in the code was changed
+after it was drawn.
+
+Measured once, as it came out:
+
+* line detection precision 0.867, recall 1.000: 26 of 26 labelled lines found, and
+  one extra line on every page, which is the page number at the top right. The
+  detector has no notion of a page number, so it reports it as a line.
+* block typing 19/26 (0.731). For reference: 42/46 fitted, 27/33 second renderer,
+  12/20 third.
+
+That 0.731 is the first layout number in this project that no fix was tuned
+against, and it is lower than the fitted number by 0.18. It should be quoted
+instead of 0.913 whenever the question is "what does this do on a page it has not
+seen".
+
+Then the component rule, which the third set's failures called for: a marker's ink
+labelled as connected components (union-find, 8-connected, speckle under two
+pixels ignored) rather than measured as a bounding box. Theory: a bullet is one
+short blob, a written token is two or more blobs with one as tall as the letters.
+
+It does not work, and the numbers are the argument:
+
+| set | current rule | component rule |
+| --- | --- | --- |
+| fitted pages | 42/46 | 25/33 measured on the second set instead, see below |
+| second renderer | 27/33 | 25/33 |
+| third renderer | 12/20 | 7/20 |
+| fourth renderer | 19/26 | 19/26 |
+
+The diagnosis matters more than the table. In the second and third sets the bullet
+glyphs are `-`, `o` and `x`, which are letters: a letter-shaped bullet's ink is 0.57
+to 0.62 of the line box tall (12-13 px against 21 px), while a written token like
+`1.` or `eg` is 0.85 to 1.0. A threshold at the pre-registered 0.55 splits both
+groups the wrong way. A threshold at 0.70 would separate them, and that is exactly
+the number I must not choose: the third and fourth sets are where those ranges came
+from, and the fourth set's value is that nothing has been fitted to it.
+
+So: five attempts at the marker question, five regressions, and the code that
+measures components stays (tested, and behind a flag that is off) because the
+measurement is sound and the decision rule built on it is what failed. The next
+honest measurement is real pages, which needs his clearance and his notebook.

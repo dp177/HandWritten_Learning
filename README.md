@@ -77,6 +77,9 @@ All of this is on synthetic fixtures, not my notebook. Read the caveats.
 | Block-type agreement, pages drawn by a second renderer | 0.818 | 27/33 lines on 4 pages | Was 0.345 at first measurement. This set has now been used for two rounds of fixes, so it is no longer a clean hold-out. |
 | Line detection, third renderer | precision 1.00, recall 1.00 | 20/20 lines on 3 pages | Measured once, never tuned against. See below. |
 | Block-type agreement, third renderer | 0.600 | 12/20 lines on 3 pages | The marker rules do not generalise: `(a)` reads as an example marker, `=>` as a bullet. Published as measured, not fixed yet. |
+| Line detection, fourth renderer | precision 0.87, recall 1.00 | 26/26 labelled lines found, 4 false lines, on 4 pages | Ruled paper, serif hand, tight leading. The four extra lines are one per page: the page number in the top corner, which nothing removes. Never seen before it was measured. |
+| Block-type agreement, fourth renderer | 0.731 | 19/26 lines on 4 pages | **The only layout number no fix was ever tuned against.** Nothing has been changed in response to it. |
+| Connected-component marker rule | not adopted | 25/33, 7/20, 19/26 on the three independent sets | Worse than the current rule everywhere. Measured, published, and the code is behind a flag that stays off. See below. |
 | Character error rate | not measured | — | Characters come from the fixture sidecar. The metric itself is self-tested at 0.15 injected noise and returns 0.10–0.12. |
 | Emphasis band, exact agreement, per topic | 0.50 | 6/12 labelled topics | The same as the old section-level unit and the same as guessing "standard" everywhere. A one-feature page-count baseline scores 8/12. See below. |
 | Emphasis band, exact agreement, per section | 0.50 | 6/12 labelled topics | The unit this used to measure. No section-level predictor can exceed 8/12 on these labels. |
@@ -202,24 +205,47 @@ that the example-versus-numbered rule reads every line on that page as an exampl
 with a letter and a space reads as a bullet. That rule learned three marker shapes
 and met three others.
 
-It is not tuned against. The fix it implies is that a marker's identity should come
-from the shape of its ink and where it sits relative to the text baseline, not from
-how wide it happens to be. That fix was attempted four times (shape tests, position
-tests, a joint split-and-classify scorer with abstention, and connected-component
-counting); every attempt lowered at least one page set and every one was reverted.
-The classifier is frozen, and the review screen shows where its block type is not
-trusted rather than pretending otherwise.
+A fourth set, drawn by `scripts/make_fourth_pages.py`, differs again: a serif
+typewriter hand, ruled paper, leading of 1.25 body sizes, the markers `x`, `1)` and
+`eg`, a 1000 x 1400 page and a page number in the corner. It was measured once, for
+the marker work below, and nothing was changed in response to it: line detection
+precision 0.87 and recall 1.00 (26 of 26 labelled lines found, plus the page number
+on each page), block typing 19/26. That 0.731 is the one layout number in this
+README that no fix was ever tuned against, which makes it the honest estimate of
+what this code does on a page it has not seen.
+
+The marker question was then attacked the way the third set's failures implied: a
+marker's ink was labelled as connected components instead of being measured as a
+bounding box, on the theory that a bullet is one short blob while a written token
+is two or more blobs with one as tall as the letters. It does not work. The rule
+scores 25/33 on the second set against 27/33, 7/20 on the third against 12/20, and
+19/26 on the fourth, matching but not beating the rule it would replace. The reason
+is in the data: `o` and `x` are letters, so a letter-shaped bullet is 0.57 to 0.62
+of the line box tall, and a threshold low enough to call a full stop a bullet also
+calls every `o` a written token. Counting blobs answers a question the sets do not
+ask; the marker vocabulary is a letter or two, and no single geometric rule reads
+it. The component measurement stays in the code as `components.py`, tested, and the
+decision that uses it is behind a flag that is off.
+
+That is five attempts at the marker question (shape tests, position tests, a joint
+split-and-classify scorer with abstention, ink-group counting, and connected
+components), and every one lowered at least one page set. The classifier is frozen.
+The review screen shows where its block type is not trusted rather than pretending
+otherwise, and the fourth set above is the number to quote for what it does on a
+page it has not seen.
 
 What still fails, and why it is not a quick fix:
 
 * a same-sized, unmarked heading is geometrically indistinguishable from a short
   body line, and a formula written in words ("depth d => space O(d)") is not a
   formula by the letters test. Both are reported as misses rather than guessed at.
-* none of the three page sets is an independent test set any more. The fitted
-  pages set the thresholds, the second set has been through two rounds of fixes,
-  and the third set's failures named the defect that the next two attempts went
-  after. Real handwriting is unvalidated: the layout code has never seen a page a
-  person wrote. An unbiased number needs real pages, with his clearance.
+* three of the four page sets are spent. The fitted pages set the thresholds, the
+  second set has been through two rounds of fixes, and the third set's failures
+  named the defect the later attempts went after. The fourth is clean only because
+  nothing has been changed in response to it, and it stops being clean the moment
+  something is. Real handwriting is still unvalidated: the layout code has never
+  seen a page a person wrote, and an unbiased number for that needs real pages,
+  with his clearance.
 
 ## The demo, in one route
 
@@ -252,7 +278,7 @@ on `http://127.0.0.1:8000/`.
 | 0:35 | The review screen, scrolled slowly down the five lines | "Every line carries the exact sentence it was built from and the page that sentence is on. Not a citation that exists: the quote, with the page." |
 | 1:05 | Click line 1, read the source quote, edit the text, press **Save edit** | "I disagree with this line. I rewrite it. The citation stays attached: same claim, same page, same quote. The screen keeps my words next to the writer's." |
 | 1:25 | Click line 3, press **Mark wrong** | "And when a line is simply wrong, I mark it wrong rather than fixing it, so the failure stays visible in the record." |
-| 1:35 | Back to this README's numbers table | "The honest part. Line detection is perfect on three sets of synthetic pages. Block typing is 42 of 46 on the pages I tuned on, 27 of 33 on a second renderer, 12 of 20 on a third. The emphasis signal ranks topics roughly right and its bands are no better than guessing, and no better than counting pages." |
+| 1:35 | Back to this README's numbers table | "The honest part. Line detection is perfect on the first three sets of synthetic pages and 26 of 26 with four false lines on a fourth. Block typing is 42 of 46 on the pages I tuned on, 27 of 33 on a second renderer, 12 of 20 on a third, and 19 of 26 on a fourth I had never seen before I measured it. The emphasis signal ranks topics roughly right and its bands are no better than guessing, and no better than counting pages." |
 | 1:50 | Hold on the last two lines of this section | "Two facts I will not hide. The layout code has never seen a page a person wrote. And none of those three page sets is independent any more, because their results shaped the code. Real handwriting is the next thing it has to survive." |
 
 Two things not to do in the recording: do not open the segmentation internals, and
