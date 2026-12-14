@@ -14,6 +14,7 @@ from __future__ import annotations
 import os
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -24,33 +25,39 @@ os.environ.setdefault("NOTES_ALLOW_CLOUD", "0")
 
 from notes_after_midterms.api import app  # noqa: E402
 
-PREFIX = "/api/index"
 
-
-class StripFunctionPrefix:
+class RestoreRewrittenPath:
     """Undo the rewrite.
 
-    Vercel sends every rewritten request to this function as ``/api/index``, so
-    the service would see a path it never routes. The prefix is removed here and
-    the original path restored before the app looks at it.
+    The host sends every rewritten request to this function as ``/api/index`` and
+    carries the original path in a query parameter, because a plain rewrite would
+    hand the service a path it never routes. The parameter is lifted back into the
+    request path here and dropped from the query string before the app sees it.
     """
+
+    PARAM = b"__path="
 
     def __init__(self, inner):
         self.inner = inner
 
     async def __call__(self, scope, receive, send):
         if scope["type"] == "http":
-            path = scope.get("path") or "/"
-            if path == PREFIX:
-                path = "/"
-            elif path.startswith(PREFIX + "/"):
-                path = path[len(PREFIX):]
-            scope = dict(scope)
-            scope["path"] = path
-            scope["raw_path"] = path.encode()
+            query = scope.get("query_string") or b""
+            path = None
+            kept = []
+            for part in query.split(b"&"):
+                if part.startswith(self.PARAM):
+                    path = unquote(part[len(self.PARAM):].decode()).encode()
+                elif part:
+                    kept.append(part)
+            if path:
+                scope = dict(scope)
+                scope["path"] = path.decode()
+                scope["raw_path"] = path
+                scope["query_string"] = b"&".join(kept)
         await self.inner(scope, receive, send)
 
 
-app = StripFunctionPrefix(app)
+app = RestoreRewrittenPath(app)
 
 __all__ = ["app"]
