@@ -791,3 +791,37 @@ pressed the button (that is the bug, not the fix).
 its blind spots; a quote that supports the edited line to that checker is not a
 promise that it supports it to a reader. The next honest step for this path is a
 second, differently-written check, not a stronger badge.
+
+## D30 · The hosted demo is stateless, and a mark is written to the browser first
+
+**Date:** 2026-12-14 · **Status:** accepted
+
+**Choice:** the review screen writes a mark to this browser's local storage first
+and to the server second. It renders from the server's lines merged with the
+browser's marks, counts from the merged set, and if the run is not on the instance
+that answers, it rebuilds it (`/demo`) instead of showing a dead screen. The hosted
+copy says, on the screen itself, that it keeps nothing on the server. The local
+copy is unchanged: marks go to the database and the browser copy is just a
+convenience.
+
+**Why:** the hosted function keeps its SQLite database in `/tmp`, which is per
+instance, so two requests can land on different instances. I hit it while verifying
+the re-check: a run created on one instance 404'd its own data from another, and a
+save appeared to do nothing. That is a demo-level bug in the one interaction the
+whole project is about. A free Vercel Blob store already exists on his account, but
+it is public and belongs to another project, and a marketplace database would mean a
+third-party account; neither is worth it for a demo whose data is synthetic and
+rebuildable in two seconds.
+
+**Measured:** after the change, an edit that the quote cannot support still shows
+"edited, not re-verified" and an edit that is the quote shows "supported,
+re-checked", both verified on the live URL, and a stale run id now rebuilds instead
+of 404ing. Suite 64 passing.
+
+**Rejected:** provisioning a paid or third-party store for a demo (cost and an
+account for state that is regenerable); keeping the server as the only home for a
+mark (that is the 404); hiding the instance problem behind a spinner (the person
+deserves to know their mark is only in their browser).
+
+**Open:** the real workflow needs a real store, because uploaded pages and their
+notes are not regenerable. That arrives with the upload step, not before it.
