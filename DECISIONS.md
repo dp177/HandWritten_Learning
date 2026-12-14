@@ -890,3 +890,39 @@ part of the section's argument and belong where they are used).
 
 **Open:** nothing on this path. The next piece is the upload workflow on the
 no-store design: one request in, one PDF out, nothing kept.
+
+## D33 · Upload is one JSON request, processed in a temporary directory, and refuses a page it cannot read
+
+**Date:** 2026-12-14 · **Status:** accepted
+
+**Choice:** `POST /upload` takes JSON — a section id and a list of pages, each with
+a base64 image and its text — writes them only to a temporary directory created for
+that request, runs the same pipeline against it, renders the printable sheet, and
+deletes the directory before responding (`cache-control: no-store`). A page with no
+text is refused with a 422 that says why. No multipart dependency, no store, no
+upload page in the UI yet.
+
+**Why:** the owner chose the no-store design, so the request is the whole lifetime of
+a page. JSON rather than multipart keeps a new dependency out of the deployment for
+one endpoint, and base64 in a body is easy to produce from a browser without a form.
+The refusal is the honest part: this build has no handwriting recogniser of its own,
+the cloud vision path is off by his instruction, so a photographed page cannot become
+text here. Guessing at a photo would be the worst possible failure in a tool whose
+whole claim is provenance.
+
+**Measured:** a six-page upload returns a rendered sheet (2,488 bytes) with the same
+lines, page references and borrowed-heading label as the fixture demo, and the test
+asserts the request's temporary directory is gone afterwards by comparing the
+`/tmp/notes-upload-*` set before and after. Suite 69 passing.
+
+**Rejected:** multipart (a new runtime dependency for one endpoint); accepting an
+image with no text and returning layout-only notes (a sheet with headings and no
+sentences is not notes, and the student would think the tool had failed); writing the
+upload to the repo or to a store (the owner's choice, and the reason the request is
+the whole lifetime).
+
+**Open, and the real blocker for "phone photo in":** text. Two honest routes, both
+needing his decision: turn the cloud vision path on for material he clears, with a
+key; or run a local recogniser, which is a research project, not a cycle. Until one
+of those exists the upload path works for pages that arrive with their text, which is
+exactly what a browser-side OCR or a phone's own text extraction could supply.
