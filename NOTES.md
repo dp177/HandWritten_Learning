@@ -753,3 +753,31 @@ So: five attempts at the marker question, five regressions, and the code that
 measures components stays (tested, and behind a flag that is off) because the
 measurement is sound and the decision rule built on it is what failed. The next
 honest measurement is real pages, which needs his clearance and his notebook.
+
+### ChatGPT's view, 2026-12-14
+
+Asked whether the next move is real pages or another signal class, given five failed
+geometric rules and the letter-shaped-bullet diagnosis. Its answer, recorded as its
+view rather than as a finding:
+
+* Do not implement a sixth rule yet. The synthetic loop has hit diminishing returns;
+  the next meaningful improvement is better evidence, not more code.
+* The one signal class it thinks is genuinely untried works across lines rather than
+  inside one: marker recurrence (the same crop shape appearing at the same indent on
+  neighbouring lines), alignment consistency of the text after the marker, ordinal
+  progression where a recogniser can read `1., 2., 3.`, and block continuity. It
+  notes this models relationships between lines rather than properties of one strip,
+  which is a real difference from all five attempts, and that a repeated written
+  prefix like `eg` would satisfy the same conditions, so it reduces ambiguity
+  without removing it.
+* Concretely: freeze the baseline, get 15 to 30 photographed pages from 5 to 10
+  writers, label 100 to 200 candidate lines including the genuinely ambiguous ones,
+  measure the baseline first, keep whole writers held out, and return an explicit
+  unknown marker instead of forcing a numbered-step guess.
+
+What I take from it: the cross-line idea is worth keeping on the shelf until real
+pages show the error actually occurs, and the "unknown marker" suggestion is
+already how the review screen behaves (the block type is shown with its uncertainty
+rather than hidden). Nothing here changes today's numbers or the freeze. The
+"5 to 10 writers" ask is larger than what I asked him for; one writer's pages are
+enough to start, and I will say so rather than repeat a bigger ask back to him.
