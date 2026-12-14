@@ -661,15 +661,17 @@ when a line is simply wrong, I mark it wrong rather than fixing it, so the failu
 stays in the record."
 
 **1:35 to 1:50, the numbers.** Back to the README table. Say: "Line detection is
-perfect on three sets of synthetic pages. Block typing is 42 of 46 on the pages I
-tuned on, 27 of 33 on a second renderer, 12 of 20 on a third. The emphasis signal
-ranks topics roughly right, and its bands are no better than guessing, and no
-better than counting pages."
+perfect on all four sets of synthetic pages. Block typing is 42 of 46 on the pages
+I tuned on, 27 of 33 on a second renderer, 12 of 20 on a third, and 19 of 26 on a
+fourth I had never seen before I measured it, which is the one number nothing was
+tuned against. The emphasis signal ranks topics roughly right, and its bands are
+no better than guessing, and no better than counting pages."
 
 **1:50 to 2:00, the limitation.** Hold on the last lines. Say: "Two facts I will
-not hide. The layout code has never seen a page a person wrote. And none of those
-three page sets is independent any more, because their results shaped the code.
-Real handwriting is the next thing it has to survive."
+not hide. The layout code has never seen a page a person wrote. And the first three
+page sets are spent: their results shaped the code, and the fourth stops counting
+the moment I change something because of it. Real handwriting is the next thing it
+has to survive."
 
 Two things not to do on camera: do not open the segmentation internals or the
 threshold configuration, and do not claim an edited line is still supported by its
