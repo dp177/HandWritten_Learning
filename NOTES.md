@@ -2097,3 +2097,26 @@ Store options for the upload, for the owner to choose from, with nothing created
 My recommendation is 1 for the first version: it matches "pages deleted after the
 run" exactly, costs nothing and creates nothing, and the limitation (no coming back
 to a run) is honest for a tool whose output is a file the student already has.
+
+## 2026-12-14 · The borrowed heading
+
+The owner read the printed sheet and caught something I had not: under "3.1 Binary
+Trees" the sheet printed "2.3.1 Base case and recursive case". That line is a
+deliberate bridge to an earlier section, so it belongs on the sheet, but printing a
+2.3 heading inside 3.1 with no note reads as a mistake on paper and a student would
+see it in the first second.
+
+Picked the labelling option rather than the dropping option. Dropping foreign lines
+would hide the callback and make the paper disagree with the review screen; moving
+them to an appendix would break the argument where they are used. So the heading now
+carries its own section: "2.3.1 Base case and recursive case (from section 2.3)",
+and a line whose span belongs to the printed section prints exactly as before.
+
+A test builds a two-claim sheet, one local and one borrowed, and asserts both
+headings appear and that the borrowed one carries its section. Suite 67 passing. The
+one-content-word test for "does not touch" is untouched and still labelled weak in
+the code and on the sheet; it is not allowed to read as a strong claim.
+
+Store: option 1, no store, chosen. Upload, process, return the PDF, keep nothing.
+The Blob store stays untouched, and if accounts and history ever matter, the store
+adapter is the seam a real database slots into.

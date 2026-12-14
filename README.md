@@ -328,7 +328,9 @@ citation attached is not the same as keeping the claim true, and the screen says
 headings from each line's own heading path, one bullet per line with its page
 reference, a block naming the syllabus outcomes the section does not touch at all,
 and a footer saying that a page number is where the sentence came from rather than
-proof that it supports the line. A single section is a thin sheet; a unit is the
+proof that it supports the line. A line borrowed from an earlier section keeps its
+place and its heading is labelled with the section it came from, so a callback reads
+as a callback rather than as a mistake. A single section is a thin sheet; a unit is the
 thing a student would actually print, which is what the upload step has to produce.
 
 ## Reviewing a section
