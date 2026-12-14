@@ -322,6 +322,15 @@ Two things not to do in the recording: do not open the segmentation internals, a
 do not claim that an edited line is still supported by its quote. Keeping the
 citation attached is not the same as keeping the claim true, and the screen says so.
 
+## Printing a section
+
+`GET /review/<run_id>/print.pdf` renders the same lines as an A4 sheet: subsection
+headings from each line's own heading path, one bullet per line with its page
+reference, a block naming the syllabus outcomes the section does not touch at all,
+and a footer saying that a page number is where the sentence came from rather than
+proof that it supports the line. A single section is a thin sheet; a unit is the
+thing a student would actually print, which is what the upload step has to produce.
+
 ## Reviewing a section
 
 `python -m notes_after_midterms serve` then open `/review/<run_id>` for any run.

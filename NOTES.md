@@ -2062,3 +2062,38 @@ in the browser even when the POST cannot reach the run. Suite 64 passing.
 
 The real workflow needs a real store, because uploaded pages are not regenerable.
 That is the next decision, not this one.
+
+## 2026-12-14 · The printed page first
+
+The owner's instruction was to design the printed output before the upload, on the
+grounds that a student who photographs ten pages and gets six bullets has been given
+a toy. So this cycle built the sheet and not the upload.
+
+`GET /review/<run_id>/print.pdf` renders an A4 page from the claims the screen
+already shows: a title block with the depth and the textbook pages used, subsection
+headings taken from each line's own heading path, one bullet per line with its page
+reference, a block naming the syllabus outcomes the section does not touch at all,
+and a footer saying a page number is where the sentence came from, not proof that it
+supports the line. I looked at the rendered page as an image rather than trusting
+the PDF call, fixed a bullet marker that landed between wrapped lines, and added
+subsection grouping after seeing the first version come out as a flat list.
+
+Two honest limits are on the sheet and in the code comments. The "does not touch"
+test counts one content word, which is weak and stated as weak: a stricter rule
+listed outcomes whose subject plainly appears, because outcome text carries filler
+("the three traversals") that no note would repeat. And a single section is a thin
+sheet, about a third of a page; a unit is what a student prints, which is the next
+piece of work.
+
+Store options for the upload, for the owner to choose from, with nothing created:
+1. No store at all. Upload, process and return the PDF in one request; nothing is
+   kept. This is the most private option and needs no account, but a long unit could
+   outlive the function's time limit, and the student cannot come back to the run.
+2. The Vercel Blob store already on the account. Free, no card, but public URLs, so
+   a photographed page would be readable by anyone who guessed the URL.
+3. A marketplace Postgres (Neon or similar). Free tier exists, but it is a
+   third-party account, which the owner said needs his approval first.
+
+My recommendation is 1 for the first version: it matches "pages deleted after the
+run" exactly, costs nothing and creates nothing, and the limitation (no coming back
+to a run) is honest for a tool whose output is a file the student already has.
