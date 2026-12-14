@@ -630,3 +630,46 @@ signals, no further work on this decision, whatever a future page set shows. The
 remaining honest measurement is real handwriting, which needs his pages and his
 clearance. A defect report from a real page is still a defect report and will be
 handled as one; a better score on a synthetic set is not a reason to reopen it.
+
+## D26 · Cover every outcome before covering one twice, and report coverage two ways
+
+**Date:** 2026-12-14 · **Status:** accepted
+
+**Choice:** sentence selection is now outcome first. Every required outcome that
+any retrieved sentence speaks to gets one sentence before any outcome gets a
+second, and the leftover budget goes to the best remaining sentences, which used
+to be the whole rule. Separately, `eval_coverage` now reports two counts: the
+original word proxy, exam verb included, unchanged, and a content proxy that drops
+the exam verb and folds plurals.
+
+**Why:** the notes for section 3.1 said "A binary tree with n nodes has height at
+least floor(log2 n) and at most n minus one" and the traversal sentence, and still
+scored 0 on the outcome "Describe the three traversals and the cost of each",
+because the note does not contain the words "describe" or "three". The evidence
+was retrieved and the sentence was available; the selector spent its budget on the
+outcome with the highest overlap. Covering each outcome once is a real improvement
+in what the notes contain. The proxy defect is separate, and it is published
+rather than fixed by rewriting the old number.
+
+**Measured, same harness, both metrics, old writer then new:**
+
+| | original word proxy | content proxy |
+| --- | --- | --- |
+| score-first selection (before) | 4/10 | 6/10 |
+| outcome-first selection (after) | 5/10 | 7/10 |
+
+Faithfulness after the change: 17/17 extractive claims supported on first pass (it
+was 16/16 before, with one more claim now), 17/17 after repair for the naive writer.
+The citation guarantee is unchanged: every line still carries an exact quote and
+the same verifier.
+
+**Rejected:** replacing the old number with the new one (that would hide a metric
+change inside a product change, and the README would stop being comparable with
+every earlier version of itself); leaving the selector alone because the proxy
+scored it low (the traversal sentence was there and was not used, which is a real
+miss).
+
+**Open:** the content proxy still scores 3 of 10 as uncovered, and the next honest
+question is whether those are budget misses (a section with five outcomes and a
+five-line budget), retrieval misses, or wording again. That is next cycle's
+diagnosis, not this one's.
