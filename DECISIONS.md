@@ -594,3 +594,39 @@ this project has.
 not a fifth synthetic set. A component rule fitted on a fifth set I draw myself
 would be the sixth attempt at the same question with the same blind spot: I would
 be choosing the generator and the labels.
+
+## D25 · Drop a page number that sits alone at the page edge, then freeze the layout path
+
+**Date:** 2026-12-14 · **Status:** accepted
+
+**Choice:** `segment` now drops a line that is the first or last on the page when
+four things hold at once: it is narrower than a quarter of the page, it stands off
+its neighbour by more than twice the page's median line gap, its box is under 0.8
+of the page's median line height, and it is at an edge of the text block. That is a
+page number or a running head, not a line of notes. Everything else is untouched:
+no marker rule, no size rule, no classifier change.
+
+**Why:** the fourth page set exposed a real defect, not a tuning opportunity. One
+line per page was being reported as a line of notes when it was the page number in
+the corner, so line-detection precision on that set read 0.867 when the detector
+had in fact found every line of writing. The fix is a defect repair: the
+conditions are properties of a page number on any page, and none of them is a
+threshold fitted to a page set's marker vocabulary.
+
+**Measured after the change:** fourth set precision 1.000 (was 0.867), recall
+1.000, 26/26 lines found and nothing extra; second and third sets unchanged at
+1.000/1.000; the fitted pages unchanged at 46/46 and 42/46 block typing; block
+typing on the fourth set unchanged at 19/26, which is the point, because this
+change was never supposed to touch a block type.
+
+**What this costs, stated plainly:** the fourth set's line-detection number is no
+longer an unbiased measurement, because the defect it found is now fixed. Its
+block typing at 19/26 was not affected by the fix and remains the one number here
+that no fix was ever tuned against. Anything published from now on has to say which
+of the two it is quoting.
+
+**Frozen from here:** the layout path is finished. No sixth marker rule, no new
+signals, no further work on this decision, whatever a future page set shows. The
+remaining honest measurement is real handwriting, which needs his pages and his
+clearance. A defect report from a real page is still a defect report and will be
+handled as one; a better score on a synthetic set is not a reason to reopen it.
