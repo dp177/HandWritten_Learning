@@ -199,14 +199,56 @@ def segment(image_path: str) -> tuple[list[LineBox], dict]:
         region_lines, _ = _region_lines(mask[:, x0:x1], x0, name)
         lines.extend(region_lines)
     lines.sort(key=lambda l: (l.top, l.left))
+    lines, dropped_edges = drop_page_edge_lines(lines, width)
     return lines, {
         "angle": angle,
         "threshold": int(thresh),
         "lines": len(lines),
+        "dropped_page_edges": dropped_edges,
         "width": width,
         "height": height,
         "columns": [{"name": name, "left": x0, "right": x1} for x0, x1, name in regions],
     }
+
+
+def drop_page_edge_lines(lines: list[LineBox], page_width: int) -> tuple[list[LineBox], int]:
+    """Drop a page number or running head that sits alone at the top or bottom.
+
+    A page number is not a line of notes, and on the fourth page set one of them
+    was being reported as a line on every page. It is recognisable without a
+    classifier, because three things are true of it at once and of nothing else
+    on these pages: it is the first or last line, it is short (under a quarter of
+    the page width), and it stands off the text block by more than twice the
+    page's own median line gap. A short heading at the top of a page fails the
+    width test, and a tight first bullet fails the gap test.
+
+    Set small as well: a page number is set smaller than the notes on the page,
+    so its box is under 0.8 of the median line height. That is a fourth condition,
+    and all four have to hold before anything is dropped.
+    """
+    if len(lines) < 3:
+        return lines, 0
+    gaps = [b.top - a.bottom for a, b in zip(lines, lines[1:]) if b.top - a.bottom > 0]
+    if not gaps:
+        return lines, 0
+    median_gap = float(np.median(gaps))
+    heights = [float(l.height) for l in lines]
+    median_height = float(np.median(heights))
+    kept = list(lines)
+    dropped = 0
+    for index in (0, -1):
+        if len(kept) < 3:
+            break
+        candidate = kept[index]
+        neighbour = kept[1] if index == 0 else kept[-2]
+        standoff = (neighbour.top - candidate.bottom) if index == 0 else (candidate.top - neighbour.bottom)
+        narrow = (candidate.right - candidate.left) < 0.25 * page_width
+        isolated = standoff > 2.0 * max(1.0, median_gap)
+        small = candidate.height < 0.8 * max(1.0, median_height)
+        if narrow and isolated and small:
+            kept.pop(index)
+            dropped += 1
+    return kept, dropped
 
 
 def _split_columns(mask: np.ndarray) -> list[tuple[int, int, str]]:
