@@ -346,3 +346,57 @@ def test_the_upload_page_points_at_the_sample():
     body = TestClient(create_app()).get("/upload").text
     assert 'href="/sample"' in body
     assert "See a sample unit" in body
+
+
+def _plain_upload_body(page_ids=("n01", "n02", "n03", "n04", "n05", "n06"), section="3.1"):
+    """The same pages, with the text arriving as plain lines instead of sidecars."""
+    import base64
+    import json
+    from pathlib import Path
+
+    fixtures = Path(__file__).resolve().parents[1] / "fixtures"
+    pages = []
+    for page_id in page_ids:
+        side = json.loads((fixtures / "notes" / f"{page_id}.json").read_text())
+        text = "\n".join(line["text"] for line in side["lines"] if line["text"].strip())
+        pages.append({"name": f"{page_id}.png",
+                      "image_b64": base64.b64encode((fixtures / "notes" / f"{page_id}.png").read_bytes()).decode(),
+                      "text": text})
+    return {"sections": [section], "pages": pages}
+
+
+def test_plain_text_pages_produce_the_same_sheet_as_sidecars(tmp_path):
+    from fastapi.testclient import TestClient
+    from pypdf import PdfReader
+
+    from notes_after_midterms.api import create_app
+
+    client = TestClient(create_app())
+    plain = client.post("/upload", json=_plain_upload_body())
+    assert plain.status_code == 200, plain.text
+    sidecar = client.post("/upload", json=_upload_body())
+    assert sidecar.status_code == 200, sidecar.text
+
+    def sheet_text(content):
+        (tmp_path / "sheet.pdf").write_bytes(content)
+        reader = PdfReader(str(tmp_path / "sheet.pdf"))
+        return "\n".join((page.extract_text() or "") for page in reader.pages)
+
+    plain_text = sheet_text(plain.content)
+    assert plain_text == sheet_text(sidecar.content)
+    assert "A single-node tree has height 0. (p.4)" in plain_text
+
+
+def test_a_text_file_with_the_wrong_number_of_lines_is_refused_with_both_numbers():
+    from fastapi.testclient import TestClient
+
+    from notes_after_midterms.api import create_app
+
+    body = _plain_upload_body(("n01",))
+    lines = body["pages"][0]["text"].count("\n") + 1
+    body["pages"][0]["text"] = body["pages"][0]["text"] + "\none line too many"
+    response = TestClient(create_app()).post("/upload", json=body)
+    assert response.status_code == 422
+    detail = response.json()["detail"]
+    assert "n01" in detail
+    assert f"has {lines + 1} lines" in detail and f"shows {lines} lines" in detail

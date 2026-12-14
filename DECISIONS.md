@@ -1071,8 +1071,8 @@ could write. That is the difference between a workflow and a demo.
 **Measured:** a six-page upload whose text arrives as plain `.txt` produces the same
 two-page sheet, with the same five lines and the same page references, as the same six
 pages sent as sidecars. A page whose text has one line more than the photo shows is
-refused with "the text for n01 has 15 lines and the photo shows 14" rather than being
-paired up to the shorter of the two. 83 tests passing.
+refused with "the text for n01 has 9 lines and the photo shows 8 lines" rather than
+being paired up to the shorter of the two. 80 tests passing.
 
 **Rejected:** padding the shorter side with empty lines (silently moves every
 character on the page onto the wrong line, which is the worst failure this tool can

@@ -342,7 +342,7 @@ read is what the tool produces now. It uses synthetic pages rather than a real
 notebook, and the sheet says so.
 
 `/upload` is the page a student uses: pick the photos, pick one text file per page
-(required, and labelled required), pick one or more sections from a list of the
+(required, and labelled required; a plain `.txt` with one line per line on the page is enough, and a count mismatch is refused with both numbers), pick one or more sections from a list of the
 textbook's own sections, and get a single PDF back with a contents page and one page
 per section. It says in the page itself why a page needs its text, and it says that
 nothing uploaded is stored.

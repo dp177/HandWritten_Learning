@@ -31,9 +31,9 @@
   <div class="card">
     <label for="images">Page photos</label>
     <input type="file" id="images" accept="image/*" multiple>
-    <label for="texts">Text for those pages (required: one .json per page, named after the page)</label>
-    <input type="file" id="texts" accept="application/json" multiple>
-    <p class="hint">Required, not optional: this build cannot read handwriting, so the text has to arrive with the photo.</p>
+    <label for="texts">Text for those pages (required: one .txt or .json per page, named after the page)</label>
+    <input type="file" id="texts" accept=".txt,.json,text/plain,application/json" multiple>
+    <p class="hint">Required, not optional: this build cannot read handwriting, so the text has to arrive with the photo. A plain <code>.txt</code> is enough: one line of text for each line on the page, in order, with no wrapping. The tool puts your words on the lines it can see in the photo, and if the counts do not match it says so instead of guessing.</p>
     <p class="hint">This build reads layout from a photo but not handwriting. Each page needs its text alongside it, from your phone's text extraction or another OCR. Nothing you upload is stored: the pages exist only while the request runs, and the PDF you get back is the only thing that survives it.</p>
     <p><label for="sections">Sections to write</label>
     <select id="sections" multiple size="6"></select></p>
@@ -73,6 +73,19 @@ function currentFiles() {
   }));
 }
 
+function countLines(text) {
+  return text.split(/\r?\n/).filter(line => line.trim().length).length;
+}
+
+async function readPageText(file) {
+  const raw = await file.text();
+  try {
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object") return { value: parsed, lines: (parsed.lines || []).length };
+  } catch (e) { /* not JSON: it is plain lines, which is what most phone text extraction gives */ }
+  return { value: raw, lines: countLines(raw) };
+}
+
 function render() {
   const rows = currentFiles();
   const missing = rows.filter(r => !r.text);
@@ -103,14 +116,18 @@ function readAsDataURL(file) {
 goEl.addEventListener("click", async () => {
   const rows = currentFiles();
   if (!rows.length) return;
-  statusEl.textContent = "reading your pages…";
+  if (![...sectionsEl.selectedOptions].length) { statusEl.textContent = "pick at least one section."; return; }
+  statusEl.textContent = "reading your pages\u2026";
   const pages = [];
-  for (const row of rows) {
-    pages.push({
-      name: row.image.name,
-      image_b64: await readAsDataURL(row.image),
-      text: row.text ? JSON.parse(await row.text.text()) : null
-    });
+  try {
+    for (const row of rows) {
+      const text = row.text ? await readPageText(row.text) : null;
+      pages.push({ name: row.image.name, image_b64: await readAsDataURL(row.image), text: text ? text.value : null });
+    }
+  } catch (e) {
+    statusEl.textContent = "could not read one of your files: " + (e && e.message ? e.message : e) +
+      ". A text file can be plain lines or the .json this tool writes; nothing was sent.";
+    return;
   }
   if (![...sectionsEl.selectedOptions].length) { statusEl.textContent = "pick at least one section."; return; }
   statusEl.textContent = "making the sheet…";

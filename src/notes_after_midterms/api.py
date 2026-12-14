@@ -19,6 +19,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from pydantic import BaseModel
 
 from .config import Settings, load_settings
+from .ingest.ocr import OcrUnavailable, UploadedTextRecognizer
 from .orchestrator import ingest_all, run_section
 from .render import render_print_pdf, render_unit_pdf
 from .review import record_review, review_payload
@@ -32,6 +33,22 @@ EXAM_VERBS = {
     "state", "define", "describe", "explain", "give", "compare", "derive", "relate",
     "match", "list", "identify", "apply", "compute", "show", "prove", "discuss",
 }
+
+
+def _text_refusal(exc) -> str:
+    """A refusal a person can act on: which page, and what the numbers were."""
+    detail = exc.detail or {}
+    page_id = detail.get("page_id", "a page")
+    if exc.kind == "text_line_count_mismatch":
+        return (f"the text for {page_id} has {detail.get('text_lines')} lines and the photo shows "
+                f"{detail.get('detected_lines')} lines. This build pairs the text with the lines it can see, "
+                "one for one, in order, and refuses rather than shifting your words onto the wrong lines. "
+                "Give one line of text per line on the page, with no wrapping.")
+    if exc.kind == "no_text_for_page":
+        return (f"no text for {page_id}. This build reads layout from a photo but not handwriting: the "
+                "cloud vision path is off and there is no local recogniser, so a page needs its text "
+                "alongside it.")
+    return f"the text for {page_id} could not be used ({exc.kind})."
 
 
 def _outcome_named(outcome_text: str, written: str) -> bool:
@@ -61,7 +78,10 @@ def _outcome_named(outcome_text: str, written: str) -> bool:
 class UploadedPage(BaseModel):
     name: str
     image_b64: str
-    text: dict | None = None
+    # Either the sidecar structure (one entry per line, with its box) or plain lines,
+    # one per line of the page in reading order. Both are the uploader's own text; the
+    # tool reads neither handwriting nor glyphs.
+    text: dict | str | None = None
 
 
 class UploadRequest(BaseModel):
@@ -202,9 +222,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     raise HTTPException(status_code=400, detail=f"{page_id}: image is not valid base64")
                 png = work / f"{page_id}.png"
                 png.write_bytes(image)
-                side = work / f"{page_id}.json"
-                side.write_text(json.dumps(page.text))
-                pages.append({"page_id": page_id, "png": str(png), "sidecar": str(side)})
+                if isinstance(page.text, str):
+                    # Plain lines: the recogniser pairs them with the detected lines by
+                    # order and refuses if the counts disagree.
+                    (work / f"{page_id}.txt").write_text(page.text, encoding="utf-8")
+                    pages.append({"page_id": page_id, "png": str(png), "sidecar": None})
+                else:
+                    side = work / f"{page_id}.json"
+                    side.write_text(json.dumps(page.text))
+                    pages.append({"page_id": page_id, "png": str(png), "sidecar": str(side)})
             if not pages:
                 raise HTTPException(status_code=400, detail="no pages in the request")
             request_settings = Settings(
@@ -214,7 +240,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 fixtures=settings.fixtures,
             )
             request_settings.ensure_dirs()
-            ingest_all(request_settings, ocr="gemini" if request.ocr == "cloud" else "synthetic", pages=pages)
+            try:
+                ingested = ingest_all(request_settings, ocr="gemini" if request.ocr == "cloud" else "pages",
+                                      pages=pages, recognizer=None if request.ocr == "cloud" else UploadedTextRecognizer())
+            except OcrUnavailable as exc:
+                raise HTTPException(status_code=422, detail=_text_refusal(exc))
+            # A page whose text could not be paired with what the photo shows is refused
+            # here, before anything is written from it: an empty page would otherwise
+            # become a sheet of "uncertain" lines, which reads as a result and is not one.
+            for summary in ingested.get("note_pages", []):
+                failure = summary.get("recognizer_failure")
+                if failure:
+                    raise HTTPException(status_code=422, detail=_text_refusal(OcrUnavailable(failure["kind"], failure["detail"])))
             wanted = request.sections or [request.section]
             book = json.loads((settings.fixtures / "book" / "book_manifest.json").read_text())
             titles = {b["section_id"]: b["title"] for b in book["sections"]}

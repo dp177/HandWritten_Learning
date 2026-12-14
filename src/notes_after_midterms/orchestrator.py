@@ -52,7 +52,7 @@ def load_index(store: Store, settings: Settings) -> tuple[VectorIndex, str]:
 
 
 def ingest_all(settings: Settings, ocr: str = "synthetic", noise_rate: float = 0.0, trace: RunTrace | None = None,
-               pages: list[dict] | None = None) -> dict:
+               pages: list[dict] | None = None, recognizer=None) -> dict:
     """Ingest the fixtures, or a caller's own pages.
 
     ``pages`` is a list of ``{"page_id", "png", "sidecar"}`` where the paths are
@@ -67,7 +67,9 @@ def ingest_all(settings: Settings, ocr: str = "synthetic", noise_rate: float = 0
 
     book_summary = ingest_book(store, fixtures / "book" / "unit3.pdf", "doc-unit3", trace)
 
-    if ocr == "gemini":
+    if recognizer is not None:
+        pass
+    elif ocr == "gemini":
         recognizer = GeminiVisionRecognizer(
             api_key=settings.gemini_api_key,
             model=settings.vision_model,
