@@ -329,7 +329,16 @@ keep it, edit it, or mark it wrong.
 An edit stores a replacement beside the original line. The claim, the span id and
 the quote are read from the stored claim and never from the request, so a
 corrected line still points at the page it came from, and the difference between
-what the writer said and what the person wrote stays on the record. The screen
+what the writer said and what the person wrote stays on the record.
+
+Saving an edit re-runs the verifier on the new words against the same quote, and
+the badge follows that result: an edited line reads "supported, re-checked" only if
+the quote supports what the person wrote, and "edited, not re-verified" if it does
+not, whatever they pressed. The detail panel shows both checks, the one on the
+generated line and the one on the edited line, and says when a line was kept on a
+person's judgement rather than a machine check. The re-check is the same verifier
+that produced the line, so it inherits its blind spots; it is a second check on the
+text, not a stronger claim. The screen
 cannot edit a quote, change a page, delete a line or add one: it records a
 judgement about a line, not a new document.
 

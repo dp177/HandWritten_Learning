@@ -2013,3 +2013,25 @@ with a consent process, not a week. I would cut it and say so rather than preten
 quotation validity and semantic support must stay separate metrics, and that editing a line
 invalidates its verified status until the evidence is rechecked. The screen already says the
 first half of that; the second half is a real gap in my implementation, not in my honesty.
+
+## 2026-12-14 · The badge now follows the re-check
+
+An edited line kept its citation and kept a supported badge, and the screen said in
+small print that the two are not the same thing. That is a contradiction with the
+badge winning, and it was the one place where the claim this project rests on was
+weaker in code than in prose.
+
+Now: saving an edit re-runs the verifier on the new words against the same quote,
+stores the result beside the edit, and the badge follows it. An edited line reads
+"supported, re-checked" only when the quote supports what the person wrote, and
+"edited, not re-verified" when it does not, whatever they pressed. The detail panel
+shows the check on the generated line and the check on the edited line separately,
+and marks a line kept on a person's judgement as exactly that.
+
+Tests cover both directions: an edit the quote cannot support ends `unverified` with
+basis `recheck_failed`, and an edit that is the quote itself ends `supported` with
+basis `recheck`. Suite 64 passing, faithfulness unchanged at 17/17 first pass.
+
+The limit is stated rather than hidden: the re-check is the same verifier that wrote
+the line, so it inherits the same blind spots. A second, differently written check
+is the honest next step for this path; a stronger badge is not.
