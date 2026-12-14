@@ -107,7 +107,8 @@ PRINT_CSS = {
 }
 
 
-def render_unit_pdf(units: list[dict], out_path, unit_title: str = "Generated notes") -> str:
+def render_unit_pdf(units: list[dict], out_path, unit_title: str = "Generated notes",
+                    subtitle: str | None = None) -> str:
     """Several sections in one document, with a contents line and a page break each.
 
     A student prints a unit, not a section. One section is a third of a page, and a
@@ -124,12 +125,13 @@ def render_unit_pdf(units: list[dict], out_path, unit_title: str = "Generated no
     # Two passes: the first finds where each section starts and how many pages there
     # are, the second prints the contents with those page numbers and a "page n of m"
     # footer. A printed unit that cannot be navigated by page number is half a unit.
-    starts, total = _draw_unit(units, None, unit_title, {}, None)
-    _draw_unit(units, out_path, unit_title, starts, total)
+    starts, total = _draw_unit(units, None, unit_title, {}, None, subtitle)
+    _draw_unit(units, out_path, unit_title, starts, total, subtitle)
     return out_path
 
 
-def _draw_unit(units: list[dict], out_path, unit_title: str, starts: dict, total: int | None):
+def _draw_unit(units: list[dict], out_path, unit_title: str, starts: dict, total: int | None,
+               subtitle: str | None = None):
     from reportlab.lib.pagesizes import A4
     from reportlab.lib.units import mm
     from reportlab.pdfgen import canvas
@@ -170,7 +172,7 @@ def _draw_unit(units: list[dict], out_path, unit_title: str, starts: dict, total
     y -= leading
     font, size, leading = style("meta")
     c.setFont(font, size)
-    c.drawString(left, y, "Generated from your pages and the textbook. Every line carries the page it came from.")
+    c.drawString(left, y, subtitle or "Generated from your pages and the textbook. Every line carries the page it came from.")
     y -= leading + 4 * mm
     font, size, leading = style("subheading")
     c.setFont(font, size)

@@ -316,3 +316,33 @@ def test_the_upload_page_status_line_does_not_call_the_text_optional():
     body = TestClient(create_app()).get("/upload").text
     assert "if you have them" not in body
     assert "add the text file for each one" in body
+
+
+def test_the_sample_unit_is_made_by_the_pipeline_and_keeps_nothing(tmp_path, monkeypatch):
+    import glob
+
+    from fastapi.testclient import TestClient
+    from pypdf import PdfReader
+
+    from notes_after_midterms.api import create_app
+
+    before = set(glob.glob("/tmp/notes-sample-*"))
+    response = TestClient(create_app()).get("/sample")
+    assert response.status_code == 200, response.text
+    assert response.content[:5] == b"%PDF-"
+    assert response.headers["cache-control"] == "no-store"
+    open(tmp_path / "sample.pdf", "wb").write(response.content)
+    text = "".join((page.extract_text() or "") for page in PdfReader(str(tmp_path / "sample.pdf")).pages)
+    assert "Contents" in text
+    assert "3.1" in text and "3.3" in text
+    assert set(glob.glob("/tmp/notes-sample-*")) == before, "the sample's temporary directory was not deleted"
+
+
+def test_the_upload_page_points_at_the_sample():
+    from fastapi.testclient import TestClient
+
+    from notes_after_midterms.api import create_app
+
+    body = TestClient(create_app()).get("/upload").text
+    assert 'href="/sample"' in body
+    assert "See a sample unit" in body

@@ -258,6 +258,72 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         finally:
             shutil.rmtree(work, ignore_errors=True)
 
+    @app.get("/sample")
+    def sample():
+        """One click, no upload: the fixture pages through the same pipeline.
+
+        This is the same ingest, the same section writer and the same unit renderer
+        the upload uses, run on the pages this repository drew for itself. It exists
+        so a stranger can read what the tool produces before they have pages to give
+        it, and it is deliberately not a PDF checked into the repo: what they read is
+        what the pipeline makes now.
+        """
+        work = Path(tempfile.mkdtemp(prefix="notes-sample-"))
+        try:
+            request_settings = Settings(
+                db_path=work / "notes.db",
+                index_dir=work / "index",
+                runs_dir=work / "runs",
+                fixtures=settings.fixtures,
+            )
+            request_settings.ensure_dirs()
+            ingest_all(request_settings)
+            book = json.loads((settings.fixtures / "book" / "book_manifest.json").read_text())
+            titles = {b["section_id"]: b["title"] for b in book["sections"]}
+            syllabus = json.loads((settings.fixtures / "syllabus" / "syllabus.json").read_text())["outcomes"]
+            units = []
+            store = Store(request_settings.db_path)
+            try:
+                for section_id in ("3.1", "3.2", "3.3"):
+                    result = run_section(request_settings, section_id, save=True)
+                    rows = store.claims_for_run(result["run_id"])
+                    written = " ".join((row["text"] or "").lower() for row in rows)
+                    claims = []
+                    for row in rows:
+                        span = store.span(row["span_id"])
+                        claims.append({
+                            "claim_id": row["claim_id"], "text": row["text"], "effective_text": row["text"],
+                            "block_type": row["block_type"],
+                            "viewer_page": span.viewer_page if span else None,
+                            "heading": span.heading_path[-1] if span and span.heading_path else None,
+                            "span_section": span.section_id if span else None,
+                            "printed_section": section_id,
+                        })
+                    missing = [
+                        f"{o['outcome_id']}: {o['text']}"
+                        for o in syllabus
+                        if o["section_id"] == section_id and not _outcome_named(o["text"], written)
+                    ]
+                    if claims:
+                        units.append({"section_id": section_id, "title": titles.get(section_id, section_id),
+                                      "band": result.get("depth_band", "standard"), "claims": claims,
+                                      "missing_outcomes": missing})
+            finally:
+                store.close()
+            if not units:
+                raise HTTPException(status_code=500, detail="the sample produced no citable lines")
+            out = work / "sample.pdf"
+            render_unit_pdf(
+                units, out, unit_title="Sample unit: synthetic pages",
+                subtitle=("Generated from the synthetic pages this repository drew for itself, and the "
+                          "textbook. No page of anyone's notebook is in this document."),
+            )
+            return Response(content=out.read_bytes(), media_type="application/pdf",
+                            headers={"content-disposition": 'inline; filename="sample-notes.pdf"',
+                                     "cache-control": "no-store"})
+        finally:
+            shutil.rmtree(work, ignore_errors=True)
+
     @app.get("/review/{run_id}/print.pdf")
     def print_pdf(run_id: str):
         """The printable sheet: same lines, on paper, with what is missing named."""
