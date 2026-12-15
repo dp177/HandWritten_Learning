@@ -508,3 +508,86 @@ def test_the_upload_page_downscales_before_it_sends_and_refuses_an_oversized_bod
     assert "too large to send in one request" in body
     assert "response.status === 413" in body
     assert "scaled down in the browser" in body
+
+
+def test_two_pages_with_the_same_name_do_not_overwrite_each_other(monkeypatch):
+    """A Files app or a cloud drive hands you "image.jpg" twice.
+
+    Each page was written to a path built from its own file name, so the second photo
+    replaced the first inside the request, and the sheet came back built from one of
+    them with a 200.
+    """
+    import base64
+    import json
+    from pathlib import Path
+
+    from fastapi.testclient import TestClient
+
+    import notes_after_midterms.api as api_module
+    from notes_after_midterms.api import create_app
+
+    fixtures = Path(__file__).resolve().parents[1] / "fixtures" / "notes"
+    pages = []
+    for page_id in ("n01", "n02"):
+        pages.append({"name": "page.png",
+                      "image_b64": base64.b64encode((fixtures / f"{page_id}.png").read_bytes()).decode(),
+                      "text": json.loads((fixtures / f"{page_id}.json").read_text())})
+
+    # What the pipeline is handed, read at the moment it is handed over: the request's
+    # own directory is deleted before the response comes back.
+    handed = {}
+    real_ingest = api_module.ingest_all
+
+    def recorder(settings, **kwargs):
+        handed["images"] = [Path(page["png"]).read_bytes() for page in kwargs["pages"]]
+        return real_ingest(settings, **kwargs)
+
+    monkeypatch.setattr(api_module, "ingest_all", recorder)
+    response = TestClient(create_app()).post("/upload", json={"sections": ["2.1"], "pages": pages})
+    assert response.status_code == 200, response.text
+    assert len(handed["images"]) == 2
+    assert handed["images"][0] != handed["images"][1], "the second photo overwrote the first"
+    assert handed["images"][0] == (fixtures / "n01.png").read_bytes()
+    assert handed["images"][1] == (fixtures / "n02.png").read_bytes()
+
+
+def test_a_photo_that_gives_no_lines_is_refused_instead_of_a_sheet_from_the_book():
+    """The sheet is written from the textbook whether or not the pages contributed.
+
+    So a blank photo with a real page's text used to come back as the same sheet as the
+    real page: nothing in the request had noticed that none of it was used.
+    """
+    import base64
+    import io
+    import json
+    from pathlib import Path
+
+    from fastapi.testclient import TestClient
+    from PIL import Image
+
+    from notes_after_midterms.api import create_app
+
+    fixtures = Path(__file__).resolve().parents[1] / "fixtures" / "notes"
+    blank = io.BytesIO()
+    Image.new("RGB", (1000, 1400), "white").save(blank, "PNG")
+    body = {"sections": ["3.1"], "pages": [{
+        "name": "blank.png",
+        "image_b64": base64.b64encode(blank.getvalue()).decode(),
+        "text": json.loads((fixtures / "n01.json").read_text()),
+    }]}
+    response = TestClient(create_app()).post("/upload", json=body)
+    assert response.status_code == 422, response.text
+    detail = response.json()["detail"]
+    assert "none of your pages could be used" in detail
+    assert "nothing was written" in detail
+
+
+def test_the_upload_page_refuses_two_pages_with_the_same_name():
+    from fastapi.testclient import TestClient
+
+    from notes_after_midterms.api import create_app
+
+    body = TestClient(create_app()).get("/upload").text
+    assert "function duplicateStems(rows)" in body
+    assert "cannot be told apart" in body
+    assert "problems.length > 0" in body

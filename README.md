@@ -372,7 +372,15 @@ What it refuses: a page with no text comes back as a 422 that says so, and the p
 tells you before you press the button. A file that will not open as a JPEG or PNG is a
 422 naming the file and the formats, not a 500. A page stored sideways with an
 orientation tag is turned upright before the layout pass reads it, because that pass
-looks at pixels and cannot see the tag. The request may carry `"ocr": "cloud"`; that is
+looks at pixels and cannot see the tag. A request whose pages gave no usable words at
+all is refused rather than answered: the sheet is written from the textbook whether or
+not the pages add to it, so a blank photo carrying a real page's text used to come back
+as the same 2,957-byte sheet as the real photo, with nothing on it saying that none of
+the page had been used. Two pages may also arrive with one file name, which is what a
+Files app or a cloud drive hands you: the server gives each its own working name so one
+photo cannot replace another, and the page refuses to send two photos with one name at
+all, because matching each text file to its photo by name is the only pairing rule it
+has. The request may carry `"ocr": "cloud"`; that is
 refused with a 409 on any deployment without a configured key and with the cloud path
 off, which is every deployment today. This build
 reads layout from a photo but not characters, because the cloud vision path is off by

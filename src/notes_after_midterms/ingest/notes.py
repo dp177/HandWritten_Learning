@@ -93,6 +93,10 @@ def ingest_page(
         "page_id": page_id,
         "lines_detected": len(lines),
         "blocks": len(blocks),
+        # How many lines the page actually gave words for. A page whose photo shows
+        # nothing, or whose text matched none of its lines, has blocks but no text,
+        # and the caller needs to be able to tell that apart from a page that read.
+        "blocks_with_text": sum(1 for b in blocks if b.text),
         "ocr_source": ocr_source,
         "deskew_angle": meta.get("angle"),
         "uncertain_blocks": sum(1 for b in blocks if b.block_type == "uncertain"),

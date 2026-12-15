@@ -87,19 +87,35 @@ async function readPageText(file) {
   return { value: raw, lines: countLines(raw) };
 }
 
+function duplicateStems(rows) {
+  // Each text file is paired with its photo by name, so two pages with one name cannot
+  // be told apart. A phone's own camera roll numbers its files uniquely; a Files app or
+  // a cloud drive will happily hand you "image.jpg" twice.
+  const seen = new Set(), dup = new Set();
+  for (const row of rows) {
+    const key = stem(row.image.name).toLowerCase();
+    if (seen.has(key)) dup.add(stem(row.image.name)); else seen.add(key);
+  }
+  return [...dup];
+}
+
 function render() {
   const rows = currentFiles();
   const missing = rows.filter(r => !r.text);
+  const dups = duplicateStems(rows);
   listEl.innerHTML = rows.map(r => `
     <li>${r.image.name} — ${r.text ? '<span class="ok">text found</span>' : '<span class="missing">no text</span>'}</li>
   `).join("");
+  const problems = [];
   if (missing.length) {
-    explainEl.hidden = false;
-    explainEl.textContent = missing.length + " page(s) have no text file. This build reads layout from a photo but not handwriting: the cloud vision path is off and there is no local recogniser, so each page needs its text alongside it. Without it the tool would be guessing at your handwriting, which is the one thing it must never do.";
-  } else {
-    explainEl.hidden = true;
+    problems.push(missing.length + " page(s) have no text file. This build reads layout from a photo but not handwriting: the cloud vision path is off and there is no local recogniser, so each page needs its text alongside it. Without it the tool would be guessing at your handwriting, which is the one thing it must never do.");
   }
-  goEl.disabled = rows.length === 0 || missing.length > 0;
+  if (dups.length) {
+    problems.push("Two of your pages are named " + dups[0] + ". Each text file is matched to its photo by name, so these two cannot be told apart: rename one of them and pick them again. Nothing will be sent until you do.");
+  }
+  explainEl.hidden = problems.length === 0;
+  explainEl.textContent = problems.join(" ");
+  goEl.disabled = rows.length === 0 || problems.length > 0;
 }
 
 imagesEl.addEventListener("change", render);

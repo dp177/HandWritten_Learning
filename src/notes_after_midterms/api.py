@@ -242,8 +242,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         work = Path(tempfile.mkdtemp(prefix="notes-upload-"))
         try:
             pages = []
+            used_ids: set[str] = set()
             for page in request.pages:
-                page_id = Path(page.name).stem
+                # Two photos may arrive with the same file name, which is what a Files
+                # app or a cloud drive hands you. Each page gets its own working name so
+                # one photo can never overwrite another inside this request; the label
+                # only names the page in a refusal.
+                base = Path(page.name).stem or "page"
+                page_id, seen = base, 1
+                while page_id in used_ids:
+                    seen += 1
+                    page_id = f"{base}-{seen}"
+                used_ids.add(page_id)
                 if not page.text and request.ocr == "local":
                     raise HTTPException(
                         status_code=422,
@@ -287,6 +297,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 failure = summary.get("recognizer_failure")
                 if failure:
                     raise HTTPException(status_code=422, detail=_text_refusal(OcrUnavailable(failure["kind"], failure["detail"])))
+            # A sheet is written from the textbook whether or not the pages gave
+            # anything, so nothing here would have noticed a request whose photos show
+            # no lines or whose text matched none of them: it came back as a full sheet
+            # with the pages contributing nothing to it. That reads as a result and is
+            # not one, so it is refused instead.
+            if not any(summary.get("blocks_with_text") for summary in ingested.get("note_pages", [])):
+                raise HTTPException(
+                    status_code=422,
+                    detail=("none of your pages could be used: the photos show no lines this build can "
+                            "see, or the text matched none of those lines. A sheet made without them would "
+                            "be the textbook's writing with nothing of yours in it, so nothing was written. "
+                            "Check that each photo is the page its text describes, in focus and not blank."),
+                )
             wanted = request.sections or [request.section]
             book = json.loads((settings.fixtures / "book" / "book_manifest.json").read_text())
             titles = {b["section_id"]: b["title"] for b in book["sections"]}
