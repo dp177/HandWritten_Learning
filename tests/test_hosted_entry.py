@@ -40,3 +40,10 @@ def test_demo_redirects_through_the_rewrite(hosted):
 def test_unrouted_path_still_404s(hosted):
     response = hosted.get("/api/index?__path=/nope")
     assert response.status_code == 404
+
+
+def test_the_front_door_opens_the_upload_page(hosted):
+    """The bare domain is the link the README gives, and it used to answer 404."""
+    response = hosted.get("/api/index?__path=/", follow_redirects=False)
+    assert response.status_code == 303
+    assert response.headers["location"] == "/upload"

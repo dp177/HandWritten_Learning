@@ -1,8 +1,10 @@
 """HTTP service.
 
 Thin on purpose: the pipeline is a library, and the service only exposes it. The
-review screen reads a rendered run; nothing here accepts an upload, because the
-fixture demo must not become a place where someone else's notebook pages land.
+review screen reads a rendered run. `/upload` is the one route that accepts a
+stranger's pages, and it keeps none of them: they live in the request's own temporary
+directory and are gone before the response is returned. `/demo` and `/sample` run the
+repository's own synthetic pages and take no upload at all.
 """
 from __future__ import annotations
 
@@ -141,6 +143,18 @@ def _page_image(image: bytes, page_id: str) -> bytes:
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or load_settings()
     app = FastAPI(title="Notes After Midterms", version="0.1.0")
+
+    @app.get("/")
+    def root() -> RedirectResponse:
+        """The front door: the upload page, which links to the sample.
+
+        The bare domain is what the README links to, and it answered 404 with a JSON
+        body, so the documented way in was the one route that did not exist. There is
+        no landing page here on purpose: a second page would be another thing to keep
+        true, and the upload page already says what this is, what a page needs and what
+        the tool refuses to do.
+        """
+        return RedirectResponse(url="/upload", status_code=303)
 
     @app.get("/health")
     def health() -> dict:
