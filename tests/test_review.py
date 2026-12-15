@@ -591,3 +591,20 @@ def test_the_upload_page_refuses_two_pages_with_the_same_name():
     assert "function duplicateStems(rows)" in body
     assert "cannot be told apart" in body
     assert "problems.length > 0" in body
+
+
+def test_the_upload_page_selects_a_section_before_the_first_press():
+    """The button answered "pick at least one section" to a first press.
+
+    The page marked the row of data that /sections returned, not the option in the
+    list, so nothing was selected and the first attempt always failed.
+    """
+    from fastapi.testclient import TestClient
+
+    from notes_after_midterms.api import create_app
+
+    body = TestClient(create_app()).get("/upload").text
+    assert "function selectDefaultSection(sectionId)" in body
+    assert "[...sectionsEl.options].find(o => o.value === sectionId)" in body
+    assert "if (first) selectDefaultSection(first.section_id);" in body
+    assert "if (first) first.selected = true;" not in body

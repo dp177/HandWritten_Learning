@@ -57,11 +57,22 @@ const statusEl = document.getElementById("status");
 const goEl = document.getElementById("go");
 const sectionsEl = document.getElementById("sections");
 
+function selectDefaultSection(sectionId) {
+  // Select the option in the list itself: marking the row of data that came back from
+  // /sections does nothing to the page, which left nothing selected and made the first
+  // press of the button answer "pick at least one section".
+  const option = [...sectionsEl.options].find(o => o.value === sectionId) || sectionsEl.options[0];
+  if (option) option.selected = true;
+}
+
 fetch("/sections").then(r => r.json()).then(rows => {
   sectionsEl.innerHTML = rows.map(row => `<option value="${row.section_id}">${row.section_id} · ${row.title}</option>`).join("");
   const first = rows.find(row => row.section_id === "3.1") || rows[0];
-  if (first) first.selected = true;
-}).catch(() => { sectionsEl.innerHTML = "<option value='3.1'>3.1</option>"; });
+  if (first) selectDefaultSection(first.section_id);
+}).catch(() => {
+  sectionsEl.innerHTML = "<option value='3.1'>3.1</option>";
+  selectDefaultSection("3.1");
+});
 
 function stem(name) { return name.replace(/\.[^.]+$/, ""); }
 
