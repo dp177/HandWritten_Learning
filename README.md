@@ -499,3 +499,10 @@ material not marked shareable.
 * A deploy with a database behind it. The hosted copy above is one serverless
   function with `/tmp` state, so review marks reset on a cold start; a version
   that remembers them needs a store this demo does not have.
+* Any help with the text a page needs. The tool pairs one line of your text with one
+  line it can see in the photo and refuses when the counts disagree, which is the
+  honest thing to do but leaves the tidying to you. A phone's text extraction wraps a
+  long line into two, so a real page may well be refused on the first try. Nothing here
+  re-joins a wrapped line, because deciding which two lines belong together is a guess
+  about your page, and no page written by a person has been through this yet, so how
+  often it happens is unmeasured.
