@@ -1245,3 +1245,37 @@ click.
 **Open.** Whether a phone browser drops the download is unmeasured. Nothing counts how
 often a sheet is downloaded but not opened, and this project does not add analytics to
 find out.
+
+## D43. A page's file name is reduced to a safe label before it becomes a file name
+
+**Problem.** The page's name arrives from a stranger's client and was used, after
+`Path(...).stem`, as the base of the files written inside the request's directory. Two
+names it could not survive: a 300-character one, which raised `OSError: File name too
+long` and came back as a bare 500, and one containing a null byte, which raised
+`ValueError` and did the same. Neither is a refusal with a reason, and both are reachable
+by anything that can POST to the endpoint.
+
+**Choice.** The name is cleaned to a short run of letters, digits, spaces, dots, dashes
+and underscores and cut to 48 characters before it is used as a file name, and the page's
+identity inside the request is still its position, not its name.
+
+**Why.** The name is a label, not an identity: the request carries each page's own text
+with it, so nothing downstream depends on the name matching anything. Cleaning it keeps a
+malformed name from raising, and keeps a traversal-shaped name (`../../etc/passwd.png`)
+from reaching the filesystem as anything but `passwd`. Refusing the request over a file
+name would be worse: a person picking photos on a phone cannot rename them, and the name
+has nothing to do with the sheet.
+
+**Measured.** Before: a 300-character name and a name with a null byte both answered 500
+with an empty body; every other hostile name tried (`../../pwned.png`,
+`a/../../pwned2.png`, `/etc/pwned3.png`, `..png`, `.png`, an empty name, a slash alone)
+answered 200 and wrote nothing outside the request's directory. After: all of them answer
+200 with the same sheet as a plain name. 94 tests passing.
+
+**Rejected.** Refusing the request on an unusable name (the person cannot act on it, and
+the name is not what the sheet is made from); keeping the full name and only catching the
+`OSError` (it would still write a file whose name depends on what a stranger sent);
+treating the name as the page's identity (D40 already found where that leads).
+
+**Open.** The cleaned label is what a refusal message names, so a person with a very long
+file name sees a shortened version of it. Nothing measures whether that confuses anyone.
