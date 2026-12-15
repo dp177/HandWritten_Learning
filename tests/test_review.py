@@ -674,3 +674,45 @@ def test_a_page_name_that_could_not_be_a_file_name_still_makes_a_sheet():
             {"name": name, "image_b64": image, "text": text}]})
         assert response.status_code == 200, (name, response.text)
         assert response.content == plain.content, name
+
+
+def test_a_section_asked_for_twice_is_written_once():
+    import base64
+    import json
+    from pathlib import Path
+
+    from fastapi.testclient import TestClient
+
+    from notes_after_midterms.api import create_app
+
+    fixtures = Path(__file__).resolve().parents[1] / "fixtures" / "notes"
+    page = {"name": "n01.png",
+            "image_b64": base64.b64encode((fixtures / "n01.png").read_bytes()).decode(),
+            "text": json.loads((fixtures / "n01.json").read_text())}
+    client = TestClient(create_app())
+    once = client.post("/upload", json={"sections": ["3.1"], "pages": [page]})
+    twice = client.post("/upload", json={"sections": ["3.1", "3.1"], "pages": [page]})
+    assert once.status_code == 200 and twice.status_code == 200
+    assert twice.content == once.content, "the section was written into the sheet twice"
+
+
+def test_a_section_the_textbook_does_not_have_is_refused_by_name():
+    """It used to blame the pages: "the pages produced no citable lines"."""
+    import base64
+    import json
+    from pathlib import Path
+
+    from fastapi.testclient import TestClient
+
+    from notes_after_midterms.api import create_app
+
+    fixtures = Path(__file__).resolve().parents[1] / "fixtures" / "notes"
+    page = {"name": "n01.png",
+            "image_b64": base64.b64encode((fixtures / "n01.png").read_bytes()).decode(),
+            "text": json.loads((fixtures / "n01.json").read_text())}
+    response = TestClient(create_app()).post("/upload", json={"sections": ["9.9"], "pages": [page]})
+    assert response.status_code == 422
+    detail = response.json()["detail"]
+    assert "no section 9.9" in detail
+    assert "2.1" in detail and "3.3" in detail
+    assert "no citable lines" not in detail

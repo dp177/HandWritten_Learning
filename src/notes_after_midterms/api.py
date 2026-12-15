@@ -339,9 +339,25 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                             "be the textbook's writing with nothing of yours in it, so nothing was written. "
                             "Check that each photo is the page its text describes, in focus and not blank."),
                 )
-            wanted = request.sections or [request.section]
             book = json.loads((settings.fixtures / "book" / "book_manifest.json").read_text())
             titles = {b["section_id"]: b["title"] for b in book["sections"]}
+            # One sheet holds one page per section, so a section asked for twice can only
+            # mean the same page twice: the intent is unambiguous, so it is reduced rather
+            # than refused. A section the shipped textbook does not have is a different
+            # matter, and it is refused here rather than reaching the writer, where it
+            # would come back as "the pages produced no citable lines" and blame the pages
+            # for what the request asked.
+            wanted: list[str] = []
+            for section_id in request.sections or [request.section]:
+                if section_id not in wanted:
+                    wanted.append(section_id)
+            unknown = [section_id for section_id in wanted if section_id not in titles]
+            if unknown:
+                raise HTTPException(
+                    status_code=422,
+                    detail=(f"this textbook has no section {', '.join(unknown)}. It has "
+                            f"{', '.join(titles)}."),
+                )
             syllabus = json.loads((settings.fixtures / "syllabus" / "syllabus.json").read_text())["outcomes"]
             units = []
             store = Store(request_settings.db_path)

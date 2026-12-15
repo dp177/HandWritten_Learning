@@ -391,7 +391,10 @@ the page had been used. Two pages may also arrive with one file name, which is w
 Files app or a cloud drive hands you: the server gives each its own working name so one
 photo cannot replace another, and the page refuses to send two photos with one name at
 all, because matching each text file to its photo by name is the only pairing rule it
-has. The request may carry `"ocr": "cloud"`; that is
+has. A section the shipped textbook does not have is refused by name with the list of
+sections it does have, rather than coming back as "the pages produced no citable lines",
+which blames the pages for what the request asked; a section asked for twice is written
+once, because one sheet holds one page per section. The request may carry `"ocr": "cloud"`; that is
 refused with a 409 on any deployment without a configured key and with the cloud path
 off, which is every deployment today. This build
 reads layout from a photo but not characters, because the cloud vision path is off by
