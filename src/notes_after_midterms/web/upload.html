@@ -46,6 +46,7 @@
   </div>
   <div class="card">
     <p class="hint" id="status">Pick your pages, add the text file for each one, pick the sections, then make the sheet.</p>
+    <p id="sheet" hidden></p>
   </div>
 </main>
 <script>
@@ -54,6 +55,8 @@ const textsEl = document.getElementById("texts");
 const listEl = document.getElementById("list");
 const explainEl = document.getElementById("explain");
 const statusEl = document.getElementById("status");
+const sheetEl = document.getElementById("sheet");
+let sheetUrl = null;
 const goEl = document.getElementById("go");
 const sectionsEl = document.getElementById("sections");
 
@@ -98,6 +101,14 @@ async function readPageText(file) {
   return { value: raw, lines: countLines(raw) };
 }
 
+function unmatchedTexts(rows) {
+  // A text file whose name matches no photo is dropped without a word otherwise, which
+  // is the most likely way for this page to fail: the photo says "no text" and the person
+  // is left to work out that their file was never paired.
+  const paired = new Set(rows.filter(row => row.text).map(row => stem(row.text.name).toLowerCase()));
+  return [...textsEl.files].map(file => file.name).filter(name => !paired.has(stem(name).toLowerCase()));
+}
+
 function duplicateStems(rows) {
   // Each text file is paired with its photo by name, so two pages with one name cannot
   // be told apart. A phone's own camera roll numbers its files uniquely; a Files app or
@@ -114,10 +125,14 @@ function render() {
   const rows = currentFiles();
   const missing = rows.filter(r => !r.text);
   const dups = duplicateStems(rows);
+  const unpaired = unmatchedTexts(rows);
   listEl.innerHTML = rows.map(r => `
-    <li>${r.image.name} — ${r.text ? '<span class="ok">text found</span>' : '<span class="missing">no text</span>'}</li>
+    <li>${r.image.name} — ${r.text ? '<span class="ok">text: ' + r.text.name + '</span>' : '<span class="missing">no text</span>'}</li>
   `).join("");
   const problems = [];
+  if (unpaired.length) {
+    problems.push(unpaired.join(", ") + (unpaired.length > 1 ? " match" : " matches") + " no photo: a text file is paired with its photo by name, so both need the same name apart from the extension (IMG_0001.jpg with IMG_0001.txt).");
+  }
   if (missing.length) {
     problems.push(missing.length + " page(s) have no text file. This build reads layout from a photo but not handwriting: the cloud vision path is off and there is no local recogniser, so each page needs its text alongside it. Without it the tool would be guessing at your handwriting, which is the one thing it must never do.");
   }
@@ -236,12 +251,24 @@ goEl.addEventListener("click", async () => {
     return;
   }
   const blob = await response.blob();
-  const url = URL.createObjectURL(blob);
+  if (sheetUrl) URL.revokeObjectURL(sheetUrl);
+  sheetUrl = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  a.href = url;
+  a.href = sheetUrl;
   a.download = "notes.pdf";
+  document.body.appendChild(a);   // a detached anchor is ignored by some browsers
   a.click();
-  URL.revokeObjectURL(url);
+  a.remove();
+  // The download above starts after several awaits, so it is not tied to the tap that
+  // began it and a browser is allowed to drop it. The link is the person's own gesture,
+  // and it is also the only sign that a sheet exists when a download does nothing.
+  sheetEl.hidden = false;
+  sheetEl.innerHTML = "";
+  const link = document.createElement("a");
+  link.href = sheetUrl;
+  link.download = "notes.pdf";
+  link.textContent = "Your sheet, " + Math.max(1, Math.round(blob.size / 1024)) + " KB: tap to open or download";
+  sheetEl.appendChild(link);
   statusEl.textContent = "sheet ready. Nothing was kept on the server: the pages lived only for that request.";
 });
 </script>

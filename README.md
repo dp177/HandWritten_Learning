@@ -349,6 +349,14 @@ textbook's own sections, and get a single PDF back with a contents page and one 
 per section. It says in the page itself why a page needs its text, and it says that
 nothing uploaded is stored.
 
+The page also shows the pairing it made: each photo lists the name of the text file it
+was matched with, and a text file that matched no photo is named with the rule (same
+name as the photo, apart from the extension). Pairing is by name and is never guessed,
+so a file that did not pair is dropped, and the page says so rather than leaving the
+person to wonder. When the sheet comes back it is left as a link in the page as well as
+downloaded, because a download started after the request is not tied to the tap that
+began it and a browser is allowed to drop it.
+
 Photos are scaled down in the browser to a 2000 pixel long edge before they are
 sent, and an iPhone photo stored as HEIC is converted to JPEG there. That is not a
 convenience: the host refuses a request body over 4.5 MB at the edge, before any of

@@ -608,3 +608,30 @@ def test_the_upload_page_selects_a_section_before_the_first_press():
     assert "[...sectionsEl.options].find(o => o.value === sectionId)" in body
     assert "if (first) selectDefaultSection(first.section_id);" in body
     assert "if (first) first.selected = true;" not in body
+
+
+def test_the_upload_page_names_the_text_file_it_paired_and_the_ones_it_dropped():
+    """The two things a person cannot see on this page, and the two that go wrong."""
+    from fastapi.testclient import TestClient
+
+    from notes_after_midterms.api import create_app
+
+    body = TestClient(create_app()).get("/upload").text
+    assert "function unmatchedTexts(rows)" in body
+    assert "matches no photo" in body
+    assert "IMG_0001.jpg with IMG_0001.txt" in body
+    assert "'<span class=\"ok\">text: ' + r.text.name + '</span>'" in body
+
+
+def test_the_upload_page_leaves_the_sheet_as_a_link_and_keeps_its_url():
+    from fastapi.testclient import TestClient
+
+    from notes_after_midterms.api import create_app
+
+    body = TestClient(create_app()).get("/upload").text
+    assert 'id="sheet"' in body
+    assert "document.body.appendChild(a);" in body
+    assert "tap to open or download" in body
+    # The object URL must outlive the link that points at it.
+    assert "URL.revokeObjectURL(sheetUrl);" in body
+    assert "a.click();\n  URL.revokeObjectURL(url);" not in body
