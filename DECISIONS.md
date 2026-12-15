@@ -1279,3 +1279,40 @@ treating the name as the page's identity (D40 already found where that leads).
 
 **Open.** The cleaned label is what a refusal message names, so a person with a very long
 file name sees a shortened version of it. Nothing measures whether that confuses anyone.
+
+## D44. A request names its sections once, and a section the textbook does not have is refused by name
+
+**Problem.** Two ways for a request to ask for something the sheet cannot honestly
+answer. The same section listed twice was written into the sheet twice: `["3.1","3.1"]`
+returned a 4,145-byte sheet with the section in it twice, against 2,957 bytes for one.
+And a section the textbook does not have (`9.9`, an empty string, `../../etc`) came back
+as "the pages produced no citable lines", which blames the pages for what the request
+asked.
+
+**Choice.** The requested sections are reduced to their first occurrence, in the order
+they were asked for, and a section the shipped textbook does not have is refused with its
+name and the list of sections that exist.
+
+**Why.** One sheet holds one page per section, so asking for a section twice can only
+mean the same page twice; the request's intent is unambiguous, which is why this is
+de-duplicated rather than refused. The second is a wrong explanation, and a wrong
+explanation is worse than no explanation: the person reads "your pages produced nothing"
+and goes looking at their photos when the real problem is the section id they asked for.
+The upload page cannot produce either case, so this is the API being honest with a client
+that is not the page.
+
+**Measured.** Before: `["3.1","3.1"]` 4,145 bytes with the section twice; `9.9` a 422
+reading "the pages produced no citable lines". After: the duplicate request returns the
+same 2,957-byte sheet as a single section, and `9.9` returns a 422 naming it and listing
+the six sections the textbook has. 95 tests passing.
+
+**Rejected.** Refusing a duplicated section (the intent is unambiguous and refusing would
+be a puzzle for no reason); letting an unknown section through to the "no citable lines"
+refusal (that message is true of the pages and false of the request); filtering unknown
+sections out silently (a client that asked for 9.9 and got a sheet would believe it had
+9.9).
+
+**Open.** A valid section whose pages give nothing still returns "the pages produced no
+citable lines", and that is the correct message for it. Nothing distinguishes that from a
+section that exists but has no claims for another reason, because no such case has come
+up.
