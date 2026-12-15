@@ -1207,3 +1207,41 @@ edited is not a log).
 
 **Open.** Nothing measures how anyone arrives at the deploy: it has no analytics, and
 this project does not add any, so whether the front door was ever used is unknown.
+
+## D42. The page names the text file it paired with each photo, and leaves the sheet as a link as well as downloading it
+
+**Problem.** Two things a person cannot see, and they are the two that go wrong. The
+page said only "text found" beside each photo, so someone whose text file was named
+differently saw "no text" and had no way to tell that their text file had been ignored
+completely rather than read. And the sheet arrived only as an automatic download started
+from an anchor that was never in the document and whose object URL was revoked on the
+next line, several awaits after the tap that began the request.
+
+**Choice.** Each photo lists the name of the text file it was paired with, and any text
+file that matched no photo is named in the same explanation, with the rule ("same name
+as the photo, apart from the extension"). After the response the sheet is left as a link
+in the page as well as being downloaded, and its object URL is kept until the next sheet
+is made.
+
+**Why.** Pairing is by name and cannot be guessed (D40), so the page owes the person the
+pairing it made and the files it dropped. A download started after several awaits is not
+tied to the tap that began it, which Safari is allowed to drop; a link is a gesture the
+person makes themselves, and it is also the only way to see that a sheet exists when a
+download silently does nothing. Revoking the object URL on the line after the click can
+cancel the very download the link is there to back up.
+
+**Measured.** The matched name and the unmatched list render on the page, the sheet link
+appears with a blob URL and the file's size, and the automatic download still fires in
+the browser this repository is checked in. The caveat, stated because it matters: no iOS
+device was available here, so the Safari behaviour is the reason for the link and not
+something this repository has measured.
+
+**Rejected.** Pairing a text file to a photo by selection order (D40: a person picking
+six files in a phone's picker cannot see the order they were chosen in); showing only
+"no text" and leaving them to work out why (that is the defect); keeping the automatic
+download as the only way to get the sheet; revoking the object URL immediately after the
+click.
+
+**Open.** Whether a phone browser drops the download is unmeasured. Nothing counts how
+often a sheet is downloaded but not opened, and this project does not add analytics to
+find out.
