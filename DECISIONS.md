@@ -1316,3 +1316,32 @@ sections out silently (a client that asked for 9.9 and got a sheet would believe
 citable lines", and that is the correct message for it. Nothing distinguishes that from a
 section that exists but has no claims for another reason, because no such case has come
 up.
+
+## D45. A refusal names every page whose text needs checking, not just the first
+
+**Problem.** The ingest reads every page and records each page's failure, but the endpoint
+reported only the first one it found. A six-page upload with three pages whose text was
+off by a line told the person about one page, they fixed it, uploaded again, and were told
+about the next. The information to name all three was already in hand.
+
+**Choice.** One refusal lists every page that needs its text checked, with that page's own
+numbers, and the general advice appears once at the end.
+
+**Why.** The most likely thing to go wrong on a first real attempt is the text line count
+(D38), and a person fixing one page per round trip over six pages will give up before the
+sheet. Nothing is guessed by naming them all: each sentence is the same sentence that was
+already being produced for that page.
+
+**Measured.** A six-page upload with three mismatched pages: before, a 422 naming one page;
+after, a 422 naming all three with their own counts ("n01 has 9 lines and the photo shows
+8; n02 has 7 lines and the photo shows 6; n03 ...") in one response. A single bad page
+still gets the same sentence it did before. 96 tests passing.
+
+**Rejected.** Fixing the text for them (D38: joining wrapped lines is a guess about which
+lines belong together); refusing with a count only ("3 pages have a problem") without
+saying which (the person would have to compare every page by hand); reporting the failures
+in a JSON field the page would have to format (the page's status line is the only place a
+person reads this).
+
+**Open.** The message grows with the number of bad pages; six bad pages is a paragraph. No
+page has come from a real attempt yet, so how often that happens is unknown.
