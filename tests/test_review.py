@@ -636,3 +636,41 @@ def test_the_upload_page_leaves_the_sheet_as_a_link_and_keeps_its_url():
     # The object URL must outlive the link that points at it.
     assert "URL.revokeObjectURL(sheetUrl);" in body
     assert "a.click();\n  URL.revokeObjectURL(url);" not in body
+
+
+def test_a_hostile_page_name_is_a_label_and_not_a_path():
+    from notes_after_midterms.api import _page_label
+
+    assert _page_label("n01.png") == "n01"
+    assert "/" not in _page_label("../../etc/passwd.png")
+    assert ".." not in _page_label("../../etc/passwd.png")
+    assert "/" not in _page_label("a/../../b.png")
+    assert "\x00" not in _page_label("a\x00b.png")
+    assert len(_page_label("x" * 300 + ".png")) <= 48
+    assert _page_label("") == "page"
+    assert _page_label("...") == "page"
+
+
+def test_a_page_name_that_could_not_be_a_file_name_still_makes_a_sheet():
+    """A 300 character name raised OSError and a null byte raised ValueError: both 500."""
+    import base64
+    import json
+    from pathlib import Path
+
+    from fastapi.testclient import TestClient
+
+    from notes_after_midterms.api import create_app
+
+    fixtures = Path(__file__).resolve().parents[1] / "fixtures" / "notes"
+    image = base64.b64encode((fixtures / "n01.png").read_bytes()).decode()
+    text = json.loads((fixtures / "n01.json").read_text())
+    client = TestClient(create_app(), raise_server_exceptions=False)
+    plain = client.post("/upload", json={"sections": ["3.1"], "pages": [
+        {"name": "n01.png", "image_b64": image, "text": text}]})
+    assert plain.status_code == 200
+
+    for name in ("x" * 300 + ".png", "a\x00b.png", "../../etc/passwd.png", "..png", ""):
+        response = client.post("/upload", json={"sections": ["3.1"], "pages": [
+            {"name": name, "image_b64": image, "text": text}]})
+        assert response.status_code == 200, (name, response.text)
+        assert response.content == plain.content, name

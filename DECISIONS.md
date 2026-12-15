@@ -1270,7 +1270,7 @@ has nothing to do with the sheet.
 with an empty body; every other hostile name tried (`../../pwned.png`,
 `a/../../pwned2.png`, `/etc/pwned3.png`, `..png`, `.png`, an empty name, a slash alone)
 answered 200 and wrote nothing outside the request's directory. After: all of them answer
-200 with the same sheet as a plain name. 94 tests passing.
+200 with the same sheet as a plain name. 93 tests passing.
 
 **Rejected.** Refusing the request on an unusable name (the person cannot act on it, and
 the name is not what the sheet is made from); keeping the full name and only catching the

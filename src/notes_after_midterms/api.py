@@ -108,6 +108,21 @@ class ReviewMark(BaseModel):
     note: str | None = None
 
 
+def _page_label(name: str) -> str:
+    """A page's file name reduced to something safe to use as a file name.
+
+    The name comes from a stranger's client and is only ever a label: the request
+    carries each page's own text, so nothing downstream depends on it matching
+    anything. A 300 character name is a file name this filesystem refuses, and one
+    with a null byte is refused too, so both used to raise inside the request and
+    answer 500. Cleaning it here means a malformed name cannot reach the filesystem as
+    a path or a crash, and a traversal-shaped name arrives as its last component.
+    """
+    stem = Path(name or "").stem or "page"
+    cleaned = "".join(ch if (ch.isalnum() or ch in "-_. ") else "-" for ch in stem).strip(" .-")
+    return (cleaned or "page")[:48]
+
+
 def _page_image(image: bytes, page_id: str) -> bytes:
     """The bytes the layout pass reads: a decodable image, turned the way it was seen.
 
@@ -262,7 +277,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 # app or a cloud drive hands you. Each page gets its own working name so
                 # one photo can never overwrite another inside this request; the label
                 # only names the page in a refusal.
-                base = Path(page.name).stem or "page"
+                base = _page_label(page.name)
                 page_id, seen = base, 1
                 while page_id in used_ids:
                     seen += 1
