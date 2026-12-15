@@ -1174,3 +1174,36 @@ picking six files in a phone's picker cannot see the order they were chosen in).
 whose boxes drift from the photo can still pair the wrong words with a line as long as
 the page gives some text somewhere. Nothing here measures how far the boxes can drift
 before that happens, and no page written by a person has been through it.
+
+## D41. The front door redirects to the upload page, and the prose stops denying that uploads exist
+
+**Problem.** The bare domain, which is the link the README gives, returned 404 with a
+JSON body: `{"detail":"Not Found"}`, 22 bytes. Every other route answered: `/upload`,
+`/sample`, `/demo`, `/sections`, `/review/<id>`, its `.json`, its `print.pdf`,
+`/notes/<id>` and `/health`. So the documented way into the deployed tool was the one
+route that did not exist. Two pieces of prose had the same problem in words: the module
+docstring of the file that contains the upload route still said nothing there accepts an
+upload, and the README's paragraph about the hosted copy said it accepts no uploads.
+
+**Choice.** `GET /` redirects, 303, to `/upload`. There is no landing page. The docstring
+and the README paragraph are corrected to what the code does.
+
+**Why.** A person who clicks the link in the README is the only audience this deploy
+has, and they were getting a JSON 404. A landing page would be a second page to keep
+true, when the upload page already says what the tool is, what each page needs and what
+it refuses; a redirect is the smallest change that removes the dead end. The prose is the
+same defect: a repository that says it accepts no uploads while serving an upload route
+cannot be trusted about the numbers either, and this project's whole claim is that its
+numbers are the ones the code produces.
+
+**Measured.** Before: `/` 404. After: `/` 303 to `/upload`, and the same nine routes
+above answer as they did. 89 tests passing.
+
+**Rejected.** A landing page (another page to keep true, and another thing to get wrong
+about what the tool does); changing the README link to `/upload` and leaving `/` dead (a
+stranger who types the domain still lands on nothing); rewriting the old decision entries
+that said "accepts no uploads" (they were true when written, and a decision log that gets
+edited is not a log).
+
+**Open.** Nothing measures how anyone arrives at the deploy: it has no analytics, and
+this project does not add any, so whether the front door was ever used is unknown.
