@@ -35,6 +35,7 @@
     <input type="file" id="texts" accept=".txt,.json,text/plain,application/json" multiple>
     <p class="hint">Required, not optional: this build cannot read handwriting, so the text has to arrive with the photo. A plain <code>.txt</code> is enough: one line of text for each line on the page, in order, with no wrapping. The tool puts your words on the lines it can see in the photo, and if the counts do not match it says so instead of guessing.</p>
     <p class="hint">This build reads layout from a photo but not handwriting. Each page needs its text alongside it, from your phone's text extraction or another OCR. Nothing you upload is stored: the pages exist only while the request runs, and the PDF you get back is the only thing that survives it.</p>
+    <p class="hint">Your photos are scaled down in the browser before they are sent, to a 2000 pixel long edge, and an iPhone photo stored as HEIC is turned into a JPEG there. That is what lets a whole set of pages travel in one request; the layout this tool reads survives it, and the sheet is the same one the full-size photo produces.</p>
     <p><label for="sections">Sections to write</label>
     <select id="sections" multiple size="6"></select></p>
     <p class="hint">Hold shift or command to pick more than one. The sheet comes back as one PDF with a contents line.</p>
@@ -104,6 +105,53 @@ function render() {
 imagesEl.addEventListener("change", render);
 textsEl.addEventListener("change", render);
 
+const MAX_EDGE = 2000;      // the long edge a page photo is scaled to before it is sent
+const MAX_BODY = 4000000;   // the host drops a request body over 4.5 MB, so this stays under it
+
+function decodeWithImg(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("this browser could not open " + file.name)); };
+    img.src = url;
+  });
+}
+
+function decodePhoto(file) {
+  if (window.createImageBitmap) {
+    // "from-image" bakes in the orientation tag, so a portrait photo is not sent on its side
+    return createImageBitmap(file, { imageOrientation: "from-image" }).catch(() => decodeWithImg(file));
+  }
+  return decodeWithImg(file);
+}
+
+async function shrinkPhoto(file) {
+  let src;
+  try {
+    src = await decodePhoto(file);
+  } catch (e) {
+    throw new Error(file.name + " could not be opened as an image. A phone keeps a photo as HEIC until it is shared or exported as JPEG.");
+  }
+  const w = src.width || src.naturalWidth;
+  const h = src.height || src.naturalHeight;
+  if (!w || !h) throw new Error(file.name + " has no readable image size.");
+  const scale = Math.min(1, MAX_EDGE / Math.max(w, h));
+  if (scale === 1 && /^image\/(jpeg|png)$/.test(file.type)) {
+    return await readAsDataURL(file);   // already small enough: send the bytes as they are
+  }
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(w * scale));
+  canvas.height = Math.max(1, Math.round(h * scale));
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(src, 0, 0, canvas.width, canvas.height);
+  const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.85));
+  if (!blob) throw new Error(file.name + " could not be prepared for sending.");
+  return await readAsDataURL(blob);
+}
+
 function readAsDataURL(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -117,12 +165,12 @@ goEl.addEventListener("click", async () => {
   const rows = currentFiles();
   if (!rows.length) return;
   if (![...sectionsEl.selectedOptions].length) { statusEl.textContent = "pick at least one section."; return; }
-  statusEl.textContent = "reading your pages\u2026";
   const pages = [];
   try {
     for (const row of rows) {
       const text = row.text ? await readPageText(row.text) : null;
-      pages.push({ name: row.image.name, image_b64: await readAsDataURL(row.image), text: text ? text.value : null });
+      statusEl.textContent = "preparing " + row.image.name + "\u2026";
+      pages.push({ name: row.image.name, image_b64: await shrinkPhoto(row.image), text: text ? text.value : null });
     }
   } catch (e) {
     statusEl.textContent = "could not read one of your files: " + (e && e.message ? e.message : e) +
@@ -130,17 +178,31 @@ goEl.addEventListener("click", async () => {
     return;
   }
   if (![...sectionsEl.selectedOptions].length) { statusEl.textContent = "pick at least one section."; return; }
-  statusEl.textContent = "making the sheet…";
-  const response = await fetch("/upload", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({
-      sections: [...sectionsEl.selectedOptions].map(o => o.value),
-      ocr: "local",
-      pages
-    })
+  const payload = JSON.stringify({
+    sections: [...sectionsEl.selectedOptions].map(o => o.value),
+    ocr: "local",
+    pages
   });
+  if (payload.length > MAX_BODY) {
+    statusEl.textContent = "these pages are too large to send in one request (" +
+      (payload.length / 1000000).toFixed(1) + " MB, and the limit is " + (MAX_BODY / 1000000).toFixed(1) +
+      " MB). Nothing was sent: do them in smaller batches, or photograph fewer pages at a time.";
+    return;
+  }
+  statusEl.textContent = "making the sheet…";
+  let response;
+  try {
+    response = await fetch("/upload", { method: "POST", headers: { "content-type": "application/json" }, body: payload });
+  } catch (e) {
+    statusEl.textContent = "the request did not reach the server (" + (e && e.message ? e.message : e) +
+      "). Nothing was stored: your pages are still only on this device.";
+    return;
+  }
   if (!response.ok) {
+    if (response.status === 413) {
+      statusEl.textContent = "the server refused the size of that request. Nothing was sent through: do the pages in smaller batches.";
+      return;
+    }
     let detail = response.status;
     try { detail = (await response.json()).detail || detail; } catch (e) {}
     statusEl.textContent = "could not make the sheet: " + detail;

@@ -6,6 +6,7 @@ fixture demo must not become a place where someone else's notebook pages land.
 """
 from __future__ import annotations
 
+import io
 import json
 
 from pathlib import Path
@@ -13,6 +14,8 @@ from pathlib import Path
 import base64
 import shutil
 import tempfile
+
+from PIL import Image, ImageOps, UnidentifiedImageError
 
 from fastapi import FastAPI, HTTPException, Response
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
@@ -101,6 +104,38 @@ class ReviewMark(BaseModel):
     verdict: str
     edited_text: str | None = None
     note: str | None = None
+
+
+def _page_image(image: bytes, page_id: str) -> bytes:
+    """The bytes the layout pass reads: a decodable image, turned the way it was seen.
+
+    A phone stores a photo in whatever orientation its sensor had and records the turn
+    as a tag. The layout pass looks at pixels and cannot see the tag, so a portrait
+    page would be measured as a landscape one. Bytes that are already JPEG or PNG and
+    carry no rotation are passed through untouched; anything else is turned and
+    re-encoded. A file that will not open is refused with a reason, because a photo the
+    tool cannot read is a refusal and not a stack trace.
+    """
+    try:
+        with Image.open(io.BytesIO(image)) as opened:
+            opened.load()
+            orientation = (opened.getexif() or {}).get(274, 1)
+            if orientation in (None, 1) and opened.format in ("JPEG", "PNG"):
+                return image
+            upright = ImageOps.exif_transpose(opened) or opened
+            if upright.mode not in ("RGB", "L"):
+                upright = upright.convert("RGB")
+            out = io.BytesIO()
+            upright.save(out, "JPEG", quality=92)
+            return out.getvalue()
+    except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError) as exc:
+        raise HTTPException(
+            status_code=422,
+            detail=(f"{page_id}: this build reads JPEG and PNG photos, and that file could not be "
+                    f"opened as an image ({exc.__class__.__name__}). An iPhone keeps a photo as HEIC "
+                    "until it is shared or exported as JPEG, and the upload page converts one it can "
+                    "open in the browser."),
+        )
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -221,7 +256,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 except Exception:
                     raise HTTPException(status_code=400, detail=f"{page_id}: image is not valid base64")
                 png = work / f"{page_id}.png"
-                png.write_bytes(image)
+                png.write_bytes(_page_image(image, page_id))
                 if isinstance(page.text, str):
                     # Plain lines: the recogniser pairs them with the detected lines by
                     # order and refuses if the counts disagree.

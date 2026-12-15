@@ -347,6 +347,16 @@ textbook's own sections, and get a single PDF back with a contents page and one 
 per section. It says in the page itself why a page needs its text, and it says that
 nothing uploaded is stored.
 
+Photos are scaled down in the browser to a 2000 pixel long edge before they are
+sent, and an iPhone photo stored as HEIC is converted to JPEG there. That is not a
+convenience: the host refuses a request body over 4.5 MB at the edge, before any of
+this code runs. Six photos at a phone's 3024x4032 come to 11.8 MB of base64 at full
+size and 1.9 MB after the downscale, so before this change the page could carry one
+full-resolution photo and refused two. The sheet is the same file either way, and a
+page takes 3.8 s of pipeline time at full resolution against 1.5 s at 2000 px. Those
+sizes are measured on the repository's own pages rendered up to phone resolution with
+sensor noise, a lighting falloff and a 1.5 degree tilt, not on photographs of paper.
+
 `POST /upload` takes JSON: a section id and a list of pages, each with a base64
 image and its text. It writes them only to a temporary directory created for that
 request, runs the same pipeline, returns the printable sheet as a PDF
@@ -359,7 +369,10 @@ request's temporary directory and are removed in the same request. The response 
 the only thing that survives it.
 
 What it refuses: a page with no text comes back as a 422 that says so, and the page
-tells you before you press the button. The request may carry `"ocr": "cloud"`; that is
+tells you before you press the button. A file that will not open as a JPEG or PNG is a
+422 naming the file and the formats, not a 500. A page stored sideways with an
+orientation tag is turned upright before the layout pass reads it, because that pass
+looks at pixels and cannot see the tag. The request may carry `"ocr": "cloud"`; that is
 refused with a 409 on any deployment without a configured key and with the cloud path
 off, which is every deployment today. This build
 reads layout from a photo but not characters, because the cloud vision path is off by

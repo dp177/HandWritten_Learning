@@ -400,3 +400,111 @@ def test_a_text_file_with_the_wrong_number_of_lines_is_refused_with_both_numbers
     detail = response.json()["detail"]
     assert "n01" in detail
     assert f"has {lines + 1} lines" in detail and f"shows {lines} lines" in detail
+
+
+def _phone_photo_body(page_ids=("n01", "n02", "n03", "n04", "n05", "n06"), long_edge=2000):
+    """The pages as a browser sends them after the downscale step, from a phone's size.
+
+    Each fixture page is blown up to 3024x4032 first, which is what an iPhone writes,
+    and then scaled to the long edge the upload page uses and re-encoded as JPEG. That
+    is the exact path a photo takes on its way into a request, so a sheet made from
+    these is the sheet a phone would produce.
+    """
+    import base64
+    import io
+    import json
+    from pathlib import Path
+
+    from PIL import Image
+
+    fixtures = Path(__file__).resolve().parents[1] / "fixtures"
+    pages = []
+    for page_id in page_ids:
+        side = json.loads((fixtures / "notes" / f"{page_id}.json").read_text())
+        with Image.open(fixtures / "notes" / f"{page_id}.png") as opened:
+            photo = opened.convert("RGB").resize((3024, 4032), Image.LANCZOS)
+        width, height = photo.size
+        scale = min(1.0, long_edge / max(width, height))
+        photo = photo.resize((max(1, round(width * scale)), max(1, round(height * scale))), Image.LANCZOS)
+        buffer = io.BytesIO()
+        photo.save(buffer, "JPEG", quality=85)
+        pages.append({"name": f"{page_id}.jpg",
+                      "image_b64": base64.b64encode(buffer.getvalue()).decode(),
+                      "text": side})
+    return {"sections": ["3.1"], "pages": pages}
+
+
+def test_photos_downscaled_the_way_the_page_does_it_make_the_same_sheet(tmp_path):
+    """The downscale is the thing that makes a set of photos fit in one request.
+
+    The host refuses a body over 4.5 MB at the edge, so this is measured as a body
+    size and as the sheet, together: a smaller request that produced a different sheet
+    would be a worse trade than a refusal.
+    """
+    import json
+
+    from fastapi.testclient import TestClient
+
+    from notes_after_midterms.api import create_app
+
+    client = TestClient(create_app())
+    shrunk = _phone_photo_body()
+    body = json.dumps(shrunk)
+    assert len(body) < 4_000_000, f"a six-page body of {len(body)} bytes would be refused at the edge"
+    response = client.post("/upload", json=shrunk)
+    assert response.status_code == 200, response.text
+    assert response.content == client.post("/upload", json=_upload_body()).content
+
+
+def test_a_page_photo_is_read_the_way_the_camera_meant_it():
+    """A phone records the turn as a tag, and the layout pass only sees pixels."""
+    import io
+
+    from pathlib import Path
+
+    from PIL import Image
+
+    from notes_after_midterms.api import _page_image
+
+    page = Path(__file__).resolve().parents[1] / "fixtures" / "notes" / "n01.png"
+    with Image.open(page) as opened:
+        upright = opened.convert("RGB")
+    sideways = upright.rotate(90, expand=True)          # stored landscape
+    exif = sideways.getexif()
+    exif[274] = 6                                        # ... to be shown turned back upright
+    buffer = io.BytesIO()
+    sideways.save(buffer, "JPEG", quality=88, exif=exif.tobytes())
+
+    turned = _page_image(buffer.getvalue(), "n01")
+    with Image.open(io.BytesIO(turned)) as result:
+        assert result.size == upright.size, "the page was left on its side"
+
+
+def test_bytes_that_are_not_an_image_are_refused_with_a_reason():
+    import base64
+
+    from fastapi.testclient import TestClient
+
+    from notes_after_midterms.api import create_app
+
+    body = _upload_body(page_ids=("n01",))
+    body["pages"][0]["image_b64"] = base64.b64encode(b"ftypheic not an image").decode()
+    response = TestClient(create_app(), raise_server_exceptions=False).post("/upload", json=body)
+    assert response.status_code == 422, response.text
+    detail = response.json()["detail"]
+    assert "n01" in detail and "JPEG and PNG" in detail and "HEIC" in detail
+
+
+def test_the_upload_page_downscales_before_it_sends_and_refuses_an_oversized_body():
+    from fastapi.testclient import TestClient
+
+    from notes_after_midterms.api import create_app
+
+    body = TestClient(create_app()).get("/upload").text
+    assert "const MAX_EDGE = 2000;" in body
+    assert "const MAX_BODY = 4000000;" in body
+    assert "imageOrientation: \"from-image\"" in body
+    assert "canvas.toBlob(resolve, \"image/jpeg\", 0.85)" in body
+    assert "too large to send in one request" in body
+    assert "response.status === 413" in body
+    assert "scaled down in the browser" in body
