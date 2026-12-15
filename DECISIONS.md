@@ -1130,3 +1130,47 @@ fixture pages being 1400 px tall. Nothing has been measured on a photograph of p
 a real phone's distance and angle, because that needs pages that are not in this
 repository. If a real page comes back with its line count wrong, the first thing to
 raise is this number.
+
+## D40. A request whose pages gave no words is refused, and two pages may not share a name
+
+**Problem.** Two holes, both found by trying the ugly cases rather than the tidy ones.
+A blank white photo carrying a real page's sidecar came back as the same 2,957-byte
+sheet as the real photo: the layout pass found 0 lines, the page contributed nothing,
+and the request answered 200, because the sheet is written from the textbook whether
+or not the pages add anything to it. And two pages named the same thing (which is what
+a Files app or a cloud drive hands you) were written to one path inside the request, so
+the second photo replaced the first and the sheet came back built from one of them.
+
+**Choice.** After ingest, if none of the request's pages gave a single line of text,
+the request is refused with the reason and nothing is written. Each page is given its
+own working name inside the request, so a repeated file name cannot make one photo
+overwrite another. The upload page refuses to send two photos with the same name at
+all, because it is the page that pairs each text file with its photo by name and it
+cannot do that for two files with one name.
+
+**Why.** A sheet made from the textbook alone is the exact failure this tool is built
+to avoid: it looks like a result, it carries page references, and nothing on it says
+that none of the person's own page was used. Refusing is the only honest answer when
+the pages contributed nothing. On the duplicate names, the file name is a label the
+client invents, so the server cannot treat two of them as one page; the page, which
+does the pairing, has to stop and ask for a rename instead of guessing which text
+belongs to which photo.
+
+**Measured.** A blank 1000x1400 photo with the text for a real page: 0 lines detected,
+and before this change the same 2,957-byte two-page sheet as the real photo; now a 422
+saying none of the pages could be used. Two pages both named `page.png`: before, the
+pipeline was handed the same image path twice, so the first page's photo was gone;
+now the pipeline is handed both photos, byte for byte, and the page refuses the pair
+before it sends anything. 87 tests passing.
+
+**Rejected.** Warning inside the sheet instead of refusing (a sheet that admits it is
+mostly the textbook is still a sheet someone prints, and the refusal costs one retry);
+refusing when only some pages are empty (a half-read set is normal and its empty lines
+already print as uncertain); making the file name the page's identity (it is a label,
+and a label may repeat); pairing text to photo by selection order on the page (a person
+picking six files in a phone's picker cannot see the order they were chosen in).
+
+**Open.** A sidecar is matched to the photo's line boxes with a tolerance, so a sidecar
+whose boxes drift from the photo can still pair the wrong words with a line as long as
+the page gives some text somewhere. Nothing here measures how far the boxes can drift
+before that happens, and no page written by a person has been through it.
