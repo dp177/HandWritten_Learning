@@ -394,7 +394,9 @@ all, because matching each text file to its photo by name is the only pairing ru
 has. A section the shipped textbook does not have is refused by name with the list of
 sections it does have, rather than coming back as "the pages produced no citable lines",
 which blames the pages for what the request asked; a section asked for twice is written
-once, because one sheet holds one page per section. The request may carry `"ocr": "cloud"`; that is
+once, because one sheet holds one page per section. A page whose text does not match the
+lines the photo shows is refused with both numbers, and every such page is named in the
+same refusal rather than one page per try. The request may carry `"ocr": "cloud"`; that is
 refused with a 409 on any deployment without a configured key and with the cloud path
 off, which is every deployment today. This build
 reads layout from a photo but not characters, because the cloud vision path is off by

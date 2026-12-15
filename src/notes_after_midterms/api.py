@@ -56,6 +56,33 @@ def _text_refusal(exc) -> str:
     return f"the text for {page_id} could not be used ({exc.kind})."
 
 
+def _text_failure_sentences(summaries) -> tuple[list[str], set[str]]:
+    """One sentence per page whose text could not be used, with that page's numbers.
+
+    The ingest reads every page and records each page's own failure, so reporting only
+    the first one threw away what the person needs: a six-page upload with three bad
+    pages became three round trips, one page per try.
+    """
+    sentences: list[str] = []
+    kinds: set[str] = set()
+    for summary in summaries:
+        failure = summary.get("recognizer_failure")
+        if not failure:
+            continue
+        kind = failure.get("kind")
+        kinds.add(kind)
+        detail = failure.get("detail") or {}
+        page_id = detail.get("page_id") or summary.get("page_id", "a page")
+        if kind == "text_line_count_mismatch":
+            sentences.append(f"the text for {page_id} has {detail.get('text_lines')} lines and the photo "
+                             f"shows {detail.get('detected_lines')} lines")
+        elif kind == "no_text_for_page":
+            sentences.append(f"no text for {page_id}")
+        else:
+            sentences.append(f"the text for {page_id} could not be used ({kind})")
+    return sentences, kinds
+
+
 def _outcome_named(outcome_text: str, written: str) -> bool:
     """Is the subject of this outcome in the notes at all?
 
@@ -322,10 +349,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             # A page whose text could not be paired with what the photo shows is refused
             # here, before anything is written from it: an empty page would otherwise
             # become a sheet of "uncertain" lines, which reads as a result and is not one.
-            for summary in ingested.get("note_pages", []):
-                failure = summary.get("recognizer_failure")
-                if failure:
-                    raise HTTPException(status_code=422, detail=_text_refusal(OcrUnavailable(failure["kind"], failure["detail"])))
+            # Every such page is named in the one refusal, because each round trip costs
+            # the person a re-upload.
+            sentences, kinds = _text_failure_sentences(ingested.get("note_pages", []))
+            if sentences:
+                lead = "" if len(sentences) == 1 else f"{len(sentences)} pages need their text checked. "
+                advice = (" This build pairs your text with the lines it can see, one for one, in order, "
+                          "and refuses rather than shifting your words onto the wrong lines. Give one line "
+                          "of text per line on the page, with no wrapping.")
+                if "no_text_for_page" in kinds:
+                    advice += (" It reads layout from a photo but not handwriting, and the cloud vision path "
+                               "is off, so a page needs its text alongside it.")
+                raise HTTPException(status_code=422, detail=f"{lead}{'; '.join(sentences)}.{advice}")
             # A sheet is written from the textbook whether or not the pages gave
             # anything, so nothing here would have noticed a request whose photos show
             # no lines or whose text matched none of them: it came back as a full sheet

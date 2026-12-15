@@ -1335,7 +1335,7 @@ already being produced for that page.
 **Measured.** A six-page upload with three mismatched pages: before, a 422 naming one page;
 after, a 422 naming all three with their own counts ("n01 has 9 lines and the photo shows
 8; n02 has 7 lines and the photo shows 6; n03 ...") in one response. A single bad page
-still gets the same sentence it did before. 96 tests passing.
+still gets the same sentence it did before. 97 tests passing.
 
 **Rejected.** Fixing the text for them (D38: joining wrapped lines is a guess about which
 lines belong together); refusing with a count only ("3 pages have a problem") without

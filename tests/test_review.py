@@ -716,3 +716,54 @@ def test_a_section_the_textbook_does_not_have_is_refused_by_name():
     assert "no section 9.9" in detail
     assert "2.1" in detail and "3.3" in detail
     assert "no citable lines" not in detail
+
+
+
+def test_a_refusal_names_every_page_whose_text_needs_checking():
+    """One bad page per round trip meant three uploads for a six-page set."""
+    import base64
+    import json
+    from pathlib import Path
+
+    from fastapi.testclient import TestClient
+
+    from notes_after_midterms.api import create_app
+
+    fixtures = Path(__file__).resolve().parents[1] / "fixtures" / "notes"
+    pages = []
+    for page_id in ("n01", "n02", "n03"):
+        side = json.loads((fixtures / f"{page_id}.json").read_text())
+        text = "\n".join(line["text"] for line in side["lines"] if line["text"].strip())
+        pages.append({"name": f"{page_id}.png",
+                      "image_b64": base64.b64encode((fixtures / f"{page_id}.png").read_bytes()).decode(),
+                      "text": text + "\none line too many"})
+    response = TestClient(create_app()).post("/upload", json={"sections": ["3.1"], "pages": pages})
+    assert response.status_code == 422, response.text
+    detail = response.json()["detail"]
+    assert detail.startswith("3 pages need their text checked.")
+    for page_id in ("n01", "n02", "n03"):
+        assert f"the text for {page_id} has" in detail
+    # the general advice is said once, not once per page
+    assert detail.count("with no wrapping") == 1
+
+
+def test_one_bad_page_still_reads_as_one_page():
+    import base64
+    import json
+    from pathlib import Path
+
+    from fastapi.testclient import TestClient
+
+    from notes_after_midterms.api import create_app
+
+    fixtures = Path(__file__).resolve().parents[1] / "fixtures" / "notes"
+    side = json.loads((fixtures / "n01.json").read_text())
+    text = "\n".join(line["text"] for line in side["lines"] if line["text"].strip())
+    page = {"name": "n01.png",
+            "image_b64": base64.b64encode((fixtures / "n01.png").read_bytes()).decode(),
+            "text": text + "\none line too many"}
+    response = TestClient(create_app()).post("/upload", json={"sections": ["3.1"], "pages": [page]})
+    assert response.status_code == 422
+    detail = response.json()["detail"]
+    assert detail.startswith("the text for n01 has")
+    assert "pages need their text checked" not in detail
