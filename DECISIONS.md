@@ -1085,3 +1085,48 @@ OCR that wraps a long line into two will be refused rather than mis-paired, whic
 honest but means a real page may need its text tidied before it goes in. Nothing here
 measures how often that happens, because no page written by a person has been through
 it yet.
+
+## D39. A page photo is downscaled in the browser before it is sent, and read upright on the server
+
+**Problem.** The upload page sent the photo's own bytes, base64-encoded, all pages in
+one request. A phone writes 3024x4032 at 2 to 4 MB, base64 adds a third, and the host
+rejects a request body over 4.5 MB with `413 FUNCTION_PAYLOAD_TOO_LARGE` before the
+function runs. Measured on the live deployment: one photo of that size arrives as a
+2.7 MB body and returns a sheet in 9.6 s; two arrive as a 5.4 MB body and are refused
+by the edge with a 93-byte plain-text error. So the workflow could carry exactly one
+full-resolution photo, while the thing a student actually has is a roll of six.
+
+**Choice.** The page downscales each photo to a 2000 px long edge, re-encoded as JPEG
+at quality 0.85, before it is encoded for the request. A photo that is already within
+that size is sent as it is. If the assembled request would still exceed 4 MB the page
+says so and sends nothing. The server decodes what arrives, applies the photo's
+orientation tag, and hands the pipeline an upright image; bytes that are not a
+decodable image are refused with a reason instead of raising.
+
+**Why.** The limit is on the way in, so no server-side change can fix it: the body is
+dropped at the edge, before any of this code runs. The opt-in for a 20 MiB body needs
+a Pro plan and the 4 GB performance setting, which is a paid tier and a card, and the
+standing instruction is free tier only. Sending one page per request would need a
+server-side store to join the results, which breaks the promise that nothing is kept.
+
+**Measured.** Six page photos at 3024x4032, as simulated below: 11.8 MB of base64 in
+the request body before, 1.9 MB after the downscale, against a 4.5 MB limit. The sheet
+is the same file, byte for byte, at the full resolution and at a 2000 px long edge. A
+page takes 3.8 s of pipeline time at full resolution and 1.5 s at 2000 px. The
+caveat, stated because it matters: these are the repository's own synthetic pages
+rendered up to phone resolution with sensor noise, a lighting falloff and a 1.5 degree
+tilt, not photographs of paper. No page from my notebook was used, so what this
+measures is payload and robustness, not whether the layout pass reads a real photo.
+
+**Rejected.** Raising the host's limit (paid plan and a card); one request per page
+(needs a store to join them, and the store is the thing this design refuses to have);
+uploading to blob storage and passing a URL (a third-party account, and the pages
+would be stored); downscaling on the server (never reached: the body is refused before
+the function is called); asking the person to resize their own photos (the phone is
+the only device they have, and a phone's default export is the full-resolution HEIC).
+
+**Open.** A 2000 px long edge is a guess at what the layout pass needs, chosen from the
+fixture pages being 1400 px tall. Nothing has been measured on a photograph of paper at
+a real phone's distance and angle, because that needs pages that are not in this
+repository. If a real page comes back with its line count wrong, the first thing to
+raise is this number.
