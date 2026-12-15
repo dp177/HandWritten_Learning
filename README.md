@@ -353,7 +353,8 @@ The page also shows the pairing it made: each photo lists the name of the text f
 was matched with, and a text file that matched no photo is named with the rule (same
 name as the photo, apart from the extension). Pairing is by name and is never guessed,
 so a file that did not pair is dropped, and the page says so rather than leaving the
-person to wonder. When the sheet comes back it is left as a link in the page as well as
+person to wonder. A leftover text file with no photo is named and ignored rather than
+refused, because the photo it might have belonged to already shows "no text". When the sheet comes back it is left as a link in the page as well as
 downloaded, because a download started after the request is not tied to the tap that
 began it and a browser is allowed to drop it.
 

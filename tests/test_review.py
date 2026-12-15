@@ -618,7 +618,8 @@ def test_the_upload_page_names_the_text_file_it_paired_and_the_ones_it_dropped()
 
     body = TestClient(create_app()).get("/upload").text
     assert "function unmatchedTexts(rows)" in body
-    assert "matches no photo" in body
+    assert "no photo and will not be used" in body
+    assert "goEl.disabled = rows.length === 0 || problems.length > 0;" in body
     assert "IMG_0001.jpg with IMG_0001.txt" in body
     assert "'<span class=\"ok\">text: ' + r.text.name + '</span>'" in body
 

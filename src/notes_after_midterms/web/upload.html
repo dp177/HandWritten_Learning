@@ -130,8 +130,11 @@ function render() {
     <li>${r.image.name} — ${r.text ? '<span class="ok">text: ' + r.text.name + '</span>' : '<span class="missing">no text</span>'}</li>
   `).join("");
   const problems = [];
+  const notes = [];
   if (unpaired.length) {
-    problems.push(unpaired.join(", ") + (unpaired.length > 1 ? " match" : " matches") + " no photo: a text file is paired with its photo by name, so both need the same name apart from the extension (IMG_0001.jpg with IMG_0001.txt).");
+    // Said, not blocked on: a text file with no photo is ignored, and refusing the whole
+    // request over one leftover file would be worse than the leftover.
+    notes.push(unpaired.join(", ") + (unpaired.length > 1 ? " match" : " matches") + " no photo and will not be used: a text file is paired with its photo by name, so both need the same name apart from the extension (IMG_0001.jpg with IMG_0001.txt).");
   }
   if (missing.length) {
     problems.push(missing.length + " page(s) have no text file. This build reads layout from a photo but not handwriting: the cloud vision path is off and there is no local recogniser, so each page needs its text alongside it. Without it the tool would be guessing at your handwriting, which is the one thing it must never do.");
@@ -139,8 +142,9 @@ function render() {
   if (dups.length) {
     problems.push("Two of your pages are named " + dups[0] + ". Each text file is matched to its photo by name, so these two cannot be told apart: rename one of them and pick them again. Nothing will be sent until you do.");
   }
-  explainEl.hidden = problems.length === 0;
-  explainEl.textContent = problems.join(" ");
+  const shown = problems.concat(notes);
+  explainEl.hidden = shown.length === 0;
+  explainEl.textContent = shown.join(" ");
   goEl.disabled = rows.length === 0 || problems.length > 0;
 }
 
