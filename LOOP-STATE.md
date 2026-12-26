@@ -117,10 +117,9 @@ position him as an AI engineer, and end every round with a number, not a claim.
 
 ## Open, and who it needs
 
-- **Push.** The commit is local. Signing in to GitHub needs "Continue with Google"
-  (his instruction; he has no password he knows) and the push itself needs a token
-  on the command line. If GitHub asks for an authenticator code, that has to come
-  from him.
+- **Push.** Signed in as dp177 on the cloud browser (config-a) and pushing with a
+  token; head is `8c7ee2d`. If a push ever needs an authenticator code, that has to
+  come from him.
 - **Real material.** Everything measured so far is on the synthetic pages this
   repository draws. He has been asked for real notebook pages and the textbook PDF.
   Until they arrive, every layout and OCR number is an upper bound on clean pages,
@@ -134,3 +133,39 @@ position him as an AI engineer, and end every round with a number, not a claim.
 - **Kaggle notebook visibility.** Renamed and versioned, but it is private, so the
   link 404s for anyone else. The committed log is what makes the numbers traceable.
   Ask him before making the notebook public.
+
+## Where round 11 left off (2026-12-26, head 8c7ee2d)
+
+Done this round, in order:
+
+1. Seventh transformation family: category swaps ("stacks are LIFO" offered for a
+   queue requirement). Accepted 3/3, and 3 of 3 are still true of the sibling
+   category, which is recorded rather than hidden. `eval/contrastive_probe.py`.
+2. Empty-store guards on every probe: no spans now prints "no spans in the store"
+   and exits 2 instead of reporting zero false accepts.
+3. `eval/kaggle_run.sh` no longer needs the patch bundle; it runs the clone.
+4. Re-ran the whole local-model probe on a fresh Kaggle T4 x2 under the current
+   verifier (23 calls, 163 s model time, 275 s wall clock). Numbers: absent
+   evidence extractive 10/10 cited vs local 0/10 cited and 10/10 refused; control
+   refused 7/10 with 0 of 3 written lines supported; real task 7/15 first pass, 6
+   repaired, 2 withheld (was 8 repaired, 0 withheld under the old checker); bge-m3
+   retrieval identical to the published table. Log:
+   `eval/refusal-probe-2026-12-26-rerun.log`. Notebook Version 2 saved.
+5. Clean-clone re-check at head `06a6ea5`: 97 tests, `make reproduce` and
+   `make gate` both ran, every README table number printed unchanged. README now
+   carries that check and a new "What this file does not claim" section.
+
+Next, in the order the loop above sets:
+
+1. Widen the refusal probe past ten probes (round order item 3). The rerun showed
+   the failure is in the repair path, not the first pass, so widen the control
+   group first: ten requirements where the evidence does answer, scored on whether
+   the written line is supported. That is the row that says the model cannot tell
+   answerable from unanswerable, and ten cases is thin for it.
+2. Retrieval ablation past four cross-section prompts if more prompts can be
+   authored from the fixture textbook without fitting to them.
+3. Anything his ChatGPT's next critique puts first.
+
+Open, and who it needs: real notebook pages and the textbook PDF (him); the licence
+choice (him, MIT suggested, nothing added); whether the Kaggle notebook may be made
+public (him).
