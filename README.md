@@ -206,13 +206,18 @@ refusal at all: every first-pass failure in both columns is `insufficient`, a
 dropped condition, quantity or bound, and the repair path hides that by falling back
 to the exact quote. `eval/section-prompt-restate-2026-12-27.log` has the table.
 
-Asking the model to fix its own rejected line does not work either. Given the
-rejected line, the evidence sentence and the verifier's reason, it repaired none of
-the eight first-pass failures: every rewrite was rejected by the same checks and fell
-back to the exact quote, at the cost of one extra model call per failed line
-(`eval/model-repair-2026-12-27.log`). So the pipeline's faithfulness comes from
-copying: 6 of the 15 local-model lines in these three sections are the evidence
-sentence itself rather than prose the model wrote.
+Asking the model to fix its own rejected line barely works, and how you ask matters.
+Given the rejected line, the evidence sentence and the verifier's reason, a free
+rewrite rescued 1 of the 8 first-pass failures; an append-style repair, told to change
+as little as possible and add only the clause the reason names, rescued 3. First-pass
+support is unchanged either way, because a repair happens after it. The first attempt
+at this reported 0 of 8, which was a measurement bug: the count was written into the
+saved run row and not into the result the probe reads, so the probe reported a zero it
+never measured. That is now a test (`eval/repair-modes-2026-12-27.log`).
+
+The number worth carrying forward is the copied share: with the shipped repair path,
+6 of the 13 kept local-model lines in these three sections are the evidence sentence
+verbatim rather than prose the model wrote. The append repair takes that to 5.
 
 Caveats, in order of how much they matter: twenty probes and fifteen claims are small;
 one model, one temperature (0), one GPU; the one-line probe says a refusal is

@@ -52,7 +52,9 @@ export PYTHONPATH=src
 | Prompt variant: answer criteria stated | refused 10/20 and 12/20 over the two answerable groups, 5 and 4 supported | `--prompt-variant answer_criteria`, see `eval/prompt-variants-2026-12-27.log` |
 | Prompt variant: evidence before the refusal rule | refused 14/20 and 17/20, 3 and 1 supported (worse) | `--prompt-variant refusal_last` |
 | Prompt variant: restate the requirement first | refused 9/20 and 10/20, 6 and 5 supported (best on the probe) | `--prompt-variant restate` |
-| Model repair attempt on the section task | 0 of 8 first-pass failures repaired by the model, 7 fell back to the quote, 1 withheld, first pass unchanged at 7/15 | `NOTES_REPAIR_ATTEMPT=model`, `eval/model-repair-2026-12-27.log` |
+| Model repair attempt, free rewrite | 1 of 8 first-pass failures repaired by the model, first pass unchanged at 7/15 | `NOTES_REPAIR_ATTEMPT=model`, `eval/repair-modes-2026-12-27.log` (the earlier 0 of 8 was a measurement bug) |
+| Model repair attempt, append only | 3 of 8 repaired by the model, first pass unchanged at 7/15 | `NOTES_REPAIR_ATTEMPT=append` |
+| Copied share, local writer on 3.1-3.3 | 6 of 13 kept lines are the evidence sentence verbatim; 5 with the append repair | same log |
 | Restate step on the section task | 6 of 14 first pass supported, 6 repaired, 2 withheld, 1 refusal, against base's 7 of 15, 6, 2, 0 | `eval/section-prompt-restate-2026-12-27.log`; the probe preference does not transfer, so the pipeline keeps base |
 | Local model, real task | 7/15 supported first pass, 6 repaired, 2 withheld | `bash eval/kaggle_run.sh` on a free T4, re-run under the current verifier |
 | Recorded local-model run | `eval/refusal-probe-2026-12-26.log` | that run's captured output |

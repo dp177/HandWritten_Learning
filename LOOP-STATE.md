@@ -264,3 +264,26 @@ Next: a narrower repair, because the verifier's reason names the specific condit
 or quantity the line dropped. Append that clause to the line instead of rewriting it.
 Measure the same three sections against 7/15, 6 repaired, 2 withheld, and count how
 many kept lines are copies either way.
+
+## Round 16 (2026-12-27, head 8064210)
+
+Named the dropped condition in the verifier's reason, added an append-style repair,
+and fixed a measurement bug that made round 15's repair count read zero. Record:
+`eval/repair-modes-2026-12-27.log`.
+
+  column                mode   claims  first pass  repaired  by model  copied  withheld
+  extractive            quote  17      17          0         0         17      0
+  ollama                quote  15       7          6         0          6      2
+  ollama_model_repair   model  15       7          7         1          6      1
+  ollama_append_repair  append 15       7          7         3          5      1
+
+Append is the first repair that does anything (3 of 8 against 1). First pass is
+unchanged everywhere by construction. Copied share: 6 of 13 kept local-model lines are
+the evidence sentence itself; append takes it to 5. Round 15's "0 of 8" was the bug,
+not a result, and both README and SCORECARD now say so.
+
+Next: the append repair is the only lever that has moved anything on the section task.
+Two things to try in order: (1) let it try twice, second attempt told the new reason,
+since one retry left five failures untouched; (2) if that stalls, stop repairing and
+report the copied share in the rendered output, so the notes say which lines are
+copies. Measure against 7/15, 6 repaired, 2 withheld, 6 of 13 copied.
