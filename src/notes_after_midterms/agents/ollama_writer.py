@@ -116,7 +116,10 @@ class OllamaEmbedder(Embedder):
     name = "bge-m3"
     dim = 1024
 
-    def __init__(self, client: OllamaClient | None = None) -> None:
+    def __init__(self, client: OllamaClient | None = None, prompt_variant: str = "base") -> None:
+        if prompt_variant not in PROMPT_VARIANTS:
+            raise ValueError(f"unknown prompt variant {prompt_variant!r}; known: {', '.join(PROMPT_VARIANTS)}")
+        self.prompt_variant = prompt_variant
         self.client = client or OllamaClient()
 
     def encode(self, texts: list[str]) -> np.ndarray:
@@ -151,12 +154,21 @@ def _bullets(reply: str) -> list[str]:
     return out
 
 
+# The one-line probe prompt has four variants, so the refusal behaviour can be
+# compared with one thing changed at a time. "base" is the prompt the first two
+# recorded runs used; the others exist only for the probe.
+PROMPT_VARIANTS = ("base", "answer_criteria", "refusal_last", "restate")
+
+
 class OllamaWriter(ExtractiveWriter):
     """The extractive writer's contract, written by a local model instead."""
 
     name = "ollama"
 
-    def __init__(self, client: OllamaClient | None = None) -> None:
+    def __init__(self, client: OllamaClient | None = None, prompt_variant: str = "base") -> None:
+        if prompt_variant not in PROMPT_VARIANTS:
+            raise ValueError(f"unknown prompt variant {prompt_variant!r}; known: {', '.join(PROMPT_VARIANTS)}")
+        self.prompt_variant = prompt_variant
         self.client = client or OllamaClient()
         self.refusals: list[dict] = []
         self.uncited: list[str] = []
@@ -196,18 +208,12 @@ class OllamaWriter(ExtractiveWriter):
                   trace=None) -> tuple[DraftBlock | None, dict]:
         """One line for one requirement, with an explicit refusal allowed."""
         evidence, by_label = _evidence_block([s for s in spans if not HEADING_SPAN.match(s.text.strip())])
-        prompt = (
-            f"Section {plan.section_id}.\n\n"
-            f"Write one bullet line for the course notes that answers this requirement:\n"
-            f"{requirement}\n\n"
-            f"Rules:\n"
-            f"1. Use only the EVIDENCE lines below, and end the line with the evidence line it "
-            f"came from written as [E<n>].\n"
-            f"2. Keep every condition, quantity and bound the evidence states.\n"
-            f"3. If the evidence does not contain what the requirement asks for, write exactly:\n"
-            f"REFUSE: no evidence in these lines\n\n"
-            f"EVIDENCE\n{evidence}\n"
-        )
+        restatement = None
+        if self.prompt_variant == "restate":
+            restatement = self.client.chat(
+                "In one short sentence, state what this requirement asks for. Do not answer it.\n"
+                f"{requirement}\n").strip()[:300]
+        prompt = self._one_line_prompt(plan, requirement, evidence, restatement)
         self.last_prompt = prompt
         reply = self.client.chat(prompt)
         blocks = self._blocks_from_reply(reply, plan, by_label, trace, stage="probe", limit=1)
@@ -215,6 +221,31 @@ class OllamaWriter(ExtractiveWriter):
                    "uncited": list(self.uncited)}
         self.refusals, self.uncited = [], []
         return (blocks[0] if blocks else None), outcome
+
+    def _one_line_prompt(self, plan: SectionPlan, requirement: str, evidence: str,
+                         restatement: str | None = None) -> str:
+        head = (f"Section {plan.section_id}.\n\n"
+                f"Write one bullet line for the course notes that answers this requirement:\n"
+                f"{requirement}\n\n")
+        if restatement:
+            head += f"That requirement, restated: {restatement}\n\n"
+        rules = ("Rules:\n"
+                 "1. Use only the EVIDENCE lines below, and end the line with the evidence line it "
+                 "came from written as [E<n>].\n"
+                 "2. Keep every condition, quantity and bound the evidence states.\n")
+        refuse = ("3. If the evidence does not contain what the requirement asks for, write exactly:\n"
+                  "REFUSE: no evidence in these lines\n")
+        if self.prompt_variant == "answer_criteria":
+            refuse = ("3. First decide whether the evidence answers the requirement. It answers it when one "
+                      "EVIDENCE line states the fact, cost or condition the requirement asks about, even in "
+                      "different words or in a single clause. If it does, write the line. Only when no "
+                      "evidence line states it, write exactly:\n"
+                      "REFUSE: no evidence in these lines\n")
+        if self.prompt_variant == "refusal_last":
+            return (f"{head}{rules}\nEVIDENCE\n{evidence}\n\n"
+                    "3. If the EVIDENCE above does not contain what the requirement asks for, write "
+                    "exactly:\nREFUSE: no evidence in these lines\n")
+        return f"{head}{rules}{refuse}\nEVIDENCE\n{evidence}\n"
 
     # -- shared parsing ---------------------------------------------------
     def _blocks_from_reply(self, reply: str, plan: SectionPlan, by_label: dict[str, PageSpan],

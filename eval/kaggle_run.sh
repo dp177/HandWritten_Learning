@@ -40,6 +40,12 @@ ollama list
 
 cd "$REPO" || exit 1
 export PYTHONPATH=src:.
-python3 -m eval.refusal_probe --model qwen2.5:7b-instruct
+# Four prompt variants, one thing changed at a time, on the same 60 probes.
+# Retrieval is skipped: it does not depend on the prompt, and its numbers are
+# already published from the previous run.
+for variant in base answer_criteria refusal_last restate; do
+  echo "== variant $variant"
+  python3 -m eval.refusal_probe --model qwen2.5:7b-instruct --prompt-variant "$variant" --skip-retrieval
+done
 echo "== reports"
 ls -la runs/ 2>/dev/null | tail -5

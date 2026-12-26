@@ -1,0 +1,88 @@
+"""The one-line probe prompt has variants, so each must change only what it claims to.
+
+A variant that quietly changed something else would make the comparison between
+variants meaningless, so the differences are pinned here rather than left to the
+recorded runs to reveal.
+"""
+from __future__ import annotations
+
+import pytest
+
+from notes_after_midterms.agents.ollama_writer import PROMPT_VARIANTS, OllamaWriter
+from notes_after_midterms.models import SectionPlan
+
+
+class DummyClient:
+    calls = 0
+
+    def chat(self, prompt: str) -> str:
+        DummyClient.calls += 1
+        return "It asks for the cost of the operation."
+
+
+def _plan() -> SectionPlan:
+    return SectionPlan(
+        plan_id="p", topic_id="t", section_id="3.1", required_outcomes=["O11"],
+        depth_band="brief", depth_reason_ids=[], callbacks=[],
+        retrieval_budget={"min_factual_lines": 1, "max_factual_lines": 1, "top_k": 6},
+    )
+
+
+EVIDENCE = "E1 stacks grow upward and pop costs O(1)"
+REQUIREMENT = "Give the cost of a stack pop."
+
+
+def _prompt(variant: str, restatement: str | None = None) -> str:
+    writer = OllamaWriter(client=DummyClient(), prompt_variant=variant)
+    return writer._one_line_prompt(_plan(), REQUIREMENT, EVIDENCE, restatement)
+
+
+def test_the_four_variants_are_the_four_named_ones():
+    assert PROMPT_VARIANTS == ("base", "answer_criteria", "refusal_last", "restate")
+
+
+def test_an_unknown_variant_is_refused_rather_than_defaulted():
+    with pytest.raises(ValueError):
+        OllamaWriter(client=DummyClient(), prompt_variant="clever")
+
+
+def test_base_and_answer_criteria_differ_only_in_the_refusal_rule():
+    base, criteria = _prompt("base"), _prompt("answer_criteria")
+    head = base.partition("3. If the evidence does not contain")[0]
+    assert criteria.startswith(head)
+    assert criteria[criteria.rindex("EVIDENCE\n"):] == base[base.rindex("EVIDENCE\n"):]
+    assert "It answers it when one EVIDENCE line states" in criteria
+
+
+def test_refusal_last_puts_the_evidence_before_the_refusal_rule():
+    prompt = _prompt("refusal_last")
+    assert prompt.index("EVIDENCE\n") < prompt.index("REFUSE: no evidence")
+    assert prompt.index("REFUSE: no evidence") > prompt.index(EVIDENCE)
+
+
+def test_the_other_variants_keep_the_evidence_last():
+    for variant in ("base", "answer_criteria"):
+        prompt = _prompt(variant)
+        assert prompt.rstrip().endswith(EVIDENCE), variant
+
+
+def test_restate_adds_the_restatement_and_nothing_else():
+    with_restatement = _prompt("restate", "It asks for the cost of a pop.")
+    without = _prompt("restate")
+    assert "That requirement, restated: It asks for the cost of a pop." in with_restatement
+    assert with_restatement.replace("That requirement, restated: It asks for the cost of a pop.\n\n", "") == without
+
+
+def test_the_restate_variant_spends_one_extra_model_call():
+    DummyClient.calls = 0
+    writer = OllamaWriter(client=DummyClient(), prompt_variant="restate")
+    writer.write_one(_plan(), [], REQUIREMENT)
+    assert DummyClient.calls == 2
+
+
+def test_every_variant_still_asks_for_the_citation_and_the_conditions():
+    for variant in PROMPT_VARIANTS:
+        prompt = _prompt(variant)
+        assert "[E<n>]" in prompt
+        assert "Keep every condition, quantity and bound" in prompt
+        assert REQUIREMENT in prompt

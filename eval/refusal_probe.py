@@ -357,6 +357,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--reuse-db", action="store_true", help="skip ingest if the database exists")
     parser.add_argument("--skip-retrieval", action="store_true")
     parser.add_argument("--out", default=None)
+    parser.add_argument("--prompt-variant", default="base", choices=list(OW.PROMPT_VARIANTS),
+                        help="which one-line prompt the local writer gets; one thing changes per variant")
     parser.add_argument("--dry-run", action="store_true",
                         help="build the probes and control groups, print their denominators, call no model")
     args = parser.parse_args(argv)
@@ -381,10 +383,11 @@ def main(argv: list[str] | None = None) -> int:
     index, embedder_name = O.load_index(store, settings)
     allowlist = store.span_ids()
 
-    writer = OW.OllamaWriter(client)
+    writer = OW.OllamaWriter(client, prompt_variant=args.prompt_variant)
     report = {
         "generated_at": now(),
         "model": args.model,
+        "prompt_variant": args.prompt_variant,
         "embedder": embedder_name,
         "ollama_version": _ollama_version(client),
         "host": {"gpu": _gpu(), "python": platform.python_version(), "platform": platform.platform()},
@@ -403,7 +406,8 @@ def main(argv: list[str] | None = None) -> int:
     if not args.skip_retrieval:
         report["part_c_retrieval"] = part_c(settings, store)
 
-    out_dir = Path(args.out) if args.out else settings.runs_dir / f"refusal-probe-{now()[:10]}"
+    suffix = "" if args.prompt_variant == "base" else f"-{args.prompt_variant}"
+    out_dir = Path(args.out) if args.out else settings.runs_dir / f"refusal-probe-{now()[:10]}{suffix}"
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "report.json").write_text(json.dumps(report, indent=2) + "\n")
 
@@ -414,6 +418,7 @@ def main(argv: list[str] | None = None) -> int:
     summary = {
         "report": str(out_dir / "report.json"),
         "model": args.model,
+        "prompt_variant": args.prompt_variant,
         "ollama_version": report["ollama_version"],
         "gpu": report["host"]["gpu"],
         "embedder": report["embedder"],
