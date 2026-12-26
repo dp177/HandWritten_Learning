@@ -224,13 +224,39 @@ of quantifier.
 | Positive control, span as quote | 55/84 | 53/84 |
 | Pipeline faithfulness | 17/17, 14/17 | 17/17, 14/17 |
 
-A third family, added after those checks were written and never used to design
-them, shows the limit of the exercise: qualifier swaps ("best case" to "worst
+Two families added after those checks were written, and never used to design them,
+show the limit of the exercise. Operation swaps ("enqueue removes at the rear and
+dequeue adds from the front") were accepted 3 of 3, and cause-effect reversals 4 of
+4, though a reversed explanation is often still true, so only the operation swaps
+count as defects. The qualifier family: qualifier swaps ("best case" to "worst
 case", which turns "in the worst case, when all keys collide" into "in the best
 case") were accepted 3 of 3 before and 1 of 3 after a fifth check that rejects a
 qualifier the quote does not carry. The one that survives is a narrower claim than
 its quote ("best, average and best case" against "best, average and worst"), which
 the checker treats as supported, and that reading is defensible.
+
+### Does it accept an answer that does not answer? 2026-12-26
+
+The contrastive pairs test whether a reversed claim passes. `eval/answerability_probe.py`
+tests the question his ChatGPT ranked first: given a requirement, does the pipeline
+accept a line that does not answer it, and reject one that does. Ten second-half
+requirements, each run twice: once against the section's own evidence, once against
+another section's, with the same extractive writer, so the unanswerable case cites a
+real span that cannot answer the requirement.
+
+| | Count | Denominator |
+| --- | --- | --- |
+| False acceptance: unanswerable requirement accepted as supported | 10 | 10 |
+| False rejection: answerable requirement whose line was rejected | 0 | 10 |
+| Relevance: accepted and covering half the requirement's content words | 5 | 10 |
+| Repair success: repaired, supported, and still on the requirement | 0 | 0 |
+
+Two things follow. The verifier is permissive in the direction that matters: it never
+rejected a line, and it accepted every line that could not answer its requirement.
+And "accepted" is not "answers the question": only five of the ten accepted lines
+cover even half of the requirement's content words, so the pipeline can produce a
+fully cited sheet in which half the lines are on the wrong subject. Relevance here is
+a keyword proxy, not a judgement that a line teaches anything.
 
 Twelve of the seventeen holes closed at no cost: the positive control and the
 pipeline's own faithfulness numbers did not move. The five that remain are honest

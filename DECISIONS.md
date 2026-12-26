@@ -1479,3 +1479,53 @@ family, not yet written, is what a real generalisation claim would need.
 remain. Each round of this kind converts one family of failure into a fitted rule and leaves the
 next family for the following round; the honest summary is a shrinking set of measured holes,
 not a verifier that is correct.
+
+## D50. Every unseen transformation family is accepted, so the verifier is fitted, not general
+
+**Problem.** D49 held out two families and found them accepted 3 of 3. That is one hold-out. A
+second, larger family says whether the pattern repeats.
+
+**Choice.** Add operation swaps (the two operations a sentence describes exchange verbs) and
+cause-effect reversals (the halves around "because" swap) and report them before touching the
+verifier.
+
+**Measured.** Operation swaps 3 of 3 accepted: "Enqueue removes at the rear and dequeue adds
+from the front" passes against the sentence that says the opposite. Cause-effect reversals 4 of
+4 accepted, though at least two of those remain true statements ("the list must be walked from
+the head because access costs O(k)"), so only the operation swaps are counted as defects. Fitted
+set 5/22 and hold-out 1/3 unchanged; positive control 83/84 unchanged.
+
+**Why it matters.** The pattern across three rounds is now clear and is recorded rather than
+explained away: every new family of edit is accepted until a rule is written for it. The
+verifier's rules are a growing list of specific checks, not a model of meaning, and the honest
+claim is "these five families are guarded", not "the verifier is correct".
+
+**Open.** The candidate fix is a comparison of subject-verb-object order around each verb, which
+is the same idea as the bound-subject check extended to every verb rather than only complexity
+bounds. It is not built.
+
+## D51. Measure answerability, not just faithfulness
+
+**Problem.** The faithfulness harness asks whether a line is supported by its citation. It never
+asks whether the line answers the requirement the section exists to cover, and the extractive
+writer's perfect 17/17 is a statement about copying, not about teaching.
+
+**Choice.** `eval/answerability_probe.py` runs ten second-half requirements twice: against the
+section's own evidence and against another section's, with the same writer. It reports false
+acceptance, false rejection, relevance (accepted and covering half the requirement's content
+words) and repair success, with a repair counted only when the repaired line is supported and
+still on the requirement.
+
+**Measured.** False acceptance 10/10, false rejection 0/10, relevance 5/10, repairs 0 (nothing
+was rejected, so there was nothing to repair). So the pipeline never refuses, accepts every line
+that cannot answer its requirement, and half of what it accepts is not even on the requirement's
+vocabulary.
+
+**Rejected.** A model-based relevance judge at this stage: it would be unmeasured and
+unauditable, and the keyword proxy, weak as it is, can be read and argued with. Counting a
+repair to an exact quotation as success, which is what the faithfulness harness does and what
+his critique called out: the quotation is faithful and may be irrelevant.
+
+**Open.** The proxy is not a judge. The real fix is a requirement-aware acceptance check, which
+means deciding what "answers this outcome" means for a note line, and that is a design question
+about the product rather than a bug.

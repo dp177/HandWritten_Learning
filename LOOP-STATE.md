@@ -6,7 +6,8 @@ summary; fix this file.
 
 ## Where the loop is
 
-Round 4 (hold-out family), 2026-12-26. Round 3 was the relationship checks. Round 0 was setup; round 1
+Round 5 (unseen family, answerability), 2026-12-26. Round 4 was the hold-out; round 3
+the relationship checks. Round 0 was setup; round 1
 was clean-clone reproducibility; round 2 measured what the verifier does not check.
 
 Round 2 result: 22 minimal pairs that keep every token and change only the
@@ -26,9 +27,15 @@ claim carries that the quote does not) takes that to 1 of 3, with the fitted set
 still 5/22 and the control still 83/84. The surviving pair is a narrower claim than
 its quote, which is accepted deliberately.
 
-Next: a third transformation family that no check has seen, then his ChatGPT's own
-order (independent answerability benchmark, then emphasis). Every round should keep
-one family unseen, or the numbers stop meaning anything.
+Round 5 result: a third unseen family, operation swaps, is accepted 3 of 3, so the
+pattern holds: every new family is accepted until a rule is written for it. The
+answerability benchmark shows false acceptance 10/10, false rejection 0/10, relevance
+5/10 and nothing to repair, so the pipeline never refuses and half of what it accepts
+is off the requirement.
+
+Next: the requirement-aware acceptance check (the design question: what does "answers
+this outcome" mean for a note line), then emphasis per his ChatGPT's ranking. Keep one
+transformation family unseen every round.
 
 Round 1 result: a fresh clone, a fresh virtualenv and `requirements.txt` alone give
 97 passing tests and an eval run whose numbers match the README table except two,

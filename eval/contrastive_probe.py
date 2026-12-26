@@ -128,6 +128,30 @@ def qualifier_swap(sentence: str) -> str | None:
     return None
 
 
+VERBS = ("adds", "removes", "pushes", "pops", "enqueues", "dequeues", "inserts", "deletes",
+         "splits", "merges", "visits", "returns", "costs", "requires")
+
+
+def operation_swap(sentence: str) -> str | None:
+    """Exchange the two operations a sentence describes, keeping every noun."""
+    hits = [m for m in re.finditer(rf"\b({'|'.join(VERBS)})\b", sentence, flags=re.IGNORECASE)]
+    if len(hits) < 2:
+        return None
+    a, b = hits[0], hits[1]
+    return sentence[:a.start()] + b.group(0) + sentence[a.end():b.start()] + a.group(0) + sentence[b.end():]
+
+
+def cause_reversal(sentence: str) -> str | None:
+    """Swap the claim and the reason around 'because'."""
+    if " because " not in sentence.lower():
+        return None
+    head, _, tail = sentence.partition(" because ")
+    tail = tail.rstrip(". ").strip()
+    if not tail or not head:
+        return None
+    return f"{tail.capitalize()} because {head[0].lower() + head[1:]}."
+
+
 QUANT = [(r"\bsome\b", "every"), (r"\bmay\b", "always"), (r"\bcan\b", "always"),
          (r"\bat most\b", "at least"), (r"\bminimum\b", "maximum")]
 
@@ -157,7 +181,8 @@ def main(argv: list[str] | None = None) -> int:
     # reported separately as a hold-out.
     FITTED = ("entity_swap", "bound_swap", "quantifier_swap", "negation_drop", "number_swap")
     HOLDOUT = ("comparator_swap", "qualifier_swap")
-    TRANSFORMS = FITTED + HOLDOUT
+    UNSEEN = ("operation_swap", "cause_reversal")
+    TRANSFORMS = FITTED + HOLDOUT + UNSEEN
     for transform in TRANSFORMS:
         for span in spans:
             for sentence in _sentences(span.text):
@@ -165,6 +190,8 @@ def main(argv: list[str] | None = None) -> int:
                     mutated = number_swap(sentence, span.text)
                 elif transform in ("comparator_swap", "qualifier_swap"):
                     mutated = (comparator_swap if transform == "comparator_swap" else qualifier_swap)(sentence)
+                elif transform in ("operation_swap", "cause_reversal"):
+                    mutated = (operation_swap if transform == "operation_swap" else cause_reversal)(sentence)
                 else:
                     mutated = {"entity_swap": entity_swap, "bound_swap": bound_swap,
                                "quantifier_swap": quantifier_swap,
@@ -210,6 +237,7 @@ def main(argv: list[str] | None = None) -> int:
         }
 
     holdout = [r for r in rows if r["transform"] in HOLDOUT]
+    unseen = [r for r in rows if r["transform"] in UNSEEN]
     fitted = [r for r in rows if r["transform"] in FITTED]
     total = len(rows)
     accepted_total = sum(1 for r in rows if r["negative"]["verdict"] == "supported")
@@ -233,6 +261,11 @@ def main(argv: list[str] | None = None) -> int:
                     "transforms": list(HOLDOUT),
                     "accepted_examples": [r["claim"] for r in holdout
                                           if r["negative"]["verdict"] == "supported"][:4]},
+        "unseen": {"pairs": len(unseen),
+                   "false_accepts": sum(1 for r in unseen if r["negative"]["verdict"] == "supported"),
+                   "transforms": list(UNSEEN),
+                   "accepted_examples": [r["claim"] for r in unseen
+                                         if r["negative"]["verdict"] == "supported"][:4]},
         "per_transform": per_transform,
         "note": ("Each claim keeps every token of a real textbook sentence and changes only the "
                  "relationship between them, so the quote cannot support it. A supported verdict is a "
