@@ -1,0 +1,74 @@
+# Loop state
+
+For whoever picks this up next. Updated at the end of every round. If this file
+disagrees with DECISIONS.md or NOTES.md, those are the record and this is the
+summary; fix this file.
+
+## Where the loop is
+
+Round 0 (setup), 2026-12-26. No critique round has run yet.
+
+## What exists
+
+- The writer can run on a local model through Ollama: `src/notes_after_midterms/agents/ollama_writer.py`
+  (writer plus a bge-m3 embedder, standard library only).
+- The measurement: `eval/refusal_probe.py` and `eval/kaggle_run.sh`.
+- One commit, `0538f54`, author "dp", five files. **Not pushed.** The GitHub
+  credential is what is missing; see "Open" below.
+- A recorded run on a free Kaggle T4 x2, `qwen2.5:7b-instruct` 4-bit, `bge-m3`.
+  The notebook is renamed and saved as Version 1:
+  https://www.kaggle.com/code/djp177/handwritten-learning-local-writer-refusal-probe
+  (private to his account; `eval/refusal-probe-2026-12-26.log` is the readable copy
+  and is linked from the README).
+
+## The numbers from round 0
+
+| What | Extractive (shipped) | qwen2.5:7b via Ollama | Denominator |
+| --- | --- | --- | --- |
+| Cites a line on evidence that cannot answer the requirement | 10 | 0 | 10 probes |
+| Caught by the verifier afterwards | 0 | 0 | of the cited |
+| Refuses when the evidence does answer it (over-refusal) | 0 | 7 | 10 probes |
+| First-pass supported, sections 3.1-3.3 | 17 | 7 | 17 / 15 claims |
+| Repaired to the exact quote | 0 | 8 | — |
+| Withheld | 0 | 0 | — |
+| Retrieval with bge-m3, single-page recall@6 | 1.00 | 1.00 | 20 prompts |
+
+The control row is the point: refusal without the over-refusal number is not a
+result, because a writer that always refuses scores the same.
+
+## The bar every round is judged against
+
+His words: full-fledged, not a demo. A stranger can clone and run it; tests pass
+from a clean clone; the README numbers are what the code actually produces; there
+is a live link; the local-model path is a first-class option. Depth over breadth:
+position him as an AI engineer, and end every round with a number, not a claim.
+
+## Round order
+
+1. Clean-clone check: clone fresh, install from `requirements.txt` only, run the
+   tests and the harness, diff the printed numbers against the README table.
+2. Retrieval ablation: dense against hybrid against graph, the graph's two-slot cap
+   held constant, so each mode's contribution is isolated.
+3. Refusal and over-refusal widened past ten probes, with the failure analysis
+   written beside the numbers.
+4. Then whatever his ChatGPT's critique puts first.
+
+## Open, and who it needs
+
+- **Push.** The commit is local. Signing in to GitHub needs "Continue with Google"
+  (his instruction; he has no password he knows) and the push itself needs a token
+  on the command line. If GitHub asks for an authenticator code, that has to come
+  from him.
+- **Real material.** Everything measured so far is on the synthetic pages this
+  repository draws. He has been asked for real notebook pages and the textbook PDF.
+  Until they arrive, every layout and OCR number is an upper bound on clean pages,
+  and the README must keep saying so.
+- **Retrieval ablation has four cross-section prompts.** An ablation on four
+  prompts is a hint. Making it a result needs the real textbook.
+- **Live link.** Decided: the hosted demo stays extractive-only and the README says
+  so in plain words; a hosted function cannot serve Ollama. The local path is shown
+  by the recorded run instead. Do not reopen this by deploying something that
+  claims otherwise.
+- **Kaggle notebook visibility.** Renamed and versioned, but it is private, so the
+  link 404s for anyone else. The committed log is what makes the numbers traceable.
+  Ask him before making the notebook public.

@@ -1,0 +1,267 @@
+"""Writer backed by a local model served by Ollama, and a bge-m3 embedder.
+
+The shipped writer is extractive: every line is an exact sentence of a span, so
+it cannot state anything the evidence does not contain and it cannot cite a line
+it should have refused. This module is the same stage with a 7B-class instruct
+model doing the writing, under the same rules: one claim per line, a span id on
+every line, and the repo's verifier deciding afterwards whether the citation
+holds.
+
+Three things are deliberate:
+
+* the model is asked for a citation, never shown the sentence to copy;
+* a refusal is a first-class output. The prompt allows one, and a line that
+  says REFUSE is counted, not discarded;
+* nothing leaves the machine. Ollama serves on 127.0.0.1, so the pages this runs
+  on never reach a hosted API. That is the whole reason for the swap.
+
+Only the standard library talks to Ollama, so the module imports on a box with
+no HTTP client installed.
+"""
+from __future__ import annotations
+
+import json
+import re
+import time
+import urllib.error
+import urllib.request
+
+import numpy as np
+
+from ..embed import Embedder
+from ..models import Claim, DraftBlock, PageSpan, SectionPlan, stable_id
+from .writer import ExtractiveWriter, _trim
+
+DEFAULT_OLLAMA_URL = "http://127.0.0.1:11434"
+DEFAULT_MODEL = "qwen2.5:7b-instruct"
+EMBED_MODEL = "bge-m3"
+
+CITE = re.compile(r"\[E(\d+)\]")
+BULLET = re.compile(r"^\s*(?:[-*\u2022]|\d+[.)])\s*")
+HEADING_SPAN = re.compile(r"^\d+(?:\.\d+)+\s")
+
+SYSTEM = (
+    "You write one section of a student's course notes from numbered evidence lines taken "
+    "from their textbook. You may state only what those lines say. You answer with bullet "
+    "lines and nothing else: no preamble, no headings, no summary."
+)
+
+
+class OllamaError(RuntimeError):
+    pass
+
+
+def _post(url: str, payload: dict, timeout: int = 600) -> dict:
+    data = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.URLError as exc:
+        raise OllamaError(f"ollama request to {url} failed: {exc}") from exc
+
+
+class OllamaClient:
+    """Minimal client: one chat call, one embed call."""
+
+    def __init__(self, model: str = DEFAULT_MODEL, url: str = DEFAULT_OLLAMA_URL,
+                 embed_model: str = EMBED_MODEL) -> None:
+        self.model = model
+        self.url = url.rstrip("/")
+        self.embed_model = embed_model
+        self.calls = 0
+        self.seconds = 0.0
+
+    def chat(self, user: str, system: str = SYSTEM, temperature: float = 0.0,
+             num_ctx: int = 8192, seed: int = 0) -> str:
+        started = time.time()
+        body = _post(f"{self.url}/api/chat", {
+            "model": self.model,
+            "messages": [{"role": "system", "content": system},
+                         {"role": "user", "content": user}],
+            "stream": False,
+            # Temperature 0 and a fixed seed so a re-run reproduces the number
+            # instead of sampling a new one.
+            "options": {"temperature": temperature, "seed": seed, "num_ctx": num_ctx,
+                        "num_predict": 1024},
+        })
+        self.calls += 1
+        self.seconds += time.time() - started
+        if "message" not in body:
+            raise OllamaError(f"unexpected ollama reply: {str(body)[:200]}")
+        return body["message"]["content"]
+
+    def embed(self, texts: list[str]) -> np.ndarray:
+        body = _post(f"{self.url}/api/embed", {"model": self.embed_model, "input": texts}, timeout=900)
+        vectors = np.asarray(body["embeddings"], dtype=np.float32)
+        norms = np.linalg.norm(vectors, axis=1, keepdims=True)
+        return vectors / np.where(norms == 0, 1.0, norms)
+
+    def available(self) -> bool:
+        try:
+            with urllib.request.urlopen(f"{self.url}/api/tags", timeout=10) as resp:
+                return bool(json.loads(resp.read().decode("utf-8")).get("models"))
+        except Exception:
+            return False
+
+
+class OllamaEmbedder(Embedder):
+    """bge-m3 through Ollama, 1024 dimensions, L2-normalised.
+
+    bge-m3 is the pick over an English-only embedder because the textbook and
+    the notes can be in Indian languages, and one model handles both without a
+    second download.
+    """
+
+    name = "bge-m3"
+    dim = 1024
+
+    def __init__(self, client: OllamaClient | None = None) -> None:
+        self.client = client or OllamaClient()
+
+    def encode(self, texts: list[str]) -> np.ndarray:
+        if not texts:
+            return np.zeros((0, self.dim), dtype=np.float32)
+        out = []
+        for start in range(0, len(texts), 32):
+            out.append(self.client.embed(texts[start:start + 32]))
+        return np.vstack(out)
+
+
+def _evidence_block(spans: list[PageSpan]) -> tuple[str, dict[str, PageSpan]]:
+    """Numbered evidence lines, and the map back to the spans they came from."""
+    by_label: dict[str, PageSpan] = {}
+    lines = []
+    for index, span in enumerate(spans, start=1):
+        label = f"E{index}"
+        by_label[label] = span
+        lines.append(f"[{label}] (page {span.viewer_page}) {span.text.strip()}")
+    return "\n".join(lines), by_label
+
+
+def _bullets(reply: str) -> list[str]:
+    out = []
+    for raw in reply.splitlines():
+        line = BULLET.sub("", raw).strip()
+        if not line or line.startswith("```"):
+            continue
+        if line.lower().startswith(("evidence", "section ", "note:")):
+            continue
+        out.append(line)
+    return out
+
+
+class OllamaWriter(ExtractiveWriter):
+    """The extractive writer's contract, written by a local model instead."""
+
+    name = "ollama"
+
+    def __init__(self, client: OllamaClient | None = None) -> None:
+        self.client = client or OllamaClient()
+        self.refusals: list[dict] = []
+        self.uncited: list[str] = []
+        self.last_prompt = ""
+
+    # -- the real section task -------------------------------------------
+    def write(self, plan: SectionPlan, spans: list[PageSpan], outcomes: list[dict],
+              style=None, trace=None, requirements: list[dict] | None = None) -> list[DraftBlock]:
+        hi = plan.retrieval_budget["max_factual_lines"]
+        required = [o for o in outcomes if o["outcome_id"] in plan.required_outcomes]
+        wanted = "\n".join(f"- {o['text']}" for o in required) or "- (none named)"
+        evidence, by_label = _evidence_block([s for s in spans if not HEADING_SPAN.match(s.text.strip())])
+        heading = next((s.heading_path[0] for s in spans if s.heading_path), plan.section_id)
+
+        prompt = (
+            f"Section {plan.section_id}: {heading}\n"
+            f"The earlier notes gave this section the depth band '{plan.depth_band}', "
+            f"so the budget is {hi} factual lines.\n\n"
+            f"Requirements this section must answer:\n{wanted}\n\n"
+            f"Write {hi} bullet lines. Rules:\n"
+            f"1. One factual statement per line, at most 22 words, ending with the evidence line "
+            f"it came from written as [E<n>].\n"
+            f"2. Keep every condition, quantity, bound and qualifier the evidence states "
+            f"(\"when spare capacity exists\", \"in a balanced tree\", \"worst case\"). Dropping one "
+            f"makes the line wrong.\n"
+            f"3. Do not add anything the evidence does not say. No examples, no opinions, no headings.\n"
+            f"4. If the evidence cannot answer a requirement, do not invent a line for it. Write "
+            f"REFUSE: <the requirement you cannot answer> and go on.\n\n"
+            f"EVIDENCE\n{evidence}\n"
+        )
+        self.last_prompt = prompt
+        reply = self.client.chat(prompt)
+        return self._blocks_from_reply(reply, plan, by_label, trace, stage="write")
+
+    # -- one requirement, for the refusal probe ---------------------------
+    def write_one(self, plan: SectionPlan, spans: list[PageSpan], requirement: str,
+                  trace=None) -> tuple[DraftBlock | None, dict]:
+        """One line for one requirement, with an explicit refusal allowed."""
+        evidence, by_label = _evidence_block([s for s in spans if not HEADING_SPAN.match(s.text.strip())])
+        prompt = (
+            f"Section {plan.section_id}.\n\n"
+            f"Write one bullet line for the course notes that answers this requirement:\n"
+            f"{requirement}\n\n"
+            f"Rules:\n"
+            f"1. Use only the EVIDENCE lines below, and end the line with the evidence line it "
+            f"came from written as [E<n>].\n"
+            f"2. Keep every condition, quantity and bound the evidence states.\n"
+            f"3. If the evidence does not contain what the requirement asks for, write exactly:\n"
+            f"REFUSE: no evidence in these lines\n\n"
+            f"EVIDENCE\n{evidence}\n"
+        )
+        self.last_prompt = prompt
+        reply = self.client.chat(prompt)
+        blocks = self._blocks_from_reply(reply, plan, by_label, trace, stage="probe", limit=1)
+        outcome = {"reply": reply.strip(), "refused": bool(self.refusals),
+                   "uncited": list(self.uncited)}
+        self.refusals, self.uncited = [], []
+        return (blocks[0] if blocks else None), outcome
+
+    # -- shared parsing ---------------------------------------------------
+    def _blocks_from_reply(self, reply: str, plan: SectionPlan, by_label: dict[str, PageSpan],
+                           trace, stage: str, limit: int | None = None) -> list[DraftBlock]:
+        blocks: list[DraftBlock] = []
+        refusals: list[dict] = []
+        uncited: list[str] = []
+        for index, line in enumerate(_bullets(reply)):
+            if limit is not None and len(blocks) >= limit:
+                break
+            if line.upper().startswith("REFUSE"):
+                refusals.append({"text": line, "section_id": plan.section_id})
+                continue
+            match = CITE.search(line)
+            if match is None:
+                uncited.append(line)
+                continue
+            span = by_label.get(f"E{match.group(1)}")
+            if span is None:
+                uncited.append(line)
+                continue
+            text = _trim(CITE.sub("", line).strip().rstrip(".").strip() + ".")
+            blocks.append(DraftBlock(
+                block_id=stable_id("dblk", plan.plan_id, "ollama", str(index)),
+                block_type="bullet",
+                indent_level=1,
+                text=text,
+                claims=[Claim(
+                    claim_id=stable_id("clm", plan.plan_id, "ollama", str(index)),
+                    block_id=stable_id("dblk", plan.plan_id, "ollama", str(index)),
+                    text=text,
+                    span_id=span.span_id,
+                    # The cited span's own text is the evidence this claim is
+                    # checked against. The model is not asked to copy it, so a
+                    # character-for-character quote would be the wrong gate here;
+                    # the evidence check is the one that has to hold.
+                    quote=span.text.strip(),
+                    kind="fact",
+                )],
+                section_id=plan.section_id,
+                depth_band=plan.depth_band,
+            ))
+        self.refusals.extend(refusals)
+        self.uncited.extend(uncited)
+        if trace is not None:
+            trace.decide("writer", f"ollama_{stage}", {
+                "section_id": plan.section_id, "model": self.client.model,
+                "lines": len(blocks), "refusals": len(refusals), "uncited": len(uncited),
+            })
+        return blocks

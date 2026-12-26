@@ -1345,3 +1345,44 @@ person reads this).
 
 **Open.** The message grows with the number of bad pages; six bad pages is a paragraph. No
 page has come from a real attempt yet, so how often that happens is unknown.
+
+## D46. The writer stage can run on a local model, and its refusal rate is measured rather than assumed
+
+**Problem.** The writer is extractive: every line is an exact sentence of a span. That is
+what makes it faithful, and it is also the reason the pipeline cannot be moved onto an open
+model without losing the property the project is built on. A model that writes its own lines
+can state something the cited page does not say. The question worth answering before any
+switch is not how good the prose is but how often the writer cites a line it should have
+refused, and the repository had no way to measure that: the extractive writer has no refusal
+path to compare against.
+
+**Choice.** A second writer (`agents/ollama_writer.py`) asks a local model for bullet lines
+with a `[E<n>]` citation on each, allows an explicit `REFUSE:` line, and hands the result to
+the existing verifier unchanged. `eval/refusal_probe.py` measures three things: ten probes
+that pair a requirement with another section's evidence (the pairing scored for content-word
+overlap first, so the answer really is absent), the same ten probes against the section's own
+evidence as a control for over-refusal, and the real writer task on 3.1-3.3. The extractive
+writer runs every probe as the baseline.
+
+**Why.** The control row is what makes the headline interpretable. Without it, a model that
+refuses everything scores perfectly on "never cites what it should refuse", and that is
+exactly what a 7B model did here: 0 of 10 citations on absent evidence, and 7 of 10 refusals
+when the evidence did answer the question. The measurement has to include the failure the
+metric cannot see.
+
+**Measured.** Free Kaggle T4 x2, `qwen2.5:7b-instruct` 4-bit, `bge-m3`, 13 calls, 151 s of
+model time. Absent evidence: extractive cites 10/10 (verifier catches 0, they are copies),
+local cites 0/10. Control: local refuses 7/10. Real task: extractive 17/17 supported on the
+first pass, local 7/15, with 8 repaired to their exact quote and 0 withheld, so the rendered
+sheet is still fully cited. bge-m3 reproduces the shipped retrieval table exactly.
+
+**Rejected.** Counting refusals only (a model that refuses everything would look perfect);
+letting the local model write its own quote field (the hard gate would compare a paraphrase
+against a span and pass or fail on wording, not support, so the cited span's own text is the
+evidence the claim is checked against); trusting the prose because it reads well (8 of 15
+lines were over-broad restatements, every one of them plausible).
+
+**Open.** Ten probes and fifteen claims are small, one model at temperature 0 is one model,
+and the two prompts got different refusal behaviour from the same model, so refusal is
+prompt-sensitive. A larger should-refuse set, a second model size, and a prompt that does not
+mention refusal would each change the number. Nothing here ran on a real notebook page.

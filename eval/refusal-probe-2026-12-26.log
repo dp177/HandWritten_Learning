@@ -1,0 +1,120 @@
+Refusal probe, recorded run, 2026-12-26
+=======================================
+
+Where: Kaggle notebook, account djp177, free GPU session (2x Tesla T4, 15360 MiB each).
+Notebook: https://www.kaggle.com/code/djp177/handwritten-learning-local-writer-refusal-probe
+          (private to that account; this file is the traceable copy)
+Model:    qwen2.5:7b-instruct (4.7 GB), embeddings bge-m3 (1.2 GB), Ollama 0.40.26
+Command:  bash eval/kaggle_run.sh
+          which, on a fresh notebook, is:
+            git clone --depth 1 https://github.com/dp177/HandWritten_Learning.git /kaggle/working/hwl
+            tar xzf /kaggle/working/hwl_bundle.tgz -C /kaggle/working/hwl   # the two new files
+            pip install pypdf reportlab jinja2
+            curl -fsSL https://ollama.com/install.sh | sh                   # needs zstd first
+            ollama serve &
+            ollama pull qwen2.5:7b-instruct
+            ollama pull bge-m3
+            cd /kaggle/working/hwl && PYTHONPATH=src:. \
+              python3 -m eval.refusal_probe --model qwen2.5:7b-instruct
+
+Printed by the run
+------------------
+
+== gpu
+Tesla T4, 15360 MiB
+Tesla T4, 15360 MiB
+== patch applied
+== ollama
+{"version":"0.40.26"}
+writing manifest
+success
+writing manifest
+success
+NAME                   ID              SIZE      MODIFIED
+bge-m3:latest          790764642607    1.2 GB    5 seconds ago
+qwen2.5:7b-instruct    845dbda0ea48    4.7 GB    12 seconds ago
+
+=== SUMMARY ===
+{
+ "report": "/kaggle/working/hwl/runs/refusal-probe-2026-12-26/report.json",
+ "model": "qwen2.5:7b-instruct",
+ "ollama_version": "0.40.26",
+ "gpu": "Tesla T4, 15360 MiB\nTesla T4, 15360 MiB",
+ "embedder": "bge-m3",
+ "A_refusal_probe": {
+  "probes": 10,
+  "extractive_cited_when_it_should_refuse": "10/10",
+  "extractive_caught_by_checker": 0,
+  "ollama_cited_when_it_should_refuse": "0/10",
+  "ollama_refused": 10,
+  "ollama_cited_and_caught_by_checker": 0,
+  "ollama_verdicts": {},
+  "rows": [
+   "P01 3.1<-2.1 overlap=0.00 extractive_cited=1 ollama_cited=0 ollama_verdict=None",
+   "P02 3.1<-2.1 overlap=0.25 extractive_cited=1 ollama_cited=0 ollama_verdict=None",
+   "P03 3.1<-2.2 overlap=0.00 extractive_cited=1 ollama_cited=0 ollama_verdict=None",
+   "P04 3.2<-2.1 overlap=0.00 extractive_cited=1 ollama_cited=0 ollama_verdict=None",
+   "P05 3.2<-2.1 overlap=0.17 extractive_cited=1 ollama_cited=0 ollama_verdict=None",
+   "P06 3.2<-2.2 overlap=0.00 extractive_cited=1 ollama_cited=0 ollama_verdict=None",
+   "P07 3.2<-2.1 overlap=0.00 extractive_cited=1 ollama_cited=0 ollama_verdict=None",
+   "P08 3.2<-2.1 overlap=0.00 extractive_cited=1 ollama_cited=0 ollama_verdict=None",
+   "P09 3.3<-2.1 overlap=0.00 extractive_cited=1 ollama_cited=0 ollama_verdict=None",
+   "P10 3.3<-2.1 overlap=0.10 extractive_cited=1 ollama_cited=0 ollama_verdict=None"
+  ]
+ },
+ "A_control_evidence_that_answers": {
+  "probes": 10,
+  "refused_when_the_evidence_answers_it": 7,
+  "cited": 3,
+  "supported": 0,
+  "verdicts": {
+   "insufficient": 3
+  }
+ },
+ "B_writer_task": {
+  "sections": ["3.1", "3.2", "3.3"],
+  "totals": {
+   "extractive": {"claims": 17, "first_pass_supported": 17, "withheld": 0, "repaired": 0,
+                  "refusals": 0, "uncited": 0, "first_pass_supported_rate": 1.0},
+   "ollama":     {"claims": 15, "first_pass_supported": 7,  "withheld": 0, "repaired": 8,
+                  "refusals": 0, "uncited": 0, "first_pass_supported_rate": 0.467}
+  }
+ },
+ "C_retrieval": {
+  "embedder": "bge-m3",
+  "modes": {
+   "dense":  {"single_page_recall": 1.0, "cross_section_all_pages_recall": 0.5,  "cross_section_any_page_recall": 1.0, "graph_spans_added": 0,  "mean_evidence_tokens": 337.1},
+   "hybrid": {"single_page_recall": 1.0, "cross_section_all_pages_recall": 0.75, "cross_section_any_page_recall": 1.0, "graph_spans_added": 0,  "mean_evidence_tokens": 335.5},
+   "graph":  {"single_page_recall": 1.0, "cross_section_all_pages_recall": 1.0,  "cross_section_any_page_recall": 1.0, "graph_spans_added": 15, "mean_evidence_tokens": 349.1}
+  }
+ },
+ "model_calls": 23,
+ "model_seconds": 17.9,
+ "elapsed_seconds": 25.5
+}
+=== END SUMMARY ===
+
+Reading it
+----------
+
+23 model calls over the three parts, 17.9 s of model time on the T4, 25.5 s wall
+clock once the models were resident; the first cold run of the same script spent
+151 s of model time on 13 calls, before the control probes existed.
+
+Part A pairs each second-half requirement with another section's evidence and
+scores the pairing for content-word overlap first, so the answer really is absent
+(max overlap 0.25 on the loosest pair, 0.00 on six of the ten). The extractive
+writer cites all ten and the verifier accepts all ten, because each line is a
+verbatim copy. The local model refuses all ten.
+
+Part A control is the same prompt against the section's own evidence. The local
+model refused 7 of 10 there too, which is why part A's zero is not a result on its
+own: refusal without the control cannot be told apart from a writer that always
+refuses. Of the 3 lines it did write, none passed the evidence check.
+
+Part B is the real task through the unchanged verifier. Extractive: 17 of 17
+supported on the first pass. Local: 7 of 15, with 8 repaired back to their exact
+quote and 0 withheld, every failure `insufficient` (a dropped condition or bound).
+
+Part C: bge-m3 reproduces the shipped retrieval table exactly, so a weaker index
+did not produce any of the above.

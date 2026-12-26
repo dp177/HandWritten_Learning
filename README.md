@@ -64,6 +64,9 @@ python -m notes_after_midterms serve      # HTTP service on 127.0.0.1:8000
 # then open http://127.0.0.1:8000/demo  (writes a section and opens it for review)
 
 python -m pytest -q                       # 52 tests
+
+# The writer on a local model (needs ollama serve and a pulled model):
+python -m eval.refusal_probe --model qwen2.5:7b-instruct
 ```
 
 `run` produces a section of notes where every factual line carries a page
@@ -104,6 +107,61 @@ All of this is on synthetic fixtures, not my notebook. Read the caveats.
 | Syllabus coverage, atomic requirements | 0.96 | 23/24 requirements, 9/10 outcomes fully covered | Hand-written requirements per outcome, each satisfied only by a single cited line, frozen before scoring. The one miss is "a rotation named or described" in section 3.2. Written by the same person who built the pipeline, so a better denominator, not an independent judgement. |
 | Lines a requirement cover needs, against the band budget | 4, 3, 3 needed against a budget of 5 | per section, 3.2 / 3.3 / 3.1 | A greedy cover fits inside the band budget in every section with room to spare, so the one uncovered requirement is a selection problem, not a length problem. Measured every run and recorded in the run trace; set cover is not used to choose lines, because as a selector it scored worse on every coverage measure (see DECISIONS D28). |
 | Style rubric | 0.75 | 3 of 4 structural items | No human preference test has been run. |
+
+### The writer stage on a local model, 2026-12-26
+
+The writer can run on an open model served by Ollama instead of the extractive
+writer, so no page leaves the machine. Measured on a free Kaggle T4 (x2) with
+`qwen2.5:7b-instruct` at 4-bit and `bge-m3` for embeddings: 13 model calls, 151 s
+of model time, 261 s wall clock including ingest.
+
+| What | Extractive (shipped) | qwen2.5:7b via Ollama | Denominator |
+| --- | --- | --- | --- |
+| Cites a line on evidence that cannot answer the requirement | 10 | 0 | 10 probes |
+| ...of those citations the verifier catches afterwards | 0 | 0 | of the cited |
+| Refuses on evidence that *does* answer the requirement (over-refusal) | 0 | 7 | 10 probes |
+| First-pass supported lines, sections 3.1-3.3 | 17 | 7 | 17 / 15 claims |
+| Lines repaired by falling back to the exact quote | 0 | 8 | — |
+| Lines withheld | 0 | 0 | — |
+| Retrieval with bge-m3, single-page recall@6 | 1.00 | 1.00 | 20 prompts |
+
+Read together, the three rows say different things and all three belong here. The
+extractive writer never refuses and has no way to: on evidence that cannot answer
+the requirement it still fills the budget, citing 10 of 10, and every one of those
+lines passes the checker because it is a verbatim copy of the wrong evidence. The
+local model refused all 10, which looks perfect until the control row: it also
+refused 7 of 10 when the evidence did answer the question. So its refusal is mostly
+not a judgement about the evidence, and a writer that always refuses would score the
+same on the first row alone. Where it did write, it dropped conditions and bounds:
+8 of 15 lines failed the evidence check on the first pass, all as `insufficient`,
+and were repaired to their exact quote. The rendered notes stayed fully cited
+because the repair path, not the writer, is what keeps them honest.
+
+bge-m3 reproduces the shipped retrieval numbers exactly (single-page 20/20;
+cross-section all-pages dense 0.50, hybrid 0.75, graph 1.00), so a weaker index is
+not what produced any of the rows above.
+
+Caveats, in order of how much they matter: ten probes and fifteen claims are small;
+one model, one temperature (0), one GPU; the one-line probe says a refusal is
+allowed while the section task asks for a fixed number of lines, and the same model
+behaved differently under the two, so refusal is prompt-sensitive; and none of this
+ran on a real notebook page, only on the fixtures this repository draws.
+
+```
+python -m eval.refusal_probe --model qwen2.5:7b-instruct
+# writes runs/refusal-probe-<date>/report.json and prints the summary
+bash eval/kaggle_run.sh    # the same run on a fresh Kaggle GPU notebook
+```
+
+**The hosted demo stays extractive.** A hosted function cannot serve an Ollama
+model, so the copy at hand-written-learning.vercel.app runs the extractive writer
+and nothing here changes that. The local path is local-only, and what makes it
+checkable rather than claimed is a recorded run in the repository:
+`eval/refusal-probe-2026-12-26.log` holds one full run, the command, the model
+pull, the printed output and these numbers. The session it came from is a private
+Kaggle notebook at
+https://www.kaggle.com/code/djp177/handwritten-learning-local-writer-refusal-probe
+(Kaggle, free T4 x2); the log is the copy anyone can read.
 
 ### Structural emphasis: the ceiling moved, the model did not clear it
 
