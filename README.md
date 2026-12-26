@@ -170,6 +170,37 @@ Kaggle notebook at
 https://www.kaggle.com/code/djp177/handwritten-learning-local-writer-refusal-probe
 (Kaggle, free T4 x2); the log is the copy anyone can read.
 
+### What the verifier does not check, 2026-12-26
+
+The evidence check compares a claim with its quote for quantities, complexity
+bounds, negation, dropped conditions, qualifiers and term coverage. All of those
+are tests that certain tokens are present. None of them tests the relation between
+the tokens, so `eval/contrastive_probe.py` builds minimal pairs: real sentences
+from the fixture textbook, each edited to change only the relationship, keeping
+every other word.
+
+| Edit | Pairs | Accepted by the verifier |
+| --- | --- | --- |
+| Two entities exchange places | 5 | 5 |
+| A bound moves to another operation in the same span | 1 | 1 |
+| "some" becomes "every", "may" becomes "always" | 8 | 8 |
+| A negation is deleted | 4 | 3 |
+| A number is replaced by another number from the span | 4 | 0 |
+| **All** | **22** | **17 (0.77)** |
+
+The positive control is the unmodified sentence, and it matters twice over. With
+the sentence as the quote, 83 of 84 are accepted (0.988), so the checker is not
+simply rejecting things. With the whole span as the quote, only 55 of 84 are
+(0.655): any condition word anywhere in the span ("when", "if") then counts as a
+condition the claim dropped, so the same sentence passes or fails depending on how
+much text is called the quote. The local-model writer cites a span, which is why
+8 of its 15 lines needed repair.
+
+Read plainly: the verifier catches a changed number every time and a deleted
+negation three times in four, and it accepts every relationship reversal and every
+quantifier change. It establishes that a citation exists and that the vocabulary
+matches. It does not establish that the line means what the source means.
+
 ### Structural emphasis: the ceiling moved, the model did not clear it
 
 Emphasis used to be measured once per textbook section, because every block on a

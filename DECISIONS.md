@@ -1386,3 +1386,36 @@ lines were over-broad restatements, every one of them plausible).
 and the two prompts got different refusal behaviour from the same model, so refusal is
 prompt-sensitive. A larger should-refuse set, a second model size, and a prompt that does not
 mention refusal would each change the number. Nothing here ran on a real notebook page.
+
+## D47. Measure what the verifier does not check before changing the verifier
+
+**Problem.** The evidence check is a set of token tests: quantities match, bounds match, no
+negation is flipped, no condition is dropped, the vocabulary is covered. A claim that keeps
+every token and reverses the relationship between them should pass all of them. The
+repository had no measurement of that, only a 12/12 agreement with labels written by the same
+person who wrote the checker.
+
+**Choice.** `eval/contrastive_probe.py` builds minimal pairs from real sentences of the
+fixture textbook. Each pair keeps every word except the edit that changes the meaning: two
+entities exchange places, a bound moves to another operation, a quantifier is strengthened, a
+negation is deleted, or a number is swapped for another number from the same span. The
+unmodified sentence is the positive control.
+
+**Why.** The number has to exist before the fix, or a fix cannot be shown to work, and the
+control is what stops a checker that rejects everything from looking perfect.
+
+**Measured.** 22 pairs, 17 accepted (0.77). Every entity swap (5/5), every bound swap (1/1)
+and every quantifier change (8/8) was accepted; 3 of 4 deleted negations were accepted; no
+number swap was (0/4). Positive control 83/84 with the sentence as the quote and 55/84 with
+the whole span as the quote, which is the same sentence passing or failing on how much text
+is called the quote, and is why 8 of the local writer's 15 lines needed repair.
+
+**Rejected.** Fixing the checker first (the number is the evidence that a fix is needed and
+the yardstick for whether it worked); counting the 12 hand labels as validation (same author,
+and they test vocabulary, not relationship).
+
+**Open.** 22 pairs is small, and the pairs are machine-generated from six pages, so the 0.77
+is a floor on the defect rather than a rate for real material. A relationship-aware check
+(subject-verb-object comparison between claim and quote, or an entailment model) is the
+candidate fix and is not built yet. Whether the fix belongs in the verifier or in the
+writer's contract is a design question this number does not settle.

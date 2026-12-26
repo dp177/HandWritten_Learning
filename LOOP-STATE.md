@@ -6,8 +6,16 @@ summary; fix this file.
 
 ## Where the loop is
 
-Round 1 (clean-clone reproducibility), 2026-12-26. Round 0 was setup: the
-local-model writer, the probe and the recorded run.
+Round 2 (what the verifier does not check), 2026-12-26. Round 0 was setup; round 1
+was clean-clone reproducibility.
+
+Round 2 result: 22 minimal pairs that keep every token and change only the
+relationship, 17 accepted by the verifier (0.77), including every entity swap and
+every quantifier change, while it caught every changed number (0/4 accepted). The
+positive control is 83/84 with the sentence as the quote and 55/84 with the span as
+the quote, which explains 8 of the local writer's 15 repairs.
+
+Next: the fix the number calls for, then his ChatGPT's items in its own order.
 
 Round 1 result: a fresh clone, a fresh virtualenv and `requirements.txt` alone give
 97 passing tests and an eval run whose numbers match the README table except two,

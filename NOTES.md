@@ -2219,3 +2219,30 @@ show, because the product has moved since it was recorded: upload page, printabl
 nothing stored.
 
 76 tests passing.
+
+## 2026-12-26 · Round 1 critique from his ChatGPT, and what it changed
+
+Asked for a hard critique against the "full-fledged, not a demo" bar. It answered with six
+numbered items and a table classifying every published number. Its classifications, which I
+have adopted as the frame for the next rounds: line detection and block agreement are training
+performance (thresholds fitted on the pages measured); emphasis 6/12 equals a constant
+predictor; extractive faithfulness 17/17 is provenance, not relevance; the graph's 1.00 over
+hybrid's 0.75 is one prompt; the checker's 12/12 shares an author with its labels; the local
+refusal result is failed discrimination rather than evidence-independent refusal, because the
+model also refused 7/10 when the evidence answered and produced zero verified answers either
+way.
+
+Its most damaging point, and the one I acted on immediately: the verifier checks that the
+tokens are present, not what they mean. It predicted that "ordinary BSTs guarantee O(log n),
+AVL trees may need O(n)" would pass against the reverse. D47 measures the prediction: 17 of 22
+minimal pairs accepted, including every entity swap and every quantifier change.
+
+Its ranking of next work: independent answerability and verifier benchmark first, then
+simplify emphasis and correct the claims, then reproduction automation, then real handwriting,
+and cut local-model prompt engineering entirely until extraction is shown to be deficient.
+
+What I am not doing: its suggestion to re-scope the product description is already what the
+README says, so it would be a second correction for one defect. What I am deferring: deleting
+the composite emphasis score. The critique is right that 6/12 loses to a page count, but the
+labels are twelve and the baseline wins by two, so removal is a claim of its own and deserves
+the paired comparison it asks for rather than a deletion on the strength of one table.
