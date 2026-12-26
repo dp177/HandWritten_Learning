@@ -84,12 +84,18 @@ the embedder falls back and the run report names the encoder it actually used.
 
 ## Measured, 2026-12-14
 
-Re-checked from a clean clone on 2026-12-26: fresh directory, fresh virtualenv,
-install from `requirements.txt` alone, then `pytest` and `python -m notes_after_midterms
-eval`. Every number in the table below is what that run printed, and two had drifted
-since the table was written: the faithfulness denominator is 17 claims, not 16, and
-the suite is 97 tests, not 52. Both are corrected here rather than dated to the old
-run, because a table a stranger cannot reproduce is worse than no table.
+Re-checked from a clean clone on 2026-12-26 at head `06a6ea5`: fresh directory,
+fresh virtualenv, install from `requirements.txt` alone, then `pytest -q`, `make
+reproduce` and `make gate`. The suite printed 97 passed, and every number in the
+table below is what that run printed: line detection 46/46, 33/33, 20/20, 26/26;
+block typing 0.913, 0.818, 0.600, 0.731; faithfulness 17/17 extractive and 14/17
+deliberately-bad first pass, 17/17 after repair; coverage 5/10 and 7/10 with 23/24
+requirements and 9/10 outcomes fully covered; emphasis 6/12 exact with spearman
+0.691; the gate keeping 17/20 lines with 3 withheld; retrieval unchanged. Two had
+drifted when the table was first re-checked: the faithfulness denominator is 17
+claims, not 16, and the suite is 97 tests, not 52. Both are corrected here rather
+than dated to the old run, because a table a stranger cannot reproduce is worse
+than no table.
 
 All of this is on synthetic fixtures, not my notebook. Read the caveats.
 
@@ -719,6 +725,35 @@ implementation.
 No page from my notebook is in this repository and none is sent anywhere. The
 cloud vision path only runs with `NOTES_ALLOW_CLOUD=1` and a key, and it refuses
 material not marked shareable.
+
+## What this file does not claim
+
+Every number above has a command behind it and a denominator beside it. These are
+the claims a reader could reasonably hear in them that nothing here measured. They
+are listed so that nobody has to guess which is which.
+
+* **That the tool works on handwriting.** Every page measured is drawn by one of
+  four renderers in this repository. The layout path will meet real handwriting
+  first, and nothing here says how it will do.
+* **That the style is close to mine.** The 0.75 rubric scores structural items, not
+  preference. No person has compared output to my notes blind, so there is no
+  number for "looks like I wrote it".
+* **That the local model is careful.** Ten probes and fifteen claims say its
+  refusal is prompt-sensitive and its first pass is weak; they do not say why. A
+  larger probe set with the same fixtures would start to separate an over-cautious
+  threshold from an unclear instruction, and that has not been run.
+* **That 6/12 and 8/12 are different.** Twelve labels cannot separate them. Page
+  count stays the default because it is simpler, not because the composite was
+  shown worse.
+* **That acceptance by the verifier means a line is true.** The verifier is a token
+  matcher: it catches numbers, some negations, and the relationship families listed
+  above, and it misses meaning it was never written to see. Its acceptance rate is a
+  measure of the checker, not of the notes.
+* **That coverage means exam readiness.** Both coverage numbers are keyword
+  proxies. Nothing here knows what the exam asks.
+* **That the hosted demo runs any of this.** The hosted copy is the extractive
+  writer only. The local-model path is local-only and the recorded run is its
+  evidence.
 
 ## What is not built yet
 
