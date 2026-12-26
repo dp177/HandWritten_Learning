@@ -219,7 +219,7 @@ def run_section(
     writer = get_writer(writer_name)
     requirements_spec = load_json(settings.fixtures / "syllabus" / "requirements.json")
     requirements = [
-        requirement
+        {**requirement, "outcome_id": outcome["outcome_id"]}
         for outcome in requirements_spec["outcomes"]
         if outcome["outcome_id"] in plan.required_outcomes
         for requirement in outcome["requirements"]
@@ -227,6 +227,33 @@ def run_section(
     draft = writer.write(plan, evidence["spans"], syllabus, store.latest_style_profile(), trace,
                          requirements=requirements)
     kept, verdicts, withheld, repaired = verify_blocks(draft, store, allowed, trace)
+
+    if settings.require_requirement_match and requirements:
+        # The requirement gate (D52). A line whose cited sentence satisfies no
+        # atomic requirement of any outcome this section must cover is withheld,
+        # not repaired: a repair to a faithful but irrelevant quotation is the
+        # failure this gate exists to stop.
+        from .agents.writer import _content_words, _satisfies
+
+        gated = []
+        for block in kept:
+            keep = []
+            for claim in block.claims:
+                met = any(_satisfies(_content_words(claim.quote), r) for r in requirements)
+                if met:
+                    keep.append(claim)
+                else:
+                    withheld.append({"claim_id": claim.claim_id, "text": claim.text,
+                                     "span_id": claim.span_id, "verdict": "no_requirement",
+                                     "reason": "the cited sentence satisfies no atomic requirement of this section"})
+            if keep:
+                block.claims = keep
+                gated.append(block)
+        kept = gated
+        if trace is not None:
+            trace.decide("verifier", "requirement_gate", {
+                "section_id": section_id, "requirements": len(requirements),
+                "withheld_by_gate": sum(1 for w in withheld if w["verdict"] == "no_requirement")})
 
     for v in verdicts:
         claim = next((c for b in kept for c in b.claims if c.claim_id == v.claim_id), None)

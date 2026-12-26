@@ -61,6 +61,13 @@ class Settings:
 
     embedder: str = field(default_factory=lambda: os.environ.get("NOTES_EMBEDDER", "auto"))
 
+    # D52: a line is kept only when its cited sentence satisfies one atomic
+    # requirement of an outcome the section must cover. Off by default, because
+    # the matcher looks for word groups and can be satisfied by the right nouns in
+    # the wrong relation (D47). NOTES_REQUIRE_GATE=1 turns it on.
+    require_requirement_match: bool = field(
+        default_factory=lambda: os.environ.get("NOTES_REQUIRE_GATE") == "1")
+
     def ensure_dirs(self) -> None:
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self.index_dir.mkdir(parents=True, exist_ok=True)
