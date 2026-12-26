@@ -470,3 +470,23 @@ main for more labelled topics (needs a human reading the pages) or stop claiming
 and let the length come from the syllabus requirements alone. Write the second option up
 as a proposal with what the notes would lose, and report it as a decision for him rather
 than implementing it unilaterally.
+
+## Round 25 (2026-12-27, head after D58)
+
+Wrote the emphasis decision up instead of making it. DECISIONS.md D58, numbers in
+`eval/emphasis-decision-2026-12-27.log`.
+
+  option B (size from requirements): all three sections change, 4-5 lines today against
+    6-8 (3.1), 10-12 (3.2), 5-7 (3.3); 3.2 roughly doubles
+  option A (more labels): about 32 labels needed to separate 4/12 from 8/12 at 80 per
+    cent power; twelve exist, so roughly twenty more, each needing a person
+
+Nothing in the pipeline changed. The band stays, labelled provisional with 4/12 beside
+it. The decision is with the user.
+
+Next: stop opening new threads in the emphasis direction and go back to the biggest
+unmeasured claim in the README: the style rubric at 0.75 of four structural items, with
+no human preference test. Either measure what can be measured without people (how often
+the writer's lines match the earlier notes' structural conventions, which is mechanical)
+or write it up as a limitation with a number attached. Prefer measuring: the rubric has
+four items and three of them are countable from the fixtures.

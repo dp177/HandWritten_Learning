@@ -1673,3 +1673,43 @@ before this round and what a perfect verifier looks like.
 nothing produces the best possible number from no data, and that is the failure mode this
 project has already hit twice in other forms: thresholds fitted on the pages they are scored on,
 and README numbers that decayed while nobody re-ran them.
+
+## D58. The emphasis band is a question for the user, not a decision for the agent
+
+**Problem.** The band decides how many lines a section gets, and it no longer has a
+defensible number behind it. On the twelve labelled topics the shipped rule agrees with
+the labels 4/12 times. Adding note pages to give the cut points a real population made
+that worse (5/12, then 4/12), because the more bands the rule can express, the more
+places it can disagree. The composite orders the labels better than either rule bands
+them (spearman 0.691 against 0.335), and ordering is not what a length budget needs.
+
+**The two honest options.**
+
+*Option A, keep a band and earn it.* Somebody labels more topics by hand. Twelve labels
+cannot separate 4/12 from 8/12: at 80 per cent power and a two-sided 5 per cent test,
+separating those two rates needs about 32 labels, so roughly twenty more than exist.
+Cost: a person reading pages and judging them, which is exactly the thing this project
+cannot do for itself. Gain: the band could then be either supported or dropped on
+evidence rather than on taste.
+
+*Option B, drop the band from what the notes claim.* The planner would size a section
+from its syllabus requirements instead: one line per requirement, plus one line of slack
+either side. Cost: the notes stop reflecting the shape of the earlier notes, which is
+one of the three things the project exists to do, and every section's length changes.
+
+**Measured, for option B.** Under the shipped rule all three written sections are banded
+"standard", a budget of 4-5 factual lines. Their requirement counts are 7 (3.1), 11
+(3.2) and 6 (3.3), so a requirements-only budget would be 6-8, 10-12 and 5-7: all three
+sections change, by two to seven lines each. That is not a cosmetic difference; 3.2
+would roughly double.
+
+**Choice made here: neither, yet.** The change is visible in every note the tool
+produces and it trades one stated goal against another, so it is the user's call. What
+the agent does in the meantime: keeps the band, keeps it labelled as provisional with
+the 4/12 beside it in the README and SCORECARD, and reports the decision upward with a
+recommendation rather than implementing either branch.
+
+**Recommendation.** Option A if the user wants the band to remain a feature, because
+option B removes a goal rather than fixing a number. If no more labels are coming,
+option B, because a length rule that agrees with human judgement four times in twelve is
+not worth a section-shaped promise in the README.

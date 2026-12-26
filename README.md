@@ -111,7 +111,7 @@ All of this is on synthetic fixtures, not my notebook. Read the caveats.
 | Block-type agreement, fourth renderer | 0.731 | 19/26 lines on 4 pages | **The only layout number no fix was ever tuned against.** Nothing has been changed in response to it. |
 | Connected-component marker rule | not adopted | 25/33, 7/20, 19/26 on the three independent sets | Worse than the current rule everywhere. Measured, published, and the code is behind a flag that stays off. See below. |
 | Character error rate | not measured | — | Characters come from the fixture sidecar. The metric itself is self-tested at 0.15 injected noise and returns 0.10–0.12. |
-| Emphasis band, exact agreement, per topic | 0.333 | 4/12 labelled topics | What ships after the 2026-12-27 cut-point fix: sections are banded on notebook pages spanned, topics fall back to the composite because their page counts cannot express three bands. Lower than the 8/12 the collapsed rule reported, which was measured on a population where page counts spread. See below. |
+| Emphasis band, exact agreement, per topic (provisional) | 0.333 | 4/12 labelled topics | What ships after the 2026-12-27 cut-point fix: sections are banded on notebook pages spanned, topics fall back to the composite because their page counts cannot express three bands. Lower than the 8/12 the collapsed rule reported, which was measured on a population where page counts spread. See below. |
 | Emphasis band, exact agreement, per section | 0.333 | 4/12 labelled topics | The unit this used to measure, banded by the same shipped rule. No section-level predictor can exceed 8/12 on these labels. |
 | Emphasis composite, reported as a diagnostic | 6/12 exact, spearman 0.581 | 12 labelled topics | Not used to band. Its continuous score orders the labels better than page count does (spearman 0.691 against 0.566), which is the only reason it is kept. |
 | Retrieval, single-page recall@6 | 1.00 | 20/20 prompts | Every mode ties; the fixture is too easy here. |
@@ -474,7 +474,11 @@ topics still touch one page each, because the topic segmenter works within a pag
 they fall back. Agreement with the twelve labels fell from 8/12 to 5/12 and then to
 4/12 as the rule gained the ability to express all three bands, and the lower number is
 the honest one: the 8/12 came from a population the running rule never saw, and page
-count is not a stand-in for the labels. Coverage and faithfulness are unchanged.
+count is not a stand-in for the labels. Coverage and faithfulness are unchanged. The
+band's status is now an open decision with two costed options in DECISIONS.md D58:
+about twenty more human-labelled topics would let 4/12 and 8/12 be separated, and
+dropping the band would change all three sections' length budgets (4-5 lines today
+against 6-8, 10-12 and 5-7 from requirements alone).
 
 The labels also encode judgements the features cannot see. "Array insertion cost"
 is labelled deep because of *three bullets including the realloc case*, which is
