@@ -290,10 +290,6 @@ def run_section(
         store.save_run(trace.run_id, mode, trace.started_at, trace.finished_at, "ok", {
             "section_id": section_id, "writer": writer_name, "band": plan.depth_band,
             "claims": len(verdicts), "withheld": len(withheld),
-            "repaired_by_model": sum(1 for r in repaired if r.get("method") == "model"),
-            # A kept line that is the evidence sentence itself was copied, not written.
-            "copied": sum(1 for b in kept for c in b.claims
-                          if " ".join(c.text.split()).lower() == " ".join(c.quote.split()).lower()),
         })
         for i, d in enumerate(trace.decisions):
             store.add_run_event(trace.run_id, i, d["stage"], "decision", d["decision"], d["detail"])
@@ -317,6 +313,12 @@ def run_section(
         "supported": sum(1 for v in verdicts if v.verdict == "supported"),
         "withheld": withheld,
         "repaired": repaired,
+        # The two numbers the writer comparison is judged on. repaired_by_model
+        # counts repairs the writer made after being told the verifier's reason;
+        # copied counts kept lines that are the evidence sentence itself.
+        "repaired_by_model": sum(1 for r in repaired if r.get("method") == "model"),
+        "copied": sum(1 for b in kept for c in b.claims
+                      if " ".join(c.text.split()).lower() == " ".join(c.quote.split()).lower()),
         "callbacks": len(plan.callbacks),
         "evidence_tokens": evidence["tokens"],
         "graph_trail": evidence["graph_trail"],

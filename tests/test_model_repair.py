@@ -115,3 +115,20 @@ def test_the_rewrite_style_is_still_the_default():
     verdict = type("V", (), {"reason": "r", "verdict": "insufficient"})()
     writer.repair_claim(Claim("c1", "b1", WRONG, "span-t", QUOTE), span, verdict)
     assert "Rewrite the line so that it keeps every condition" in client.prompts[0]
+
+
+def test_the_run_reports_the_repair_method_and_the_copied_share():
+    """A count that is only written into run metadata reads as zero everywhere else.
+
+    Round 15's "0 repaired by the model" was this bug: the number existed in the
+    saved run row and not in the result the probe reads. This pins both keys onto
+    the returned result so a run cannot report a zero it never measured.
+    """
+    import inspect
+
+    from notes_after_midterms import orchestrator
+
+    source = inspect.getsource(orchestrator.run_section)
+    returned = source[source.index("    return {"):]
+    assert '"repaired_by_model"' in returned
+    assert '"copied"' in returned
