@@ -6,7 +6,7 @@ summary; fix this file.
 
 ## Where the loop is
 
-Round 9 (sixth family, independent labels), 2026-12-26. Round 8 was the emphasis ladder. Round 7 enforced the gate. Round 6 was the gate simulation. Round 5 was the answerability measurement. Round 4 was the hold-out; round 3
+Round 11 (seventh family, empty-store guard), 2026-12-26. Round 10 added make reproduce. Round 8 was the emphasis ladder. Round 7 enforced the gate. Round 6 was the gate simulation. Round 5 was the answerability measurement. Round 4 was the hold-out; round 3
 the relationship checks. Round 0 was setup; round 1
 was clean-clone reproducibility; round 2 measured what the verifier does not check.
 
@@ -55,8 +55,12 @@ in one non-contiguous block of memory" passes). A different author, blind to the
 features, banded the three sections deep, brief, deep against the project's own deep,
 brief, deep: 3/3, which validates the labels' direction but not the twelve-topic ladder.
 
-Next: twelve topic labels from independent labellers, then real material. Keep one
-transformation family unseen every round.
+Round 11 result: category swaps accepted 3 of 3. The probes now refuse to report on an
+empty store; before, they printed zero false accepts, which reads as a perfect verifier.
+
+Next: re-run the local-model probe under the current (stricter) verifier, since its
+recorded numbers predate five checks; then twelve topic labels from independent labellers;
+then real material.
 
 Round 1 result: a fresh clone, a fresh virtualenv and `requirements.txt` alone give
 97 passing tests and an eval run whose numbers match the README table except two,

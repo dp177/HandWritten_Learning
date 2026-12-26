@@ -1654,3 +1654,22 @@ accepts over 58 pairs, and the emphasis ladder unchanged.
 **Open.** `make reproduce` still needs a GPU and Ollama for the local-model numbers, which are
 recorded rather than regenerated. The Makefile says so by omission; the README and the recorded
 run are where those numbers live.
+
+## D57. A seventh family, and a guard against measuring nothing
+
+**Problem.** Two things after ten rounds: another unseen family, and the risk that a probe
+reports a number from no data.
+
+**Choice.** Add a category swap (the class word in a definition changes: "a stack is a
+collection" to "a stack is a sequence"), and make every probe exit with status 2 and a message
+when the store is empty.
+
+**Measured.** Category swaps accepted 3 of 3, including "a binary tree is a graph in which each
+node has at most two children". The guard fires: run without ingest, the contrastive probe
+prints "no spans in the store" instead of reporting zero false accepts, which is what it did
+before this round and what a perfect verifier looks like.
+
+**Why the guard matters more than the family.** A measurement tool that silently measures
+nothing produces the best possible number from no data, and that is the failure mode this
+project has already hit twice in other forms: thresholds fitted on the pages they are scored on,
+and README numbers that decayed while nobody re-ran them.

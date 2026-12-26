@@ -155,6 +155,19 @@ def antonym_swap(sentence: str) -> str | None:
     return None
 
 
+CATEGORY = [(r"\bis a collection\b", "is a sequence"), (r"\bis a sequence\b", "is a collection"),
+            (r"\bis a structure\b", "is an algorithm"), (r"\bis an algorithm\b", "is a structure"),
+            (r"\bis a list\b", "is an array"), (r"\bis a tree\b", "is a graph")]
+
+
+def category_swap(sentence: str) -> str | None:
+    """Replace the category a definition puts its subject in, keeping the rest."""
+    for pattern, replacement in CATEGORY:
+        if re.search(pattern, sentence, flags=re.IGNORECASE):
+            return re.sub(pattern, replacement, sentence, count=1, flags=re.IGNORECASE)
+    return None
+
+
 DEF_HEAD = re.compile(r"^(?:A|An|The)\s+(?P<a>[^,]{3,60}?)\s+is\s+(?P<b>.{3,80})$")
 
 
@@ -232,7 +245,8 @@ def main(argv: list[str] | None = None) -> int:
     UNSEEN_2 = ("definition_converse",)
     UNSEEN_3 = ("definition_converse_swap",)
     UNSEEN_4 = ("antonym_swap",)
-    TRANSFORMS = FITTED + HOLDOUT + UNSEEN + UNSEEN_2 + UNSEEN_3 + UNSEEN_4
+    UNSEEN_5 = ("category_swap",)
+    TRANSFORMS = FITTED + HOLDOUT + UNSEEN + UNSEEN_2 + UNSEEN_3 + UNSEEN_4 + UNSEEN_5
     for transform in TRANSFORMS:
         for span in spans:
             for sentence in _sentences(span.text):
@@ -248,6 +262,8 @@ def main(argv: list[str] | None = None) -> int:
                     mutated = definition_converse_swap(sentence)
                 elif transform == "antonym_swap":
                     mutated = antonym_swap(sentence)
+                elif transform == "category_swap":
+                    mutated = category_swap(sentence)
                 else:
                     mutated = {"entity_swap": entity_swap, "bound_swap": bound_swap,
                                "quantifier_swap": quantifier_swap,
@@ -297,6 +313,7 @@ def main(argv: list[str] | None = None) -> int:
     unseen2 = [r for r in rows if r["transform"] in UNSEEN_2]
     unseen3 = [r for r in rows if r["transform"] in UNSEEN_3]
     unseen4 = [r for r in rows if r["transform"] in UNSEEN_4]
+    unseen5 = [r for r in rows if r["transform"] in UNSEEN_5]
     fitted = [r for r in rows if r["transform"] in FITTED]
     total = len(rows)
     accepted_total = sum(1 for r in rows if r["negative"]["verdict"] == "supported")
@@ -339,6 +356,11 @@ def main(argv: list[str] | None = None) -> int:
                      "false_accepts": sum(1 for r in unseen4 if r["negative"]["verdict"] == "supported"),
                      "transforms": list(UNSEEN_4),
                      "accepted_examples": [r["claim"] for r in unseen4
+                                           if r["negative"]["verdict"] == "supported"][:5]},
+        "unseen_5": {"pairs": len(unseen5),
+                     "false_accepts": sum(1 for r in unseen5 if r["negative"]["verdict"] == "supported"),
+                     "transforms": list(UNSEEN_5),
+                     "accepted_examples": [r["claim"] for r in unseen5
                                            if r["negative"]["verdict"] == "supported"][:5]},
         "per_transform": per_transform,
         "note": ("Each claim keeps every token of a real textbook sentence and changes only the "
