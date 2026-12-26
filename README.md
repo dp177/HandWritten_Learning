@@ -318,6 +318,13 @@ And the stored composite scores 6/12 while the same four features banded by the 
 tercile rule score 9/12, which means the frozen reference's normalisation costs more
 than the choice of features does.
 
+An independent label check was run on the labels themselves: a different author, given
+only the six note pages and a stated rubric and blind to every feature, banded the three
+sections deep, brief, deep. The project's own labels say the same, so the labels agree
+3/3 at section level. That validates the labels' direction and not the ladder, which is
+scored at topic granularity over twelve topics; one pass by one labeller is not twelve
+topic labels.
+
 What this does not settle: the ladder was searched over twelve labels, so 11/12 is a
 searched number, not a held-out one, and a five-label gap on twelve labels is not a
 basis for changing the default. The comparison is recorded, the default stays as it is,

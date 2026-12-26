@@ -141,6 +141,20 @@ def definition_converse(sentence: str) -> str | None:
     return None
 
 
+ANTONYMS = [(r"\badds\b", "removes"), (r"\bremoves\b", "adds"), (r"\binserting\b", "deleting"),
+            (r"\bdeleting\b", "inserting"), (r"\bincreases\b", "decreases"), (r"\bdecreases\b", "increases"),
+            (r"\bstable\b", "unstable"), (r"\bcontiguous\b", "non-contiguous"),
+            (r"\bproportional\b", "inversely proportional"), (r"\bminimum\b", "maximum")]
+
+
+def antonym_swap(sentence: str) -> str | None:
+    """Replace one verb or adjective with its opposite, keeping every other token."""
+    for pattern, replacement in ANTONYMS:
+        if re.search(pattern, sentence, flags=re.IGNORECASE):
+            return re.sub(pattern, replacement, sentence, count=1, flags=re.IGNORECASE)
+    return None
+
+
 DEF_HEAD = re.compile(r"^(?:A|An|The)\s+(?P<a>[^,]{3,60}?)\s+is\s+(?P<b>.{3,80})$")
 
 
@@ -214,7 +228,8 @@ def main(argv: list[str] | None = None) -> int:
     UNSEEN = ("operation_swap", "cause_reversal")
     UNSEEN_2 = ("definition_converse",)
     UNSEEN_3 = ("definition_converse_swap",)
-    TRANSFORMS = FITTED + HOLDOUT + UNSEEN + UNSEEN_2 + UNSEEN_3
+    UNSEEN_4 = ("antonym_swap",)
+    TRANSFORMS = FITTED + HOLDOUT + UNSEEN + UNSEEN_2 + UNSEEN_3 + UNSEEN_4
     for transform in TRANSFORMS:
         for span in spans:
             for sentence in _sentences(span.text):
@@ -228,6 +243,8 @@ def main(argv: list[str] | None = None) -> int:
                     mutated = definition_converse(sentence)
                 elif transform == "definition_converse_swap":
                     mutated = definition_converse_swap(sentence)
+                elif transform == "antonym_swap":
+                    mutated = antonym_swap(sentence)
                 else:
                     mutated = {"entity_swap": entity_swap, "bound_swap": bound_swap,
                                "quantifier_swap": quantifier_swap,
@@ -276,6 +293,7 @@ def main(argv: list[str] | None = None) -> int:
     unseen = [r for r in rows if r["transform"] in UNSEEN]
     unseen2 = [r for r in rows if r["transform"] in UNSEEN_2]
     unseen3 = [r for r in rows if r["transform"] in UNSEEN_3]
+    unseen4 = [r for r in rows if r["transform"] in UNSEEN_4]
     fitted = [r for r in rows if r["transform"] in FITTED]
     total = len(rows)
     accepted_total = sum(1 for r in rows if r["negative"]["verdict"] == "supported")
@@ -314,6 +332,11 @@ def main(argv: list[str] | None = None) -> int:
                      "transforms": list(UNSEEN_3),
                      "accepted_examples": [r["claim"] for r in unseen3
                                            if r["negative"]["verdict"] == "supported"][:4]},
+        "unseen_4": {"pairs": len(unseen4),
+                     "false_accepts": sum(1 for r in unseen4 if r["negative"]["verdict"] == "supported"),
+                     "transforms": list(UNSEEN_4),
+                     "accepted_examples": [r["claim"] for r in unseen4
+                                           if r["negative"]["verdict"] == "supported"][:5]},
         "per_transform": per_transform,
         "note": ("Each claim keeps every token of a real textbook sentence and changes only the "
                  "relationship between them, so the quote cannot support it. A supported verdict is a "

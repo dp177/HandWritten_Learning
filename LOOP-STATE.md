@@ -6,7 +6,7 @@ summary; fix this file.
 
 ## Where the loop is
 
-Round 8 (emphasis comparison), 2026-12-26. Round 7 enforced the gate. Round 6 was the gate simulation. Round 5 was the answerability measurement. Round 4 was the hold-out; round 3
+Round 9 (sixth family, independent labels), 2026-12-26. Round 8 was the emphasis ladder. Round 7 enforced the gate. Round 6 was the gate simulation. Round 5 was the answerability measurement. Round 4 was the hold-out; round 3
 the relationship checks. Round 0 was setup; round 1
 was clean-clone reproducibility; round 2 measured what the verifier does not check.
 
@@ -50,8 +50,13 @@ composite 6/12. Worked examples carry the signal, digressions give back two labe
 the frozen normalisation costs three. Nothing changes: the ladder was searched over the
 labels that score it.
 
-Next: labels that were not used to search, then the gate's default, then real material.
-Keep one transformation family unseen every round.
+Round 9 result: an antonym swap family is accepted 8 of 9 ("an array stores its elements
+in one non-contiguous block of memory" passes). A different author, blind to the
+features, banded the three sections deep, brief, deep against the project's own deep,
+brief, deep: 3/3, which validates the labels' direction but not the twelve-topic ladder.
+
+Next: twelve topic labels from independent labellers, then real material. Keep one
+transformation family unseen every round.
 
 Round 1 result: a fresh clone, a fresh virtualenv and `requirements.txt` alone give
 97 passing tests and an eval run whose numbers match the README table except two,

@@ -1609,3 +1609,25 @@ comparison is the deliverable; the default stays.
 reference's normalisation with per-run terciles. Both need labels that were not used to find
 them. The honest summary is that the feature set is probably fine and the normalisation is
 probably not, which is the opposite of what the README said before this round.
+
+## D55. Ask a different author for the labels, and find the labels agree
+
+**Problem.** D54's ladder was searched over the twelve labels it scores, so the labels are the
+weak point as much as the features. The cheapest honest check is another author writing labels
+from the same pages, blind to the features.
+
+**Choice.** His ChatGPT, in a fresh conversation, was given the six note pages' block text and a
+stated rubric (brief: a few lines, no structure, no example; standard: a block, at most one
+subheading; deep: a page or more, sub-structure, a worked example or cost comparison) and asked
+to band each topic, with no sight of any feature, weight or cut point.
+
+**Measured.** Deep, brief, deep. The project's own labels for the same three topics are deep,
+brief, deep. Agreement 3/3 at section level, recorded in `eval/independent_labels_2026-12-26.json`.
+
+**Why it is not the hold-out D54 needed.** Three topics, not twelve, and one pass by one
+labeller. The ladder is scored at topic granularity, so this says the labels are not one
+person's private reading; it says nothing about whether the twelve topic labels are right.
+
+**Open.** Twelve topic-level labels from two or three independent labellers, written before the
+features are computed, is what would settle the ladder. Failing that, his own notes, where the
+student is the ground truth rather than a model reading synthetic pages.
