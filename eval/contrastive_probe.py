@@ -128,6 +128,19 @@ def qualifier_swap(sentence: str) -> str | None:
     return None
 
 
+DEFINITION = [(r"\bis a\b", "is not a"), (r"\bare\b", "are not")]
+
+
+def definition_converse(sentence: str) -> str | None:
+    """Turn a definition into its converse: 'a stack is a ...' becomes 'a stack is not a ...'."""
+    for pattern, replacement in DEFINITION:
+        if re.search(pattern, sentence, flags=re.IGNORECASE):
+            out = re.sub(pattern, replacement, sentence, count=1, flags=re.IGNORECASE)
+            if out != sentence:
+                return out
+    return None
+
+
 VERBS = ("adds", "removes", "pushes", "pops", "enqueues", "dequeues", "inserts", "deletes",
          "splits", "merges", "visits", "returns", "costs", "requires")
 
@@ -182,7 +195,8 @@ def main(argv: list[str] | None = None) -> int:
     FITTED = ("entity_swap", "bound_swap", "quantifier_swap", "negation_drop", "number_swap")
     HOLDOUT = ("comparator_swap", "qualifier_swap")
     UNSEEN = ("operation_swap", "cause_reversal")
-    TRANSFORMS = FITTED + HOLDOUT + UNSEEN
+    UNSEEN_2 = ("definition_converse",)
+    TRANSFORMS = FITTED + HOLDOUT + UNSEEN + UNSEEN_2
     for transform in TRANSFORMS:
         for span in spans:
             for sentence in _sentences(span.text):
@@ -192,6 +206,8 @@ def main(argv: list[str] | None = None) -> int:
                     mutated = (comparator_swap if transform == "comparator_swap" else qualifier_swap)(sentence)
                 elif transform in ("operation_swap", "cause_reversal"):
                     mutated = (operation_swap if transform == "operation_swap" else cause_reversal)(sentence)
+                elif transform == "definition_converse":
+                    mutated = definition_converse(sentence)
                 else:
                     mutated = {"entity_swap": entity_swap, "bound_swap": bound_swap,
                                "quantifier_swap": quantifier_swap,
@@ -238,6 +254,7 @@ def main(argv: list[str] | None = None) -> int:
 
     holdout = [r for r in rows if r["transform"] in HOLDOUT]
     unseen = [r for r in rows if r["transform"] in UNSEEN]
+    unseen2 = [r for r in rows if r["transform"] in UNSEEN_2]
     fitted = [r for r in rows if r["transform"] in FITTED]
     total = len(rows)
     accepted_total = sum(1 for r in rows if r["negative"]["verdict"] == "supported")
@@ -266,6 +283,11 @@ def main(argv: list[str] | None = None) -> int:
                    "transforms": list(UNSEEN),
                    "accepted_examples": [r["claim"] for r in unseen
                                          if r["negative"]["verdict"] == "supported"][:4]},
+        "unseen_2": {"pairs": len(unseen2),
+                     "false_accepts": sum(1 for r in unseen2 if r["negative"]["verdict"] == "supported"),
+                     "transforms": list(UNSEEN_2),
+                     "accepted_examples": [r["claim"] for r in unseen2
+                                           if r["negative"]["verdict"] == "supported"][:4]},
         "per_transform": per_transform,
         "note": ("Each claim keeps every token of a real textbook sentence and changes only the "
                  "relationship between them, so the quote cannot support it. A supported verdict is a "

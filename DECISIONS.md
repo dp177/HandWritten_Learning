@@ -1529,3 +1529,33 @@ his critique called out: the quotation is faithful and may be irrelevant.
 **Open.** The proxy is not a judge. The real fix is a requirement-aware acceptance check, which
 means deciding what "answers this outcome" means for a note line, and that is a design question
 about the product rather than a bug.
+
+## D52. A requirement-aware gate trades nine false accepts for one false rejection
+
+**Problem.** D51 showed the pipeline accepting every line that could not answer its requirement.
+The verifier cannot tell, because it compares a claim with a quote and never with the outcome the
+section exists to cover.
+
+**Choice.** Use the artefact that already exists: `fixtures/syllabus/requirements.json` holds
+atomic requirements per outcome with word groups, frozen before scoring, and the writer already
+has `_satisfies`. A line is accepted only when its cited sentence satisfies one atomic
+requirement of the outcome. Simulated in `eval/answerability_probe.py` first, so the trade is
+visible before the pipeline changes.
+
+**Measured.** Before: false acceptance 10/10, false rejection 0/10. With the gate: 1/10 and
+1/10. Nine false accepts removed for one false rejection. The one unanswerable pairing that did
+meet a requirement is the probe's own error, not the gate's: that pairing was answerable after
+all, which is worth knowing about the construction.
+
+**Why the spec and not the keyword proxy.** They disagree, five of ten against nine of ten. The
+spec is frozen before scoring, atomic and inspectable; the proxy is a bag of content words. When
+two proxies disagree by four out of ten, the weaker one should not be the one in the README's
+headline.
+
+**Rejected.** Enforcing the gate immediately: the requirement matcher is coarse (it looks for
+word groups), so it can be satisfied by a sentence that contains the right nouns and the wrong
+relation, which is the failure D47 measured one level down. The gate narrows the hole; it does
+not close it.
+
+**Open.** Enforcing it in the pipeline is the next step and needs a measured cost on the
+pipeline's own faithfulness and coverage tables, not only on this probe.

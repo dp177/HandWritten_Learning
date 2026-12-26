@@ -224,8 +224,10 @@ of quantifier.
 | Positive control, span as quote | 55/84 | 53/84 |
 | Pipeline faithfulness | 17/17, 14/17 | 17/17, 14/17 |
 
-Two families added after those checks were written, and never used to design them,
-show the limit of the exercise. Operation swaps ("enqueue removes at the rear and
+Three families added after those checks were written, and never used to design them,
+show where the limit is. Definition converses ("a leaf is a node with no children" to
+"a leaf is not a node with no children") are caught 6 of 7, because the negation rule
+already covers them, so the rule set is not useless on unfamiliar edits. Operation swaps ("enqueue removes at the rear and
 dequeue adds from the front") were accepted 3 of 3, and cause-effect reversals 4 of
 4, though a reversed explanation is often still true, so only the operation swaps
 count as defects. The qualifier family: qualifier swaps ("best case" to "worst
@@ -250,6 +252,20 @@ real span that cannot answer the requirement.
 | False rejection: answerable requirement whose line was rejected | 0 | 10 |
 | Relevance: accepted and covering half the requirement's content words | 5 | 10 |
 | Repair success: repaired, supported, and still on the requirement | 0 | 0 |
+| Requirement-aware: accepted *and* its cited sentence satisfies an atomic requirement | 9 | 10 |
+| Requirement-aware: accepted and meeting no requirement | 1 | 10 |
+| Requirement-aware: unanswerable pairing that did meet one (the probe was wrong) | 1 | 10 |
+| With a requirement gate: false acceptance | 1 | 10 |
+| With a requirement gate: false rejection | 1 | 10 |
+
+The requirement-aware rows use the atomic requirements frozen in
+`fixtures/syllabus/requirements.json` rather than the content-word proxy, and they
+disagree with it: the proxy calls five of ten relevant, the requirement spec says nine
+of ten satisfy at least one atomic requirement. The spec is the better artefact, being
+frozen and atomic, so the proxy was too pessimistic. What the gate row says is the
+useful part: accepting a line only when its cited sentence satisfies an atomic
+requirement would take false acceptance from ten of ten to one of ten, at the cost of
+one false rejection. That gate is simulated in the probe and not yet enforced.
 
 Two things follow. The verifier is permissive in the direction that matters: it never
 rejected a line, and it accepted every line that could not answer its requirement.

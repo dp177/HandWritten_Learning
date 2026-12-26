@@ -6,7 +6,7 @@ summary; fix this file.
 
 ## Where the loop is
 
-Round 5 (unseen family, answerability), 2026-12-26. Round 4 was the hold-out; round 3
+Round 6 (requirement-aware gate), 2026-12-26. Round 5 was the answerability measurement. Round 4 was the hold-out; round 3
 the relationship checks. Round 0 was setup; round 1
 was clean-clone reproducibility; round 2 measured what the verifier does not check.
 
@@ -33,9 +33,14 @@ answerability benchmark shows false acceptance 10/10, false rejection 0/10, rele
 5/10 and nothing to repair, so the pipeline never refuses and half of what it accepts
 is off the requirement.
 
-Next: the requirement-aware acceptance check (the design question: what does "answers
-this outcome" mean for a note line), then emphasis per his ChatGPT's ranking. Keep one
-transformation family unseen every round.
+Round 6 result: a fourth family, definition converses, is caught 6 of 7 by the existing
+negation rule. The requirement-aware check using the frozen atomic requirements says 9
+of 10 accepted answerable lines satisfy one, against 5 of 10 on the content-word proxy,
+so the proxy was too pessimistic. Gating on it would take false acceptance from 10/10
+to 1/10 for one false rejection; simulated, not enforced.
+
+Next: enforce the gate in the pipeline and measure its cost on the pipeline's own
+tables, then emphasis. Keep one transformation family unseen every round.
 
 Round 1 result: a fresh clone, a fresh virtualenv and `requirements.txt` alone give
 97 passing tests and an eval run whose numbers match the README table except two,
