@@ -240,3 +240,27 @@ by falling back to the exact quote. Next experiment: a second model attempt that
 carries the verifier's failure reason, so the kept line is model-written rather than
 copied from the evidence. Measure first-pass supported, repaired, withheld and
 refusals against 7/15, 6, 2, 0.
+
+## Round 15 (2026-12-27, head 21d1952)
+
+Model repair attempt: the verifier's failure reason goes back to the writer, which
+offers one corrected line, and the exact quote is the fallback. Record:
+`eval/model-repair-2026-12-27.log`.
+
+  column                mode   claims  first pass  repaired  by model  withheld
+  extractive            quote  17      17          0         0         0
+  ollama                quote  15       7          6         0         2
+  ollama_model_repair   model  15       7          7         0         1
+
+The model repaired 0 of 8 failures. Every rewrite was rejected by the same checks and
+fell back to the quote; the attempt costs one call per failure (74 against 69) and
+buys nothing. The withheld count moving 2 to 1 is draft noise, not an effect.
+
+Consequence for the product: faithfulness here is copying. 6 of 15 local-model lines
+are the evidence sentence itself, and the notes should say so instead of leaving the
+reader to find out.
+
+Next: a narrower repair, because the verifier's reason names the specific condition
+or quantity the line dropped. Append that clause to the line instead of rewriting it.
+Measure the same three sections against 7/15, 6 repaired, 2 withheld, and count how
+many kept lines are copies either way.

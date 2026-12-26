@@ -206,6 +206,14 @@ refusal at all: every first-pass failure in both columns is `insufficient`, a
 dropped condition, quantity or bound, and the repair path hides that by falling back
 to the exact quote. `eval/section-prompt-restate-2026-12-27.log` has the table.
 
+Asking the model to fix its own rejected line does not work either. Given the
+rejected line, the evidence sentence and the verifier's reason, it repaired none of
+the eight first-pass failures: every rewrite was rejected by the same checks and fell
+back to the exact quote, at the cost of one extra model call per failed line
+(`eval/model-repair-2026-12-27.log`). So the pipeline's faithfulness comes from
+copying: 6 of the 15 local-model lines in these three sections are the evidence
+sentence itself rather than prose the model wrote.
+
 Caveats, in order of how much they matter: twenty probes and fifteen claims are small;
 one model, one temperature (0), one GPU; the one-line probe says a refusal is
 allowed while the section task asks for a fixed number of lines, and the same model
