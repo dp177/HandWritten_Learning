@@ -183,12 +183,19 @@ class OllamaWriter(ExtractiveWriter):
         evidence, by_label = _evidence_block([s for s in spans if not HEADING_SPAN.match(s.text.strip())])
         heading = next((s.heading_path[0] for s in spans if s.heading_path), plan.section_id)
 
+        restatement = None
+        if self.prompt_variant == "restate":
+            restatement = self.client.chat(
+                "In two short sentences, state what these requirements ask for. Do not answer "
+                f"them.\n{wanted}\n").strip()[:500]
+
         prompt = (
             f"Section {plan.section_id}: {heading}\n"
             f"The earlier notes gave this section the depth band '{plan.depth_band}', "
             f"so the budget is {hi} factual lines.\n\n"
             f"Requirements this section must answer:\n{wanted}\n\n"
-            f"Write {hi} bullet lines. Rules:\n"
+            + (f"That list, restated: {restatement}\n\n" if restatement else "")
+            + f"Write {hi} bullet lines. Rules:\n"
             f"1. One factual statement per line, at most 22 words, ending with the evidence line "
             f"it came from written as [E<n>].\n"
             f"2. Keep every condition, quantity, bound and qualifier the evidence states "

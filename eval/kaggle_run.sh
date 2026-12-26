@@ -40,12 +40,7 @@ ollama list
 
 cd "$REPO" || exit 1
 export PYTHONPATH=src:.
-# Four prompt variants, one thing changed at a time, on the same 60 probes.
-# Retrieval is skipped: it does not depend on the prompt, and its numbers are
-# already published from the previous run.
-for variant in base answer_criteria refusal_last restate; do
-  echo "== variant $variant"
-  python3 -m eval.refusal_probe --model qwen2.5:7b-instruct --prompt-variant "$variant" --skip-retrieval
-done
-echo "== reports"
-ls -la runs/ 2>/dev/null | tail -5
+# One run, base variant. The writer task reports both columns in this run: the
+# local model on the base section prompt, and the same model with the restate step
+# the one-line probe preferred. Retrieval is skipped because no prompt touches it.
+python3 -m eval.refusal_probe --model qwen2.5:7b-instruct --prompt-variant base --skip-retrieval

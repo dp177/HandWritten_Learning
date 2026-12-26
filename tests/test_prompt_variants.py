@@ -86,3 +86,23 @@ def test_every_variant_still_asks_for_the_citation_and_the_conditions():
         assert "[E<n>]" in prompt
         assert "Keep every condition, quantity and bound" in prompt
         assert REQUIREMENT in prompt
+
+
+def _outcome() -> dict:
+    return {"outcome_id": "O11", "text": "Give the cost of a stack pop."}
+
+
+def test_the_section_prompt_can_restate_the_requirements():
+    DummyClient.calls = 0
+    writer = OllamaWriter(client=DummyClient(), prompt_variant="restate")
+    writer.write(_plan(), [], [_outcome()], None, None)
+    assert DummyClient.calls == 2
+    assert "That list, restated:" in writer.last_prompt
+
+
+def test_the_base_section_prompt_spends_one_call_and_has_no_restatement():
+    DummyClient.calls = 0
+    writer = OllamaWriter(client=DummyClient(), prompt_variant="base")
+    writer.write(_plan(), [], [_outcome()], None, None)
+    assert DummyClient.calls == 1
+    assert "restated" not in writer.last_prompt
