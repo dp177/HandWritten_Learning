@@ -411,6 +411,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.prompt_variant == "base":
         extra_columns["ollama_model_repair"] = (OW.OllamaWriter(client, prompt_variant="base"), "model")
         extra_columns["ollama_append_repair"] = (OW.OllamaWriter(client, prompt_variant="base"), "append")
+        extra_columns["ollama_append_twice"] = (OW.OllamaWriter(client, prompt_variant="base"), "append2")
     report = {
         "generated_at": now(),
         "model": args.model,

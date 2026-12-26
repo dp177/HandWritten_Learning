@@ -227,12 +227,16 @@ def run_section(
     draft = writer.write(plan, evidence["spans"], syllabus, store.latest_style_profile(), trace,
                          requirements=requirements)
     repair_fn = None
-    if settings.repair_attempt in ("model", "append") and hasattr(writer, "repair_claim"):
-        style = "append" if settings.repair_attempt == "append" else "rewrite"
+    repair_attempts = 1
+    if settings.repair_attempt in ("model", "append", "append2") and hasattr(writer, "repair_claim"):
+        style = "rewrite" if settings.repair_attempt == "model" else "append"
+        repair_attempts = 2 if settings.repair_attempt == "append2" else 1
 
         def repair_fn(claim, span, verdict):  # noqa: ANN001 - the verifier's own signature
             return writer.repair_claim(claim, span, verdict, style=style)
-    kept, verdicts, withheld, repaired = verify_blocks(draft, store, allowed, trace, repair_fn=repair_fn)
+    kept, verdicts, withheld, repaired = verify_blocks(
+        draft, store, allowed, trace, repair_fn=repair_fn,
+        repair_attempts=repair_attempts)
 
     if settings.require_requirement_match and requirements:
         # The requirement gate (D52). A line whose cited sentence satisfies no

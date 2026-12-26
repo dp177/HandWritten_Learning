@@ -180,7 +180,7 @@ def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Ve
     if quote_has_condition and not claim_has_condition and not implementation_only:
         # Name the condition: a reason that says only "drops the condition" cannot be
         # acted on by a reader or handed to a repair attempt.
-        dropped = sorted({c for c in CONDITIONS if c in low_quote})
+        dropped = sorted({c.strip() for c in CONDITIONS if c in low_quote})
         return Verdict(claim.claim_id, "insufficient",
                        f"the quote is conditional on {', '.join(dropped)} and the claim drops the condition",
                        checks)
@@ -265,7 +265,8 @@ def repair_with_text(claim: Claim, text: str) -> Claim:
 
 
 def verify_blocks(blocks: list[DraftBlock], store, allowlist: set[str], trace=None,
-                  repair_fn=None) -> tuple[list[DraftBlock], list[Verdict], list[dict], list[dict]]:
+                  repair_fn=None, repair_attempts: int = 1
+                  ) -> tuple[list[DraftBlock], list[Verdict], list[dict], list[dict]]:
     """Verify every claim, repair once, withhold what still fails.
 
     Returns the kept blocks, the final verdicts, the withheld lines, and the
@@ -275,7 +276,8 @@ def verify_blocks(blocks: list[DraftBlock], store, allowlist: set[str], trace=No
     repair_fn, when given, is called as repair_fn(claim, span, verdict) and may
     return a replacement line for the model to try before the exact quote is used.
     Each repair records which of the two produced the kept line, so a run cannot
-    report a model repair it did not make.
+    report a model repair it did not make. repair_attempts above one re-asks with the
+    verdict from the failed attempt, so the second ask carries the new reason.
     """
     verdicts: list[Verdict] = []
     withheld: list[dict] = []
@@ -295,18 +297,25 @@ def verify_blocks(blocks: list[DraftBlock], store, allowlist: set[str], trace=No
                     trace.decide("verifier", "line_rejected", {"claim_id": claim.claim_id, "verdict": verdict.verdict,
                                                                "reason": verdict.reason})
                 repaired, method = None, "quote"
+                first_verdict = verdict
                 if repair_fn is not None:
-                    candidate = repair_fn(claim, span, verdict)
-                    if candidate:
+                    told = verdict
+                    for _ in range(max(1, repair_attempts)):
+                        candidate = repair_fn(claim, span, told)
+                        if not candidate:
+                            break
                         attempt = repair_with_text(claim, candidate)
-                        if verify_claim(attempt, span, allowlist).verdict == "supported":
+                        attempt_verdict = verify_claim(attempt, span, allowlist)
+                        if attempt_verdict.verdict == "supported":
                             repaired, method = attempt, "model"
+                            break
+                        told = attempt_verdict
                 if repaired is None:
                     repaired = repair_with_quote(claim)
                 recheck = verify_claim(repaired, span, allowlist)
                 if recheck.verdict == "supported":
-                    repaired_lines.append({"claim_id": claim.claim_id, "first_pass_verdict": verdict.verdict,
-                                           "first_pass_reason": verdict.reason, "original_text": claim.text,
+                    repaired_lines.append({"claim_id": claim.claim_id, "first_pass_verdict": first_verdict.verdict,
+                                           "first_pass_reason": first_verdict.reason, "original_text": claim.text,
                                            "method": method})
                     claim.text = repaired.text
                     block.text = repaired.text

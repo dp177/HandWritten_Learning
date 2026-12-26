@@ -132,3 +132,37 @@ def test_the_run_reports_the_repair_method_and_the_copied_share():
     returned = source[source.index("    return {"):]
     assert '"repaired_by_model"' in returned
     assert '"copied"' in returned
+
+
+def test_a_second_attempt_is_told_the_reason_for_the_failed_first_attempt():
+    """The retry must be told what went wrong with the candidate, not the original line."""
+    quote = "Popping costs O(1) when the stack is not empty."
+    span = PageSpan("span-c", "doc-t", 0, 1, None, "2.2", ["t"], 0, len(quote), quote, 10)
+    store = type("S", (), {"get_span": staticmethod(lambda sid: span)})()
+    block = DraftBlock("b1", "bullet", 1, "Popping costs O(1).",
+                       [Claim("c1", "b1", "Popping costs O(1).", "span-c", quote)])
+    told: list[str] = []
+
+    def repair(claim, span, verdict):
+        told.append(verdict.reason)
+        return "Popping is cheap." if len(told) == 1 else quote
+
+    kept, verdicts, withheld, repaired = verify_blocks([block], store, {"span-c"},
+                                                       repair_fn=repair, repair_attempts=2)
+    assert len(told) == 2
+    assert "conditional on when" in told[0]
+    # The retry is a fresh verdict on the candidate; whether its wording changes
+    # depends on what the model returned, so that is not asserted here.
+    assert repaired[0]["method"] == "model"
+    assert kept[0].claims[0].text == quote
+    assert repaired[0]["first_pass_reason"] == told[0]
+
+
+def test_two_failed_attempts_still_fall_back_to_the_quote():
+    span = _span()
+    kept, verdicts, withheld, repaired = verify_blocks(
+        [_block(WRONG)], _store(span), {"span-t"},
+        repair_fn=lambda claim, span, verdict: "Inserting at the front costs O(1) in every case.",
+        repair_attempts=2)
+    assert repaired[0]["method"] == "quote"
+    assert kept[0].claims[0].text == QUOTE
