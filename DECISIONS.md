@@ -1419,3 +1419,35 @@ is a floor on the defect rather than a rate for real material. A relationship-aw
 (subject-verb-object comparison between claim and quote, or an entailment model) is the
 candidate fix and is not built yet. Whether the fix belongs in the verifier or in the
 writer's contract is a design question this number does not settle.
+
+## D48. Add relationship checks to the verifier, and measure what they buy and what they cost
+
+**Problem.** D47 measured the verifier accepting 17 of 22 claims that kept every word of a
+sentence and reversed its meaning. A verifier that only asks whether the right tokens are
+present cannot tell "AVL trees are O(log n) worst case, BSTs O(n)" from its reverse.
+
+**Choice.** Four checks on the relation, not the vocabulary: a complexity bound must sit next
+to the same subject in the claim as in the quote; two subjects named in both must keep their
+relative order; a hedged source may not become a universal; and a bound may not change
+direction ("at most" is not "at least").
+
+**Why.** The failure is cheap to construct and expensive to miss: a note that cites the right
+page and says the opposite is worse than a note with no citation, because the citation is what
+makes a reader stop checking.
+
+**Measured.** Minimal pairs: 17/22 accepted before, 5/22 after. Entity swaps 5/5 to 0/5,
+quantifier changes 8/8 to 1/8, bound direction 8/8 to 1/8, changed numbers 0/4 throughout.
+Positive control with the sentence as the quote 83/84 before and after; the pipeline's own
+faithfulness 17/17 extractive and 14/17 naive before and after; 97 tests still pass. So twelve
+of the seventeen holes closed at no measurable cost.
+
+**Rejected.** A blanket "a negation in the quote must appear in the claim" rule: dropping a
+negation is sometimes faithful, and the false-rejection cost of the rule is not measured. Also
+rejected: an entailment model at this stage, which would trade a rule that can be inspected for
+a black box that cannot.
+
+**Open.** Three deleted negations and one bound swap are still accepted; the bound swap has no
+domain term in its sentence and the subject comparison needs one. The checks compare the
+subject matter of this textbook, so claims outside that vocabulary fall back to the token tests.
+And the checks were designed while looking at the same 22 pairs that measure them, so 5/22 is a
+fitted number, not a held-out one; a fresh pair set is the next honest step.

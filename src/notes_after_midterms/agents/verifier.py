@@ -44,6 +44,15 @@ CONTRADICTIONS = [
     (("stable",), ("unstable",)),
 ]
 STOP = set("the a an of to in and or for is are was were be been with that this it its as at by from on into than then when if each every all not no costs cost".split())
+# Vocabulary the relationship checks below compare. It is the subject matter of
+# the fixtures, not a general ontology, so a claim about something outside it is
+# checked by the token tests only. That limit is recorded in D48.
+DOMAIN_TERMS = ("binary search tree", "binary tree", "linked list", "avl tree", "hash table",
+                "merge sort", "call stack", "array", "stack", "queue", "deque", "quicksort",
+                "recursion", "heap", "table", "tree", "list", "node")
+QUOTE_HEDGES = (" some ", " may ", " can ", " usually ", " typically ", " often ", " in most ")
+LOWER_WORDS = ("at least", "minimum", "no less than", "lower bound")
+UPPER_WORDS = ("at most", "maximum", "no more than", "upper bound")
 
 
 def _norm_complexity(text: str) -> set[str]:
@@ -72,6 +81,23 @@ def _qualifiers(text: str) -> set[str]:
     cleaned = re.sub(r"[^a-z0-9\- ]", " ", text.lower())
     low = " " + re.sub(r"\s+", " ", cleaned).strip() + " "
     return {name for name, forms in QUALIFIERS.items() if any(f" {f} " in low for f in forms)}
+
+
+def _terms(text: str) -> list[str]:
+    """Domain terms in the order they appear, longest match first, no overlaps."""
+    low = text.lower()
+    found: list[tuple[int, int, str]] = []
+    for term in sorted(DOMAIN_TERMS, key=len, reverse=True):
+        for match in re.finditer(rf"\b{re.escape(term)}s?\b", low):
+            if any(start <= match.start() < end for start, end, _ in found):
+                continue
+            found.append((match.start(), match.end(), term))
+    return [term for _, _, term in sorted(found)]
+
+
+def _nearest_term(text: str) -> str | None:
+    terms = _terms(text)
+    return terms[-1] if terms else None
 
 
 def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Verdict:
@@ -148,6 +174,53 @@ def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Ve
     if quote_has_condition and not claim_has_condition and not implementation_only:
         return Verdict(claim.claim_id, "insufficient",
                        "the quote is conditional and the claim drops the condition", checks)
+
+    # -- relationships -----------------------------------------------------
+    # Everything above asks whether the right words are present. These three ask
+    # whether they are arranged the same way, which is the failure D47 measured:
+    # 17 of 22 claims that kept every word and reversed the meaning were accepted.
+    claim_terms = _terms(claim_text)
+    quote_terms = _terms(quote)
+
+    # A bound must sit next to the same subject in both.
+    for bound in COMPLEXITY.finditer(claim_text):
+        claim_subject = _nearest_term(claim_text[:bound.start()])
+        if claim_subject is None:
+            continue
+        quote_subject = _nearest_term(quote[:max(0, quote.find(bound.group(0)))]) if bound.group(0) in quote else None
+        if quote_subject is not None and quote_subject != claim_subject:
+            return Verdict(claim.claim_id, "contradicted",
+                           f"the claim attaches {bound.group(0)} to {claim_subject} while the quote attaches it to {quote_subject}",
+                           checks)
+
+    # Two subjects mentioned in both must keep their relative order.
+    shared = [t for t in dict.fromkeys(claim_terms) if t in quote_terms]
+    if len(shared) >= 2:
+        claim_order = [t for t in dict.fromkeys(claim_terms) if t in shared][:2]
+        quote_order = [t for t in dict.fromkeys(quote_terms) if t in shared][:2]
+        if len(claim_order) == 2 and len(quote_order) == 2 and claim_order != quote_order:
+            return Verdict(claim.claim_id, "contradicted",
+                           f"the claim mentions {claim_order[0]} before {claim_order[1]}, the quote the other way round",
+                           checks)
+
+    # A bound may not change direction: "at most" is not "at least".
+    claim_lower = any(w in low_claim for w in LOWER_WORDS)
+    claim_upper = any(w in low_claim for w in UPPER_WORDS)
+    quote_lower = any(w in low_quote for w in LOWER_WORDS)
+    quote_upper = any(w in low_quote for w in UPPER_WORDS)
+    if claim_lower and quote_upper and not quote_lower:
+        return Verdict(claim.claim_id, "contradicted",
+                       "the claim states a lower bound where the quote states an upper bound", checks)
+    if claim_upper and quote_lower and not quote_upper:
+        return Verdict(claim.claim_id, "contradicted",
+                       "the claim states an upper bound where the quote states a lower bound", checks)
+
+    # A hedge in the source may not become a universal in the claim.
+    low_quote_pad = f" {quote.lower()} "
+    if claim_universal and not any(u in low_quote_pad for u in UNIVERSALS) \
+            and any(h in low_quote_pad for h in QUOTE_HEDGES):
+        return Verdict(claim.claim_id, "contradicted",
+                       "the claim states a universal where the quote hedges", checks)
 
     # -- coverage ----------------------------------------------------------
     claim_words = {_stem(w) for w in _words(claim_text)}

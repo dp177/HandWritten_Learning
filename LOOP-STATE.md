@@ -6,8 +6,8 @@ summary; fix this file.
 
 ## Where the loop is
 
-Round 2 (what the verifier does not check), 2026-12-26. Round 0 was setup; round 1
-was clean-clone reproducibility.
+Round 3 (relationship checks in the verifier), 2026-12-26. Round 0 was setup; round 1
+was clean-clone reproducibility; round 2 measured what the verifier does not check.
 
 Round 2 result: 22 minimal pairs that keep every token and change only the
 relationship, 17 accepted by the verifier (0.77), including every entity swap and
@@ -15,7 +15,13 @@ every quantifier change, while it caught every changed number (0/4 accepted). Th
 positive control is 83/84 with the sentence as the quote and 55/84 with the span as
 the quote, which explains 8 of the local writer's 15 repairs.
 
-Next: the fix the number calls for, then his ChatGPT's items in its own order.
+Round 3 result: four relationship checks (bound subject, subject order, hedge to
+universal, bound direction) take the minimal-pair acceptance rate from 17/22 to 5/22
+while the positive control stays 83/84 and the pipeline's faithfulness stays 17/17 and
+14/17. Twelve of seventeen holes closed at no measured cost.
+
+Next: a fresh minimal-pair set so the 5/22 stops being fitted, then his ChatGPT's
+items in its own order (independent answerability benchmark, then emphasis).
 
 Round 1 result: a fresh clone, a fresh virtualenv and `requirements.txt` alone give
 97 passing tests and an eval run whose numbers match the README table except two,

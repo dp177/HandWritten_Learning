@@ -137,9 +137,13 @@ extractive writer never refuses and has no way to: on evidence that cannot answe
 the requirement it still fills the budget, citing 10 of 10, and every one of those
 lines passes the checker because it is a verbatim copy of the wrong evidence. The
 local model refused all 10, which looks perfect until the control row: it also
-refused 7 of 10 when the evidence did answer the question. So its refusal is mostly
-not a judgement about the evidence, and a writer that always refuses would score the
-same on the first row alone. Where it did write, it dropped conditions and bounds:
+refused 7 of 10 when the evidence did answer the question, and none of the three
+lines it did write passed the evidence check. So on this paired benchmark the model
+did not distinguish answerable from unanswerable requirements, and produced no
+verified answers in either group. That is weaker than "its refusal ignores the
+evidence": a model applying an over-conservative threshold, or fighting an unclear
+instruction, would produce the same table. What the numbers do not settle is which
+of those it is. Where it did write, it dropped conditions and bounds:
 8 of 15 lines failed the evidence check on the first pass, all as `insufficient`,
 and were repaired to their exact quote. The rendered notes stayed fully cited
 because the repair path, not the writer, is what keeps them honest.
@@ -196,10 +200,38 @@ condition the claim dropped, so the same sentence passes or fails depending on h
 much text is called the quote. The local-model writer cites a span, which is why
 8 of its 15 lines needed repair.
 
-Read plainly: the verifier catches a changed number every time and a deleted
-negation three times in four, and it accepts every relationship reversal and every
-quantifier change. It establishes that a citation exists and that the vocabulary
-matches. It does not establish that the line means what the source means.
+Read plainly, before the fix: the verifier caught a changed number every time and a
+deleted negation once in four, and accepted every relationship reversal and every
+quantifier change. It established that a citation exists and that the vocabulary
+matched. It did not establish that the line meant what the source meant.
+
+Three relationship checks were then added to the evidence check: a bound must sit
+next to the same subject in the claim as in the quote, two subjects mentioned in
+both must keep their relative order, and a hedged source ("some", "may") may not
+become a universal ("every", "always"). A fourth compares bound direction, so "at
+most" may not become "at least".
+
+| | Before | After |
+| --- | --- | --- |
+| Minimal pairs accepted | 17/22 (0.77) | 5/22 (0.23) |
+| Entity swap | 5/5 | 0/5 |
+| Quantifier change | 8/8 | 1/8 |
+| Bound direction | 8/8 | 1/8 |
+| Deleted negation | 3/4 | 3/4 |
+| Changed number | 0/4 | 0/4 |
+| Positive control, sentence as quote | 83/84 | 83/84 |
+| Positive control, span as quote | 55/84 | 53/84 |
+| Pipeline faithfulness | 17/17, 14/17 | 17/17, 14/17 |
+
+Twelve of the seventeen holes closed at no cost: the positive control and the
+pipeline's own faithfulness numbers did not move. The five that remain are honest
+limits. The three deleted negations are left alone because dropping a negation is
+sometimes faithful ("the cost does not grow with n" supports "the cost is
+constant"), and a blanket rule would reject those; the cost of that rule is not
+measured yet. The bound swap that survives has no domain term in its sentence, and
+the subject comparison needs one. And the checks compare the subject matter of this
+textbook, so a claim about something outside that vocabulary is still checked by
+the token tests alone.
 
 ### Structural emphasis: the ceiling moved, the model did not clear it
 
