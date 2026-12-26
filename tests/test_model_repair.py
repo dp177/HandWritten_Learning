@@ -166,3 +166,15 @@ def test_two_failed_attempts_still_fall_back_to_the_quote():
         repair_attempts=2)
     assert repaired[0]["method"] == "quote"
     assert kept[0].claims[0].text == QUOTE
+
+
+def test_the_rendered_section_says_how_many_lines_are_copies():
+    from notes_after_midterms.render import render_markdown
+
+    span = _span()
+    store = _store(span)
+    written = Claim("c1", "b1", "Inserting at the front of an array costs O(n).", "span-t", QUOTE)
+    copied = Claim("c2", "b1", QUOTE, "span-t", QUOTE)
+    block = DraftBlock("b1", "bullet", 1, written.text, [written, copied])
+    markdown = render_markdown([block], store, "2.1", "Arrays", "brief")
+    assert "_lines: 2, of which 1 are the cited sentence word for word_" in markdown

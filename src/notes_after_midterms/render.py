@@ -28,8 +28,23 @@ def _ref(store, block: DraftBlock) -> str:
     return f"{label} · {path}"
 
 
+def _copied_share(blocks: list[DraftBlock]) -> tuple[int, int]:
+    """How many of the kept lines are the evidence sentence itself, out of how many.
+
+    A line that is the quote verbatim was copied, not written, and a reader is
+    entitled to know that before trusting the prose. This is the number the render
+    carries rather than a claim about faithfulness.
+    """
+    claims = [c for b in blocks for c in b.claims]
+    copied = sum(1 for c in claims
+                 if " ".join(c.text.split()).lower() == " ".join(c.quote.split()).lower())
+    return copied, len(claims)
+
+
 def render_markdown(blocks: list[DraftBlock], store, section_id: str, title: str, band: str) -> str:
-    lines = [f"# {section_id} {title}", "", f"_depth: {band}_", ""]
+    copied, total = _copied_share(blocks)
+    lines = [f"# {section_id} {title}", "", f"_depth: {band}_",
+             f"_lines: {total}, of which {copied} are the cited sentence word for word_", ""]
     for block in blocks:
         if block.block_type in ("heading", "subheading"):
             level = "#" * (2 if block.block_type == "heading" else 3)

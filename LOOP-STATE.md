@@ -287,3 +287,26 @@ Two things to try in order: (1) let it try twice, second attempt told the new re
 since one retry left five failures untouched; (2) if that stalls, stop repairing and
 report the copied share in the rendered output, so the notes say which lines are
 copies. Measure against 7/15, 6 repaired, 2 withheld, 6 of 13 copied.
+
+## Round 17 (2026-12-27, head c3334d1)
+
+Second append attempt: no gain (3 of 8 either way, 101 model calls against 85), so the
+repair thread is closed. Record: `eval/repair-retry-and-copied-share-2026-12-27.log`.
+
+  column                mode     claims  first pass  repaired  by model  copied  withheld
+  extractive            quote    17      17          0         0         17      0
+  ollama                quote    15       7          6         0          6      2
+  ollama_model_repair   model    15       7          7         2          5      1
+  ollama_append_repair  append   15       7          7         3          5      1
+  ollama_append_twice   append2  15       7          7         3          5      1
+
+Product change: `render_markdown` now opens every section with
+`_lines: N, of which M are the cited sentence word for word_`, computed from the kept
+lines. Locally, the extractive writer's 3.1 reads 6 of 6.
+
+Next: the repair question is settled, so go back to the measurement the README leans
+on hardest and has the least of: the emphasis ladder rests on twelve labels and the
+retrieval ablation on four cross-section prompts. Either widen one of them or run the
+blind style comparison the README lists as not built, whichever can be done without
+people. Prefer the retrieval ablation: more cross-section prompts can be authored from
+the fixture textbook without asking anyone.

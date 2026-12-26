@@ -1,0 +1,46 @@
+A second repair attempt, and the copied share in what the reader sees, 2026-12-27
+===============================================================================
+
+Why. The append repair fixed 3 of 8 rejected lines with one attempt. This run gives
+it a second attempt, told the reason the first candidate failed, and asks whether the
+retry earns its extra model call. When it did not, the section render was changed to
+say how many of its lines are copies, so the reader is told rather than left to work
+it out.
+
+Where:    Kaggle notebook, account djp177, free GPU session (2x Tesla T4, 15360 MiB each)
+Notebook: https://www.kaggle.com/code/djp177/handwritten-learning-local-writer-refusal-probe
+Model:    qwen2.5:7b-instruct, embeddings bge-m3, Ollama 0.40.26
+Command:  bash eval/kaggle_run.sh   (fresh clone at c3334d1, four repair modes in one run)
+          101 model calls, 106.5 s of model time, 117.5 s wall clock
+
+Printed by the run
+------------------
+Writer task, sections 3.1-3.3:
+
+  column                mode      claims  first pass  repaired  by model  copied  withheld
+  extractive            quote     17      17 (1.00)   0         0         17      0
+  ollama                quote     15       7 (0.467)  6         0          6      2
+  ollama_model_repair   model     15       7 (0.467)  7         2          5      1
+  ollama_append_repair  append    15       7 (0.467)  7         3          5      1
+  ollama_append_twice   append2   15       7 (0.467)  7         3          5      1
+
+The retry earns nothing: 3 of 8 either way, for 101 model calls against 85. A model
+that could not fix the line with the reason cannot fix it with a second reason. The
+free rewrite came out at 2 this run against 1 last run, which is the same draft noise
+that moves the withheld count between columns: temperature 0 is not bit-identical
+across separate generations.
+
+So the repair thread stops here. The append repair stays available because it is
+better than the alternatives, but the honest conclusion is that most of the local
+model's faithful lines are copied from the evidence, and the render now says so.
+
+What changed in the product
+---------------------------
+`render_markdown` writes a second italic line under the section title:
+
+  _lines: 6, of which 6 are the cited sentence word for word_
+
+on a locally generated section 3.1 with the shipped extractive writer, and the same
+line reads `_lines: 13, of which 6 ...` for the local-model sections measured above.
+A reader now sees the share before reading the prose, and the number is computed from
+the kept lines rather than asserted.

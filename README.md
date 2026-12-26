@@ -215,9 +215,15 @@ at this reported 0 of 8, which was a measurement bug: the count was written into
 saved run row and not into the result the probe reads, so the probe reported a zero it
 never measured. That is now a test (`eval/repair-modes-2026-12-27.log`).
 
-The number worth carrying forward is the copied share: with the shipped repair path,
-6 of the 13 kept local-model lines in these three sections are the evidence sentence
-verbatim rather than prose the model wrote. The append repair takes that to 5.
+A second repair attempt earns nothing: 3 of 8 either way, for 101 model calls against
+85, so the repair thread stops there.
+
+The number worth carrying forward is the copied share, and the render now carries it:
+every section opens with a line such as `_lines: 6, of which 6 are the cited sentence
+word for word_`. With the shipped repair path, 6 of the 13 kept local-model lines in
+these three sections are the evidence sentence verbatim rather than prose the model
+wrote; the append repair takes that to 5. The extractive writer is 17 of 17 copies by
+design, and its sections say so.
 
 Caveats, in order of how much they matter: twenty probes and fifteen claims are small;
 one model, one temperature (0), one GPU; the one-line probe says a refusal is
