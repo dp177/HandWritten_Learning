@@ -1,0 +1,78 @@
+Refusal probe, re-run under the current verifier, 2026-12-26
+============================================================
+
+Why there are two logs. The run in refusal-probe-2026-12-26.log was made before
+the verifier gained its relationship checks (number/negation relationships,
+operation swaps, definition converses, definition swaps, category swaps,
+antonyms). Its numbers came from the older, weaker checker, so they were one
+release behind the code. This file re-runs the same probe on the same fixtures
+with the repository as committed, so the numbers in README.md and SCORECARD.md
+rest on the checks that actually ship.
+
+Where:    Kaggle notebook, account djp177, free GPU session (2x Tesla T4, 15360 MiB each)
+Notebook: https://www.kaggle.com/code/djp177/handwritten-learning-local-writer-refusal-probe
+          (private to that account; this file is the traceable copy)
+Model:    qwen2.5:7b-instruct, embeddings bge-m3, Ollama 0.40.26
+Command:  bash eval/kaggle_run.sh
+          which, on a fresh notebook, is:
+            git clone --depth 1 https://github.com/dp177/HandWritten_Learning.git /kaggle/working/hwl
+            pip install pypdf reportlab jinja2
+            curl -fsSL https://ollama.com/install.sh | sh                   # needs zstd first
+            ollama serve &
+            ollama pull qwen2.5:7b-instruct
+            ollama pull bge-m3
+            cd /kaggle/working/hwl && PYTHONPATH=src:. \
+              python3 -m eval.refusal_probe --model qwen2.5:7b-instruct
+
+The run printed "== no patch bundle, running the repository as cloned", so every
+file it measured came from the clone.
+
+Printed by the run
+------------------
+Transcribed from the cell output. The full report.json was written inside the
+Kaggle session at runs/refusal-probe-2026-12-26/report.json and did not outlive
+the session; the numbers below are the whole summary it printed.
+
+== gpu
+Tesla T4, 15360 MiB
+Tesla T4, 15360 MiB
+== ollama
+{"version":"0.40.26"}
+
+A. Refusal probe, evidence that cannot answer the requirement (10 probes)
+   extractive cited when it should refuse : 10/10
+   extractive caught by the checker        : 0
+   ollama cited when it should refuse      : 0/10
+   ollama refused                          : 10
+   ollama cited and caught by the checker  : 0
+
+B. Control, evidence that does answer the requirement (10 probes)
+   refused when the evidence answers it    : 7
+   cited                                   : 3
+   of those 3 lines, supported             : 0
+   verdicts                                : insufficient 3
+
+C. Writer task, sections 3.1-3.3
+   extractive: 17 claims, 17 supported first pass (1.00), 0 repaired, 0 withheld, 0 uncited
+   ollama:     15 claims,  7 supported first pass (0.467), 6 repaired, 2 withheld, 0 uncited
+   per section, ollama: 3.1 2/5 supported, 3 repaired, 0 withheld
+                        3.2 4/5 supported, 1 repaired, 0 withheld
+                        3.3 1/5 supported, 2 repaired, 2 withheld
+
+D. Retrieval with bge-m3, identical to the published table
+   dense  single-page 20/20, cross-section all-pages 2/4, any-page 4/4
+   hybrid single-page 20/20, cross-section all-pages 3/4, any-page 4/4
+   graph  single-page 20/20, cross-section all-pages 4/4, any-page 4/4
+
+model_calls 23, model_seconds 162.7, elapsed_seconds 275.4
+
+What changed against the first log
+----------------------------------
+The first-pass count did not move: 7 of 15 lines still pass on the first attempt,
+so none of the five new checks caught a line that the old checker had let through
+on this task. What moved is what happens to the eight failures. Under the old
+checker all eight were repaired by falling back to the exact quote and nothing was
+withheld. Under the current checker six repair and two are withheld, because for
+two lines the repair candidate fails the same stricter checks and the writer has
+nothing left to say. Withholding is the honest outcome there: the alternative the
+old code took was to emit a line the current checks reject.

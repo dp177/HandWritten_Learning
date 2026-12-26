@@ -124,8 +124,10 @@ All of this is on synthetic fixtures, not my notebook. Read the caveats.
 
 The writer can run on an open model served by Ollama instead of the extractive
 writer, so no page leaves the machine. Measured on a free Kaggle T4 (x2) with
-`qwen2.5:7b-instruct` at 4-bit and `bge-m3` for embeddings: 13 model calls, 151 s
-of model time, 261 s wall clock including ingest.
+`qwen2.5:7b-instruct` at 4-bit and `bge-m3` for embeddings: 23 model calls, 163 s
+of model time, 275 s wall clock including ingest. The numbers below are the re-run
+under the current verifier, not the first run; `eval/refusal-probe-2026-12-26-rerun.log`
+says why and what moved.
 
 | What | Extractive (shipped) | qwen2.5:7b via Ollama | Denominator |
 | --- | --- | --- | --- |
@@ -133,8 +135,8 @@ of model time, 261 s wall clock including ingest.
 | ...of those citations the verifier catches afterwards | 0 | 0 | of the cited |
 | Refuses on evidence that *does* answer the requirement (over-refusal) | 0 | 7 | 10 probes |
 | First-pass supported lines, sections 3.1-3.3 | 17 | 7 | 17 / 15 claims |
-| Lines repaired by falling back to the exact quote | 0 | 8 | — |
-| Lines withheld | 0 | 0 | — |
+| Lines repaired by falling back to the exact quote | 0 | 6 | — |
+| Lines withheld because no repair passed the checks | 0 | 2 | — |
 | Retrieval with bge-m3, single-page recall@6 | 1.00 | 1.00 | 20 prompts |
 
 Read together, the three rows say different things and all three belong here. The
@@ -149,9 +151,14 @@ verified answers in either group. That is weaker than "its refusal ignores the
 evidence": a model applying an over-conservative threshold, or fighting an unclear
 instruction, would produce the same table. What the numbers do not settle is which
 of those it is. Where it did write, it dropped conditions and bounds:
-8 of 15 lines failed the evidence check on the first pass, all as `insufficient`,
-and were repaired to their exact quote. The rendered notes stayed fully cited
-because the repair path, not the writer, is what keeps them honest.
+8 of 15 lines failed the evidence check on the first pass, all as `insufficient`;
+6 were repaired to their exact quote and 2 were withheld, because for those two the
+repaired line failed the same checks and there was nothing left to emit. The
+rendered notes stayed fully cited because the repair path, not the writer, is what
+keeps them honest. The first run of this probe, made before the verifier gained its
+relationship checks, repaired all 8 and withheld none; the first-pass count is the
+same in both, so the stricter checks did not catch a new bad line here, they
+stopped two bad repairs from being printed.
 
 bge-m3 reproduces the shipped retrieval numbers exactly (single-page 20/20;
 cross-section all-pages dense 0.50, hybrid 0.75, graph 1.00), so a weaker index is
