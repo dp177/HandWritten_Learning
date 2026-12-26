@@ -1,0 +1,55 @@
+One-line prompt variants, same 60 probes, 2026-12-27
+===================================================
+
+Why. The widened run showed the local model refuses 12 of 20 answerable requirements
+and that burying the answer barely changes it, so the refusals are a prompt problem
+rather than a retrieval one. This run changes one thing about the prompt at a time
+and measures all 60 probes for each variant, so the comparison is like for like.
+
+Where:    Kaggle notebook, account djp177, free GPU session (2x Tesla T4, 15360 MiB each)
+Notebook: https://www.kaggle.com/code/djp177/handwritten-learning-local-writer-refusal-probe
+Model:    qwen2.5:7b-instruct, embeddings bge-m3, Ollama 0.40.26
+Command:  bash eval/kaggle_run.sh   (fresh clone at c7b90e4, four variants in a loop)
+
+Variants (src/notes_after_midterms/agents/ollama_writer.py, pinned by
+tests/test_prompt_variants.py so each changes only what it claims to):
+  base            the prompt the earlier runs used
+  answer_criteria rule 3 says what counts as answering, before asking for a refusal
+  refusal_last    the evidence comes before the refusal rule instead of after it
+  restate         the model first restates the requirement in one line, which is then
+                  put in the prompt before the rules (one extra model call per probe)
+
+Printed by the runs
+-------------------
+                                   answerable, answer in top six | answer ranked last | absent evidence
+variant          model calls      refused      supported      | refused   supported | cited
+base             63               12/20 (0.60) 4/20 (0.20)    | 13/20     3/20      | 0/20
+answer_criteria  63               10/20 (0.50) 5/20 (0.25)    | 12/20     4/20      | 0/20
+refusal_last     63               14/20 (0.70) 3/20 (0.15)    | 17/20     1/20      | 0/20
+restate          123              9/20 (0.45)  6/20 (0.30)    | 10/20     5/20      | 0/20
+
+Writer task (sections 3.1-3.3), identical in all four runs because it uses the
+section prompt and not the probe prompt: extractive 17/17 first pass; local 7/15
+first pass, 6 repaired, 2 withheld.
+
+What the comparison says
+------------------------
+restate is the only variant that improves both answerable groups at once: over the
+40 answerable probes it refuses 19 instead of 25, and 11 of its written lines pass
+the verifier instead of 7, with the absent-evidence group still at 0/20 cited. It
+costs a second model call per probe (123 against 63) and about three times the model
+time.
+
+refusal_last is a clean negative: putting the evidence before the refusal rule makes
+the model refuse more, 14 of 20 and 17 of 20, and it writes fewer supported lines
+than any other variant. Where the refusal instruction sits matters, and later is
+worse.
+
+answer_criteria sits between base and restate on both groups, so saying what counts
+as answering helps a little; making the model restate the requirement helps more.
+
+What this cannot settle: 20 probes per group, so a two- or three-probe difference is
+inside noise. The direction is consistent across both answerable groups for restate
+and for refusal_last, which is why the conclusion is drawn from the pair rather than
+from either group alone. The section-writing path still uses the base prompt, so
+none of this has been measured on the task the pipeline actually runs.

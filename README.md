@@ -178,6 +178,28 @@ Burying the answer changes almost nothing (refusal 0.60 to 0.65, supported 0.20 
 0.15 over 20 paired probes), so the refusals are not a ranking problem a better
 retriever would fix.
 
+### Which prompt refuses least, 2026-12-27
+
+The one-line prompt was varied one thing at a time, on the same 60 probes, with the
+differences pinned by tests so each variant changes only what it claims to.
+
+| Prompt variant | Answerable, answer in top six | ...supported | Answer ranked last | ...supported | Absent evidence | Model calls |
+| --- | --- | --- | --- | --- | --- | --- |
+| base | refused 12/20 | 4/20 | refused 13/20 | 3/20 | cited 0/20 | 63 |
+| answer criteria in the rules | refused 10/20 | 5/20 | refused 12/20 | 4/20 | cited 0/20 | 63 |
+| evidence before the refusal rule | refused 14/20 | 3/20 | refused 17/20 | 1/20 | cited 0/20 | 63 |
+| restate the requirement first | refused 9/20 | 6/20 | refused 10/20 | 5/20 | cited 0/20 | 123 |
+
+Restating the requirement first is the only variant that improves both answerable
+groups at once: 19 refusals instead of 25 over the 40 answerable probes, and 11 of
+its written lines pass the verifier instead of 7, with the absent-evidence group
+still at 0 of 20 cited. It costs a second model call per probe. Putting the evidence
+before the refusal rule is a clean negative: the model refuses more, 14 and 17 of 20.
+Twenty probes per group means a two- or three-probe difference is inside noise, so
+the conclusion rests on the direction holding in both groups, not on either alone.
+The section-writing path still uses the base prompt, so none of this is measured on
+the task the pipeline actually runs.
+
 Caveats, in order of how much they matter: twenty probes and fifteen claims are small;
 one model, one temperature (0), one GPU; the one-line probe says a refusal is
 allowed while the section task asks for a fixed number of lines, and the same model

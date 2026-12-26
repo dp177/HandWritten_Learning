@@ -199,3 +199,24 @@ prints their denominators with no model call (and exits 2 on an empty store).
 Next: the refusal is a prompt problem, not a ranking problem, so the next round
 should change one thing about the prompt (what counts as answering, or where the
 refusal instruction sits) and re-measure both groups on the same 20/20/20 probes.
+
+## Round 13 (2026-12-27, head after the variants commit)
+
+Four one-line prompt variants, one thing changed at a time, same 60 probes each.
+Full record: `eval/prompt-variants-2026-12-27.log`.
+
+                        answer in top six      answer ranked last     absent evidence
+  base                  refused 12/20, sup 4   refused 13/20, sup 3   cited 0/20
+  answer_criteria       refused 10/20, sup 5   refused 12/20, sup 4   cited 0/20
+  refusal_last          refused 14/20, sup 3   refused 17/20, sup 1   cited 0/20
+  restate               refused  9/20, sup 6   refused 10/20, sup 5   cited 0/20
+
+restate wins: 19 refusals instead of 25 over the 40 answerable probes, 11 supported
+lines instead of 7, no new bad citations, at the cost of a second model call per
+probe. refusal_last is a clean negative. The writer task is unchanged in all four
+runs because it uses the section prompt, which no variant touched.
+
+Next: put the restate step into the section prompt (`write()`) and measure the writer
+task, 3.1-3.3, against the current 7/15 first pass with 6 repaired and 2 withheld.
+That is the first time any of this reaches the task the pipeline actually runs. Keep
+the probe variants as the cheaper instrument for anything after that.
