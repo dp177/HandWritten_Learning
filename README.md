@@ -227,7 +227,12 @@ of quantifier.
 Three families added after those checks were written, and never used to design them,
 show where the limit is. Definition converses ("a leaf is a node with no children" to
 "a leaf is not a node with no children") are caught 6 of 7, because the negation rule
-already covers them, so the rule set is not useless on unfamiliar edits. Operation swaps ("enqueue removes at the rear and
+already covers them, so the rule set is not useless on unfamiliar edits. Swapping a
+definition's subject and predicate ("a stack is a collection with last-in-first-out
+order" to "a collection with last-in-first-out order is a stack") is accepted 10 of
+10, but five of those ten are still true statements, so the family is half valid. The
+five that are broken English ("O(n log n) in the best, average and worst case is a
+total cost") all passed, which says the checker reads words and not sentences. Operation swaps ("enqueue removes at the rear and
 dequeue adds from the front") were accepted 3 of 3, and cause-effect reversals 4 of
 4, though a reversed explanation is often still true, so only the operation swaps
 count as defects. The qualifier family: qualifier swaps ("best case" to "worst
@@ -252,11 +257,18 @@ real span that cannot answer the requirement.
 | False rejection: answerable requirement whose line was rejected | 0 | 10 |
 | Relevance: accepted and covering half the requirement's content words | 5 | 10 |
 | Repair success: repaired, supported, and still on the requirement | 0 | 0 |
-| Requirement-aware: accepted *and* its cited sentence satisfies an atomic requirement | 9 | 10 |
+| Requirement gate on, pipeline run: lines kept / checked | 17 / 20 | 20 |
 | Requirement-aware: accepted and meeting no requirement | 1 | 10 |
 | Requirement-aware: unanswerable pairing that did meet one (the probe was wrong) | 1 | 10 |
 | With a requirement gate: false acceptance | 1 | 10 |
 | With a requirement gate: false rejection | 1 | 10 |
+
+The gate is now an option in the controller (`NOTES_REQUIRE_GATE=1`, off by default).
+With it on, the pipeline keeps 17 of 20 lines instead of all 20: three accepted lines
+satisfied no atomic requirement of their section. Syllabus coverage does not move
+(0.50 and 0.70 either way), so the three lines were costing nothing to drop. What the
+gate cannot do is decide whether the remaining lines answer their requirement well; it
+can only say that their cited sentence matched a requirement's word groups.
 
 The requirement-aware rows use the atomic requirements frozen in
 `fixtures/syllabus/requirements.json` rather than the content-word proxy, and they

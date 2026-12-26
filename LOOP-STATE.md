@@ -6,7 +6,7 @@ summary; fix this file.
 
 ## Where the loop is
 
-Round 6 (requirement-aware gate), 2026-12-26. Round 5 was the answerability measurement. Round 4 was the hold-out; round 3
+Round 7 (gate enforced, fifth family), 2026-12-26. Round 6 was the gate simulation. Round 5 was the answerability measurement. Round 4 was the hold-out; round 3
 the relationship checks. Round 0 was setup; round 1
 was clean-clone reproducibility; round 2 measured what the verifier does not check.
 
@@ -39,8 +39,13 @@ of 10 accepted answerable lines satisfy one, against 5 of 10 on the content-word
 so the proxy was too pessimistic. Gating on it would take false acceptance from 10/10
 to 1/10 for one false rejection; simulated, not enforced.
 
-Next: enforce the gate in the pipeline and measure its cost on the pipeline's own
-tables, then emphasis. Keep one transformation family unseen every round.
+Round 7 result: the gate is now an option (NOTES_REQUIRE_GATE=1) and keeps 17 of 20
+lines, with coverage unchanged at 0.50 and 0.70. A fifth family, swapping a
+definition's subject and predicate, is accepted 10 of 10, but half of those converses
+are true, so the family is half valid; the five malformed ones all passed.
+
+Next: emphasis, his ChatGPT's second-ranked item, with the paired comparison it asked
+for. Keep one transformation family unseen every round.
 
 Round 1 result: a fresh clone, a fresh virtualenv and `requirements.txt` alone give
 97 passing tests and an eval run whose numbers match the README table except two,

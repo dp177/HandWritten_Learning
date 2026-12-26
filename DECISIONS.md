@@ -1559,3 +1559,28 @@ not close it.
 
 **Open.** Enforcing it in the pipeline is the next step and needs a measured cost on the
 pipeline's own faithfulness and coverage tables, not only on this probe.
+
+## D53. Enforce the requirement gate, and report what it costs
+
+**Problem.** D52 simulated the gate and found nine false accepts traded for one false rejection.
+A simulation is not a pipeline change, and the pipeline has its own tables that a stricter
+acceptance rule could damage.
+
+**Choice.** `NOTES_REQUIRE_GATE=1` turns the gate on in the controller: a line is withheld when
+its cited sentence satisfies no atomic requirement of an outcome the section must cover. Off by
+default, because the matcher looks for word groups.
+
+**Measured.** With the gate on, the pipeline keeps 17 of 20 lines; three accepted lines satisfied
+no requirement of their section and are withheld rather than repaired. Syllabus coverage is
+unchanged at 0.50 and 0.70, style 0.75, and the faithfulness table reports 17/20 with three
+`no_requirement` failures. So the three lines cost nothing to drop, which is the number that
+decides whether the gate is worth having on by default.
+
+**Rejected.** Repairing a gated line to its quotation, which is what the verifier does elsewhere:
+the quotation is faithful and the line is irrelevant, so a repair would keep exactly the failure
+the gate exists to remove.
+
+**Open.** The gate is coarse in both directions: it can pass the right nouns in the wrong relation
+(D47) and it can drop a good line whose sentence phrases the requirement differently. Three
+withheld lines out of twenty is a small sample of the second failure, and coverage not moving is
+weak evidence that it does not matter.
