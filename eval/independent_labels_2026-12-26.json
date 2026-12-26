@@ -1,0 +1,17 @@
+{
+  "what": "Topic bands written by a different author, from the note pages alone, blind to every feature and to the code.",
+  "author": "his ChatGPT, asked in a fresh conversation with only the six note pages' block text",
+  "asked": "band each topic brief/standard/deep by how much space and structure the student gave it, using a stated rubric; judge only from the pages",
+  "labels": [
+    {"topic": "Arrays and Lists", "band": "deep", "basis": "two pages with insertion/deletion substructure and an array versus linked-list cost comparison"},
+    {"topic": "Stacks and Queues", "band": "brief", "basis": "four explanatory bullets without subheadings or worked examples"},
+    {"topic": "Recursion", "band": "deep", "basis": "multiple subheadings across two pages with a merge sort example and complexity analysis"}
+  ],
+  "project_labels_for_the_same_three": [
+    {"topic": "Arrays and Lists", "band": "deep"},
+    {"topic": "Stacks and Queues", "band": "brief"},
+    {"topic": "Recursion", "band": "deep"}
+  ],
+  "agreement": "3/3 at section level",
+  "limit": "Three topics, not twelve. The emphasis ladder is scored at topic granularity, so this validates the labels' direction and not the ladder."
+}
