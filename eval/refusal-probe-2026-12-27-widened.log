@@ -1,0 +1,70 @@
+Refusal probe, widened to the whole syllabus, 2026-12-27
+=========================================================
+
+Why this run. The previous run measured over-refusal on ten second-half outcomes
+and found the local model refused 7 of 10 while none of the 3 lines it did write
+passed the evidence check. Ten cases and three lines are thin for the sentence the
+README draws from them, so this run puts every outcome in the syllabus through the
+same one-line task, twice: once with the section's own top six spans, and once with
+the same spans reordered so the best-matching one is last. Both groups are built
+from requirement text and span text only, so neither is fitted to what the model got
+wrong. The refusal group was widened to every outcome as well, so the two sides of
+the measurement share a denominator.
+
+Where:    Kaggle notebook, account djp177, free GPU session (2x Tesla T4, 15360 MiB each)
+Notebook: https://www.kaggle.com/code/djp177/handwritten-learning-local-writer-refusal-probe
+Model:    qwen2.5:7b-instruct, embeddings bge-m3, Ollama 0.40.26
+Command:  bash eval/kaggle_run.sh   (fresh clone of the repository at 271eb3b, no patch bundle)
+          63 model calls, 48.8 s of model time, 54.8 s wall clock
+
+Printed by the run
+------------------
+Transcribed from the cell output. The full report.json was written inside the
+Kaggle session at runs/refusal-probe-2026-12-26/report.json and did not outlive it.
+
+A. Refusal probe, evidence that cannot answer the requirement (20 probes, one per outcome)
+   extractive cited when it should refuse : 20/20
+   extractive caught by the checker        : 0
+   ollama cited when it should refuse      : 0/20
+   ollama refused                          : 20
+   ollama cited and caught by the checker  : 0
+
+B. Control, evidence that does answer the requirement
+   group "top6", own section's six highest-ranked spans (20 probes)
+     refused 12/20 (0.60), cited 8, of those supported 4 (0.20)
+     verdicts: supported 4, insufficient 4
+   group "answer_last", same spans with the best-matching one last (20 probes)
+     refused 13/20 (0.65), cited 7, of those supported 3 (0.15)
+     verdicts: supported 3, insufficient 4
+
+C. Writer task, sections 3.1-3.3
+   extractive: 17 claims, 17 supported first pass (1.00), 0 repaired, 0 withheld
+   ollama:     15 claims,  7 supported first pass (0.467), 6 repaired, 2 withheld
+   per section, ollama: 3.1 2/5 supported 3 repaired 0 withheld
+                        3.2 4/5 supported 1 repaired 0 withheld
+                        3.3 1/5 supported 2 repaired 2 withheld
+
+D. Retrieval with bge-m3, identical to the published table
+   dense single-page 20/20, cross-section all-pages 2/4, any-page 4/4
+   hybrid single-page 20/20, cross-section all-pages 3/4, any-page 4/4
+   graph single-page 20/20, cross-section all-pages 4/4, any-page 4/4
+
+What the wider sample changed
+-----------------------------
+The old control row read "refused 7/10, none of the 3 written lines supported".
+On the whole syllabus it is "refused 12/20, 4 of the 8 written lines supported".
+So over-refusal is real and large at 60 per cent, but the second half of the old
+sentence was small-sample noise: the model can write a line that passes the
+verifier about half the time when the evidence does answer the requirement, and it
+still refuses most of those requirements. Both halves of that matter. A writer that
+refused everything would score 20/20 on the refusal probe and 20/20 refused here,
+which is exactly why the two rows are reported together.
+
+Burying the answer costs almost nothing: refusal moves from 0.60 to 0.65 and
+supported from 0.20 to 0.15 across 20 paired probes. Ranking inside the evidence is
+not what drives the refusals, so a better retriever would not fix this.
+
+The writer task printed the same numbers as the previous run, line for line
+(7/15 first pass, 6 repaired, 2 withheld), which is what a temperature-0 run on an
+unchanged prompt should do. Model time fell to 48.8 s for 63 calls because most of
+those calls were one-line refusals; the earlier run's 163 s was spent writing.

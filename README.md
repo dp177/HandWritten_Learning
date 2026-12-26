@@ -130,16 +130,19 @@ All of this is on synthetic fixtures, not my notebook. Read the caveats.
 
 The writer can run on an open model served by Ollama instead of the extractive
 writer, so no page leaves the machine. Measured on a free Kaggle T4 (x2) with
-`qwen2.5:7b-instruct` at 4-bit and `bge-m3` for embeddings: 23 model calls, 163 s
-of model time, 275 s wall clock including ingest. The numbers below are the re-run
-under the current verifier, not the first run; `eval/refusal-probe-2026-12-26-rerun.log`
-says why and what moved.
+`qwen2.5:7b-instruct` at 4-bit and `bge-m3` for embeddings: 63 model calls, 49 s
+of model time, 55 s wall clock including ingest. The numbers below are the widened
+run, which puts every outcome in the syllabus through the task twice;
+`eval/refusal-probe-2026-12-27-widened.log` is that run, and the two earlier logs
+are kept because what they measured changed as the sample grew.
 
 | What | Extractive (shipped) | qwen2.5:7b via Ollama | Denominator |
 | --- | --- | --- | --- |
-| Cites a line on evidence that cannot answer the requirement | 10 | 0 | 10 probes |
+| Cites a line on evidence that cannot answer the requirement | 20 | 0 | 20 probes |
 | ...of those citations the verifier catches afterwards | 0 | 0 | of the cited |
-| Refuses on evidence that *does* answer the requirement (over-refusal) | 0 | 7 | 10 probes |
+| Refuses on evidence that *does* answer the requirement (over-refusal) | 0 | 12 | 20 probes |
+| Refuses when the answer is in the evidence but ranked last | — | 13 | 20 paired probes |
+| Lines written on answerable evidence that then pass the verifier | 17 | 4 | 8 written |
 | First-pass supported lines, sections 3.1-3.3 | 17 | 7 | 17 / 15 claims |
 | Lines repaired by falling back to the exact quote | 0 | 6 | — |
 | Lines withheld because no repair passed the checks | 0 | 2 | — |
@@ -149,11 +152,12 @@ Read together, the three rows say different things and all three belong here. Th
 extractive writer never refuses and has no way to: on evidence that cannot answer
 the requirement it still fills the budget, citing 10 of 10, and every one of those
 lines passes the checker because it is a verbatim copy of the wrong evidence. The
-local model refused all 10, which looks perfect until the control row: it also
-refused 7 of 10 when the evidence did answer the question, and none of the three
-lines it did write passed the evidence check. So on this paired benchmark the model
-did not distinguish answerable from unanswerable requirements, and produced no
-verified answers in either group. That is weaker than "its refusal ignores the
+local model refused all 20, which looks perfect until the control row: it also
+refused 12 of 20 when the evidence did answer the question, and only 4 of the 8
+lines it wrote there passed the evidence check. So on this paired benchmark the
+model did not distinguish answerable from unanswerable requirements: it refuses
+most of both. It can write a line the verifier accepts, about half the time, when
+the evidence is there. That is weaker than "its refusal ignores the
 evidence": a model applying an over-conservative threshold, or fighting an unclear
 instruction, would produce the same table. What the numbers do not settle is which
 of those it is. Where it did write, it dropped conditions and bounds:
@@ -170,7 +174,11 @@ bge-m3 reproduces the shipped retrieval numbers exactly (single-page 20/20;
 cross-section all-pages dense 0.50, hybrid 0.75, graph 1.00), so a weaker index is
 not what produced any of the rows above.
 
-Caveats, in order of how much they matter: ten probes and fifteen claims are small;
+Burying the answer changes almost nothing (refusal 0.60 to 0.65, supported 0.20 to
+0.15 over 20 paired probes), so the refusals are not a ranking problem a better
+retriever would fix.
+
+Caveats, in order of how much they matter: twenty probes and fifteen claims are small;
 one model, one temperature (0), one GPU; the one-line probe says a refusal is
 allowed while the section task asks for a fixed number of lines, and the same model
 behaved differently under the two, so refusal is prompt-sensitive; and none of this
