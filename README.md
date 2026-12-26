@@ -51,6 +51,10 @@ component is described as a structural-emphasis estimator and not a depth
 predictor, and why the composite is marked experimental while page count stays the
 default baseline.
 
+Every number in this file, with the command that prints it and what it rests on, is in
+[SCORECARD.md](SCORECARD.md). That file is regenerated from a clean clone, so a number
+here that disagrees with it is a stale number here.
+
 ## What runs right now
 
 ```

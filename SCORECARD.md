@@ -1,0 +1,65 @@
+# Scorecard
+
+Every number the README claims, the command that prints it, and where it comes from.
+Produced from a clean clone into a fresh virtualenv, `pip install -r requirements.txt`
+and nothing else, on 2026-12-26. If a number here disagrees with the README, this file
+is right and the README needs fixing.
+
+```bash
+git clone https://github.com/dp177/HandWritten_Learning
+cd HandWritten_Learning
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+export PYTHONPATH=src
+```
+
+| What | Value | Command |
+| --- | --- | --- |
+| Tests | 97 passed | `pytest -q` |
+| Line detection | precision 1.00, recall 1.00, 46 lines, 6 pages | `python -m notes_after_midterms eval` |
+| Block-type agreement, fitted pages | 0.913 (42/46) | same |
+| Block-type agreement, second renderer | 0.818 (27/33) | same |
+| Block-type agreement, third renderer | 0.600 (12/20) | same |
+| Block-type agreement, fourth renderer | 0.731 (19/26) | same |
+| Faithfulness, extractive | 17/17 supported first pass | same |
+| Faithfulness, deliberately bad writer | 14/17, 3 repaired, 0 withheld | same |
+| Bad-citation probe | 2/2 withheld | same |
+| Checker against 12 hand labels | 12/12 | same |
+| Syllabus coverage, word proxy | 0.50 (5/10) | same |
+| Syllabus coverage, content proxy | 0.70 (7/10) | same |
+| Retrieval, single-page recall@6 | 1.00 (20/20) | same |
+| Retrieval, cross-section all-pages | dense 0.50, hybrid 0.75, graph 1.00 (4 prompts) | same |
+| Style rubric | 0.75 of 4 structural items | same |
+| Emphasis, shipped composite | 6/12 exact, MAE 0.500, spearman 0.581 | same |
+| Emphasis, page count | 8/12 exact (tercile on page ids) | same |
+| Requirement gate on | 17/20 lines kept, 3 withheld `no_requirement`, coverage unchanged 0.50 / 0.70 | `NOTES_REQUIRE_GATE=1 python -m notes_after_midterms eval` |
+| Minimal pairs accepted, fitted set | 5/22 | `python -m eval.contrastive_probe` |
+| Minimal pairs accepted, hold-out family | 1/3 | same |
+| Operation swaps accepted | 7/7 | same |
+| Definition converses accepted | 1/7 | same |
+| Definition swaps accepted | 10/10 (half still true) | same |
+| Antonym swaps accepted | 8/9 | same |
+| Positive control, sentence as quote | 83/84 (0.988) | same |
+| Answerability, false acceptance | 10/10 | `python -m eval.answerability_probe` |
+| Answerability, false rejection | 0/10 | same |
+| Answerability, relevance | 5/10 | same |
+| Answerability, with the gate | false acceptance 1/10, false rejection 1/10 | same |
+| Emphasis ladder | page count 5/12, +subheadings 7/12, +examples 11/12, all four 9/12 | `python -m eval.emphasis_compare` |
+| Independent label check | 3/3 at section level | `eval/independent_labels_2026-12-26.json` |
+| Local model, absent evidence | cited 0/10, refused 10/10 | `python -m eval.refusal_probe --model qwen2.5:7b-instruct` (needs Ollama and a GPU) |
+| Local model, evidence answers | refused 7/10, none of 3 written lines passed | same |
+| Local model, real task | 7/15 supported first pass, 8 repaired, 0 withheld | same |
+| Recorded local-model run | `eval/refusal-probe-2026-12-26.log` | that run's captured output |
+
+## What this scorecard does not say
+
+Every number above is measured on synthetic pages this repository draws. No real
+handwriting has been read, no real textbook has been parsed, and the OCR path takes
+its characters from a sidecar file. The layout numbers are fitted (0.913) or untuned
+but tiny (0.600, 0.731 on 20 and 26 lines). The emphasis numbers rest on twelve
+labels. The retrieval numbers rest on four cross-section prompts. The answerability
+numbers rest on ten requirements.
+
+None of that makes the numbers wrong. It makes them narrow, and the narrowness is the
+honest part of the claim: this is a pipeline that has been measured carefully on small
+synthetic material, with every failure it found written down next to the number.
