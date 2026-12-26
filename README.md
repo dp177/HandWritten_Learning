@@ -101,8 +101,8 @@ All of this is on synthetic fixtures, not my notebook. Read the caveats.
 
 | What | Number | Denominator | Caveat |
 | --- | --- | --- | --- |
-| Line detection | precision 1.00, recall 1.00 | 46 lines on 6 pages | Clean synthetic pages. Real pages will be worse. |
-| Block-type agreement | 0.913 | 42/46 lines | The thresholds were fitted on these six pages, so this is an upper bound. |
+| Line detection | precision 1.00, recall 1.00 | 65 lines on 9 pages | Clean synthetic pages. Real pages will be worse. |
+| Block-type agreement | 0.908 | 59/65 lines | The thresholds were fitted on these six pages, so this is an upper bound. |
 | Line detection, pages drawn by a second renderer | precision 1.00, recall 1.00 | 33/33 lines on 4 pages | A different font, leading, marker set, indent unit, paper and page size. See below. |
 | Block-type agreement, pages drawn by a second renderer | 0.818 | 27/33 lines on 4 pages | Was 0.345 at first measurement. This set has now been used for two rounds of fixes, so it is no longer a clean hold-out. |
 | Line detection, third renderer | precision 1.00, recall 1.00 | 20/20 lines on 3 pages | Measured once, never tuned against. See below. |
@@ -111,7 +111,7 @@ All of this is on synthetic fixtures, not my notebook. Read the caveats.
 | Block-type agreement, fourth renderer | 0.731 | 19/26 lines on 4 pages | **The only layout number no fix was ever tuned against.** Nothing has been changed in response to it. |
 | Connected-component marker rule | not adopted | 25/33, 7/20, 19/26 on the three independent sets | Worse than the current rule everywhere. Measured, published, and the code is behind a flag that stays off. See below. |
 | Character error rate | not measured | — | Characters come from the fixture sidecar. The metric itself is self-tested at 0.15 injected noise and returns 0.10–0.12. |
-| Emphasis band, exact agreement, per topic | 0.417 | 5/12 labelled topics | What ships after the 2026-12-27 cut-point fix: sections are banded on notebook pages spanned, topics fall back to the composite because their page counts cannot express three bands. Lower than the 8/12 the collapsed rule reported, which was measured on a population where page counts spread. See below. |
+| Emphasis band, exact agreement, per topic | 0.333 | 4/12 labelled topics | What ships after the 2026-12-27 cut-point fix: sections are banded on notebook pages spanned, topics fall back to the composite because their page counts cannot express three bands. Lower than the 8/12 the collapsed rule reported, which was measured on a population where page counts spread. See below. |
 | Emphasis band, exact agreement, per section | 0.333 | 4/12 labelled topics | The unit this used to measure, banded by the same shipped rule. No section-level predictor can exceed 8/12 on these labels. |
 | Emphasis composite, reported as a diagnostic | 6/12 exact, spearman 0.581 | 12 labelled topics | Not used to band. Its continuous score orders the labels better than page count does (spearman 0.691 against 0.566), which is the only reason it is kept. |
 | Retrieval, single-page recall@6 | 1.00 | 20/20 prompts | Every mode ties; the fixture is too easy here. |
@@ -468,11 +468,13 @@ over the twelve labelled topics, where page counts spread, not the rule that ran
 
 The fix, and its cost: cut points are now frozen per level from distinct page counts,
 at the midpoint between neighbouring counts, and a level whose counts cannot express
-three bands is banded by the composite with the reason naming that fallback. Sections
-span 1, 2 and 3 pages, so they band on pages (cuts at 1.5 and 2.5); topics all touch
-one page, so they fall back. Agreement with the twelve labels fell from 8/12 to 5/12,
-and that lower number is the honest one: the higher figure came from a population the
-running rule never saw. Coverage and faithfulness are unchanged.
+three bands is banded by the composite with the reason naming that fallback. Three note
+pages were added on 2026-12-27 so sections span 2, 3 and 4 pages and cut at 2.5 and 3.5;
+topics still touch one page each, because the topic segmenter works within a page, so
+they fall back. Agreement with the twelve labels fell from 8/12 to 5/12 and then to
+4/12 as the rule gained the ability to express all three bands, and the lower number is
+the honest one: the 8/12 came from a population the running rule never saw, and page
+count is not a stand-in for the labels. Coverage and faithfulness are unchanged.
 
 The labels also encode judgements the features cannot see. "Array insertion cost"
 is labelled deep because of *three bullets including the realloc case*, which is

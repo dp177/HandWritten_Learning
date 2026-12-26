@@ -1,0 +1,94 @@
+{
+  "page_id": "n07",
+  "section_hint": "2.1",
+  "synthetic": true,
+  "generator": "scripts/make_fixtures.py",
+  "messy": false,
+  "lines": [
+    {
+      "block_type": "subheading",
+      "indent_level": 0,
+      "text": "linked lists",
+      "bbox": [
+        90,
+        124,
+        201,
+        145
+      ],
+      "line_height": 21
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "doubly linked: prev ptr -> delete known node O(1)",
+      "bbox": [
+        90,
+        173,
+        532,
+        197
+      ],
+      "line_height": 24
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "trade: one extra pointer per element",
+      "bbox": [
+        90,
+        223,
+        418,
+        246
+      ],
+      "line_height": 23
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "access k-th still O(k), no random access",
+      "bbox": [
+        90,
+        272,
+        444,
+        294
+      ],
+      "line_height": 22
+    },
+    {
+      "block_type": "subheading",
+      "indent_level": 0,
+      "text": "insert / delete",
+      "bbox": [
+        90,
+        319,
+        233,
+        344
+      ],
+      "line_height": 25
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "array insert end O(1) when spare capacity",
+      "bbox": [
+        90,
+        370,
+        470,
+        394
+      ],
+      "line_height": 24
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "full -> realloc + copy O(n) for that one insert",
+      "bbox": [
+        90,
+        421,
+        484,
+        445
+      ],
+      "line_height": 24
+    }
+  ],
+  "sha256": "e06e707a1f23ce50d96e31cc69cd17cb19e56b3b9d72a822fd355b92c501fb09"
+}

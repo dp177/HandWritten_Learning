@@ -1,0 +1,70 @@
+{
+  "page_id": "n09",
+  "section_hint": "2.3",
+  "synthetic": true,
+  "generator": "scripts/make_fixtures.py",
+  "messy": false,
+  "lines": [
+    {
+      "block_type": "subheading",
+      "indent_level": 0,
+      "text": "merge sort",
+      "bbox": [
+        90,
+        131,
+        200,
+        154
+      ],
+      "line_height": 23
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "merge two sorted halves = O(n) per level",
+      "bbox": [
+        90,
+        176,
+        451,
+        200
+      ],
+      "line_height": 24
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "log n levels -> O(n log n)",
+      "bbox": [
+        90,
+        228,
+        311,
+        252
+      ],
+      "line_height": 24
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "stable, O(n) extra space",
+      "bbox": [
+        90,
+        280,
+        306,
+        304
+      ],
+      "line_height": 24
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "not in place",
+      "bbox": [
+        90,
+        331,
+        204,
+        354
+      ],
+      "line_height": 23
+    }
+  ],
+  "sha256": "b7357b23512b763ed94ad500cb0ee6e7cd40e8dee83dfdad9fffd26a500ff04b"
+}

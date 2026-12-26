@@ -425,3 +425,23 @@ page-count cuts have a population worth freezing, or drop the band from the user
 claim and let the length come from the syllabus requirements alone. Prefer authoring
 pages: it strengthens the layout numbers too, and it is the only way the band can mean
 anything.
+
+## Round 23 (2026-12-27, head after the extra pages)
+
+Added three synthetic note pages (n07 2.1, n08 2.2, n09 2.3) so the band rule has a
+population worth freezing cuts from. Record: `eval/more-note-pages-2026-12-27.log`.
+
+  note pages 6 -> 9; section pages 2.2: 2, 2.3: 3, 2.1: 4; cuts 2.5 / 3.5
+  bands 2.2 brief, 2.3 standard, 2.1 deep; distribution 3 brief, 7 standard, 3 deep
+  topics still all one page, so the composite still bands them
+  label agreement 5/12 -> 4/12 (0.333), spearman 0.335; disagreements 1 of 3 sections, 0 of 10 topics
+  layout line detection 65/65, block typing 59/65 = 0.908 (was 42/46 = 0.913)
+  coverage unchanged at 6/10 and 7/10
+
+The more expressive the page rule became, the worse it agreed with the labels. That is
+the finding: page count is not a stand-in for the twelve labels.
+
+Next: make `scripts/make_fixtures.py` write only what changed (it rewrote the textbook
+PDF, its manifest and the retrieval prompt file, and the prompts had to be restored from
+git), and add a test that regenerating fixtures leaves unchanged artifacts byte-identical.
+That is the reproducibility wart this round found, and it is cheap to close.

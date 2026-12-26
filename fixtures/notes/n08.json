@@ -1,0 +1,94 @@
+{
+  "page_id": "n08",
+  "section_hint": "2.2",
+  "synthetic": true,
+  "generator": "scripts/make_fixtures.py",
+  "messy": false,
+  "lines": [
+    {
+      "block_type": "subheading",
+      "indent_level": 0,
+      "text": "queue ops",
+      "bbox": [
+        90,
+        130,
+        192,
+        150
+      ],
+      "line_height": 20
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "circular buffer -> enqueue/dequeue O(1)",
+      "bbox": [
+        90,
+        172,
+        454,
+        196
+      ],
+      "line_height": 24
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "head + tail pointers, no shifting",
+      "bbox": [
+        90,
+        220,
+        374,
+        243
+      ],
+      "line_height": 23
+    },
+    {
+      "block_type": "subheading",
+      "indent_level": 0,
+      "text": "applications",
+      "bbox": [
+        90,
+        269,
+        216,
+        296
+      ],
+      "line_height": 27
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "stack -> DFS, expr eval, call frames",
+      "bbox": [
+        90,
+        319,
+        405,
+        342
+      ],
+      "line_height": 23
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "queue -> BFS, scheduling",
+      "bbox": [
+        90,
+        366,
+        319,
+        389
+      ],
+      "line_height": 23
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "deque = insert + remove at either end",
+      "bbox": [
+        90,
+        416,
+        424,
+        439
+      ],
+      "line_height": 23
+    }
+  ],
+  "sha256": "d59218c124f077ca5e31753f713f895ddc6cf0ed88f363632f5c0b8f913789a6"
+}

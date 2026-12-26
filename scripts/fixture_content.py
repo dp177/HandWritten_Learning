@@ -224,6 +224,43 @@ NOTES = {
             ],
         },
         {
+            "page_id": "n07",
+            "section_hint": "2.1",
+            "lines": [
+                ("subheading", 0, "linked lists"),
+                ("bullet", 0, "doubly linked: prev ptr -> delete known node O(1)"),
+                ("bullet", 0, "trade: one extra pointer per element"),
+                ("bullet", 0, "access k-th still O(k), no random access"),
+                ("subheading", 0, "insert / delete"),
+                ("bullet", 0, "array insert end O(1) when spare capacity"),
+                ("bullet", 0, "full -> realloc + copy O(n) for that one insert"),
+            ],
+        },
+        {
+            "page_id": "n08",
+            "section_hint": "2.2",
+            "lines": [
+                ("subheading", 0, "queue ops"),
+                ("bullet", 0, "circular buffer -> enqueue/dequeue O(1)"),
+                ("bullet", 0, "head + tail pointers, no shifting"),
+                ("subheading", 0, "applications"),
+                ("bullet", 0, "stack -> DFS, expr eval, call frames"),
+                ("bullet", 0, "queue -> BFS, scheduling"),
+                ("bullet", 0, "deque = insert + remove at either end"),
+            ],
+        },
+        {
+            "page_id": "n09",
+            "section_hint": "2.3",
+            "lines": [
+                ("subheading", 0, "merge sort"),
+                ("bullet", 0, "merge two sorted halves = O(n) per level"),
+                ("bullet", 0, "log n levels -> O(n log n)"),
+                ("bullet", 0, "stable, O(n) extra space"),
+                ("bullet", 0, "not in place"),
+            ],
+        },
+        {
             "page_id": "n06",
             "section_hint": "2.1",
             "messy": True,

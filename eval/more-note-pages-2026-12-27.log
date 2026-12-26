@@ -1,0 +1,54 @@
+Three more synthetic note pages, 2026-12-27
+===========================================
+
+Why. Round 22 fixed the band cut points, and left the rule resting on six note pages
+where sections spanned 1, 2 and 3 pages. A cut frozen from three values is thin, so
+this round adds pages to widen the population and asks what the band rule does with it.
+
+What was added: three pages in scripts/fixture_content.py, regenerated through
+scripts/make_fixtures.py so they are reproducible, each continuing an existing topic
+under its own subheading rather than introducing new subject matter:
+
+  n07  2.1  linked lists and insert/delete continued
+  n08  2.2  queue operations and applications continued
+  n09  2.3  merge sort continued
+
+The six original pages are byte-identical: the generator seeds each page by its index,
+so appending keeps earlier pages unchanged and old numbers stay comparable.
+
+Printed by the run
+------------------
+  note pages        6 -> 9
+  section pages     2.2: 2, 2.3: 3, 2.1: 4  (was 1, 2, 3)
+  section cuts      p33 2.5, p67 3.5, so all three bands are expressible for sections
+  section bands     2.2 brief, 2.3 standard, 2.1 deep
+  topic pages       still all 1, so topics still cannot express three bands and the
+                    composite bands them
+  band distribution 3 brief, 7 standard, 3 deep over 13 nodes
+  label agreement   5/12 -> 4/12 (0.333), spearman 0.335
+  disagreements     1 of 3 sections, 0 of 10 topics
+  layout            line detection 65/65 precision 1.00 recall 1.00;
+                    block typing 59/65 = 0.908 (was 42/46 = 0.913 on six pages)
+  coverage          6/10 word proxy, 7/10 content proxy, unchanged
+
+What this says
+--------------
+The section rule now has a population worth freezing cuts from, and the label agreement
+went DOWN, from 5/12 to 4/12. That is the honest reading of the same fact as before:
+the twelve labels and page count disagree, and the more bands the page rule can
+express, the more disagreements it produces. Page count is not a stand-in for the
+labels, and this round makes that harder to ignore rather than easier.
+
+Topics still never span a page: the topic segmenter works within a page, so no amount
+of added pages makes topic page counts vary. The composite therefore still bands every
+topic, and the "page count ships" claim is true only of sections.
+
+A wart in the fixture generator, recorded rather than hidden: `make_fixtures.py`
+rewrites every artifact, so regenerating also rewrote the textbook PDF, its manifest
+and the retrieval prompt file (which had lost this week's twelve added prompts). Those
+three were restored from git and the manifest's book hash corrected by hand. A future
+round should make the generator write only what changed.
+
+Block typing moved from 42/46 to 59/65 because nine pages carry more lines than six;
+the two numbers are not directly comparable in count, only in rate, and the rate fell
+by half a point.
