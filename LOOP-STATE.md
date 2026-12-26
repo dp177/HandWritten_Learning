@@ -6,7 +6,16 @@ summary; fix this file.
 
 ## Where the loop is
 
-Round 0 (setup), 2026-12-26. No critique round has run yet.
+Round 1 (clean-clone reproducibility), 2026-12-26. Round 0 was setup: the
+local-model writer, the probe and the recorded run.
+
+Round 1 result: a fresh clone, a fresh virtualenv and `requirements.txt` alone give
+97 passing tests and an eval run whose numbers match the README table except two,
+which had drifted and are now corrected: the faithfulness denominator is 17 claims
+(was 16) and the suite is 97 tests (was 52). Nothing else moved: line detection
+46/46, block agreement 0.913, held-out 0.818 / 0.600 / 0.731, emphasis 6/12 with
+spearman 0.691, retrieval 20/20 single-page and 0.50 / 0.75 / 1.00 cross-section,
+coverage 0.50 / 0.70, style 0.75.
 
 ## What exists
 

@@ -63,7 +63,7 @@ python -m notes_after_midterms eval       # the harness, writes runs/eval-<date>
 python -m notes_after_midterms serve      # HTTP service on 127.0.0.1:8000
 # then open http://127.0.0.1:8000/demo  (writes a section and opens it for review)
 
-python -m pytest -q                       # 52 tests
+python -m pytest -q                       # 97 tests
 
 # The writer on a local model (needs ollama serve and a pulled model):
 python -m eval.refusal_probe --model qwen2.5:7b-instruct
@@ -78,6 +78,13 @@ Requires Python 3.10+, `numpy`, `Pillow`, `pypdf`, `reportlab`, `jinja2`,
 the embedder falls back and the run report names the encoder it actually used.
 
 ## Measured, 2026-12-14
+
+Re-checked from a clean clone on 2026-12-26: fresh directory, fresh virtualenv,
+install from `requirements.txt` alone, then `pytest` and `python -m notes_after_midterms
+eval`. Every number in the table below is what that run printed, and two had drifted
+since the table was written: the faithfulness denominator is 17 claims, not 16, and
+the suite is 97 tests, not 52. Both are corrected here rather than dated to the old
+run, because a table a stranger cannot reproduce is worse than no table.
 
 All of this is on synthetic fixtures, not my notebook. Read the caveats.
 
@@ -98,8 +105,8 @@ All of this is on synthetic fixtures, not my notebook. Read the caveats.
 | Emphasis score, ordering | spearman 0.691 against the label bands; mean score brief 0.00, standard 0.30, deep 0.57 | 12 labelled topics | The ordering is the part with signal; the three cuts are not. |
 | Retrieval, single-page recall@6 | 1.00 | 20/20 prompts | Every mode ties; the fixture is too easy here. |
 | Retrieval, cross-section all-pages recall@6 | dense 0.50, hybrid 0.75, graph 1.00 | 4/4 prompts | Four prompts. This is a hint, not a result. |
-| Faithfulness, extractive writer | 16/16 supported on first pass | 16 claims | Extractive lines are built from the quote, so this is expected. |
-| Faithfulness, deliberately bad writer | 13/16 supported on first pass | 16 claims | 3 caught and repaired. The harness can fail things. |
+| Faithfulness, extractive writer | 17/17 supported on first pass | 17 claims | Extractive lines are built from the quote, so this is expected. |
+| Faithfulness, deliberately bad writer | 14/17 supported on first pass | 17 claims | 3 caught and repaired. The harness can fail things. |
 | Wrong-citation probe | 2/2 withheld | 2 cases | A quote from one span with another span's id is refused, not repaired. |
 | Evidence checker vs hand labels | 12/12 | 12 pairs | I wrote both the checker and the labels in one session. Consistency, not validation. |
 | Syllabus coverage, original word proxy | 0.50 | 5/10 second-half outcomes | Every outcome word over four characters, exam verb included, must mostly appear. A note that answers "Describe the three traversals" without the words "describe" or "three" scores zero here. Weak, and kept for comparability. |
