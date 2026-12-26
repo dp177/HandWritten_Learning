@@ -466,8 +466,8 @@ What would settle it: topic-level labels written before the features were
 computed, at least three labelled topics per section, and content features (does
 the topic carry a derivation, a comparison, a cost table) in place of line
 counts. Until then the signal is reported as a ranking that is directionally right and
-numerically unproven, page count stays the default baseline, the composite stays
-experimental, and nothing here is ever labelled exam-important.
+numerically unproven, page count is what bands a section, the composite is reported
+and not used to band, and nothing here is ever labelled exam-important.
 
 ### Layout on pages it did not draw
 
