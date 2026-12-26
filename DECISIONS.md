@@ -1584,3 +1584,28 @@ the gate exists to remove.
 (D47) and it can drop a good line whose sentence phrases the requirement differently. Three
 withheld lines out of twenty is a small sample of the second failure, and coverage not moving is
 weak evidence that it does not matter.
+
+## D54. Compare the emphasis features rung by rung, and change nothing on twelve labels
+
+**Problem.** The composite loses to a page count on the published table, which argues for
+deleting it. Deleting it is also a claim: it says the extra features are worthless, on the
+strength of one table with twelve labels.
+
+**Choice.** `eval/emphasis_compare.py` scores four nested feature sets with the same banding
+rule on the same twelve labels, adding one feature per rung, and reports Kendall tau between
+the rungs as well as band agreement.
+
+**Measured.** Page equivalents 5/12, plus subheadings 7/12, plus examples 11/12, all four 9/12;
+the shipped composite 6/12. So worked examples carry most of the signal, digressions give back
+two labels, and the frozen reference's normalisation costs three labels against the same
+features banded by plain terciles.
+
+**Why nothing changes yet.** The ladder was searched over the same twelve labels that score it,
+so 11/12 is the best of five rungs on a sample of twelve, and the gap between rungs is one or
+two labels. Acting on it would repeat the mistake the project is trying to stop making. The
+comparison is the deliverable; the default stays.
+
+**Open.** Two candidates now have numbers behind them: drop digressions, and replace the frozen
+reference's normalisation with per-run terciles. Both need labels that were not used to find
+them. The honest summary is that the feature set is probably fine and the normalisation is
+probably not, which is the opposite of what the README said before this round.

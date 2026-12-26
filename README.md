@@ -296,6 +296,33 @@ the subject comparison needs one. And the checks compare the subject matter of t
 textbook, so a claim about something outside that vocabulary is still checked by
 the token tests alone.
 
+### Which emphasis features earn their place, 2026-12-26
+
+The composite scores 6/12 against a page count's 8/12, and his ChatGPT's objection was
+that it adds three features, a normalisation, four weights and two cut points for no
+gain. `eval/emphasis_compare.py` puts four rungs on the same population, the same
+tercile rule and the same twelve labels, each rung adding one feature:
+
+| Rung | Exact | Weighted | Mean abs. band error | Spearman |
+| --- | --- | --- | --- | --- |
+| Page equivalents | 5/12 | 0.708 | 0.583 | 0.439 |
+| + subheading depth | 7/12 | 0.792 | 0.417 | 0.667 |
+| + worked examples | 11/12 | 0.958 | 0.083 | 0.904 |
+| + digressions (all four) | 9/12 | 0.875 | 0.250 | 0.830 |
+| The stored composite, as shipped | 6/12 | 0.750 | 0.500 | 0.581 |
+
+Two things stand out, and only one of them is safe to act on. Worked examples carry
+most of the signal: adding that one feature moves exact agreement from 7 to 11. Adding
+digressions moves it back down to 9, so the fourth feature is noise on this population.
+And the stored composite scores 6/12 while the same four features banded by the same
+tercile rule score 9/12, which means the frozen reference's normalisation costs more
+than the choice of features does.
+
+What this does not settle: the ladder was searched over twelve labels, so 11/12 is a
+searched number, not a held-out one, and a five-label gap on twelve labels is not a
+basis for changing the default. The comparison is recorded, the default stays as it is,
+and what would settle it is more labelled topics, or his own notes.
+
 ### Structural emphasis: the ceiling moved, the model did not clear it
 
 Emphasis used to be measured once per textbook section, because every block on a
