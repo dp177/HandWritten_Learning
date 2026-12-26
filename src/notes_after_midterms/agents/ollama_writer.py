@@ -255,7 +255,7 @@ class OllamaWriter(ExtractiveWriter):
         return f"{head}{rules}{refuse}\nEVIDENCE\n{evidence}\n"
 
     # -- one repair attempt, carrying the verifier's reason -----------------
-    def repair_claim(self, claim, span, verdict) -> str | None:
+    def repair_claim(self, claim, span, verdict, style: str = "rewrite") -> str | None:
         """Ask for one corrected line, told exactly what the verifier objected to.
 
         Returns the candidate text, or None when the model refuses or writes
@@ -264,14 +264,22 @@ class OllamaWriter(ExtractiveWriter):
         """
         if span is None:
             return None
+        if style == "append":
+            instruction = (
+                f"Change as little as possible. Keep the rejected line's words and add only the "
+                f"clause it is missing, named in the reason above, so the line keeps the condition, "
+                f"quantity or bound the evidence states. At most 22 words, ending with [E1].")
+        else:
+            instruction = (
+                f"Rewrite the line so that it keeps every condition, quantity, bound and qualifier "
+                f"the evidence states, in at most 22 words, ending with [E1].")
         prompt = (
             f"A line for the course notes was rejected by the checker.\n\n"
             f"Rejected line: {claim.text}\n"
             f"Why it was rejected: {verdict.reason}\n\n"
             f"EVIDENCE line it cites [E1]:\n{span.text}\n\n"
-            f"Rewrite the line so that it keeps every condition, quantity, bound and qualifier "
-            f"the evidence states, in at most 22 words, ending with [E1]. Do not add anything the "
-            f"evidence does not say. If the evidence does not state the fact at all, write exactly:\n"
+            f"{instruction} Do not add anything the evidence does not say. If the evidence does not "
+            f"state the fact at all, write exactly:\n"
             f"REFUSE: no evidence in these lines\n"
         )
         reply = self.client.chat(prompt)

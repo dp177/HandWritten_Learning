@@ -178,8 +178,12 @@ def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Ve
     checks["conditions"] = {"quote_conditional": quote_has_condition, "claim_conditional": claim_has_condition,
                             "claim_universal": claim_universal, "condition_is_implementation_choice": implementation_only}
     if quote_has_condition and not claim_has_condition and not implementation_only:
+        # Name the condition: a reason that says only "drops the condition" cannot be
+        # acted on by a reader or handed to a repair attempt.
+        dropped = sorted({c for c in CONDITIONS if c in low_quote})
         return Verdict(claim.claim_id, "insufficient",
-                       "the quote is conditional and the claim drops the condition", checks)
+                       f"the quote is conditional on {', '.join(dropped)} and the claim drops the condition",
+                       checks)
 
     # -- relationships -----------------------------------------------------
     # Everything above asks whether the right words are present. These three ask

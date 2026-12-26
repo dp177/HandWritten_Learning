@@ -330,6 +330,7 @@ def part_b(settings, store: Store, writer: OW.OllamaWriter, sections: list[str],
                     "withheld": len(result["withheld"]),
                     "repaired": len(result["repaired"]),
                     "repaired_by_model": result.get("repaired_by_model", 0),
+                    "copied": result.get("copied", 0),
                     "repair_mode": mode,
                     "refusals": len(active.refusals) if name != "extractive" else 0,
                     "uncited": len(active.uncited) if name != "extractive" else 0,
@@ -347,6 +348,7 @@ def part_b(settings, store: Store, writer: OW.OllamaWriter, sections: list[str],
                   "withheld": sum(r[name]["withheld"] for r in rows),
                   "repaired": sum(r[name]["repaired"] for r in rows),
                   "repaired_by_model": sum(r[name]["repaired_by_model"] for r in rows),
+                  "copied": sum(r[name]["copied"] for r in rows),
                   "repair_mode": rows[0][name]["repair_mode"] if rows else None,
                   "refusals": sum(r[name]["refusals"] for r in rows),
                   "uncited": sum(r[name]["uncited"] for r in rows)} for name in names}
@@ -408,6 +410,7 @@ def main(argv: list[str] | None = None) -> int:
     extra_columns = {}
     if args.prompt_variant == "base":
         extra_columns["ollama_model_repair"] = (OW.OllamaWriter(client, prompt_variant="base"), "model")
+        extra_columns["ollama_append_repair"] = (OW.OllamaWriter(client, prompt_variant="base"), "append")
     report = {
         "generated_at": now(),
         "model": args.model,

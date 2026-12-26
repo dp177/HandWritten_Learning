@@ -45,3 +45,12 @@ def test_wrong_citation_is_withheld_not_repaired():
     assert len(withheld) == 1
     assert withheld[0]["verdict"] == "unsupported_source"
     assert repaired == []
+
+
+def test_the_dropped_condition_is_named_in_the_reason():
+    quote = "Popping costs O(1) when the stack is not empty."
+    span = span_for(quote)
+    verdict = verify_claim(Claim("c", "b", "Popping costs O(1).", "span-t", quote), span, {"span-t"})
+    assert verdict.verdict == "insufficient"
+    assert "when" in verdict.reason
+    assert verdict.reason.startswith("the quote is conditional on")

@@ -93,3 +93,25 @@ def test_a_refusal_from_the_model_returns_nothing():
     writer = OllamaWriter(client=RecordingClient("REFUSE: no evidence in these lines"))
     verdict = type("V", (), {"reason": "insufficient", "verdict": "insufficient"})()
     assert writer.repair_claim(Claim("c1", "b1", "x", "span-t", QUOTE), span, verdict) is None
+
+
+def test_the_append_style_asks_for_the_smallest_change():
+    span = _span()
+    client = RecordingClient("Inserting at the front of an array costs O(n), when every element shifts. [E1]")
+    writer = OllamaWriter(client=client)
+    verdict = type("V", (), {"reason": "the quote is conditional on when and the claim drops the condition",
+                             "verdict": "insufficient"})()
+    writer.repair_claim(Claim("c1", "b1", WRONG, "span-t", QUOTE), span, verdict, style="append")
+    prompt = client.prompts[0]
+    assert "Change as little as possible" in prompt
+    assert "the quote is conditional on when" in prompt
+    assert "Rewrite the line so that it keeps every condition" not in prompt
+
+
+def test_the_rewrite_style_is_still_the_default():
+    span = _span()
+    client = RecordingClient("x [E1]")
+    writer = OllamaWriter(client=client)
+    verdict = type("V", (), {"reason": "r", "verdict": "insufficient"})()
+    writer.repair_claim(Claim("c1", "b1", WRONG, "span-t", QUOTE), span, verdict)
+    assert "Rewrite the line so that it keeps every condition" in client.prompts[0]
