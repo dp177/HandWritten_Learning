@@ -51,7 +51,8 @@ export PYTHONPATH=src
 | Local model, answer ranked last in the evidence | refused 13/20, 3 of 7 written lines passed | same, paired group |
 | Prompt variant: answer criteria stated | refused 10/20 and 12/20 over the two answerable groups, 5 and 4 supported | `--prompt-variant answer_criteria`, see `eval/prompt-variants-2026-12-27.log` |
 | Prompt variant: evidence before the refusal rule | refused 14/20 and 17/20, 3 and 1 supported (worse) | `--prompt-variant refusal_last` |
-| Prompt variant: restate the requirement first | refused 9/20 and 10/20, 6 and 5 supported (best) | `--prompt-variant restate` |
+| Prompt variant: restate the requirement first | refused 9/20 and 10/20, 6 and 5 supported (best on the probe) | `--prompt-variant restate` |
+| Restate step on the section task | 6 of 14 first pass supported, 6 repaired, 2 withheld, 1 refusal, against base's 7 of 15, 6, 2, 0 | `eval/section-prompt-restate-2026-12-27.log`; the probe preference does not transfer, so the pipeline keeps base |
 | Local model, real task | 7/15 supported first pass, 6 repaired, 2 withheld | `bash eval/kaggle_run.sh` on a free T4, re-run under the current verifier |
 | Recorded local-model run | `eval/refusal-probe-2026-12-26.log` | that run's captured output |
 

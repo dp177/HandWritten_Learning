@@ -220,3 +220,23 @@ Next: put the restate step into the section prompt (`write()`) and measure the w
 task, 3.1-3.3, against the current 7/15 first pass with 6 repaired and 2 withheld.
 That is the first time any of this reaches the task the pipeline actually runs. Keep
 the probe variants as the cheaper instrument for anything after that.
+
+## Round 14 (2026-12-27, head 775002f)
+
+Put the probe's winning restate step into the section prompt and measured the writer
+task with both prompts in one run. Record: `eval/section-prompt-restate-2026-12-27.log`.
+
+  writer            claims  first pass  repaired  withheld  refusals
+  extractive        17      17          0         0         0
+  ollama base       15       7          6         2         0
+  ollama restate    14       6          6         2         1
+
+The prompt preference does not transfer: a wash at best, slightly worse on the line
+that matters. Default stays base; variants stay an instrument.
+
+What the section task loses on is `insufficient` in every first-pass failure, in both
+columns: the model drops a condition, quantity or bound, and the repair path hides it
+by falling back to the exact quote. Next experiment: a second model attempt that
+carries the verifier's failure reason, so the kept line is model-written rather than
+copied from the evidence. Measure first-pass supported, repaired, withheld and
+refusals against 7/15, 6, 2, 0.

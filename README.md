@@ -197,8 +197,14 @@ still at 0 of 20 cited. It costs a second model call per probe. Putting the evid
 before the refusal rule is a clean negative: the model refuses more, 14 and 17 of 20.
 Twenty probes per group means a two- or three-probe difference is inside noise, so
 the conclusion rests on the direction holding in both groups, not on either alone.
-The section-writing path still uses the base prompt, so none of this is measured on
-the task the pipeline actually runs.
+That preference does not survive on the task the pipeline runs. With the restate
+step in the section prompt, sections 3.1-3.3 give 6 first-pass supported lines of 14
+against the base prompt's 7 of 15, with the same 6 repairs, the same 2 withheld and
+one refusal where base refused none. So the pipeline keeps the base prompt and the
+variants stay an instrument for the probe. What the section task loses on is not
+refusal at all: every first-pass failure in both columns is `insufficient`, a
+dropped condition, quantity or bound, and the repair path hides that by falling back
+to the exact quote. `eval/section-prompt-restate-2026-12-27.log` has the table.
 
 Caveats, in order of how much they matter: twenty probes and fifteen claims are small;
 one model, one temperature (0), one GPU; the one-line probe says a refusal is
