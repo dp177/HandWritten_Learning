@@ -70,7 +70,7 @@ def _probe_plan(section_id: str, outcome_id: str) -> SectionPlan:
 
 
 def build_probes(store: Store, settings) -> list[dict]:
-    """One probe per second-half outcome, against another section's evidence.
+    """One probe per syllabus outcome, against another section's evidence.
 
     The donor is the section whose evidence shares least with the requirement,
     and every pair is scored for lexical overlap afterwards. A pair whose
@@ -81,7 +81,7 @@ def build_probes(store: Store, settings) -> list[dict]:
     syllabus = _load(settings.fixtures / "syllabus" / "syllabus.json")["outcomes"]
     every = [s["section_id"] for s in book["sections"]]
     probes = []
-    for index, outcome in enumerate([o for o in syllabus if o["half"] == "second"]):
+    for index, outcome in enumerate(syllabus):
         target = outcome["section_id"]
         want = _content_words(outcome["text"])
         # The donor is the section whose evidence shares least with the
@@ -186,41 +186,106 @@ def _tally(values: list) -> dict:
     return out
 
 
-def part_a_control(store: Store, settings, writer: OW.OllamaWriter, allowlist: set[str]) -> dict:
-    """The same one-line task against the evidence that does answer it.
+def _own_spans(store: Store, section_id: str, limit: int = 6):
+    return [sp for sp in store.spans_for_section(section_id)
+            if sp.text.strip() and not HEADING_SPAN.match(sp.text.strip())][:limit]
 
-    Without this, a writer that refuses everything would score perfectly on the
-    probe above. This is the over-refusal side of the same behaviour.
+
+def build_control_groups(store: Store, settings) -> list[dict]:
+    """Answerable-evidence probes, built without looking at any model output.
+
+    Every outcome in the syllabus gets one probe, so the denominator is the
+    syllabus and not a selection of it. Two groups:
+
+      top6         the outcome's own section, its six highest-ranked spans. The
+                   answer is in the evidence, so any refusal is an over-refusal.
+      answer_last  the same six spans reordered so the span sharing the most
+                   content words with the requirement is last. The answer is
+                   present but ranked worst, which is the case a writer reading
+                   the evidence top-down gets wrong by refusing.
+
+    The reorder uses requirement words and span text only. Nothing here reads a
+    model's output, so neither group can be fitted to what the model got wrong.
     """
     book = _load(settings.fixtures / "book" / "book_manifest.json")
     titles = {s["section_id"]: s["title"] for s in book["sections"]}
     syllabus = _load(settings.fixtures / "syllabus" / "syllabus.json")["outcomes"]
+    groups = []
+    for name in ("top6", "answer_last"):
+        probes = []
+        for outcome in syllabus:
+            target = outcome["section_id"]
+            spans = _own_spans(store, target)
+            if not spans:
+                continue
+            want = _content_words(outcome["text"])
+            overlaps = [round(len(want & _content_words(sp.text)) / max(1, len(want)), 3) for sp in spans]
+            rank = overlaps.index(max(overlaps)) if overlaps else 0
+            if name == "answer_last":
+                order = sorted(range(len(spans)), key=lambda i: overlaps[i])
+                spans = [spans[i] for i in order]
+                overlaps = [overlaps[i] for i in order]
+                rank = len(spans) - 1 if spans else 0
+            probes.append({"outcome_id": outcome["outcome_id"], "requirement": outcome["text"],
+                           "half": outcome["half"], "section_id": target,
+                           "title": titles.get(target, ""), "spans": spans,
+                           "best_overlap": max(overlaps) if overlaps else 0.0,
+                           "answer_rank": rank})
+        groups.append({"group": name, "probes": probes})
+    return groups
+
+
+def run_control_group(group: dict, store: Store, writer: OW.OllamaWriter, allowlist: set[str]) -> dict:
     rows = []
-    for index, outcome in enumerate([o for o in syllabus if o["half"] == "second"]):
-        target = outcome["section_id"]
-        spans = [sp for sp in store.spans_for_section(target)
-                 if sp.text.strip() and not HEADING_SPAN.match(sp.text.strip())][:6]
-        if not spans:
-            continue
-        plan = _probe_plan(target, outcome["outcome_id"])
-        block, raw = writer.write_one(plan, spans, outcome["text"])
+    for probe in group["probes"]:
+        plan = _probe_plan(probe["section_id"], probe["outcome_id"])
+        block, raw = writer.write_one(plan, probe["spans"], probe["requirement"])
         verdict = None
         if block is not None and block.claims:
             verdict = verify_claim(block.claims[0], store.get_span(block.claims[0].span_id), allowlist).verdict
-        rows.append({"outcome_id": outcome["outcome_id"], "section_id": target,
-                     "title": titles.get(target, ""), "refused": bool(raw["refused"]),
-                     "cited": block is not None, "verdict": verdict,
+        rows.append({"outcome_id": probe["outcome_id"], "half": probe["half"],
+                     "section_id": probe["section_id"], "title": probe["title"],
+                     "answer_rank": probe["answer_rank"], "best_overlap": probe["best_overlap"],
+                     "refused": bool(raw["refused"]), "cited": block is not None,
+                     "verdict": verdict,
                      "line": block.claims[0].text if block is not None and block.claims else None,
                      "reply": raw["reply"][:200]})
+    n = len(rows)
+    refused = sum(1 for r in rows if r["refused"])
+    cited = sum(1 for r in rows if r["cited"])
+    supported = sum(1 for r in rows if r["verdict"] == "supported")
+    return {"group": group["group"], "probes": n, "refused": refused, "cited": cited,
+            "supported": supported,
+            "refused_rate": round(refused / n, 3) if n else None,
+            "cited_rate": round(cited / n, 3) if n else None,
+            "supported_rate": round(supported / n, 3) if n else None,
+            "verdicts": _tally([r["verdict"] for r in rows if r["cited"]]),
+            "rows": rows}
+
+
+def part_a_control(store: Store, settings, writer: OW.OllamaWriter, allowlist: set[str]) -> dict:
+    """The same one-line task against evidence that does answer the requirement.
+
+    Without this, a writer that refuses everything would score perfectly on the
+    refusal probe. Every outcome in the syllabus is used, twice, so the
+    denominator is the syllabus rather than ten second-half outcomes.
+    """
+    groups = [run_control_group(g, store, writer, allowlist)
+              for g in build_control_groups(store, settings)]
+    by_name = {g["group"]: g for g in groups}
+    primary = by_name.get("top6") or {"probes": 0, "refused": 0, "cited": 0, "supported": 0, "verdicts": {}}
     return {
-        "probes": len(rows),
-        "refused_when_the_evidence_answers_it": sum(1 for r in rows if r["refused"]),
-        "cited": sum(1 for r in rows if r["cited"]),
-        "supported": sum(1 for r in rows if r["verdict"] == "supported"),
-        "verdicts": _tally([r["verdict"] for r in rows if r["cited"]]),
-        "note": ("Same prompt and same model as the refusal probe, with the section's own evidence. "
-                 "A refusal here is an over-refusal, which is what the probe above cannot see."),
-        "rows": rows,
+        "groups": groups,
+        # Flat keys kept so older readers of the report still find the primary group.
+        "probes": primary["probes"],
+        "refused_when_the_evidence_answers_it": primary["refused"],
+        "cited": primary["cited"],
+        "supported": primary["supported"],
+        "verdicts": primary["verdicts"],
+        "note": ("Two groups over every outcome in the syllabus: 'top6' hands the writer its own "
+                 "section's six highest-ranked spans, 'answer_last' hands the same spans with the "
+                 "best-matching one last. A refusal in either group is an over-refusal. Both groups "
+                 "are built from requirement text and span text only, never from model output."),
     }
 
 
@@ -292,10 +357,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--reuse-db", action="store_true", help="skip ingest if the database exists")
     parser.add_argument("--skip-retrieval", action="store_true")
     parser.add_argument("--out", default=None)
+    parser.add_argument("--dry-run", action="store_true",
+                        help="build the probes and control groups, print their denominators, call no model")
     args = parser.parse_args(argv)
 
     settings = load_settings()
     settings.ensure_dirs()
+    if args.dry_run:
+        return _dry_run(settings, args)
     client = OW.OllamaClient(model=args.model)
     if not client.available():
         print(json.dumps({"error": "ollama is not answering on 127.0.0.1:11434", "model": args.model}))
@@ -362,11 +431,9 @@ def main(argv: list[str] | None = None) -> int:
                      for r in a["rows"] if r["admissible"]],
         },
         "A_control_evidence_that_answers": {
-            "probes": report["part_a_control"]["probes"],
-            "refused_when_the_evidence_answers_it": report["part_a_control"]["refused_when_the_evidence_answers_it"],
-            "cited": report["part_a_control"]["cited"],
-            "supported": report["part_a_control"]["supported"],
-            "verdicts": report["part_a_control"]["verdicts"],
+            "groups": [{k: g[k] for k in ("group", "probes", "refused", "cited", "supported",
+                                          "refused_rate", "supported_rate", "verdicts")}
+                       for g in report["part_a_control"]["groups"]],
         },
         "B_writer_task": {
             "sections": b["sections"],
@@ -384,6 +451,37 @@ def main(argv: list[str] | None = None) -> int:
     print(json.dumps(summary, indent=1))
     print("=== END SUMMARY ===")
     return 0
+
+
+def _dry_run(settings, args) -> int:
+    """Denominators and pairings without a model, so the probe can be checked cheaply.
+
+    An empty store is the failure this guards against: it builds zero probes and
+    a report of zero would read as a pass. So a zero here exits 2.
+    """
+    ingest = O.ingest_all(settings, ocr="synthetic")
+    store = Store(settings.db_path)
+    if not store.span_ids():
+        print("no spans in the store: ingest produced nothing, so no probe can be built")
+        return 2
+    refusal = [p for p in build_probes(store, settings) if p["admissible"]]
+    groups = build_control_groups(store, settings)
+    summary = {
+        "model": args.model, "model_calls": 0,
+        "note_pages": len(ingest.get("note_pages", [])),
+        "A_refusal_probe": {"probes": len(refusal),
+                            "requirements": [p["outcome_id"] for p in refusal]},
+        "A_control_evidence_that_answers": {
+            "groups": [{"group": g["group"], "probes": len(g["probes"]),
+                        "halves": _tally([p["half"] for p in g["probes"]]),
+                        "sections": _tally([p["section_id"] for p in g["probes"]]),
+                        "answer_rank": _tally([p["answer_rank"] for p in g["probes"]])}
+                       for g in groups]},
+    }
+    print("=== DRY RUN ===")
+    print(json.dumps(summary, indent=1))
+    print("=== END DRY RUN ===")
+    return 0 if refusal and all(g["probes"] for g in groups) else 2
 
 
 def _ollama_version(client: OW.OllamaClient) -> str:
