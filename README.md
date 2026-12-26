@@ -205,18 +205,19 @@ deleted negation once in four, and accepted every relationship reversal and ever
 quantifier change. It established that a citation exists and that the vocabulary
 matched. It did not establish that the line meant what the source meant.
 
-Three relationship checks were then added to the evidence check: a bound must sit
+Four relationship checks were then added to the evidence check: a bound must sit
 next to the same subject in the claim as in the quote, two subjects mentioned in
-both must keep their relative order, and a hedged source ("some", "may") may not
-become a universal ("every", "always"). A fourth compares bound direction, so "at
-most" may not become "at least".
+both must keep their relative order, a hedged source ("some", "may") may not become
+a universal ("every", "always"), and a bound may not change direction ("at most" is
+not "at least"). The direction check is what caught six of the eight quantifier
+pairs, since most of those edits were "at most" to "at least" rather than a change
+of quantifier.
 
 | | Before | After |
 | --- | --- | --- |
 | Minimal pairs accepted | 17/22 (0.77) | 5/22 (0.23) |
 | Entity swap | 5/5 | 0/5 |
-| Quantifier change | 8/8 | 1/8 |
-| Bound direction | 8/8 | 1/8 |
+| Quantifier change, including "at most" to "at least" | 8/8 | 1/8 |
 | Deleted negation | 3/4 | 3/4 |
 | Changed number | 0/4 | 0/4 |
 | Positive control, sentence as quote | 83/84 | 83/84 |
