@@ -490,3 +490,27 @@ no human preference test. Either measure what can be measured without people (ho
 the writer's lines match the earlier notes' structural conventions, which is mechanical)
 or write it up as a limitation with a number attached. Prefer measuring: the rubric has
 four items and three of them are countable from the fixtures.
+
+## Round 26 (2026-12-27, head after the style probe)
+
+`eval/style_probe.py` applies the style rubric's four items to what the writer produced,
+instead of to the inferred profile. Record: `eval/style-rubric-measured-2026-12-27.log`.
+
+  item              3.1  3.2  3.3  total
+  heading_depth      0    0    0    0/3
+  block_mix          1    1    1    2/3
+  bullet_len_band    0    0    0    0/3
+  example_presence   1    1    1    3/3
+  total              2    2    1    5/12 = 0.417
+
+Two systematic failures: bullets run 13.5-14.5 words where the earlier notes sit at 7
+(band 5-8), and the writer reaches two heading levels where the notes reach three. Both
+hold in every section, so neither is noise. The README's 0.75 is now labelled as
+measuring the inference, with 5/12 beside it as the number about the output.
+
+Next: fix the two failures the probe found, starting with the cheaper one. Heading depth
+is a structural choice in the planner and the writer; make the writer emit the second
+subheading level when the section has more than one requirement group, and re-run the
+probe. Then attack bullet length with an explicit word ceiling in the writer prompt
+(the notes' band is 5-8, the current instruction says "at most 22 words"). Report both
+numbers and keep the losing variant.

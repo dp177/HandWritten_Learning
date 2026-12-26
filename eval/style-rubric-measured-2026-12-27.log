@@ -1,0 +1,51 @@
+The style rubric applied to the writer's output, 2026-12-27
+===========================================================
+
+What the 0.75 was measuring. `style_rubric` compares the profile inferred from the
+earlier notes with a hand-written reference of those same notes. It scores the
+inference, not the writing, and the README has been quoting it beside a claim about how
+close the output looks. This probe applies the same four items to what the writer
+actually produced.
+
+Command: python -m eval.style_probe   (local, no model calls; exits 2 if the store has
+no style profile)
+
+Earlier notes' profile, and what the writer produced
+----------------------------------------------------
+  earlier: heading depth 3, block mix heading .109 subheading .141 bullet .688 prose
+           .031 example .031, bullet median 7 words (band 5-8), 2 masked examples
+  3.1:     heading depth 2, mix .10/.30/.60, bullet median 13.5 words, 2 examples
+  3.2:     heading depth 2, mix (see report), bullet median 14.5 words, 1 example
+  3.3:     heading depth 2, mix .111/.222/.667, bullet median 14.5 words, 1 example
+
+The four items, per section, against the earlier notes
+-----------------------------------------------------
+  item               3.1  3.2  3.3   total
+  heading_depth       0    0    0     0/3
+  block_mix           1    1    1     2/3   (3.2 within 0.12, 3.1 and 3.3 outside)
+  bullet_len_band     0    0    0     0/3
+  example_presence    1    1    1     3/3
+  total               2    2    1     5/12 = 0.417
+
+So the writer matches the earlier notes on 5 of 12 countable items, against the 0.75
+the README has been quoting, and the two failures are systematic rather than scattered:
+
+* bullet length. Every section's median bullet is 13.5 to 14.5 words where the earlier
+  notes sit at 7 with a band of 5 to 8. The writer's lines are roughly twice as long as
+  the notes they are meant to continue, in every section, and this is the item the
+  rubric most cares about because it is the most visible.
+* heading depth. The earlier notes go three levels deep; the writer stops at two, in
+  every section, because the planner emits one section heading and the writer adds one
+  level of subheading. That is a structural choice, not a wording failure, and it is the
+  one the code could fix directly.
+
+Block mix is the item that partly passes: proportions are close in all three sections,
+with 3.2 the only one inside the 0.12 tolerance and 3.1 and 3.3 outside by a little.
+
+Three rubric items cannot be counted this way and are listed as unscored rather than
+quietly passed: arrow notation, numbering style, and where examples sit relative to the
+subheading that introduces them.
+
+What this changes: the README's 0.75 now carries a note saying what it measures, and
+the new number, 5 of 12, sits beside it as the one that is about the output. Neither is
+a human preference test; both are structure, and the file says so.

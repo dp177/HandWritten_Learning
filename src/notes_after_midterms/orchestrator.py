@@ -317,6 +317,9 @@ def run_section(
         "supported": sum(1 for v in verdicts if v.verdict == "supported"),
         "withheld": withheld,
         "repaired": repaired,
+        # The kept blocks, for callers that measure the shape of the output rather
+        # than its text (the style probe). Not written to the run row.
+        "blocks": kept,
         # The two numbers the writer comparison is judged on. repaired_by_model
         # counts repairs the writer made after being told the verifier's reason;
         # copied counts kept lines that are the evidence sentence itself.

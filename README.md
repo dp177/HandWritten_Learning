@@ -124,7 +124,8 @@ All of this is on synthetic fixtures, not my notebook. Read the caveats.
 | Syllabus coverage, content proxy | 0.70 | 7/10 second-half outcomes | Same notes, exam verb dropped and plurals folded, so it asks whether the subject matter is there. Still a keyword proxy. |
 | Syllabus coverage, atomic requirements | 0.96 | 23/24 requirements, 9/10 outcomes fully covered | Hand-written requirements per outcome, each satisfied only by a single cited line, frozen before scoring. The one miss is "a rotation named or described" in section 3.2. Written by the same person who built the pipeline, so a better denominator, not an independent judgement. |
 | Lines a requirement cover needs, against the band budget | 4, 3, 3 needed against a budget of 5 | per section, 3.2 / 3.3 / 3.1 | A greedy cover fits inside the band budget in every section with room to spare, so the one uncovered requirement is a selection problem, not a length problem. Measured every run and recorded in the run trace; set cover is not used to choose lines, because as a selector it scored worse on every coverage measure (see DECISIONS D28). |
-| Style rubric | 0.75 | 3 of 4 structural items | No human preference test has been run. |
+| Style rubric, on the inferred profile | 0.75 | 3 of 4 structural items | Scores the profile inferred from the earlier notes against a hand-written reference of those same notes, so it measures the inference. No human preference test has been run. |
+| Style rubric, on the writer's output | 0.417 | 5 of 12 item-sections | The same four items, applied to what the writer produced for 3.1-3.3. Bullet length fails in all three sections (median 13.5-14.5 words against the earlier notes' 5-8) and heading depth fails in all three (2 levels against 3). `python -m eval.style_probe`. |
 
 ### The writer stage on a local model, 2026-12-26
 
@@ -817,8 +818,9 @@ are listed so that nobody has to guess which is which.
 * **That the tool works on handwriting.** Every page measured is drawn by one of
   four renderers in this repository. The layout path will meet real handwriting
   first, and nothing here says how it will do.
-* **That the style is close to mine.** The 0.75 rubric scores structural items, not
-  preference. No person has compared output to my notes blind, so there is no
+* **That the style is close to mine.** The 0.75 rubric scores structural items of the
+  inferred profile, not preference, and applied to the writer's own output the same
+  items score 5 of 12, with bullets twice as long as the earlier notes'. No person has compared output to my notes blind, so there is no
   number for "looks like I wrote it".
 * **That the local model is careful.** Ten probes and fifteen claims say its
   refusal is prompt-sensitive and its first pass is weak; they do not say why. A
