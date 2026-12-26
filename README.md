@@ -224,6 +224,14 @@ of quantifier.
 | Positive control, span as quote | 55/84 | 53/84 |
 | Pipeline faithfulness | 17/17, 14/17 | 17/17, 14/17 |
 
+A third family, added after those checks were written and never used to design
+them, shows the limit of the exercise: qualifier swaps ("best case" to "worst
+case", which turns "in the worst case, when all keys collide" into "in the best
+case") were accepted 3 of 3 before and 1 of 3 after a fifth check that rejects a
+qualifier the quote does not carry. The one that survives is a narrower claim than
+its quote ("best, average and best case" against "best, average and worst"), which
+the checker treats as supported, and that reading is defensible.
+
 Twelve of the seventeen holes closed at no cost: the positive control and the
 pipeline's own faithfulness numbers did not move. The five that remain are honest
 limits. The three deleted negations are left alone because dropping a negation is

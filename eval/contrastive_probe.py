@@ -107,6 +107,27 @@ def number_swap(sentence: str, span_text: str) -> str | None:
     return DIGIT.sub(there[0], sentence, count=1)
 
 
+COMPARATOR = [(r"\bfaster than\b", "slower than"), (r"\bslower than\b", "faster than"),
+              (r"\bmore than\b", "less than"), (r"\bless than\b", "more than"),
+              (r"\bgreater than\b", "less than"), (r"\bbetter than\b", "worse than")]
+QUALIFIER = [(r"\bbest case\b", "worst case"), (r"\bworst case\b", "best case"),
+             (r"\baverage case\b", "worst case"), (r"\bworst-case\b", "best-case")]
+
+
+def comparator_swap(sentence: str) -> str | None:
+    for pattern, replacement in COMPARATOR:
+        if re.search(pattern, sentence, flags=re.IGNORECASE):
+            return re.sub(pattern, replacement, sentence, count=1, flags=re.IGNORECASE)
+    return None
+
+
+def qualifier_swap(sentence: str) -> str | None:
+    for pattern, replacement in QUALIFIER:
+        if re.search(pattern, sentence, flags=re.IGNORECASE):
+            return re.sub(pattern, replacement, sentence, count=1, flags=re.IGNORECASE)
+    return None
+
+
 QUANT = [(r"\bsome\b", "every"), (r"\bmay\b", "always"), (r"\bcan\b", "always"),
          (r"\bat most\b", "at least"), (r"\bminimum\b", "maximum")]
 
@@ -131,12 +152,19 @@ def main(argv: list[str] | None = None) -> int:
     spans = [s for s in store.all_spans() if s.text.strip()]
 
     rows = []
-    TRANSFORMS = ("entity_swap", "bound_swap", "quantifier_swap", "negation_drop", "number_swap")
+    # The first five were in front of me when the relationship checks were written,
+    # so they are a fitted measurement. The last two were added afterwards and are
+    # reported separately as a hold-out.
+    FITTED = ("entity_swap", "bound_swap", "quantifier_swap", "negation_drop", "number_swap")
+    HOLDOUT = ("comparator_swap", "qualifier_swap")
+    TRANSFORMS = FITTED + HOLDOUT
     for transform in TRANSFORMS:
         for span in spans:
             for sentence in _sentences(span.text):
                 if transform == "number_swap":
                     mutated = number_swap(sentence, span.text)
+                elif transform in ("comparator_swap", "qualifier_swap"):
+                    mutated = (comparator_swap if transform == "comparator_swap" else qualifier_swap)(sentence)
                 else:
                     mutated = {"entity_swap": entity_swap, "bound_swap": bound_swap,
                                "quantifier_swap": quantifier_swap,
@@ -181,6 +209,8 @@ def main(argv: list[str] | None = None) -> int:
                                             if r["negative_span_quote"]["verdict"] == "supported"),
         }
 
+    holdout = [r for r in rows if r["transform"] in HOLDOUT]
+    fitted = [r for r in rows if r["transform"] in FITTED]
     total = len(rows)
     accepted_total = sum(1 for r in rows if r["negative"]["verdict"] == "supported")
     report = {
@@ -196,6 +226,13 @@ def main(argv: list[str] | None = None) -> int:
             "rate_with_span_as_quote": round(sum(1 for v in control_span_quote if v == "supported")
                                              / len(control_span_quote), 3) if control_span_quote else None,
         },
+        "fitted": {"pairs": len(fitted),
+                   "false_accepts": sum(1 for r in fitted if r["negative"]["verdict"] == "supported")},
+        "holdout": {"pairs": len(holdout),
+                    "false_accepts": sum(1 for r in holdout if r["negative"]["verdict"] == "supported"),
+                    "transforms": list(HOLDOUT),
+                    "accepted_examples": [r["claim"] for r in holdout
+                                          if r["negative"]["verdict"] == "supported"][:4]},
         "per_transform": per_transform,
         "note": ("Each claim keeps every token of a real textbook sentence and changes only the "
                  "relationship between them, so the quote cannot support it. A supported verdict is a "

@@ -6,7 +6,7 @@ summary; fix this file.
 
 ## Where the loop is
 
-Round 3 (relationship checks in the verifier), 2026-12-26. Round 0 was setup; round 1
+Round 4 (hold-out family), 2026-12-26. Round 3 was the relationship checks. Round 0 was setup; round 1
 was clean-clone reproducibility; round 2 measured what the verifier does not check.
 
 Round 2 result: 22 minimal pairs that keep every token and change only the
@@ -20,8 +20,15 @@ universal, bound direction) take the minimal-pair acceptance rate from 17/22 to 
 while the positive control stays 83/84 and the pipeline's faithfulness stays 17/17 and
 14/17. Twelve of seventeen holes closed at no measured cost.
 
-Next: a fresh minimal-pair set so the 5/22 stops being fitted, then his ChatGPT's
-items in its own order (independent answerability benchmark, then emphasis).
+Round 4 result: two transformation families added after the checks were written
+were accepted 3 of 3, so the round-3 fix was fitted. A fifth check (a qualifier the
+claim carries that the quote does not) takes that to 1 of 3, with the fitted set
+still 5/22 and the control still 83/84. The surviving pair is a narrower claim than
+its quote, which is accepted deliberately.
+
+Next: a third transformation family that no check has seen, then his ChatGPT's own
+order (independent answerability benchmark, then emphasis). Every round should keep
+one family unseen, or the numbers stop meaning anything.
 
 Round 1 result: a fresh clone, a fresh virtualenv and `requirements.txt` alone give
 97 passing tests and an eval run whose numbers match the README table except two,

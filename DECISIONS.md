@@ -1451,3 +1451,31 @@ domain term in its sentence and the subject comparison needs one. The checks com
 subject matter of this textbook, so claims outside that vocabulary fall back to the token tests.
 And the checks were designed while looking at the same 22 pairs that measure them, so 5/22 is a
 fitted number, not a held-out one; a fresh pair set is the next honest step.
+
+## D49. Hold out a transformation family before believing the fix generalises
+
+**Problem.** D48's four checks were written while D47's 22 pairs were in front of me, so the
+drop from 17/22 to 5/22 is a fitted number. A fitted number says the checks handle the families
+I was looking at; it says nothing about the family I was not.
+
+**Choice.** Add two transformation families afterwards and report them separately: comparator
+swaps ("faster than" to "slower than") and qualifier swaps ("best case" to "worst case"). Then
+add the one check the hold-out justified: a qualifier the claim carries that the quote does not.
+
+**Why.** The hold-out is the only way to find out whether the last round was engineering or
+memorisation, and it is cheap here because the generator is the same.
+
+**Measured.** Hold-out before the fifth check: 3 of 3 accepted, including "in the best case,
+when all keys collide, lookup in a hash table costs O(n)", which reverses the case the source
+describes. After: 1 of 3. The fitted set is unchanged at 5 of 22, the positive control is
+unchanged at 83 of 84, and 97 tests pass. The surviving pair is a narrower claim than its quote
+("best, average and best case" against "best, average and worst"), which the checker accepts
+deliberately: a narrower claim is supported by a broader quote.
+
+**Rejected.** Counting the post-fix hold-out as a clean hold-out. It is now fitted too. A third
+family, not yet written, is what a real generalisation claim would need.
+
+**Open.** Three deleted negations, one bound swap with no domain term, and the vocabulary limit
+remain. Each round of this kind converts one family of failure into a fitted rule and leaves the
+next family for the following round; the honest summary is a shrinking set of measured holes,
+not a verifier that is correct.

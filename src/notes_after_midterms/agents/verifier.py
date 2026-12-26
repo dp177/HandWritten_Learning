@@ -164,6 +164,12 @@ def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Ve
     if quote_q and not claim_q:
         return Verdict(claim.claim_id, "insufficient",
                        f"the quote qualifies this with {', '.join(sorted(quote_q))} and the claim states it without qualification", checks)
+    # A qualifier the claim adds that the quote does not carry is a different
+    # claim: "in the best case" is not "in the worst case" (D49).
+    invented = claim_q - quote_q
+    if invented:
+        return Verdict(claim.claim_id, "contradicted",
+                       f"the claim qualifies this as {', '.join(sorted(invented))} which the quote does not", checks)
 
     # -- conditions the source states --------------------------------------
     quote_has_condition = any(c in low_quote for c in CONDITIONS)
