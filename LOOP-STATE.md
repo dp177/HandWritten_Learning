@@ -402,3 +402,26 @@ fall back to the composite cuts when the population cannot support three bands;
 (c) band sections on pages-per-section and keep topics unbanned. Whichever is chosen,
 re-run `python -m notes_after_midterms eval`, re-check `eval.band_disagreement.py`, and
 update README, SCORECARD and a log with the before and after numbers.
+
+## Round 22 (2026-12-27, head after the cut-point fix)
+
+Chose per-level cut points: frozen from distinct page counts at the midpoint between
+neighbouring counts, with the composite as the banding rule for any level whose counts
+cannot express three bands, named in the band reason. Record:
+`eval/banding-cuts-fixed-2026-12-27.log`.
+
+  before  cuts collapsed at 1.0; 9 standard / 2 deep; labels 8/12
+  after   sections cut at 1.5 / 2.5; topics fall back to the composite;
+          2 brief / 6 standard / 3 deep; labels 5/12 (0.417), spearman 0.504;
+          disagreements 1 of 3 sections and 0 of 8 topics (was 1 and 3)
+  unchanged  coverage 6/10 and 7/10, faithfulness 17/17
+
+The 8/12 was measured on a population the running rule never saw, so 5/12 is the honest
+number and the README says so.
+
+Next: the length signal is now pages-per-section on a six-page fixture, which is a very
+thin basis for a budget. Either author more note pages (synthetic, in fixtures) so the
+page-count cuts have a population worth freezing, or drop the band from the user-visible
+claim and let the length come from the syllabus requirements alone. Prefer authoring
+pages: it strengthens the layout numbers too, and it is the only way the band can mean
+anything.

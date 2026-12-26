@@ -111,7 +111,7 @@ All of this is on synthetic fixtures, not my notebook. Read the caveats.
 | Block-type agreement, fourth renderer | 0.731 | 19/26 lines on 4 pages | **The only layout number no fix was ever tuned against.** Nothing has been changed in response to it. |
 | Connected-component marker rule | not adopted | 25/33, 7/20, 19/26 on the three independent sets | Worse than the current rule everywhere. Measured, published, and the code is behind a flag that stays off. See below. |
 | Character error rate | not measured | — | Characters come from the fixture sidecar. The metric itself is self-tested at 0.15 injected noise and returns 0.10–0.12. |
-| Emphasis band, exact agreement, per topic | 0.667 | 8/12 labelled topics | What ships: the band comes from the number of notebook pages a topic touches, cut against a frozen reference. Equal to the best of the seven rules tried and better than the four-feature composite. See below. |
+| Emphasis band, exact agreement, per topic | 0.417 | 5/12 labelled topics | What ships after the 2026-12-27 cut-point fix: sections are banded on notebook pages spanned, topics fall back to the composite because their page counts cannot express three bands. Lower than the 8/12 the collapsed rule reported, which was measured on a population where page counts spread. See below. |
 | Emphasis band, exact agreement, per section | 0.333 | 4/12 labelled topics | The unit this used to measure, banded by the same shipped rule. No section-level predictor can exceed 8/12 on these labels. |
 | Emphasis composite, reported as a diagnostic | 6/12 exact, spearman 0.581 | 12 labelled topics | Not used to band. Its continuous score orders the labels better than page count does (spearman 0.691 against 0.566), which is the only reason it is kept. |
 | Retrieval, single-page recall@6 | 1.00 | 20/20 prompts | Every mode ties; the fixture is too easy here. |
@@ -456,17 +456,23 @@ Three things are true at once, and all three belong here:
    its ordering. The banded section says which rule produced it: `_depth: standard
    (from notebook page count)_`.
 
-Where the two rules disagree, and a defect that follows: `python -m
+Where the two rules disagree, and a defect that was fixed on 2026-12-27: `python -m
 eval.band_disagreement` compares them node by node. Of the 11 stored nodes, 4 would
 get a different band under the other rule (2.2 Stacks & Queues, and the topics
 divide & conquer, base + recursive case and linked lists), every one of them between
 "standard" and a neighbouring band. The same script shows the shipped rule is
 degenerate on this fixture: its two frozen page cut points are both 1.0, so it can
 only say "standard" or "deep" and never "brief", and 9 of the 11 nodes come out
-"standard". The 8/12 above is the tercile rule recomputed over the twelve labelled
-topics, where page counts spread; the rule that runs freezes its cuts over a
-population dominated by one-page topics and the cuts collapse. That gap is recorded,
-not papered over, and closing it is the next piece of work.
+"standard". The 8/12 first credited to page count was the tercile rule recomputed
+over the twelve labelled topics, where page counts spread, not the rule that ran.
+
+The fix, and its cost: cut points are now frozen per level from distinct page counts,
+at the midpoint between neighbouring counts, and a level whose counts cannot express
+three bands is banded by the composite with the reason naming that fallback. Sections
+span 1, 2 and 3 pages, so they band on pages (cuts at 1.5 and 2.5); topics all touch
+one page, so they fall back. Agreement with the twelve labels fell from 8/12 to 5/12,
+and that lower number is the honest one: the higher figure came from a population the
+running rule never saw. Coverage and faithfulness are unchanged.
 
 The labels also encode judgements the features cannot see. "Array insertion cost"
 is labelled deep because of *three bullets including the realloc case*, which is

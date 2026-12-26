@@ -30,7 +30,7 @@ export PYTHONPATH=src
 | Retrieval, single-page recall@6 | 1.00 (20/20) | same |
 | Retrieval, cross-section all-pages | dense 0.625 (10/16), hybrid 0.812 (13/16), graph 0.875 (14/16) | `python -m notes_after_midterms eval`, `eval/retrieval-ablation-widened-2026-12-27.log` |
 | Style rubric | 0.75 of 4 structural items | same |
-| Emphasis, shipped rule (page count) | 8/12 exact, MAE 0.333, spearman 0.566 | `python -m notes_after_midterms eval` |
+| Emphasis, shipped rule (sections on page count, topics on the composite) | 5/12 exact, spearman 0.504 | `python -m notes_after_midterms eval`, `eval/banding-cuts-fixed-2026-12-27.log` |
 | Emphasis composite, diagnostic only | 6/12 exact, MAE 0.500, spearman 0.581 | same |
 | Emphasis, page count | 8/12 exact (tercile on page ids) | same |
 | Requirement gate on | 17/20 lines kept, 3 withheld `no_requirement`, coverage unchanged 0.50 / 0.70 | `NOTES_REQUIRE_GATE=1 python -m notes_after_midterms eval` |

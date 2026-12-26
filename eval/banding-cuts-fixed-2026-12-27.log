@@ -1,0 +1,44 @@
+Closing the collapsed cut points, and what it costs, 2026-12-27
+==============================================================
+
+The defect. Round 19 shipped page-count banding. Round 21 found its frozen page cut
+points were both 1.0, so the rule could only say "standard" or "deep" and 9 of 11
+stored nodes came out "standard".
+
+The choice, and why. Three options were on the table. Chosen: freeze the cut points per
+level, from the distinct page counts, cutting at the midpoint between neighbouring
+counts; and where a level's counts cannot express three bands, band that level with the
+composite and say so in the band reason. Reason, in terms of what a reader gets: a
+section spans several notebook pages, so its page count is meaningful and three bands
+are expressible; a topic inside a section almost always touches one page, so page count
+there carries no information and a rule that forced three bands from it would be
+inventing distinctions. The section still gets a length from its own pages; the topic
+falls back to the composite, which at least orders topics, and the band reason names
+which rule produced the band.
+
+Numbers, before and after, on the same fixtures
+-----------------------------------------------
+  before (round 19/21)   page cuts p33 = p67 = 1.0 (collapsed)
+                         band distribution over 11 stored nodes: 9 standard, 2 deep
+                         agreement with the twelve labels: 8/12 (0.667)
+                         rule that actually ran could not say "brief" at all
+  after (this round)     section cuts 1.5 / 2.5 from page counts 1, 2, 3
+                         topic cuts: none, page counts all 1, so the composite bands
+                         band distribution: 2 brief, 6 standard, 3 deep
+                         agreement with the twelve labels: 5/12 (0.417), spearman 0.504
+                         `eval/band_disagreement.py`: 1 of 3 sections and 0 of 8 topics
+                         disagree with the composite, against 1 and 3 before
+
+So the honest number is worse, 5/12 against 8/12, and the 8/12 was not measuring the
+rule that ran: it came from terciles recomputed over the twelve labelled topics, whose
+page counts spread, while the frozen rule banded a population where nine of eleven nodes
+share one page count. The 8/12 was a property of a different population.
+
+What the notes get from this: sections are banded on something real (pages spanned),
+topics fall back to a rule that at least orders them, and every band's reason says which
+rule produced it. Coverage and faithfulness are unchanged (6/10 and 7/10, 17/17).
+
+Two things this does not settle: whether page count per section is the right length
+signal at all (six note pages is a very small population), and whether a topic-level
+band is worth having when the only feature that discriminates is the composite's
+ordering. Both are questions for more real pages, not more rules.

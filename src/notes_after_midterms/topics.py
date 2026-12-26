@@ -232,7 +232,8 @@ class EmphasisReference:
 
     ref_id: str
     ranges: dict[str, dict[str, list[float]]] = field(default_factory=dict)
-    page_cuts: dict[str, float] = field(default_factory=dict)
+    page_cuts: dict[str, dict[str, float]] = field(default_factory=dict)
+    page_bands_expressible: dict[str, int] = field(default_factory=dict)
     cut_points: dict[str, float] = field(default_factory=dict)
     scores: list[float] = field(default_factory=list)
     source_nodes: int = 0
@@ -243,6 +244,7 @@ class EmphasisReference:
             "ref_id": self.ref_id,
             "ranges": self.ranges,
             "page_cuts": self.page_cuts,
+            "page_bands_expressible": self.page_bands_expressible,
             "cut_points": self.cut_points,
             "scores": self.scores,
             "source_nodes": self.source_nodes,
@@ -255,6 +257,7 @@ class EmphasisReference:
             ref_id=payload["ref_id"],
             ranges=payload.get("ranges", {}),
             page_cuts=payload.get("page_cuts", {}),
+            page_bands_expressible=payload.get("page_bands_expressible", {}),
             cut_points=payload.get("cut_points", {}),
             scores=payload.get("scores", []),
             source_nodes=payload.get("source_nodes", 0),
@@ -279,15 +282,42 @@ def build_reference(nodes: list[TopicSignal], created_at: str = "") -> EmphasisR
     cut_points: dict[str, float] = {}
     if values and values[0] != values[-1]:
         cut_points = {"p33": values[len(values) // 3], "p67": values[len(values) - 1 - len(values) // 3]}
-    page_values = sorted(float(len(n.notebook_page_ids)) for n in nodes)
-    page_cuts: dict[str, float] = {}
-    if page_values and page_values[0] != page_values[-1]:
-        page_cuts = {"p33": page_values[len(page_values) // 3],
-                     "p67": page_values[len(page_values) - 1 - len(page_values) // 3]}
+    # Page cut points come from the DISTINCT page counts, cut at the midpoint between
+    # neighbouring values. Taking terciles of the raw list collapses both cuts onto one
+    # value as soon as most nodes share a page count, which is what this fixture does
+    # (nine of eleven nodes touch one page), and a rule whose two cuts are equal can
+    # only express two of the three bands. Midpoints between distinct counts give every
+    # observed count its own band when the population can support three, and the
+    # reference records how many bands it can express so the band reason can say so.
+    # Cut points are frozen per level. A section spans several notebook pages while a
+    # topic inside it usually touches one, so cutting both against a shared scale would
+    # band every topic "brief" purely because sections have more pages. Each level is
+    # cut against its own population, and a level whose counts cannot express three
+    # bands records that, so the band reason can say the composite banded instead.
+    page_cuts_by_level: dict[str, dict[str, float]] = {}
+    bands_by_level: dict[str, int] = {}
+    for level in ("section", "topic"):
+        counts = sorted(float(len(n.notebook_page_ids)) for n in nodes if n.level == level)
+        distinct = sorted(set(counts))
+        cuts: dict[str, float] = {}
+        if len(distinct) >= 3:
+            n = len(distinct)
+            i_lo = max(1, n // 3)
+            i_hi = min(n - 1, n - 1 - n // 3)
+            if i_hi <= i_lo:
+                i_hi = min(n - 1, i_lo + 1)
+            cuts = {"p33": round((distinct[i_lo - 1] + distinct[i_lo]) / 2, 4),
+                    "p67": round((distinct[i_hi - 1] + distinct[i_hi]) / 2, 4)}
+        elif len(distinct) == 2:
+            mid = round((distinct[0] + distinct[1]) / 2, 4)
+            cuts = {"p33": mid, "p67": mid}
+        page_cuts_by_level[level] = cuts
+        bands_by_level[level] = 3 if len(distinct) >= 3 else (2 if len(distinct) == 2 else 1)
     return EmphasisReference(
         ref_id=stable_id("emphasis", str(len(nodes)), ",".join(f"{v:.4f}" for v in values[:3])),
         ranges=ranges,
-        page_cuts=page_cuts,
+        page_cuts=page_cuts_by_level,
+        page_bands_expressible=bands_by_level,
         cut_points=cut_points,
         scores=values,
         source_nodes=len(nodes),
@@ -321,9 +351,22 @@ def apply_reference(nodes: list[TopicSignal], reference: EmphasisReference) -> l
         score = scored[n.topic_id]
         n.features["score"] = score
         n.features["percentile"] = round(_percentile(score, reference.scores), 3)
-        n.band = _band_from_cuts(float(len(n.notebook_page_ids)), reference.page_cuts)
+        # Page count bands only when the population it was frozen from can express
+        # three bands. When most nodes share one page count it cannot, and a rule that
+        # silently says "standard" for nine nodes in eleven is worse than the composite
+        # it replaced, so the composite bands and the reason names the fallback.
+        level_cuts = reference.page_cuts.get(n.level, {}) if isinstance(reference.page_cuts, dict) else {}
+        level_bands = (reference.page_bands_expressible or {}).get(n.level, 1) \
+            if isinstance(reference.page_bands_expressible, dict) else 1
+        if level_bands >= 3 and level_cuts:
+            n.band = _band_from_cuts(float(len(n.notebook_page_ids)), level_cuts)
+            rule = "page count"
+        else:
+            n.band = _band_from_cuts(score, reference.cut_points)
+            rule = f"the composite ({n.level} page counts could not express three bands)"
+        n.features["band_rule"] = rule
         n.band_reason = (
-            f"{n.band}: {len(n.notebook_page_ids)} notebook page(s) against the frozen reference from "
+            f"{n.band}: banded by {rule} against the frozen reference from "
             f"{reference.source_nodes} earlier nodes (cut points {reference.page_cuts.get('p33', 0):.2f} and "
             f"{reference.page_cuts.get('p67', 0):.2f}); the composite is {score:.2f} at percentile "
             f"{n.features['percentile']:.2f}, reported as a diagnostic and not used to band, "
