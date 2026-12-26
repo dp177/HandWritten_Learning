@@ -169,3 +169,33 @@ Next, in the order the loop above sets:
 Open, and who it needs: real notebook pages and the textbook PDF (him); the licence
 choice (him, MIT suggested, nothing added); whether the Kaggle notebook may be made
 public (him).
+
+## Round 12 (2026-12-27, head 2c05b79)
+
+Widened the local-model measurement from ten second-half outcomes to the whole
+syllabus, and gave the answerable side the same denominator as the refusal side:
+20 refusal probes, 20 answerable probes with the answer in the top six, 20 with the
+answer ranked last. Both control groups are built from requirement text and span
+text only, so neither is fitted to the model's failures.
+
+Numbers, from `eval/refusal-probe-2026-12-27-widened.log` (Kaggle T4 x2, 63 model
+calls, 49 s model time):
+
+- absent evidence: extractive cites 20/20, local cites 0/20 and refuses 20/20
+- answerable evidence, answer in top six: local refuses 12/20 (0.60), writes 8,
+  4 of those 8 pass the verifier (0.20)
+- answerable evidence, answer ranked last: refuses 13/20 (0.65), writes 7, 3 pass
+- writer task unchanged line for line: 7/15 first pass, 6 repaired, 2 withheld
+
+What the wider sample changed: the old "none of the 3 written lines passed" was
+small-sample noise. Over 20 probes the model writes a verifier-accepted line about
+half the time when the evidence answers the requirement, while still refusing 60
+per cent of those requirements. Burying the answer costs almost nothing, so ranking
+is not the driver and a better retriever would not fix the refusals.
+
+`eval/refusal_probe.py` gained `--dry-run`, which builds both control groups and
+prints their denominators with no model call (and exits 2 on an empty store).
+
+Next: the refusal is a prompt problem, not a ranking problem, so the next round
+should change one thing about the prompt (what counts as answering, or where the
+refusal instruction sits) and re-measure both groups on the same 20/20/20 probes.
