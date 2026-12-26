@@ -1631,3 +1631,26 @@ person's private reading; it says nothing about whether the twelve topic labels 
 **Open.** Twelve topic-level labels from two or three independent labellers, written before the
 features are computed, is what would settle the ladder. Failing that, his own notes, where the
 student is the ground truth rather than a model reading synthetic pages.
+
+## D56. One command that reproduces every number
+
+**Problem.** The critique's fifth item: a stranger should be able to clone the repository and
+run a documented command that produces the results. The scorecard listed five commands and a
+virtualenv, which is documentation rather than reproduction, and a probe run against an empty
+store printed zeros instead of failing.
+
+**Choice.** A `Makefile` with `make reproduce` (install, tests, ingest, eval, all three probes)
+and `make gate` for the gated run. The probes now exit with a message and status 2 when the
+store is empty rather than reporting a false zero.
+
+**Why.** The failure that motivated the guard is the one worth remembering: an empty database
+made the contrastive probe report zero false accepts, which reads as a perfect verifier. A
+measurement tool that silently measures nothing is worse than no tool.
+
+**Measured.** From a clean clone with a fresh virtualenv, `make probes` reproduces 5/22 on the
+fitted set, 1/3 on the hold-out, 7/7, 1/7, 10/10 and 8/9 on the four later families, 32 false
+accepts over 58 pairs, and the emphasis ladder unchanged.
+
+**Open.** `make reproduce` still needs a GPU and Ollama for the local-model numbers, which are
+recorded rather than regenerated. The Makefile says so by omission; the README and the recorded
+run are where those numbers live.

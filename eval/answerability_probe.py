@@ -65,6 +65,9 @@ def _relevant(claim_text: str, requirement: str) -> tuple[bool, float]:
 def main(argv: list[str] | None = None) -> int:
     settings = load_settings()
     store = Store(settings.db_path)
+    if not store.all_spans():
+        print("no spans in the store: run `python -m notes_after_midterms ingest` first")
+        return 2
     allowlist = store.span_ids()
     book = json.loads((settings.fixtures / "book" / "book_manifest.json").read_text())
     syllabus = json.loads((settings.fixtures / "syllabus" / "syllabus.json").read_text())["outcomes"]

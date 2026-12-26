@@ -218,6 +218,9 @@ def main(argv: list[str] | None = None) -> int:
     store = Store(settings.db_path)
     allowlist = store.span_ids()
     spans = [s for s in store.all_spans() if s.text.strip()]
+    if not spans:
+        print("no spans in the store: run `python -m notes_after_midterms ingest` first")
+        return 2
 
     rows = []
     # The first five were in front of me when the relationship checks were written,
