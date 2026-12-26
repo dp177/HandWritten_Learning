@@ -11,7 +11,13 @@ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || true
 if [ ! -d "$REPO/.git" ]; then
   git clone --depth 1 https://github.com/dp177/HandWritten_Learning.git "$REPO" || exit 1
 fi
-tar xzf "$WORK/hwl_bundle.tgz" -C "$REPO" && echo "== patch applied"
+# The bundle is only needed when the run carries files that are not yet in the
+# repository; once they are committed, the clone is enough.
+if [ -f "$WORK/hwl_bundle.tgz" ]; then
+  tar xzf "$WORK/hwl_bundle.tgz" -C "$REPO" && echo "== patch applied"
+else
+  echo "== no patch bundle, running the repository as cloned"
+fi
 ls -l "$REPO/eval/refusal_probe.py" "$REPO/src/notes_after_midterms/agents/ollama_writer.py"
 
 pip -q install --no-input pypdf reportlab jinja2 2>&1 | tail -3
