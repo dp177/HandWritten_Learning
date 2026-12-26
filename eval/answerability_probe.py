@@ -33,7 +33,7 @@ import json
 import sys
 
 from notes_after_midterms.agents.verifier import repair_with_quote, verify_claim
-from notes_after_midterms.agents.writer import ExtractiveWriter, _content_words
+from notes_after_midterms.agents.writer import ExtractiveWriter, _content_words, _satisfies
 from notes_after_midterms.config import load_settings
 from notes_after_midterms.models import SectionPlan
 from notes_after_midterms.storage import Store, now
@@ -70,6 +70,8 @@ def main(argv: list[str] | None = None) -> int:
     syllabus = json.loads((settings.fixtures / "syllabus" / "syllabus.json").read_text())["outcomes"]
     sections = [s["section_id"] for s in book["sections"]]
     second = [o for o in syllabus if o["half"] == "second"]
+    spec = json.loads((settings.fixtures / "syllabus" / "requirements.json").read_text())
+    requirements = {o["outcome_id"]: o["requirements"] for o in spec["outcomes"]}
 
     rows = []
     for index, outcome in enumerate(second):
@@ -89,8 +91,14 @@ def main(argv: list[str] | None = None) -> int:
                 continue
             verdict = verify_claim(claim, store.get_span(claim.span_id), allowlist)
             relevant, share = _relevant(claim.text, outcome["text"])
+            # Requirement-aware: does the cited sentence satisfy at least one
+            # atomic requirement written for this outcome? The requirement spec is
+            # frozen before scoring and is not the keyword proxy above.
+            met = [r["id"] for r in requirements.get(outcome["outcome_id"], [])
+                   if _satisfies(_content_words(claim.quote), r)]
             entry = {"line": claim.text, "verdict": verdict.verdict,
-                     "relevant": relevant, "relevance": share, "repaired": None}
+                     "relevant": relevant, "relevance": share, "requirements_met": met,
+                     "repaired": None}
             if verdict.verdict != "supported":
                 repaired = repair_with_quote(claim)
                 recheck = verify_claim(repaired, store.get_span(repaired.span_id), allowlist)
@@ -130,6 +138,31 @@ def main(argv: list[str] | None = None) -> int:
                      and r["answerable"]["repaired"]["relevant"]),
             "d": len(rejected),
             "note": "a repair counted only when the repaired line is supported and still answers the requirement",
+        },
+        "requirement_aware": {
+            "answerable_accepted_and_meeting_a_requirement": {
+                "n": count("answerable", lambda e: e.get("verdict") == "supported" and e.get("requirements_met")),
+                "d": len(answerable)},
+            "answerable_accepted_meeting_none": {
+                "n": count("answerable", lambda e: e.get("verdict") == "supported" and not e.get("requirements_met")),
+                "d": len(answerable)},
+            "unanswerable_accepted_and_meeting_a_requirement": {
+                "n": count("unanswerable", lambda e: e.get("verdict") == "supported" and e.get("requirements_met")),
+                "d": len(unanswerable),
+                "note": "would mean the probe's 'unanswerable' pairing was answerable after all"},
+            "note": ("An accepted line meets a requirement when its cited sentence satisfies one of the "
+                     "outcome's atomic requirements from fixtures/syllabus/requirements.json."),
+        },
+        "with_a_requirement_gate": {
+            "false_acceptance": {
+                "n": count("unanswerable", lambda e: e.get("verdict") == "supported" and e.get("requirements_met")),
+                "d": len(unanswerable)},
+            "false_rejection": {
+                "n": count("answerable", lambda e: e.get("verdict") != "supported" or not e.get("requirements_met")),
+                "d": len(answerable)},
+            "note": ("What the same run would report if a line were accepted only when its cited "
+                     "sentence satisfies one atomic requirement of the outcome. Simulated here, not "
+                     "yet enforced in the pipeline."),
         },
         "relevance_cut": RELEVANCE_CUT,
         "caveat": ("Relevance is a keyword proxy over the requirement's content words, not a judgement that the "
