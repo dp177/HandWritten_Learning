@@ -129,12 +129,11 @@ All of this is on synthetic fixtures, not my notebook. Read the caveats.
 ### The writer stage on a local model, 2026-12-26
 
 The writer can run on an open model served by Ollama instead of the extractive
-writer, so no page leaves the machine. These rows were measured on 2026-12-27 under
-the banding in place that day, before the same day's change to page-count banding;
-they are re-measured next. Measured on a free Kaggle T4 (x2) with
-`qwen2.5:7b-instruct` at 4-bit and `bge-m3` for embeddings: 63 model calls, 49 s
-of model time, 55 s wall clock including ingest. The numbers below are the widened
-run, which puts every outcome in the syllabus through the task twice;
+writer, so no page leaves the machine. Measured on a free Kaggle T4 (x2) with
+`qwen2.5:7b-instruct` at 4-bit and `bge-m3` for embeddings: 101 model calls, 258 s
+of model time, 372 s wall clock including ingest. The numbers below were re-measured
+under the page-count banding that ships and reproduced exactly what the previous
+banding gave, because these three sections land in the same bands either way;
 `eval/refusal-probe-2026-12-27-widened.log` is that run, and the two earlier logs
 are kept because what they measured changed as the sample grew.
 

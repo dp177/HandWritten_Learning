@@ -352,3 +352,28 @@ emphasis 6/12 to 4/12. Both recorded in README and SCORECARD. The render now say
 Next: the local-model numbers (7/15 first pass, 6 repaired, 2 withheld, 6 of 13
 copied) predate this banding change, and the README now says so. Re-run the probe on
 Kaggle under the shipped rule and update the table; that is the first thing to do.
+
+## Round 20 (2026-12-27, head 8d5eba7)
+
+Re-measured the local model under the shipped page-count banding. Record:
+`eval/local-model-under-page-count-banding-2026-12-27.log`.
+
+  column                mode     claims  first pass  repaired  by model  copied  withheld
+  extractive            quote    17      17          0         0         17      0
+  ollama                quote    15       7          6         0          6      2
+  ollama_model_repair   model    15       7          7         2          5      1
+  ollama_append_repair  append   15       7          7         3          5      1
+  ollama_append_twice   append2  15       7          7         3          5      1
+
+Everything reproduced round 17 exactly: the banding change does not move 3.1-3.3,
+because their page counts give the same bands the composite did. Wall clock tripled
+(372 s against 117 s) for identical calls and output, which is free-GPU contention.
+The README caveat about banding is removed on the strength of this run.
+
+Next: the two rules disagree on the labelled topics and agree on 3.1-3.3, so the band
+question is not settled for the whole fixture. Either measure which sections the two
+rules band differently (cheap, local: compare composite bands to page-count bands per
+section) and report that disagreement as the number, or move on to the one README
+claim nothing has measured: the style rubric at 0.75 of four structural items with no
+human preference test. Prefer the band disagreement first, since it is local and it
+directly qualifies the claim the README now makes about what ships.

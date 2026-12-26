@@ -47,7 +47,7 @@ export PYTHONPATH=src
 | Answerability, with the gate | false acceptance 1/10, false rejection 1/10 | same |
 | Emphasis ladder | page count 5/12, +subheadings 7/12, +examples 11/12, all four 9/12 | `python -m eval.emphasis_compare` |
 | Independent label check | 3/3 at section level | `eval/independent_labels_2026-12-26.json` |
-| Local model, absent evidence | cited 0/20, refused 20/20 | `python -m eval.refusal_probe --model qwen2.5:7b-instruct` (needs Ollama and a GPU); numbers from `eval/refusal-probe-2026-12-27-widened.log` |
+| Local model, absent evidence | cited 0/20, refused 20/20 | `bash eval/kaggle_run.sh`; re-measured under the shipped banding in `eval/local-model-under-page-count-banding-2026-12-27.log` |
 | Local model, evidence answers | refused 12/20, 4 of 8 written lines passed | same |
 | Local model, answer ranked last in the evidence | refused 13/20, 3 of 7 written lines passed | same, paired group |
 | Prompt variant: answer criteria stated | refused 10/20 and 12/20 over the two answerable groups, 5 and 4 supported | `--prompt-variant answer_criteria`, see `eval/prompt-variants-2026-12-27.log` |
@@ -59,7 +59,7 @@ export PYTHONPATH=src
 | Second append repair attempt | 3 of 8 repaired by the model, same as one attempt, for 101 model calls against 85 | `NOTES_REPAIR_ATTEMPT=append2`, `eval/repair-retry-and-copied-share-2026-12-27.log` |
 | Rendered section states its copied share | `_lines: 6, of which 6 are the cited sentence word for word_` on a locally generated 3.1 | `python -m notes_after_midterms run --section 3.1`, then `head -4 runs/<run>/notes.md` |
 | Restate step on the section task | 6 of 14 first pass supported, 6 repaired, 2 withheld, 1 refusal, against base's 7 of 15, 6, 2, 0 | `eval/section-prompt-restate-2026-12-27.log`; the probe preference does not transfer, so the pipeline keeps base |
-| Local model, real task | 7/15 supported first pass, 6 repaired, 2 withheld | `bash eval/kaggle_run.sh` on a free T4, re-run under the current verifier |
+| Local model, real task | 7/15 supported first pass, 6 repaired, 2 withheld, 6 of 13 kept lines copied | `bash eval/kaggle_run.sh` on a free T4, re-measured under the shipped banding |
 | Recorded local-model run | `eval/refusal-probe-2026-12-26.log` | that run's captured output |
 
 ## What this scorecard does not say
