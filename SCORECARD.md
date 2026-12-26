@@ -46,6 +46,7 @@ export PYTHONPATH=src
 | Answerability, with the gate | false acceptance 1/10, false rejection 1/10 | same |
 | Emphasis ladder | page count 5/12, +subheadings 7/12, +examples 11/12, all four 9/12 | `python -m eval.emphasis_compare` |
 | Independent label check | 3/3 at section level | `eval/independent_labels_2026-12-26.json` |
+| Retrieval, cross-section all-pages recall@6 | dense 0.625 (10/16), hybrid 0.812 (13/16), graph 0.875 (14/16) | `python -m notes_after_midterms eval` |
 | Local model, absent evidence | cited 0/20, refused 20/20 | `python -m eval.refusal_probe --model qwen2.5:7b-instruct` (needs Ollama and a GPU); numbers from `eval/refusal-probe-2026-12-27-widened.log` |
 | Local model, evidence answers | refused 12/20, 4 of 8 written lines passed | same |
 | Local model, answer ranked last in the evidence | refused 13/20, 3 of 7 written lines passed | same, paired group |

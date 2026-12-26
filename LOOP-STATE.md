@@ -310,3 +310,25 @@ retrieval ablation on four cross-section prompts. Either widen one of them or ru
 blind style comparison the README lists as not built, whichever can be done without
 people. Prefer the retrieval ablation: more cross-section prompts can be authored from
 the fixture textbook without asking anyone.
+
+## Round 18 (2026-12-27, head after the widened retrieval fixtures)
+
+Cross-section retrieval on 16 prompts instead of 4, the twelve new ones authored from
+the textbook's section structure. Record:
+`eval/retrieval-ablation-widened-2026-12-27.log`.
+
+  mode    single-page   cross all-pages   cross any-page
+  dense   20/20         10/16 (0.625)     16/16
+  hybrid  20/20         13/16 (0.812)     16/16
+  graph   20/20         14/16 (0.875)     16/16
+
+On four prompts the graph looked perfect; on sixteen its advantage over hybrid is one
+prompt (R23, spanning 3.3 and 3.1) and it misses nothing hybrid gets. Dense trails by
+three. Any-page is saturated everywhere, so the graph only ever supplies a second page.
+
+Next: the emphasis ladder is now the weakest measured claim in the README: 6/12 exact
+on twelve labels, page count 8/12, and the file says the labels cannot separate them.
+Either author more labels (needs a person's judgement, so it is a question for him) or
+stop calling it a result and demote the composite to a reported diagnostic. Read the
+emphasis section first and pick the one the evidence supports; do not fit anything to
+the twelve labels already there.
