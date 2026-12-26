@@ -332,3 +332,23 @@ Either author more labels (needs a person's judgement, so it is a question for h
 stop calling it a result and demote the composite to a reported diagnostic. Read the
 emphasis section first and pick the one the evidence supports; do not fit anything to
 the twelve labels already there.
+
+## Round 19 (2026-12-27, head after the emphasis change)
+
+The emphasis composite no longer decides bands. Page count does, matching what the
+README had claimed for weeks while the code banded on the composite. Record:
+`eval/emphasis-demoted-2026-12-27.log`.
+
+  shipped rule (page count)  8/12 exact, MAE 0.333, spearman 0.566
+  composite, diagnostic      6/12 exact, MAE 0.500, spearman 0.581
+  composite ordering         spearman 0.691
+  section level, same rule   4/12
+  coverage                   6/10 word proxy, 7/10 content, 24 requirements, 9/10 outcomes
+
+Moved because bands set line budgets: word-proxy coverage 5/10 to 6/10, section-level
+emphasis 6/12 to 4/12. Both recorded in README and SCORECARD. The render now says
+`_depth: standard (from notebook page count)_`.
+
+Next: the local-model numbers (7/15 first pass, 6 repaired, 2 withheld, 6 of 13
+copied) predate this banding change, and the README now says so. Re-run the probe on
+Kaggle under the shipped rule and update the table; that is the first thing to do.

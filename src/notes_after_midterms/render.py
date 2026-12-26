@@ -43,7 +43,7 @@ def _copied_share(blocks: list[DraftBlock]) -> tuple[int, int]:
 
 def render_markdown(blocks: list[DraftBlock], store, section_id: str, title: str, band: str) -> str:
     copied, total = _copied_share(blocks)
-    lines = [f"# {section_id} {title}", "", f"_depth: {band}_",
+    lines = [f"# {section_id} {title}", "", f"_depth: {band} (from notebook page count)_",
              f"_lines: {total}, of which {copied} are the cited sentence word for word_", ""]
     for block in blocks:
         if block.block_type in ("heading", "subheading"):

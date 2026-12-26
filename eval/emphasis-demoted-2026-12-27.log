@@ -1,0 +1,45 @@
+The emphasis composite stops deciding bands, 2026-12-27
+=======================================================
+
+Decision. The four-feature composite is a diagnostic, not a result. The band a
+section gets now comes from the number of notebook pages its topic touches, cut
+against the frozen reference. The README had been saying "page count stays the
+default baseline" for weeks while the code banded on the composite, so this makes the
+code match the claim instead of moving the claim to the code.
+
+Why. On the twelve topic labels, exact agreement is 8/12 for page count and 6/12 for
+the composite; 6/12 is what "standard everywhere" scores. The composite's one real
+property is ordering: its continuous score correlates with the label bands at spearman
+0.691 against page count's 0.566, so it is kept and reported for that and nothing else.
+
+What changed in the code
+------------------------
+* `EmphasisReference` gained `page_cuts`: the two page-count values that separate brief
+  from standard and standard from deep, frozen at ingest beside the composite cuts.
+* `apply_reference` bands on the page count against `page_cuts`, and `band_reason` says
+  so, with the composite reported beside it as a diagnostic.
+* `eval/harness.py` gained a `frozen_shipped` rule (what the store actually bands by)
+  and reports it as `primary`; the old composite rule is kept as `frozen_composite` so
+  the comparison table still stands.
+* `render_markdown` states the rule in what the reader sees:
+  `_depth: standard (from notebook page count)_`.
+
+Numbers after the change, from a local `python -m notes_after_midterms eval`
+----------------------------------------------------
+  emphasis, shipped rule     8/12 exact (0.667), MAE 0.333, spearman 0.566
+  emphasis, composite        6/12 exact (0.500), MAE 0.500, spearman 0.581
+  emphasis, ordering only    spearman 0.691 for the composite score
+  section-level, same rule   4/12 exact
+  syllabus coverage          6/10 word proxy, 7/10 content proxy, 24 requirements,
+                             9/10 outcomes fully covered
+  faithfulness, extractive   17/17 first pass
+
+Two numbers moved because bands set line budgets: the original word-proxy coverage
+went from 5/10 to 6/10, and section-level emphasis agreement from 6/12 to 4/12. Both
+are recorded in the README's clean-clone paragraph and in SCORECARD rather than left
+to be discovered.
+
+Not yet re-measured: the local-model numbers (7/15 first pass, 6 repaired, 2 withheld,
+6 of 13 copied) were measured under the old banding. The next run repeats them under
+the shipped rule, and until it does the README's local-model table says which banding
+it came from.

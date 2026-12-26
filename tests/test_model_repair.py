@@ -178,3 +178,4 @@ def test_the_rendered_section_says_how_many_lines_are_copies():
     block = DraftBlock("b1", "bullet", 1, written.text, [written, copied])
     markdown = render_markdown([block], store, "2.1", "Arrays", "brief")
     assert "_lines: 2, of which 1 are the cited sentence word for word_" in markdown
+    assert "_depth: brief (from notebook page count)_" in markdown

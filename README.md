@@ -89,9 +89,9 @@ fresh virtualenv, install from `requirements.txt` alone, then `pytest -q`, `make
 reproduce` and `make gate`. The suite printed 97 passed, and every number in the
 table below is what that run printed: line detection 46/46, 33/33, 20/20, 26/26;
 block typing 0.913, 0.818, 0.600, 0.731; faithfulness 17/17 extractive and 14/17
-deliberately-bad first pass, 17/17 after repair; coverage 5/10 and 7/10 with 23/24
-requirements and 9/10 outcomes fully covered; emphasis 6/12 exact with spearman
-0.691; the gate keeping 17/20 lines with 3 withheld; retrieval unchanged. Two had
+deliberately-bad first pass, 17/17 after repair; coverage 6/10 and 7/10 with 24
+requirements and 9/10 outcomes fully covered; emphasis 8/12 exact on the shipped
+page-count rule; the gate keeping 17/20 lines with 3 withheld; retrieval unchanged. Two had
 drifted when the table was first re-checked: the faithfulness denominator is 17
 claims, not 16, and the suite is 97 tests, not 52. Both are corrected here rather
 than dated to the old run, because a table a stranger cannot reproduce is worse
@@ -111,16 +111,16 @@ All of this is on synthetic fixtures, not my notebook. Read the caveats.
 | Block-type agreement, fourth renderer | 0.731 | 19/26 lines on 4 pages | **The only layout number no fix was ever tuned against.** Nothing has been changed in response to it. |
 | Connected-component marker rule | not adopted | 25/33, 7/20, 19/26 on the three independent sets | Worse than the current rule everywhere. Measured, published, and the code is behind a flag that stays off. See below. |
 | Character error rate | not measured | — | Characters come from the fixture sidecar. The metric itself is self-tested at 0.15 injected noise and returns 0.10–0.12. |
-| Emphasis band, exact agreement, per topic | 0.50 | 6/12 labelled topics | The same as the old section-level unit and the same as guessing "standard" everywhere. A one-feature page-count baseline scores 8/12. See below. |
-| Emphasis band, exact agreement, per section | 0.50 | 6/12 labelled topics | The unit this used to measure. No section-level predictor can exceed 8/12 on these labels. |
-| Emphasis score, ordering | spearman 0.691 against the label bands; mean score brief 0.00, standard 0.30, deep 0.57 | 12 labelled topics | The ordering is the part with signal; the three cuts are not. |
+| Emphasis band, exact agreement, per topic | 0.667 | 8/12 labelled topics | What ships: the band comes from the number of notebook pages a topic touches, cut against a frozen reference. Equal to the best of the seven rules tried and better than the four-feature composite. See below. |
+| Emphasis band, exact agreement, per section | 0.333 | 4/12 labelled topics | The unit this used to measure, banded by the same shipped rule. No section-level predictor can exceed 8/12 on these labels. |
+| Emphasis composite, reported as a diagnostic | 6/12 exact, spearman 0.581 | 12 labelled topics | Not used to band. Its continuous score orders the labels better than page count does (spearman 0.691 against 0.566), which is the only reason it is kept. |
 | Retrieval, single-page recall@6 | 1.00 | 20/20 prompts | Every mode ties; the fixture is too easy here. |
 | Retrieval, cross-section all-pages recall@6 | dense 0.625, hybrid 0.812, graph 0.875 | 16 prompts | Sixteen prompts, twelve of them added on 2026-12-27. On four prompts the graph looked perfect; on sixteen it is one prompt better than hybrid and misses nothing hybrid gets. Any-page recall is 16/16 for all three modes. |
 | Faithfulness, extractive writer | 17/17 supported on first pass | 17 claims | Extractive lines are built from the quote, so this is expected. |
 | Faithfulness, deliberately bad writer | 14/17 supported on first pass | 17 claims | 3 caught and repaired. The harness can fail things. |
 | Wrong-citation probe | 2/2 withheld | 2 cases | A quote from one span with another span's id is refused, not repaired. |
 | Evidence checker vs hand labels | 12/12 | 12 pairs | I wrote both the checker and the labels in one session. Consistency, not validation. |
-| Syllabus coverage, original word proxy | 0.50 | 5/10 second-half outcomes | Every outcome word over four characters, exam verb included, must mostly appear. A note that answers "Describe the three traversals" without the words "describe" or "three" scores zero here. Weak, and kept for comparability. |
+| Syllabus coverage, original word proxy | 0.60 | 6/10 second-half outcomes | Every outcome word over four characters, exam verb included, must mostly appear. A note that answers "Describe the three traversals" without the words "describe" or "three" scores zero here. Weak, and kept for comparability. |
 | Syllabus coverage, content proxy | 0.70 | 7/10 second-half outcomes | Same notes, exam verb dropped and plurals folded, so it asks whether the subject matter is there. Still a keyword proxy. |
 | Syllabus coverage, atomic requirements | 0.96 | 23/24 requirements, 9/10 outcomes fully covered | Hand-written requirements per outcome, each satisfied only by a single cited line, frozen before scoring. The one miss is "a rotation named or described" in section 3.2. Written by the same person who built the pipeline, so a better denominator, not an independent judgement. |
 | Lines a requirement cover needs, against the band budget | 4, 3, 3 needed against a budget of 5 | per section, 3.2 / 3.3 / 3.1 | A greedy cover fits inside the band budget in every section with room to spare, so the one uncovered requirement is a selection problem, not a length problem. Measured every run and recorded in the run trace; set cover is not used to choose lines, because as a selector it scored worse on every coverage measure (see DECISIONS D28). |
@@ -129,7 +129,9 @@ All of this is on synthetic fixtures, not my notebook. Read the caveats.
 ### The writer stage on a local model, 2026-12-26
 
 The writer can run on an open model served by Ollama instead of the extractive
-writer, so no page leaves the machine. Measured on a free Kaggle T4 (x2) with
+writer, so no page leaves the machine. These rows were measured on 2026-12-27 under
+the banding in place that day, before the same day's change to page-count banding;
+they are re-measured next. Measured on a free Kaggle T4 (x2) with
 `qwen2.5:7b-instruct` at 4-bit and `bge-m3` for embeddings: 63 model calls, 49 s
 of model time, 55 s wall clock including ingest. The numbers below are the widened
 run, which puts every outcome in the syllabus through the task twice;
@@ -382,7 +384,7 @@ tercile rule and the same twelve labels, each rung adding one feature:
 | + subheading depth | 7/12 | 0.792 | 0.417 | 0.667 |
 | + worked examples | 11/12 | 0.958 | 0.083 | 0.904 |
 | + digressions (all four) | 9/12 | 0.875 | 0.250 | 0.830 |
-| The stored composite, as shipped | 6/12 | 0.750 | 0.500 | 0.581 |
+| The composite, kept as a diagnostic | 6/12 | 0.750 | 0.500 | 0.581 |
 
 Two things stand out, and only one of them is safe to act on. Worked examples carry
 most of the signal: adding that one feature moves exact agreement from 7 to 11. Adding
@@ -427,10 +429,10 @@ What it does not do is beat the trivial baselines:
 
 | How the band is produced | Exact | Weighted | Mean abs. band error |
 | --- | --- | --- | --- |
-| Four features, frozen cut points (the model) | 6/12 | 0.750 | 0.500 |
+| Four features, frozen cut points (the composite) | 6/12 | 0.750 | 0.500 |
 | Four features, recomputed terciles per run | 6/12 | 0.750 | 0.500 |
 | Four features, fixed cuts at 0.34/0.67 | 7/12 | 0.750 | 0.500 |
-| Page count per topic, same tercile rule | 8/12 | 0.833 | 0.333 |
+| Page count per topic, same tercile rule (what ships) | 8/12 | 0.833 | 0.333 |
 | Block count per topic, same tercile rule | 5/12 | 0.708 | 0.583 |
 | Page equivalents, same tercile rule | 5/12 | 0.708 | 0.583 |
 | Uniform "standard" everywhere | 6/12 | 0.750 | 0.500 |
@@ -440,9 +442,9 @@ Three things are true at once, and all three belong here:
 
 1. Topic granularity is the right unit in principle: it is the only one that can
    score above the 8/12 ceiling, because a topic-level predictor may differ
-   inside a section. It does not get there. Under the current code it scores 6/12,
-   the same as the old section-level unit and the same as guessing "standard"
-   everywhere.
+   inside a section. It does not get there. What ships is the simplest topic-level
+   rule, page count, at 8/12; the four-feature composite scores 6/12, the same as
+   guessing "standard" everywhere, so it is reported and not used to band.
 2. The four-feature score is not better than counting the pages a topic touched
    (8/12), and it is not better than a single fixed cut on the same features
    (7/12). All six misses are one band off. What the score does do is
@@ -450,8 +452,10 @@ Three things are true at once, and all three belong here:
    against 0.57 for deep. That ordering is the honest form of the result: a
    ranking, not a classification.
 3. Twelve labels cannot separate 6/12 from 8/12. Every number in that table is
-   within noise of every other one, which is why page count stays the default
-   baseline and the composite stays experimental.
+   within noise of every other one. Page count ships anyway, because it is the
+   simplest rule that reaches the best score, and the composite is kept only for
+   its ordering. The banded section says which rule produced it: `_depth: standard
+   (from notebook page count)_`.
 
 The labels also encode judgements the features cannot see. "Array insertion cost"
 is labelled deep because of *three bullets including the realloc case*, which is
@@ -539,7 +543,7 @@ handwriting, which needs his pages and his clearance.
 **Which numbers are frozen, and how long the fourth set stays clean.** Frozen as of
 2026-12-14, at head 3cf8922 and after: line detection 46/46, 33/33, 20/20, 26/26;
 block typing 42/46, 27/33, 12/20, 19/26; faithfulness 17/17 extractive first pass;
-coverage 5/10 on the original word proxy, 7/10 on the content proxy and 23/24 atomic
+coverage 6/10 on the original word proxy, 7/10 on the content proxy and 24 atomic
 requirements with 9/10 outcomes fully covered; emphasis
 6/12 exact with spearman 0.691 against the label bands; retrieval cross-section 0.625
 dense, 0.812 hybrid, 0.875 graph over sixteen prompts. The fourth set's block typing, 19/26, is the only

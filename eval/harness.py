@@ -239,10 +239,14 @@ def eval_emphasis(settings: Settings, store: Store) -> dict:
     label_map = {tid: r["label"] for tid, r in resolved.items()}
 
     def bands_by(rule: str) -> dict[str, str]:
-        if rule == "frozen_composite":
-            # What the store already holds: scored and banded at ingest against
-            # the frozen reference, so a later run cannot move an earlier band.
+        if rule == "frozen_shipped":
+            # What the store already holds: banded at ingest against the frozen
+            # reference, which bands on the number of notebook pages a topic
+            # touches. Frozen, so a later run cannot move an earlier band.
             return {n.topic_id: n.band for n in population}
+        if rule == "frozen_composite":
+            return {n.topic_id: band_from_tercile({m.topic_id: m.features["score"] for m in population})[n.topic_id]
+                    for n in population}
         if rule == "tercile_composite":
             return band_from_tercile({n.topic_id: n.features["score"] for n in population})
         if rule == "fixed_threshold_composite":
@@ -257,7 +261,7 @@ def eval_emphasis(settings: Settings, store: Store) -> dict:
             return {n.topic_id: "standard" for n in population}
         raise ValueError(rule)
 
-    rules = ["frozen_composite", "tercile_composite", "fixed_threshold_composite",
+    rules = ["frozen_shipped", "frozen_composite", "tercile_composite", "fixed_threshold_composite",
              "tercile_page_equivalents", "tercile_block_count", "tercile_page_count", "uniform_standard"]
     scores = {}
     for rule in rules:
@@ -301,12 +305,14 @@ def eval_emphasis(settings: Settings, store: Store) -> dict:
     return {
         "granularity": "topic (section nodes and the child topic nodes their subheadings open)",
         "primary_rule": "frozen_composite",
-        "primary": scores["frozen_composite"],
+        # "primary" is what ships: the frozen reference bands on notebook page count.
+        "primary": scores["frozen_shipped"],
         "continuous": continuous,
         "reference": {
             "ref_id": reference.ref_id if reference else None,
             "source_nodes": reference.source_nodes if reference else None,
             "cut_points": reference.cut_points if reference else None,
+            "page_cuts": reference.page_cuts if reference else None,
         },
         "by_rule": {rule: {k: v for k, v in scores[rule].items() if k != "per_label"} for rule in rules},
         "section_level_same_rule": {k: v for k, v in section_level.items() if k != "per_label"},

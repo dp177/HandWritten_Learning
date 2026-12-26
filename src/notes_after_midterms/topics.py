@@ -215,15 +215,24 @@ def _features(blocks: list[NoteBlock], page_totals: dict[str, int]) -> dict[str,
 class EmphasisReference:
     """The earlier notes' own scale, frozen so later runs cannot move it.
 
-    ``ranges`` holds the per-level min and max of each feature; ``cut_points`` the
-    two composite scores that separate brief from standard and standard from deep;
-    ``scores`` every reference node's composite, kept sorted so a percentile can be
-    read off it. Freezing this is what stops an unrelated topic added later from
-    changing a band that was already reported.
+    ``ranges`` holds the per-level min and max of each feature; ``page_cuts`` the two
+    page-equivalent counts that separate brief from standard and standard from deep,
+    and they are what bands a topic; ``cut_points`` and ``scores`` hold the composite
+    scale, which is reported as a diagnostic and does not decide a band. Freezing this
+    is what stops an unrelated topic added later from changing a band that was already
+    reported.
+
+    Why page count bands and the composite does not: on the twelve labels the two
+    rules agree with the labels 8/12 and 6/12 times respectively, and a band is what
+    the writer's length budget follows. The composite orders the topics better
+    (spearman 0.691 against 0.566) and that ordering is kept as a diagnostic. Neither
+    number is separable on twelve labels, which is why the composite is not shipped
+    as the banding rule.
     """
 
     ref_id: str
     ranges: dict[str, dict[str, list[float]]] = field(default_factory=dict)
+    page_cuts: dict[str, float] = field(default_factory=dict)
     cut_points: dict[str, float] = field(default_factory=dict)
     scores: list[float] = field(default_factory=list)
     source_nodes: int = 0
@@ -233,6 +242,7 @@ class EmphasisReference:
         return {
             "ref_id": self.ref_id,
             "ranges": self.ranges,
+            "page_cuts": self.page_cuts,
             "cut_points": self.cut_points,
             "scores": self.scores,
             "source_nodes": self.source_nodes,
@@ -244,6 +254,7 @@ class EmphasisReference:
         return cls(
             ref_id=payload["ref_id"],
             ranges=payload.get("ranges", {}),
+            page_cuts=payload.get("page_cuts", {}),
             cut_points=payload.get("cut_points", {}),
             scores=payload.get("scores", []),
             source_nodes=payload.get("source_nodes", 0),
@@ -268,9 +279,15 @@ def build_reference(nodes: list[TopicSignal], created_at: str = "") -> EmphasisR
     cut_points: dict[str, float] = {}
     if values and values[0] != values[-1]:
         cut_points = {"p33": values[len(values) // 3], "p67": values[len(values) - 1 - len(values) // 3]}
+    page_values = sorted(float(len(n.notebook_page_ids)) for n in nodes)
+    page_cuts: dict[str, float] = {}
+    if page_values and page_values[0] != page_values[-1]:
+        page_cuts = {"p33": page_values[len(page_values) // 3],
+                     "p67": page_values[len(page_values) - 1 - len(page_values) // 3]}
     return EmphasisReference(
         ref_id=stable_id("emphasis", str(len(nodes)), ",".join(f"{v:.4f}" for v in values[:3])),
         ranges=ranges,
+        page_cuts=page_cuts,
         cut_points=cut_points,
         scores=values,
         source_nodes=len(nodes),
@@ -304,12 +321,13 @@ def apply_reference(nodes: list[TopicSignal], reference: EmphasisReference) -> l
         score = scored[n.topic_id]
         n.features["score"] = score
         n.features["percentile"] = round(_percentile(score, reference.scores), 3)
-        n.band = _band_from_cuts(score, reference.cut_points)
+        n.band = _band_from_cuts(float(len(n.notebook_page_ids)), reference.page_cuts)
         n.band_reason = (
-            f"{n.band}: composite {score:.2f} against the frozen reference from "
-            f"{reference.source_nodes} earlier nodes (cut points {reference.cut_points.get('p33', 0):.2f} and "
-            f"{reference.cut_points.get('p67', 0):.2f}), percentile {n.features['percentile']:.2f}, "
-            f"from page equivalents {n.features['page_equivalents']}, "
+            f"{n.band}: {len(n.notebook_page_ids)} notebook page(s) against the frozen reference from "
+            f"{reference.source_nodes} earlier nodes (cut points {reference.page_cuts.get('p33', 0):.2f} and "
+            f"{reference.page_cuts.get('p67', 0):.2f}); the composite is {score:.2f} at percentile "
+            f"{n.features['percentile']:.2f}, reported as a diagnostic and not used to band, "
+            f"page equivalents {n.features['page_equivalents']}, "
             f"{int(n.features['worked_examples'])} worked example(s), subheading depth "
             f"{int(n.features['subheading_depth'])}, {int(n.features['digressions'])} free-standing line(s) on pages "
             f"{', '.join(n.notebook_page_ids)}"
