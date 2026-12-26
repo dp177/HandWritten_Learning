@@ -1,0 +1,95 @@
+"""The model repair attempt: order, fallback, and what it is told.
+
+The point of the attempt is that a kept line can be written by the model instead of
+copied from the evidence, so the tests pin three things: the model is asked first,
+the exact quote is still the fallback, and the model is told why the line failed.
+"""
+from __future__ import annotations
+
+from notes_after_midterms.agents.ollama_writer import OllamaWriter
+from notes_after_midterms.agents.verifier import verify_blocks
+from notes_after_midterms.models import Claim, DraftBlock, PageSpan
+
+QUOTE = "Inserting at the front of an array costs O(n), because every element shifts."
+# A line the checker actually rejects: it states a different cost from the quote.
+WRONG = "Inserting at the front costs O(1)."
+
+
+def _span() -> PageSpan:
+    return PageSpan("span-t", "doc-t", 0, 1, None, "2.1", ["t"], 0, len(QUOTE), QUOTE, 10)
+
+
+def _store(span: PageSpan):
+    return type("S", (), {"get_span": staticmethod(lambda sid: span if sid == span.span_id else None)})()
+
+
+def _block(text: str) -> DraftBlock:
+    return DraftBlock("b1", "bullet", 1, text, [Claim("c1", "b1", text, "span-t", QUOTE)])
+
+
+def test_a_good_model_candidate_is_kept_and_labelled_as_a_model_repair():
+    span = _span()
+    candidate = "Inserting at the front of an array costs O(n)."
+    kept, verdicts, withheld, repaired = verify_blocks(
+        [_block(WRONG)], _store(span), {"span-t"},
+        repair_fn=lambda claim, span, verdict: candidate)
+    assert withheld == []
+    assert repaired[0]["method"] == "model"
+    assert kept[0].claims[0].text.startswith("Inserting at the front of an array costs O(n)")
+
+
+def test_a_failing_model_candidate_falls_back_to_the_exact_quote():
+    span = _span()
+    kept, verdicts, withheld, repaired = verify_blocks(
+        [_block(WRONG)], _store(span), {"span-t"},
+        repair_fn=lambda claim, span, verdict: "Inserting at the front costs O(1) in every case.")
+    assert withheld == []
+    assert repaired[0]["method"] == "quote"
+    assert kept[0].claims[0].text == QUOTE
+
+
+def test_a_refused_model_repair_falls_back_to_the_exact_quote():
+    span = _span()
+    kept, verdicts, withheld, repaired = verify_blocks(
+        [_block(WRONG)], _store(span), {"span-t"},
+        repair_fn=lambda claim, span, verdict: None)
+    assert repaired[0]["method"] == "quote"
+
+
+def test_without_a_repair_function_nothing_is_asked_and_the_quote_is_used():
+    span = _span()
+    kept, verdicts, withheld, repaired = verify_blocks(
+        [_block(WRONG)], _store(span), {"span-t"})
+    assert repaired[0]["method"] == "quote"
+
+
+class RecordingClient:
+    def __init__(self, reply: str) -> None:
+        self.prompts: list[str] = []
+        self.reply = reply
+
+    def chat(self, prompt: str) -> str:
+        self.prompts.append(prompt)
+        return self.reply
+
+
+def test_the_model_is_told_the_rejected_line_and_the_reason():
+    span = _span()
+    client = RecordingClient("Inserting at the front of an array costs O(n) because every element shifts. [E1]")
+    writer = OllamaWriter(client=client)
+    verdict = type("V", (), {"reason": "the line drops the bound the evidence states", "verdict": "insufficient"})()
+    claim = Claim("c1", "b1", WRONG, "span-t", QUOTE)
+    text = writer.repair_claim(claim, span, verdict)
+    prompt = client.prompts[0]
+    assert WRONG in prompt
+    assert "the line drops the bound the evidence states" in prompt
+    assert QUOTE in prompt
+    assert text is not None and text.endswith(".")
+    assert "[E1]" not in text
+
+
+def test_a_refusal_from_the_model_returns_nothing():
+    span = _span()
+    writer = OllamaWriter(client=RecordingClient("REFUSE: no evidence in these lines"))
+    verdict = type("V", (), {"reason": "insufficient", "verdict": "insufficient"})()
+    assert writer.repair_claim(Claim("c1", "b1", "x", "span-t", QUOTE), span, verdict) is None

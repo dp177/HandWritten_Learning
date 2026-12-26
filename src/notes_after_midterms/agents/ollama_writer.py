@@ -254,6 +254,33 @@ class OllamaWriter(ExtractiveWriter):
                     "exactly:\nREFUSE: no evidence in these lines\n")
         return f"{head}{rules}{refuse}\nEVIDENCE\n{evidence}\n"
 
+    # -- one repair attempt, carrying the verifier's reason -----------------
+    def repair_claim(self, claim, span, verdict) -> str | None:
+        """Ask for one corrected line, told exactly what the verifier objected to.
+
+        Returns the candidate text, or None when the model refuses or writes
+        nothing usable. The caller verifies the candidate; nothing here decides
+        whether it is good enough.
+        """
+        if span is None:
+            return None
+        prompt = (
+            f"A line for the course notes was rejected by the checker.\n\n"
+            f"Rejected line: {claim.text}\n"
+            f"Why it was rejected: {verdict.reason}\n\n"
+            f"EVIDENCE line it cites [E1]:\n{span.text}\n\n"
+            f"Rewrite the line so that it keeps every condition, quantity, bound and qualifier "
+            f"the evidence states, in at most 22 words, ending with [E1]. Do not add anything the "
+            f"evidence does not say. If the evidence does not state the fact at all, write exactly:\n"
+            f"REFUSE: no evidence in these lines\n"
+        )
+        reply = self.client.chat(prompt)
+        for line in _bullets(reply):
+            if line.upper().startswith("REFUSE"):
+                return None
+            return CITE.sub("", line).strip().rstrip(".").strip() + "."
+        return None
+
     # -- shared parsing ---------------------------------------------------
     def _blocks_from_reply(self, reply: str, plan: SectionPlan, by_label: dict[str, PageSpan],
                            trace, stage: str, limit: int | None = None) -> list[DraftBlock]:

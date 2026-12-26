@@ -249,12 +249,29 @@ def repair_with_quote(claim: Claim) -> Claim:
                  span_id=claim.span_id, quote=claim.quote, kind=claim.kind)
 
 
-def verify_blocks(blocks: list[DraftBlock], store, allowlist: set[str], trace=None) -> tuple[list[DraftBlock], list[Verdict], list[dict], list[dict]]:
+def repair_with_text(claim: Claim, text: str) -> Claim:
+    """A candidate replacement line, still tied to the same quote and span.
+
+    The quote does not change: a repair may reword the line but it may not point at
+    different evidence, so the citation the reader sees stays the one the writer
+    chose.
+    """
+    return Claim(claim_id=claim.claim_id, block_id=claim.block_id, text=text.strip(),
+                 span_id=claim.span_id, quote=claim.quote, kind=claim.kind)
+
+
+def verify_blocks(blocks: list[DraftBlock], store, allowlist: set[str], trace=None,
+                  repair_fn=None) -> tuple[list[DraftBlock], list[Verdict], list[dict], list[dict]]:
     """Verify every claim, repair once, withhold what still fails.
 
     Returns the kept blocks, the final verdicts, the withheld lines, and the
     repairs. Repairs are returned separately because a repair that hides the
     first-pass failure would make a writer look faithful when it was not.
+
+    repair_fn, when given, is called as repair_fn(claim, span, verdict) and may
+    return a replacement line for the model to try before the exact quote is used.
+    Each repair records which of the two produced the kept line, so a run cannot
+    report a model repair it did not make.
     """
     verdicts: list[Verdict] = []
     withheld: list[dict] = []
@@ -273,14 +290,25 @@ def verify_blocks(blocks: list[DraftBlock], store, allowlist: set[str], trace=No
                 if trace is not None:
                     trace.decide("verifier", "line_rejected", {"claim_id": claim.claim_id, "verdict": verdict.verdict,
                                                                "reason": verdict.reason})
-                repaired = repair_with_quote(claim)
+                repaired, method = None, "quote"
+                if repair_fn is not None:
+                    candidate = repair_fn(claim, span, verdict)
+                    if candidate:
+                        attempt = repair_with_text(claim, candidate)
+                        if verify_claim(attempt, span, allowlist).verdict == "supported":
+                            repaired, method = attempt, "model"
+                if repaired is None:
+                    repaired = repair_with_quote(claim)
                 recheck = verify_claim(repaired, span, allowlist)
                 if recheck.verdict == "supported":
                     repaired_lines.append({"claim_id": claim.claim_id, "first_pass_verdict": verdict.verdict,
-                                           "first_pass_reason": verdict.reason, "original_text": claim.text})
+                                           "first_pass_reason": verdict.reason, "original_text": claim.text,
+                                           "method": method})
                     claim.text = repaired.text
                     block.text = repaired.text
-                    verdict = Verdict(claim.claim_id, "supported", "repaired by falling back to the exact quote", recheck.checks)
+                    verdict = Verdict(claim.claim_id, "supported",
+                                      "repaired by the writer with the failure reason" if method == "model"
+                                      else "repaired by falling back to the exact quote", recheck.checks)
                     if trace is not None:
                         trace.decide("verifier", "line_repaired", {"claim_id": claim.claim_id})
                 else:

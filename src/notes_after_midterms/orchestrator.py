@@ -226,7 +226,11 @@ def run_section(
     ]
     draft = writer.write(plan, evidence["spans"], syllabus, store.latest_style_profile(), trace,
                          requirements=requirements)
-    kept, verdicts, withheld, repaired = verify_blocks(draft, store, allowed, trace)
+    repair_fn = None
+    if settings.repair_attempt == "model" and hasattr(writer, "repair_claim"):
+        def repair_fn(claim, span, verdict):  # noqa: ANN001 - the verifier's own signature
+            return writer.repair_claim(claim, span, verdict)
+    kept, verdicts, withheld, repaired = verify_blocks(draft, store, allowed, trace, repair_fn=repair_fn)
 
     if settings.require_requirement_match and requirements:
         # The requirement gate (D52). A line whose cited sentence satisfies no
@@ -284,6 +288,7 @@ def run_section(
         store.save_run(trace.run_id, mode, trace.started_at, trace.finished_at, "ok", {
             "section_id": section_id, "writer": writer_name, "band": plan.depth_band,
             "claims": len(verdicts), "withheld": len(withheld),
+            "repaired_by_model": sum(1 for r in repaired if r.get("method") == "model"),
         })
         for i, d in enumerate(trace.decisions):
             store.add_run_event(trace.run_id, i, d["stage"], "decision", d["decision"], d["detail"])

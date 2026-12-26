@@ -68,6 +68,13 @@ class Settings:
     require_requirement_match: bool = field(
         default_factory=lambda: os.environ.get("NOTES_REQUIRE_GATE") == "1")
 
+    # D53: when a line fails the verifier, ask the writer once for a corrected
+    # line that carries the failure reason, and fall back to the exact quote only
+    # if that also fails. Off by default, because the quote fallback is what every
+    # published number was measured with. NOTES_REPAIR_ATTEMPT=model turns it on.
+    repair_attempt: str = field(
+        default_factory=lambda: os.environ.get("NOTES_REPAIR_ATTEMPT", "quote"))
+
     def ensure_dirs(self) -> None:
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self.index_dir.mkdir(parents=True, exist_ok=True)

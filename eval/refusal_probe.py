@@ -290,20 +290,20 @@ def part_a_control(store: Store, settings, writer: OW.OllamaWriter, allowlist: s
 
 
 def part_b(settings, store: Store, writer: OW.OllamaWriter, sections: list[str],
-           restate_writer: OW.OllamaWriter | None = None) -> dict:
-    """The real writer task, one column per writer, on the same sections.
+           extra_columns: dict | None = None) -> dict:
+    """The real writer task, one column per writer and repair mode.
 
-    restate_writer is the same model with the section prompt's restate step turned
-    on, so the probe's winning prompt change can be judged on the task the pipeline
-    actually runs instead of on the one-line probe.
+    extra_columns maps a column name to (writer, repair_attempt). The repair mode is
+    the settings flag the verifier reads, so one run can compare the exact-quote
+    fallback with the model repair attempt on the same sections and the same prompt.
     """
     original = O.get_writer
-    columns = {"ollama": writer}
-    if restate_writer is not None:
-        columns["ollama_restate"] = restate_writer
+    columns = {"ollama": (writer, "quote")}
+    for name, pair in (extra_columns or {}).items():
+        columns[name] = pair
 
     def patched(name: str):
-        return columns.get(name) or original(name)
+        return columns[name][0] if name in columns else original(name)
 
     O.get_writer = patched
     rows = []
@@ -311,10 +311,15 @@ def part_b(settings, store: Store, writer: OW.OllamaWriter, sections: list[str],
         for section in sections:
             row = {"section_id": section}
             for name in ("extractive",) + tuple(columns):
-                active = writer if name == "extractive" else columns[name]
+                active, mode = (writer, "quote") if name == "extractive" else columns[name]
+                previous_mode = settings.repair_attempt
+                settings.repair_attempt = mode
                 active.refusals, active.uncited = [], []
                 started = time.time()
-                result = O.run_section(settings, section, writer_name=name, mode="hybrid", save=False)
+                try:
+                    result = O.run_section(settings, section, writer_name=name, mode="hybrid", save=False)
+                finally:
+                    settings.repair_attempt = previous_mode
                 total = result["claims"]
                 failures = len(result["withheld"]) + len(result["repaired"])
                 row[name] = {
@@ -324,6 +329,8 @@ def part_b(settings, store: Store, writer: OW.OllamaWriter, sections: list[str],
                     "first_pass_failures": failures,
                     "withheld": len(result["withheld"]),
                     "repaired": len(result["repaired"]),
+                    "repaired_by_model": result.get("repaired_by_model", 0),
+                    "repair_mode": mode,
                     "refusals": len(active.refusals) if name != "extractive" else 0,
                     "uncited": len(active.uncited) if name != "extractive" else 0,
                     "failure_reasons": _tally([w["verdict"] for w in result["withheld"]]
@@ -339,15 +346,18 @@ def part_b(settings, store: Store, writer: OW.OllamaWriter, sections: list[str],
                   "first_pass_supported": sum(r[name]["first_pass_supported"] for r in rows),
                   "withheld": sum(r[name]["withheld"] for r in rows),
                   "repaired": sum(r[name]["repaired"] for r in rows),
+                  "repaired_by_model": sum(r[name]["repaired_by_model"] for r in rows),
+                  "repair_mode": rows[0][name]["repair_mode"] if rows else None,
                   "refusals": sum(r[name]["refusals"] for r in rows),
                   "uncited": sum(r[name]["uncited"] for r in rows)} for name in names}
     for name, values in tot.items():
         values["first_pass_supported_rate"] = round(values["first_pass_supported"] / values["claims"], 3) \
             if values["claims"] else None
     return {"sections": sections, "totals": tot, "rows": rows,
-            "note": ("A repair replaces a failed line with its exact quote, so it is counted as a first-pass "
-                     "failure and as a kept line. A refusal is a line the writer declined to write. "
-                     "ollama_restate is the same model with the section prompt's restate step on.")}
+            "note": ("A repair replaces a failed line, so it is counted as a first-pass failure and as a kept "
+                     "line. repaired_by_model counts the repairs the writer made after being told the verifier's "
+                     "reason; the rest fell back to the exact quote. A refusal is a line the writer declined "
+                     "to write.")}
 
 
 def part_c(settings, store: Store) -> dict:
@@ -395,8 +405,9 @@ def main(argv: list[str] | None = None) -> int:
     allowlist = store.span_ids()
 
     writer = OW.OllamaWriter(client, prompt_variant=args.prompt_variant)
-    restate_writer = (OW.OllamaWriter(client, prompt_variant="restate")
-                      if args.prompt_variant == "base" else None)
+    extra_columns = {}
+    if args.prompt_variant == "base":
+        extra_columns["ollama_model_repair"] = (OW.OllamaWriter(client, prompt_variant="base"), "model")
     report = {
         "generated_at": now(),
         "model": args.model,
@@ -408,7 +419,7 @@ def main(argv: list[str] | None = None) -> int:
         "part_a_refusal_probe": part_a(store, settings, writer, allowlist),
         "part_a_control": part_a_control(store, settings, writer, allowlist),
         "part_b_writer": part_b(settings, store, writer, [s for s in args.sections.split(",") if s],
-                                restate_writer),
+                                extra_columns),
         "prompts": {
             "section": writer.last_prompt,
             "probe_example": _probe_prompt_example(store, settings, writer),
