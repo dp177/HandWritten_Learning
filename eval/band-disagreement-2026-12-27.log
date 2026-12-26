@@ -1,0 +1,42 @@
+Where the shipped banding rule and the composite disagree, 2026-12-27
+====================================================================
+
+Command: python -m eval.band_disagreement   (local, no model calls)
+
+The shipped rule bands a topic on the number of notebook pages it touches, cut
+against a frozen reference. The composite is reported and does not band. This counts
+where the two would place a node in different bands, and a disagreement is not
+cosmetic: the band sets the number of lines the writer is asked for.
+
+Printed by the script
+---------------------
+  sections   3 nodes, 1 disagrees
+    2.2 Stacks & Queues    shipped standard, composite brief
+  topics     8 nodes, 3 disagree
+    2.3 divide & conquer        shipped standard, composite brief
+    2.3 base + recursive case   shipped standard, composite brief
+    2.1 linked lists            shipped standard, composite deep
+
+So 4 of the 11 nodes in the store would get a different line budget under the other
+rule. Every disagreement is between "standard" and one of the other two bands, which
+is the pair that costs or saves a few lines rather than a whole section.
+
+A defect this run surfaced, which matters more than the count
+-------------------------------------------------------------
+The frozen reference's page cut points are p33 = 1.0 and p67 = 1.0: both the same
+value. `_band_from_cuts` then reads `x < 1.0` as brief, `x > 1.0` as deep and
+everything else as standard, so on this fixture the shipped rule can only ever say
+"standard" or "deep", never "brief". Of the 11 stored nodes, 9 come out "standard"
+and 2 "deep", which is what the table above shows.
+
+That is a real gap between the claim and the behaviour. The README's 8/12 for page
+count is measured with terciles recomputed over the twelve labelled topics, where the
+page counts spread out; the rule that actually runs freezes its cuts from the ingest
+population, which is dominated by one-page topics, and the two cut points collapse
+onto each other.
+
+Not fixed here, deliberately. Choosing how to break the tie (distinct cut values,
+a minimum spread, or banding on pages per section instead of per topic) changes what
+the notes look like, and picking one quietly to make the disagreement count smaller is
+exactly the fitting this project refuses to do. It is the next round's work, with the
+options written down and one chosen on a stated reason.

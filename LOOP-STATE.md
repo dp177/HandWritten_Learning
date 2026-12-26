@@ -377,3 +377,28 @@ section) and report that disagreement as the number, or move on to the one READM
 claim nothing has measured: the style rubric at 0.75 of four structural items with no
 human preference test. Prefer the band disagreement first, since it is local and it
 directly qualifies the claim the README now makes about what ships.
+
+## Round 21 (2026-12-27, head after eval/band_disagreement.py)
+
+`python -m eval.band_disagreement` compares the shipped rule with the composite node
+by node. Record: `eval/band-disagreement-2026-12-27.log`.
+
+  sections 3 nodes, 1 disagrees (2.2: standard vs brief)
+  topics   8 nodes, 3 disagree (2.3 divide & conquer and 2.3 base + recursive:
+           standard vs brief; 2.1 linked lists: standard vs deep)
+
+4 of 11 nodes would get a different line budget under the other rule, every one a
+neighbouring band.
+
+Defect found and NOT fixed: the frozen page cut points are both 1.0 (p33 = p67), so
+the shipped rule can only say standard or deep and never brief; 9 of 11 nodes come out
+standard. The 8/12 in the README comes from terciles over the twelve labelled topics,
+not from the frozen store rule.
+
+Next: fix the degeneracy on a stated reason, not to shrink the disagreement count.
+Options to write down and choose between: (a) freeze cut points from distinct values
+only, so p33 < p67 whenever the population allows it; (b) require a minimum spread and
+fall back to the composite cuts when the population cannot support three bands;
+(c) band sections on pages-per-section and keep topics unbanned. Whichever is chosen,
+re-run `python -m notes_after_midterms eval`, re-check `eval.band_disagreement.py`, and
+update README, SCORECARD and a log with the before and after numbers.

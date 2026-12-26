@@ -456,6 +456,18 @@ Three things are true at once, and all three belong here:
    its ordering. The banded section says which rule produced it: `_depth: standard
    (from notebook page count)_`.
 
+Where the two rules disagree, and a defect that follows: `python -m
+eval.band_disagreement` compares them node by node. Of the 11 stored nodes, 4 would
+get a different band under the other rule (2.2 Stacks & Queues, and the topics
+divide & conquer, base + recursive case and linked lists), every one of them between
+"standard" and a neighbouring band. The same script shows the shipped rule is
+degenerate on this fixture: its two frozen page cut points are both 1.0, so it can
+only say "standard" or "deep" and never "brief", and 9 of the 11 nodes come out
+"standard". The 8/12 above is the tercile rule recomputed over the twelve labelled
+topics, where page counts spread; the rule that runs freezes its cuts over a
+population dominated by one-page topics and the cuts collapse. That gap is recorded,
+not papered over, and closing it is the next piece of work.
+
 The labels also encode judgements the features cannot see. "Array insertion cost"
 is labelled deep because of *three bullets including the realloc case*, which is
 one bullet more than a topic labelled standard; no count of lines, pages or
