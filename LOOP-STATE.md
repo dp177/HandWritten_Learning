@@ -445,3 +445,28 @@ Next: make `scripts/make_fixtures.py` write only what changed (it rewrote the te
 PDF, its manifest and the retrieval prompt file, and the prompts had to be restored from
 git), and add a test that regenerating fixtures leaves unchanged artifacts byte-identical.
 That is the reproducibility wart this round found, and it is cheap to close.
+
+## Round 24 (2026-12-27, head after the generator fix)
+
+`scripts/make_fixtures.py` now writes only what changed, builds the PDF with
+`invariant=1`, takes `HWL_FIXTURES_DIR`, and treats `scripts/fixture_content.py` as the
+single source of truth for the retrieval prompts (the twelve added ones now live there).
+Record: `eval/fixture-generator-idempotent-2026-12-27.log`.
+
+  no-op run rewrites     8 files -> 0
+  retrieval prompts      24 (twelve lost) -> 36, preserved
+  block typing           59/65 = 0.908 -> 60/65 = 0.923 (the committed n06.png was stale
+                         from an older generator and was regenerated once)
+  everything else        unchanged: line detection 65/65, emphasis 4/12, coverage 6/10
+                         and 7/10, retrieval 16 cross prompts
+
+New tests: a second run over a copied fixtures tree changes no file; the committed
+prompt ids equal the content module's. Suite 125 tests.
+
+Next: the emphasis thread has run out of things that can be settled without a person.
+The band agrees with the twelve labels 4/12 times, the composite orders them better than
+it bands them, and more pages made the agreement worse rather than better. Either ask
+main for more labelled topics (needs a human reading the pages) or stop claiming a band
+and let the length come from the syllabus requirements alone. Write the second option up
+as a proposal with what the notes would lose, and report it as a decision for him rather
+than implementing it unilaterally.

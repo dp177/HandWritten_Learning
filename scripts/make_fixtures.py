@@ -7,7 +7,9 @@ Nothing is scanned, copied or derived from a real notebook or textbook.
 from __future__ import annotations
 
 import hashlib
+import io
 import json
+import os
 import random
 from pathlib import Path
 
@@ -20,7 +22,10 @@ from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer
 import fixture_content as C
 
 ROOT = Path(__file__).resolve().parent.parent
-FIX = ROOT / "fixtures"
+# HWL_FIXTURES_DIR lets a test regenerate into a scratch copy. It exists because this
+# script used to rewrite every artifact on every run, which silently replaced files it
+# had no business touching.
+FIX = Path(os.environ.get("HWL_FIXTURES_DIR", ROOT / "fixtures"))
 
 FONT_CANDIDATES = [
     "/usr/share/fonts/truetype/gentium/GentiumPlus-Italic.ttf",
@@ -29,6 +34,28 @@ FONT_CANDIDATES = [
     "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf",
 ]
+
+
+def write_if_changed(path: Path, data: bytes) -> bool:
+    """Write only when the bytes differ. Returns True when the file was written.
+
+    Regenerating the fixtures should be a no-op when the content module has not
+    changed: a run that rewrites identical files makes every diff noisy and, worse,
+    overwrites files whose content is maintained by hand.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists() and path.read_bytes() == data:
+        return False
+    path.write_bytes(data)
+    return True
+
+
+def write_json_if_changed(path: Path, payload) -> bool:
+    return write_if_changed(path, (json.dumps(payload, indent=2) + "\n").encode("utf-8"))
+
+
+def write_text_if_changed(path: Path, text: str) -> bool:
+    return write_if_changed(path, text.encode("utf-8"))
 
 
 def pick_font() -> str:
@@ -70,9 +97,13 @@ def build_pdf() -> dict:
             else:
                 story.append(Paragraph(text.replace("&", "&amp;").replace("<", "&lt;"), body))
 
+    # invariant=1 fixes reportlab's timestamps and document id, so an unchanged
+    # content module produces byte-identical output.
+    buffer = io.BytesIO()
     doc = SimpleDocTemplate(
-        str(out),
+        buffer,
         pagesize=A4,
+        invariant=1,
         title=C.BOOK["title"],
         author=C.BOOK["author"],
         leftMargin=22 * mm,
@@ -81,6 +112,7 @@ def build_pdf() -> dict:
         bottomMargin=20 * mm,
     )
     doc.build(story)
+    write_if_changed(out, buffer.getvalue())
 
     # Resolve the real page range of every section from the rendered PDF.
     from pypdf import PdfReader
@@ -121,7 +153,7 @@ def build_pdf() -> dict:
             for s in C.BOOK["sections"]
         ],
     }
-    (FIX / "book" / "book_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    write_json_if_changed(FIX / "book" / "book_manifest.json", manifest)
     return manifest
 
 
@@ -201,7 +233,9 @@ def build_notes() -> list[dict]:
         rng = random.Random(1000 + i)
         img, truth = render_page(spec, rng)
         png = FIX / "notes" / f"{spec['page_id']}.png"
-        img.save(png)
+        raw = io.BytesIO()
+        img.save(raw, format="PNG")
+        write_if_changed(png, raw.getvalue())
         payload = {
             "page_id": spec["page_id"],
             "section_hint": spec["section_hint"],
@@ -211,7 +245,7 @@ def build_notes() -> list[dict]:
             "lines": truth,
             "sha256": hashlib.sha256(png.read_bytes()).hexdigest(),
         }
-        (FIX / "notes" / f"{spec['page_id']}.json").write_text(json.dumps(payload, indent=2) + "\n")
+        write_json_if_changed(FIX / "notes" / f"{spec['page_id']}.json", payload)
         made.append({"page_id": spec["page_id"], "png": str(png.name), "lines": len(truth)})
     return made
 
@@ -232,7 +266,7 @@ def build_syllabus(book: dict) -> dict:
             for oid, half, sec, text in C.SYLLABUS["outcomes"]
         ],
     }
-    (FIX / "syllabus" / "syllabus.json").write_text(json.dumps(payload, indent=2) + "\n")
+    write_json_if_changed(FIX / "syllabus" / "syllabus.json", payload)
     return payload
 
 
@@ -243,16 +277,16 @@ def build_heldout(book: dict) -> dict:
         {"topic_id": tid, "topic": topic, "section_id": section, "band": band, "basis": basis}
         for tid, topic, section, band, basis in C.EMPHASIS_LABELS
     ]
-    (FIX / "heldout" / "emphasis_labels.json").write_text(json.dumps({"synthetic": True, "topics": labels}, indent=2) + "\n")
+    write_json_if_changed(FIX / "heldout" / "emphasis_labels.json", {"synthetic": True, "topics": labels})
 
     audit = [dict(item) for item in C.CLAIM_AUDIT]
-    (FIX / "heldout" / "claim_audit.json").write_text(json.dumps({"synthetic": True, "pairs": audit}, indent=2) + "\n")
+    write_json_if_changed(FIX / "heldout" / "claim_audit.json", {"synthetic": True, "pairs": audit})
 
     prompts = []
     for pid, kind, query, sections in C.RETRIEVAL_PROMPTS:
         gold = sorted({p for sid in sections for p in pages_by_section[sid]})
         prompts.append({"prompt_id": pid, "kind": kind, "query": query, "gold_sections": sections, "gold_pages": gold})
-    (FIX / "retrieval_prompts.json").write_text(json.dumps({"synthetic": True, "prompts": prompts}, indent=2) + "\n")
+    write_json_if_changed(FIX / "retrieval_prompts.json", {"synthetic": True, "prompts": prompts})
 
     # Style reference: the block grammar of a held-out first-half stretch, used
     # by the style rubric. Authored, content-masked (no facts, only shapes).
@@ -271,7 +305,7 @@ def build_heldout(book: dict) -> dict:
             "heading / subheading / bullet / example / bullet",
         ],
     }
-    (FIX / "heldout" / "style_reference.json").write_text(json.dumps(style_ref, indent=2) + "\n")
+    write_json_if_changed(FIX / "heldout" / "style_reference.json", style_ref)
     return {"labels": len(labels), "audit": len(audit), "prompts": len(prompts)}
 
 
@@ -288,7 +322,7 @@ def main() -> None:
         "heldout": held,
         "font": pick_font(),
     }
-    (FIX / "MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    write_json_if_changed(FIX / "MANIFEST.json", manifest)
     print(json.dumps({"book_pages": book["page_count"], "sections": len(book["sections"]), "note_pages": len(notes), **held}, indent=2))
 
 

@@ -102,7 +102,7 @@ All of this is on synthetic fixtures, not my notebook. Read the caveats.
 | What | Number | Denominator | Caveat |
 | --- | --- | --- | --- |
 | Line detection | precision 1.00, recall 1.00 | 65 lines on 9 pages | Clean synthetic pages. Real pages will be worse. |
-| Block-type agreement | 0.908 | 59/65 lines | The thresholds were fitted on these six pages, so this is an upper bound. |
+| Block-type agreement | 0.923 | 60/65 lines | The thresholds were fitted on these six pages, so this is an upper bound. |
 | Line detection, pages drawn by a second renderer | precision 1.00, recall 1.00 | 33/33 lines on 4 pages | A different font, leading, marker set, indent unit, paper and page size. See below. |
 | Block-type agreement, pages drawn by a second renderer | 0.818 | 27/33 lines on 4 pages | Was 0.345 at first measurement. This set has now been used for two rounds of fixes, so it is no longer a clean hold-out. |
 | Line detection, third renderer | precision 1.00, recall 1.00 | 20/20 lines on 3 pages | Measured once, never tuned against. See below. |

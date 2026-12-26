@@ -1,5 +1,5 @@
 %PDF-1.4
-%“Œ‹ž ReportLab Generated PDF document http://www.reportlab.com
+%“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
 <<
 /F1 2 0 R /F2 3 0 R /F3 6 0 R
@@ -87,7 +87,7 @@ endobj
 endobj
 12 0 obj
 <<
-/Author (Notes After Midterms fixture author) /CreationDate (D:20220101050000+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20220101050000+00'00') /Producer (ReportLab PDF Library - www.reportlab.com) 
+/Author (Notes After Midterms fixture author) /CreationDate (D:20220101050000+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20220101050000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
   /Subject (\(unspecified\)) /Title (Unit 3 - Linear Structures and Trees) /Trapped /False
 >>
 endobj
@@ -141,35 +141,35 @@ endobj
 xref
 0 20
 0000000000 65535 f 
-0000000073 00000 n 
-0000000124 00000 n 
-0000000231 00000 n 
-0000000343 00000 n 
-0000000548 00000 n 
-0000000753 00000 n 
-0000000858 00000 n 
-0000001063 00000 n 
-0000001268 00000 n 
-0000001473 00000 n 
-0000001679 00000 n 
-0000001749 00000 n 
-0000002078 00000 n 
-0000002169 00000 n 
-0000003327 00000 n 
-0000004123 00000 n 
-0000005515 00000 n 
-0000006398 00000 n 
-0000007596 00000 n 
+0000000061 00000 n 
+0000000112 00000 n 
+0000000219 00000 n 
+0000000331 00000 n 
+0000000536 00000 n 
+0000000741 00000 n 
+0000000846 00000 n 
+0000001051 00000 n 
+0000001256 00000 n 
+0000001461 00000 n 
+0000001667 00000 n 
+0000001737 00000 n 
+0000002063 00000 n 
+0000002154 00000 n 
+0000003312 00000 n 
+0000004108 00000 n 
+0000005500 00000 n 
+0000006383 00000 n 
+0000007581 00000 n 
 trailer
 <<
 /ID 
 [<c71283261f034720c8fa0aa662f50924><c71283261f034720c8fa0aa662f50924>]
-% ReportLab generated PDF document -- digest (http://www.reportlab.com)
+% ReportLab generated PDF document -- digest (opensource)
 
 /Info 12 0 R
 /Root 11 0 R
 /Size 20
 >>
 startxref
-8629
+8614
 %%EOF

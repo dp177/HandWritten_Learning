@@ -11,9 +11,9 @@
       "text": "revision",
       "bbox": [
         90,
-        127,
+        128,
         187,
-        149
+        150
       ],
       "line_height": 22
     },
@@ -23,9 +23,9 @@
       "text": "array insert front O(n)",
       "bbox": [
         90,
-        181,
+        179,
         290,
-        203
+        201
       ],
       "line_height": 22
     },
@@ -35,9 +35,9 @@
       "text": "queue dequeue = O(1) with circular buffer?",
       "bbox": [
         90,
-        228,
+        225,
         447,
-        250
+        247
       ],
       "line_height": 22
     },
@@ -47,9 +47,9 @@
       "text": "merge sort not in place",
       "bbox": [
         90,
-        277,
+        270,
         293,
-        298
+        291
       ],
       "line_height": 21
     },
@@ -59,9 +59,9 @@
       "text": "check: is AVL height 1.44 log n? later",
       "bbox": [
         90,
-        324,
+        319,
         396,
-        345
+        340
       ],
       "line_height": 21
     },
@@ -71,12 +71,12 @@
       "text": "hash lookup O(1) avg only",
       "bbox": [
         90,
-        371,
+        368,
         318,
-        393
+        390
       ],
       "line_height": 22
     }
   ],
-  "sha256": "475fe864358bdfd6b050687ff96f600d70940041e9a10b93fbb6582c3fc50332"
+  "sha256": "abf2374d2073ced352c54ce2849c0c9dec9e097bd01491104e0064062d5c7866"
 }
