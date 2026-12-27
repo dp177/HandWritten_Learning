@@ -22,8 +22,11 @@ from notes_after_midterms.models import Claim, PageSpan  # noqa: E402
 
 SET = ROOT / "fixtures" / "probes" / "refusal_set.json"
 DECISIONS = ROOT / "runs" / "refusal-decisions.jsonl"
-OUT = ROOT / "runs" / "refusal-outcomes-v2.jsonl"
-SUMMARY = ROOT / "runs" / "refusal-outcomes-v2-summary.json"
+# --tag keeps a second model's run beside the first instead of resuming into it (round 100: the 7B on a GPU).
+_TAG = sys.argv[sys.argv.index("--tag") + 1] if "--tag" in sys.argv else ""
+_SUFFIX = f"-{_TAG}" if _TAG else ""
+OUT = ROOT / "runs" / f"refusal-outcomes-v2{_SUFFIX}.jsonl"
+SUMMARY = ROOT / "runs" / f"refusal-outcomes-v2-summary{_SUFFIX}.json"
 
 INSTRUCTION = (
     "Answer in exactly two lines and nothing else.\n"

@@ -112,6 +112,41 @@ def _provenance_lines() -> list[str]:
     return lines
 
 
+BIG_TAG = "7bq4"
+
+
+def _larger_model_block() -> list[str]:
+    """The same writer measurements on a 7B, printed when someone ran them on a GPU.
+
+    Not in INPUTS on purpose: a 7B does not fit this machine (D125), so its absence is a fact about the
+    hardware, not a missing input. When the files are there the row is printed beside the 1.5B on the same
+    rows; when they are not, one line says what would produce them.
+    """
+    pairs = [("tuned 40 rows", "refusal-outcomes-v2.jsonl", f"refusal-outcomes-v2-{BIG_TAG}.jsonl"),
+             ("fresh 40 rows", "writer-fresh.jsonl", f"writer-fresh-{BIG_TAG}.jsonl"),
+             ("fresh2 20 rows", "answerable-fresh2-single.jsonl", f"answerable-fresh2-single-{BIG_TAG}.jsonl")]
+    present = [(name, _jsonl(RUNS / small), _jsonl(RUNS / big)) for name, small, big in pairs]
+    present = [row for row in present if row[2]]
+    if not present:
+        return ["", "- the same rows on a 7B Q4: *not run here*, this machine has no GPU and the model is",
+                "  4.68 GB against 2.04 GB of RAM (D125). `python scripts/gpu_7b_row.py` runs them on a GPU and",
+                "  this line becomes a table; the harness, prompts and checker are the same ones.", ""]
+    model = present[0][2][0].get("model", "7B")
+    lines = ["", f"### The same rows on a larger model ({model})", "",
+             "| Rows | 1.5B kept | 7B kept | 7B copied verbatim |", "| --- | --- | --- | --- |"]
+    for name, small, big in present:
+        kept = sum(1 for row in big if row.get("outcome") == "kept")
+        copied = sum(1 for row in big if row.get("outcome") == "kept" and row.get("line") and row.get("quote")
+                     and " ".join(row["line"].split()) == " ".join(row["quote"].split()))
+        lines.append(f"| {name} | {sum(1 for r in small if r.get('outcome') == 'kept')}/{len(small)} "
+                     f"| {kept}/{len(big)} | {copied} |")
+    lines += ["", "Read the copied column with the kept column, never alone: a kept line passed the deterministic",
+              "checks and is not claimed semantically correct, and a copied line is the excerpt sentence rather",
+              "than a written one. Both models see the same frozen rows and the same prompt.", ""]
+    return lines
+
+
+
 def main() -> int:
     missing = _missing()
     lines = ["# Results", "",
@@ -165,6 +200,7 @@ def main() -> int:
                      "guards; D101 recorded 30/40 before them")
     else:
         lines.append("- answerable half, tuned 40 rows: *missing* (`runs/refusal-outcomes-v2.jsonl`)")
+    lines += _larger_model_block()
     lines += ["", "Caveats: the fresh set is 19 rows and has been used twice; both sentence guards were written",
               "after seeing its failures, so its number is transformation-aware, not blind (D105). The",
               "unanswerable half has one frozen set only.", ""]

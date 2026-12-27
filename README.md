@@ -21,7 +21,9 @@ and a block naming the outcomes that section does not touch. No model sits in th
    not a safety guarantee (D110, D112, D113).
 2. **The writer numbers are a 1.5B model on a 2 GB, one-vCPU machine.** A 7B Q4_K_M file is 4.68 GB, so the 7B is a
    hardware limit here, not a choice of quality; the model path is an argument, so a machine with 8 GB closes that
-   row with no code change (`fixtures/environment.json`, D110).
+   gap with no code change (`fixtures/environment.json`, D110). `python scripts/gpu_7b_row.py` is that whole step
+   on someone else's GPU: it downloads the 7B Q4, runs the same three writer measurements on the same frozen rows,
+   and regenerates this page with the row in it.
 3. **The blind and paraphrase families were pre-registered.** The generator, the corpus and the resulting probe set
    were committed before the checker was ever run on them (`a75c3d0`, `c291fb9`, `b2da1e4`), and the generators do
    not import `src/` (D110, D112, D113).

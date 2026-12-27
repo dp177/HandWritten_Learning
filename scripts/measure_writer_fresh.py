@@ -24,7 +24,10 @@ from notes_after_midterms.agents.verifier import verify_claim  # noqa: E402
 from notes_after_midterms.models import Claim, PageSpan  # noqa: E402
 
 SET = ROOT / "fixtures" / "probes" / "writer_fresh.json"
-OUT = ROOT / "runs" / "writer-fresh.jsonl"
+# --tag keeps a second model's run beside the first instead of resuming into it (round 100: the 7B on a GPU).
+_TAG = sys.argv[sys.argv.index("--tag") + 1] if "--tag" in sys.argv else ""
+_SUFFIX = f"-{_TAG}" if _TAG else ""
+OUT = ROOT / "runs" / f"writer-fresh{_SUFFIX}.jsonl"
 
 
 def wilson(successes: int, total: int) -> tuple[float, float]:

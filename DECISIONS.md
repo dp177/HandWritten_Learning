@@ -3435,3 +3435,38 @@ rather than start again, and so nobody re-derives the size table.
 
 **What this changes in the README's claim.** Nothing yet. "The 7B is a hardware limit" stands and is now joined by a
 measured sentence about what does fit, which is the honest form of the same fact.
+
+## D126. The 7B row made runnable by someone else, and the loop wound down (2026-12-28, round 100)
+
+**Why.** D110 and D125 left one number behind hardware: the same writer measurements on a 7B, which is 4.68 GB against
+this machine's 2.04 GB of RAM. A number that is missing because of a GPU is a number somebody else can produce in an
+afternoon, so the last round of the loop turns it into an artifact rather than a note in a decisions file.
+
+**Changed.** Three pieces, each small enough to test without a GPU.
+
+* `scripts/gpu_7b_row.py`: download the two official Qwen2.5-7B-Instruct Q4_K_M shards (3.99 GB and 0.69 GB, resumed
+  with a Range request), then run the three writer measurements through the shipped harness and regenerate
+  `RESULTS.md`. `--check` prints what the run needs and what the machine has; `--model` points it at any GGUF, which
+  is how it was tested; `--only` and `--limit` make a run fit inside a 30-minute session.
+* `--tag` on `measure_outcomes_v2.py` and `measure_writer_fresh.py`, the same flag `measure_repair_fresh2.py` took in
+  round 99, so a second model's rows land beside the first instead of resuming into them.
+* A block in `scripts/make_results.py` that prints the larger-model table when the tagged files exist and one stated
+  line when they do not. It is not in `INPUTS`: a GPU is not a missing input, it is a machine this project does not
+  have, and the page says so rather than marking a row missing.
+
+**Tested here, with the 1.5B standing in for the 7B.** `--check` on this box reports 2.1 GB of RAM and no
+`nvidia-smi`; the Hugging Face shard answers a Range request with `206` and a total of 3,993,201,344 bytes; one row of
+the tuned set ran through `gpu_7b_row.py --model /tmp/models/qwen1.5b.gguf --tag standin --limit 1` in 19 s, wrote
+`runs/refusal-outcomes-v2-standin.jsonl`, and exited 0; a second invocation with the same arguments ran the next row
+instead of repeating the first, which is the resume behaviour a cut-off run depends on; and both page states render,
+with `tests/test_larger_model_row.py` pinning them.
+
+**Untested, and only a GPU can test it.** The 4.68 GB download end to end, the CUDA build of `llama-cpp-python`, the
+wall clock (about 15 minutes on a T4 is an estimate from token counts, not a measurement), and whether the 7B's
+verdicts differ from the 1.5B's. Those are named in the script's docstring and in the report that hands it over.
+
+**Also this round.** `HANDOVER.md`: one page for a reader with five minutes, the claims with their files, what the
+project cannot claim, the three times the loop caught itself, the numbers to check first, and the one thing only the
+user can supply (real notebook pages, since every fixture here is synthetic). Every number in it was re-read from the
+stored run files while writing it, which is how the tuned row's copied share came out as 21 of 31 kept rather than the
+16 of 40 carried in the working notes: the notes and the file disagree, and the file is the evidence.

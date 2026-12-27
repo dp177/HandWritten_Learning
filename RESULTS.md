@@ -37,6 +37,11 @@ committed ones on every test run and fails if they have drifted from the shipped
 - answerable half, fresh set (hash `d4557e9ac22b`), **repo**: kept 19/19 = 1.000, interval 0.83 to 1.00, read from the stored outcome column. That column was written by the checker as it stands after both sentence guards; D104 records the run before them (two correct lines refused for where a sentence ended) and D105 the replay that fixed it
 - answerable half, tuned 40 rows, **repo**: kept 31/40 = 0.775, interval 0.62 to 0.88, re-run with the checker as it stands after both sentence guards; D101 recorded 30/40 before them
 
+- the same rows on a 7B Q4: *not run here*, this machine has no GPU and the model is
+  4.68 GB against 2.04 GB of RAM (D125). `python scripts/gpu_7b_row.py` runs them on a GPU and
+  this line becomes a table; the harness, prompts and checker are the same ones.
+
+
 Caveats: the fresh set is 19 rows and has been used twice; both sentence guards were written
 after seeing its failures, so its number is transformation-aware, not blind (D105). The
 unanswerable half has one frozen set only.
