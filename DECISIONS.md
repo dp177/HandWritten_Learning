@@ -3196,3 +3196,33 @@ rows are single-pass numbers and the repair path is shipped and measured only on
 **The lesson worth keeping.** A measurement script that bypasses the pipeline measures the components it calls,
 not the product. Every writer number in this repo is a `verify_claim` number; that was true before this round and
 nobody had written it down.
+
+## D117. The shipped repair prompt produces copies, not rewrites, on these sixteen rows (2026-12-28, round 89)
+
+**Ran.** `scripts/measure_shipped_repair.py`: the shipped `OllamaWriter.repair_claim` (style `append`, unchanged)
+called on the sixteen rows the shipped single-pass path withheld (nine from the frozen set, seven from
+`answerable_fresh2`), with `repair_with_text` and `repair_with_quote` applied exactly as `verify_blocks` does.
+
+**Result: 0 of 16 repaired by the model, 16 of 16 repaired by falling back to the exact quote, 0 still withheld.**
+
+So the shipped path keeps every row: 40/40 on the frozen answerable half and 20/20 on the fresh set. What it keeps
+them *as* is the problem: all sixteen become the evidence sentence verbatim, and the project's own copied-share
+metric exists because that is not a written line. The two harness prompts measured in D114 and D115 produced
+rewritten lines on 6 of 9 and 5 of 7 of the same rows; the shipped prompt produced none.
+
+**Why, and the caveat that comes with it.** The candidates show the model echoing the rejection reason instead of
+writing a line ("The line was rejected because it did not qualify the claim..."), so `repair_claim` finds nothing
+usable and the quote fallback takes over. Two explanations are possible and this run cannot separate them: the
+shipped prompt ends with an instruction in prose and no output skeleton, while the harness prompts ask for
+`LINE:`/`QUOTE:` lines the 1.5B already follows; and this sandbox has no Ollama server, so the model was called
+with a raw prompt rather than through the chat template the product uses. **The comparison is therefore between
+two prompts under one call format, not between the product and a harness.** Whether the shipped prompt fares
+better through the real chat path is unmeasured here and is the first thing to check before changing it.
+
+**What this means for the writer row.** Every published writer number is single-pass (D116). With the shipped
+repair the kept count is perfect and the copied share rises by exactly the number of withheld rows, which is why
+"kept 40/40" is not a better product result than "kept 31/40 with nine withheld". The honest reporting is the
+pair, and RESULTS.md should carry both once the chat-path comparison exists.
+
+**Next.** Ask the reviewer which repair prompt should ship, with these two numbers and the call-format caveat, or
+run the comparison through a real chat template here if one can be built from the GGUF's metadata.

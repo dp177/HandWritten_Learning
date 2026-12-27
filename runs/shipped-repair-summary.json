@@ -1,0 +1,15 @@
+{
+ "frozen": {
+  "n_withheld": 9,
+  "repaired_by_model": 0,
+  "repaired_by_quote": 9,
+  "still_withheld": 0
+ },
+ "fresh2": {
+  "n_withheld": 7,
+  "repaired_by_model": 0,
+  "repaired_by_quote": 7,
+  "still_withheld": 0
+ },
+ "model": "Qwen2.5-1.5B-Instruct Q4_K_M (CPU, llama.cpp)"
+}

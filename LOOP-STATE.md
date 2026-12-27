@@ -22,6 +22,23 @@ that reason alone.
 
 ## Latest round
 
+Round 89, 2026-12-28: the shipped repair prompt measured on the sixteen withheld rows (D117). Result: **0 of 16
+repaired by the model, 16 of 16 by the quote fallback, 0 withheld.** So the shipped path keeps every row (40/40
+and 20/20) but keeps all sixteen as verbatim copies of the evidence sentence, while the two harness prompts
+produced rewrites on 6 of 9 and 5 of 7 of the same rows. Caveat that limits the comparison: this sandbox has no
+Ollama server, so the shipped prompt ran on a raw prompt rather than through the chat template, and the model's
+candidates show it echoing the rejection reason instead of writing a line. Two prompts under one call format, not
+product versus harness.
+
+Standing: tuned 31/40 single pass, fresh2 13/20 single pass, shipped repair 0 model repairs / 16 quote fallbacks,
+writer fresh 19/19, refusal 40/40 both ways, ablation A 40/40|40/40, B 31/40|3/40, C 40/40|0/40, D 31/40|0/40,
+checker 106/146, families v2-v8 closed, v9 8/34, blind1 33/40, paraphrase1 23/24, paraphrase_heavy 21/21. Suite
+223 passed.
+
+Next: settle whether the shipped repair prompt should be replaced, either by running it through a real chat
+template built from the GGUF metadata, or by putting the two numbers and the caveat to the reviewer.
+
+
 Round 88, 2026-12-28: a correction, caught by opening the code instead of the scripts (D116). The
 repair-with-the-checker's-reason path that D114 measured and D115 "made the default" has been the shipped default
 since D53/D59 (`verify_blocks` + `Settings.repair_attempt="append"` + `OllamaWriter.repair_claim`, pinned by
