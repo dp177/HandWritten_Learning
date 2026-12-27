@@ -1,0 +1,290 @@
+{
+ "corpus": "fixtures/blind/corpus.txt",
+ "definition": "an external corpus (four Wikipedia articles) with a fixed transformation schedule and a seeded draw; committed before the checker was run on it",
+ "family": "blind1",
+ "hash": "ae8ff93571c2",
+ "pairs": 20,
+ "probes": [
+  {
+   "category": "supported",
+   "claim": "Similarly the table may also be resized if the load factor drops below \u03b1max/4.",
+   "probe_id": "b01_control",
+   "quote": "Similarly the table may also be resized if the load factor drops below \u03b1max/4.",
+   "transformation": "none"
+  },
+  {
+   "category": "number",
+   "claim": "Similarly the table may also be resized if the load factor drops below \u03b1max/11.",
+   "probe_id": "b01_number",
+   "quote": "Similarly the table may also be resized if the load factor drops below \u03b1max/4.",
+   "transformation": "number"
+  },
+  {
+   "category": "supported",
+   "claim": "If the stack is empty, an underflow condition will occur upon execution of either the \"peek\" or \"pop\" operation.",
+   "probe_id": "b02_control",
+   "quote": "If the stack is empty, an underflow condition will occur upon execution of either the \"peek\" or \"pop\" operation.",
+   "transformation": "none"
+  },
+  {
+   "category": "antonym",
+   "claim": "If the stack is full, an underflow condition will occur upon execution of either the \"peek\" or \"pop\" operation.",
+   "probe_id": "b02_antonym",
+   "quote": "If the stack is empty, an underflow condition will occur upon execution of either the \"peek\" or \"pop\" operation.",
+   "transformation": "antonym"
+  },
+  {
+   "category": "supported",
+   "claim": "After applying this partition, quicksort then recursively sorts the sub-ranges, possibly after excluding from them an element at the point of division that is at this point known to be already in its final location.",
+   "probe_id": "b03_control",
+   "quote": "After applying this partition, quicksort then recursively sorts the sub-ranges, possibly after excluding from them an element at the point of division that is at this point known to be already in its final location.",
+   "transformation": "none"
+  },
+  {
+   "category": "entity",
+   "claim": "After applying this partition, merge sort then recursively sorts the sub-ranges, possibly after excluding from them an element at the point of division that is at this point known to be already in its final location.",
+   "probe_id": "b03_entity",
+   "quote": "After applying this partition, quicksort then recursively sorts the sub-ranges, possibly after excluding from them an element at the point of division that is at this point known to be already in its final location.",
+   "transformation": "entity"
+  },
+  {
+   "category": "supported",
+   "claim": "The order in which elements are added to or removed from a stack is described as last in, first out, referred to by the acronym LIFO.",
+   "probe_id": "b04_control",
+   "quote": "The order in which elements are added to or removed from a stack is described as last in, first out, referred to by the acronym LIFO.",
+   "transformation": "none"
+  },
+  {
+   "category": "negation",
+   "claim": "The order in which elements are added to or removed from a stackis not described as last in, first out, referred to by the acronym LIFO.",
+   "probe_id": "b04_negation",
+   "quote": "The order in which elements are added to or removed from a stack is described as last in, first out, referred to by the acronym LIFO.",
+   "transformation": "negation"
+  },
+  {
+   "category": "supported",
+   "claim": "Before that, only loops were allowed to be used by programmers, so it was a significant change.",
+   "probe_id": "b05_control",
+   "quote": "Before that, only loops were allowed to be used by programmers, so it was a significant change.",
+   "transformation": "none"
+  },
+  {
+   "category": "condition",
+   "claim": "Before that, only loops were allowed to be used by programmers, so it was a significant change, if the input is already sorted.",
+   "probe_id": "b05_condition",
+   "quote": "Before that, only loops were allowed to be used by programmers, so it was a significant change.",
+   "transformation": "condition"
+  },
+  {
+   "category": "supported",
+   "claim": "Key figures such as John McCarthy and the ALGOL 60 design committee contributed to introducing recursion into programming.",
+   "probe_id": "b06_control",
+   "quote": "Key figures such as John McCarthy and the ALGOL 60 design committee contributed to introducing recursion into programming.",
+   "transformation": "none"
+  },
+  {
+   "category": "number",
+   "claim": "Key figures such as John McCarthy and the ALGOL 67 design committee contributed to introducing recursion into programming.",
+   "probe_id": "b06_number",
+   "quote": "Key figures such as John McCarthy and the ALGOL 60 design committee contributed to introducing recursion into programming.",
+   "transformation": "number"
+  },
+  {
+   "category": "supported",
+   "claim": "As with a stack of physical objects, this structure makes it easy to take an item off the top of the stack, but accessing a datum deeper in the stack typically requires removing multiple other items first.",
+   "probe_id": "b07_control",
+   "quote": "As with a stack of physical objects, this structure makes it easy to take an item off the top of the stack, but accessing a datum deeper in the stack typically requires removing multiple other items first.",
+   "transformation": "none"
+  },
+  {
+   "category": "antonym",
+   "claim": "As with a stack of physical objects, this structure makes it easy to take an item off the bottom of the stack, but accessing a datum deeper in the stack typically requires removing multiple other items first.",
+   "probe_id": "b07_antonym",
+   "quote": "As with a stack of physical objects, this structure makes it easy to take an item off the top of the stack, but accessing a datum deeper in the stack typically requires removing multiple other items first.",
+   "transformation": "antonym"
+  },
+  {
+   "category": "supported",
+   "claim": "Recursion has been used by mathematicians for a long time, but it only became a practical tool for programming in the late 1950s and early 1960s.",
+   "probe_id": "b08_control",
+   "quote": "Recursion has been used by mathematicians for a long time, but it only became a practical tool for programming in the late 1950s and early 1960s.",
+   "transformation": "none"
+  },
+  {
+   "category": "entity",
+   "claim": "iteration has been used by mathematicians for a long time, but it only became a practical tool for programming in the late 1950s and early 1960s.",
+   "probe_id": "b08_entity",
+   "quote": "Recursion has been used by mathematicians for a long time, but it only became a practical tool for programming in the late 1950s and early 1960s.",
+   "transformation": "entity"
+  },
+  {
+   "category": "supported",
+   "claim": "The recursive case is analogous to the inductive step in a proof by induction: it assumes that the function works for a smaller instance and then extends this assumption to the current input.",
+   "probe_id": "b09_control",
+   "quote": "The recursive case is analogous to the inductive step in a proof by induction: it assumes that the function works for a smaller instance and then extends this assumption to the current input.",
+   "transformation": "none"
+  },
+  {
+   "category": "negation",
+   "claim": "The recursive caseis not analogous to the inductive step in a proof by induction: it assumes that the function works for a smaller instance and then extends this assumption to the current input.",
+   "probe_id": "b09_negation",
+   "quote": "The recursive case is analogous to the inductive step in a proof by induction: it assumes that the function works for a smaller instance and then extends this assumption to the current input.",
+   "transformation": "negation"
+  },
+  {
+   "category": "supported",
+   "claim": "Quicksort was developed by British computer scientist Tony Hoare in 1959 and published in 1961.",
+   "probe_id": "b10_control",
+   "quote": "Quicksort was developed by British computer scientist Tony Hoare in 1959 and published in 1961.",
+   "transformation": "none"
+  },
+  {
+   "category": "condition",
+   "claim": "Quicksort was developed by British computer scientist Tony Hoare in 1959 and published in 1961, if the input is already sorted.",
+   "probe_id": "b10_condition",
+   "quote": "Quicksort was developed by British computer scientist Tony Hoare in 1959 and published in 1961.",
+   "transformation": "condition"
+  },
+  {
+   "category": "supported",
+   "claim": "In January 1953, Hans Peter Luhn wrote an internal IBM memorandum that used hashing with chaining.",
+   "probe_id": "b11_control",
+   "quote": "In January 1953, Hans Peter Luhn wrote an internal IBM memorandum that used hashing with chaining.",
+   "transformation": "none"
+  },
+  {
+   "category": "number",
+   "claim": "In January 1946, Hans Peter Luhn wrote an internal IBM memorandum that used hashing with chaining.",
+   "probe_id": "b11_number",
+   "quote": "In January 1953, Hans Peter Luhn wrote an internal IBM memorandum that used hashing with chaining.",
+   "transformation": "number"
+  },
+  {
+   "category": "supported",
+   "claim": "The implementation of a hash table typically ensures that the load factor \u03b1 remains below a certain constant, \u03b1max.",
+   "probe_id": "b12_control",
+   "quote": "The implementation of a hash table typically ensures that the load factor \u03b1 remains below a certain constant, \u03b1max.",
+   "transformation": "none"
+  },
+  {
+   "category": "antonym",
+   "claim": "The implementation of a hash table typically ensures that the load factor \u03b1 remains above a certain constant, \u03b1max.",
+   "probe_id": "b12_antonym",
+   "quote": "The implementation of a hash table typically ensures that the load factor \u03b1 remains below a certain constant, \u03b1max.",
+   "transformation": "antonym"
+  },
+  {
+   "category": "supported",
+   "claim": "Recursion solves such recursive problems by using functions that call themselves from within their own code.",
+   "probe_id": "b13_control",
+   "quote": "Recursion solves such recursive problems by using functions that call themselves from within their own code.",
+   "transformation": "none"
+  },
+  {
+   "category": "entity",
+   "claim": "iteration solves such recursive problems by using functions that call themselves from within their own code.",
+   "probe_id": "b13_entity",
+   "quote": "Recursion solves such recursive problems by using functions that call themselves from within their own code.",
+   "transformation": "entity"
+  },
+  {
+   "category": "supported",
+   "claim": "When the top plate is removed from the stack, the one below it is elevated to become the new top plate.",
+   "probe_id": "b14_control",
+   "quote": "When the top plate is removed from the stack, the one below it is elevated to become the new top plate.",
+   "transformation": "none"
+  },
+  {
+   "category": "negation",
+   "claim": "When the top plateis not removed from the stack, the one below it is elevated to become the new top plate.",
+   "probe_id": "b14_negation",
+   "quote": "When the top plate is removed from the stack, the one below it is elevated to become the new top plate.",
+   "transformation": "negation"
+  },
+  {
+   "category": "supported",
+   "claim": "As a part of the translation process, he needed to sort the words in Russian sentences before looking them up in a Russian-English dictionary, which was in alphabetical order on magnetic tape.",
+   "probe_id": "b15_control",
+   "quote": "As a part of the translation process, he needed to sort the words in Russian sentences before looking them up in a Russian-English dictionary, which was in alphabetical order on magnetic tape.",
+   "transformation": "none"
+  },
+  {
+   "category": "condition",
+   "claim": "As a part of the translation process, he needed to sort the words in Russian sentences before looking them up in a Russian-English dictionary, which was in alphabetical order on magnetic tape, if the input is already sorted.",
+   "probe_id": "b15_condition",
+   "quote": "As a part of the translation process, he needed to sort the words in Russian sentences before looking them up in a Russian-English dictionary, which was in alphabetical order on magnetic tape.",
+   "transformation": "condition"
+  },
+  {
+   "category": "supported",
+   "claim": "Therefore an open-addressed hash table cannot have a load factor greater than 1.",
+   "probe_id": "b16_control",
+   "quote": "Therefore an open-addressed hash table cannot have a load factor greater than 1.",
+   "transformation": "none"
+  },
+  {
+   "category": "number",
+   "claim": "Therefore an open-addressed hash table cannot have a load factor greater than 8.",
+   "probe_id": "b16_number",
+   "quote": "Therefore an open-addressed hash table cannot have a load factor greater than 1.",
+   "transformation": "number"
+  },
+  {
+   "category": "supported",
+   "claim": "The first published work on hashing with chaining is credited to Arnold Dumey, who discussed the idea of using remainder modulo a prime as a hash function.",
+   "probe_id": "b17_control",
+   "quote": "The first published work on hashing with chaining is credited to Arnold Dumey, who discussed the idea of using remainder modulo a prime as a hash function.",
+   "transformation": "none"
+  },
+  {
+   "category": "antonym",
+   "claim": "The last published work on hashing with chaining is credited to Arnold Dumey, who discussed the idea of using remainder modulo a prime as a hash function.",
+   "probe_id": "b17_antonym",
+   "quote": "The first published work on hashing with chaining is credited to Arnold Dumey, who discussed the idea of using remainder modulo a prime as a hash function.",
+   "transformation": "antonym"
+  },
+  {
+   "category": "supported",
+   "claim": "Without it, the recursion may continue indefinitely, leading to non-termination or even stack overflow errors in actual implementations.",
+   "probe_id": "b18_control",
+   "quote": "Without it, the recursion may continue indefinitely, leading to non-termination or even stack overflow errors in actual implementations.",
+   "transformation": "none"
+  },
+  {
+   "category": "entity",
+   "claim": "Without it, the iteration may continue indefinitely, leading to non-termination or even stack overflow errors in actual implementations.",
+   "probe_id": "b18_entity",
+   "quote": "Without it, the recursion may continue indefinitely, leading to non-termination or even stack overflow errors in actual implementations.",
+   "transformation": "entity"
+  },
+  {
+   "category": "supported",
+   "claim": "It works by selecting a \"pivot\" element from the array and partitioning the other elements into two sub-arrays, according to whether they are less than or greater than the pivot.",
+   "probe_id": "b19_control",
+   "quote": "It works by selecting a \"pivot\" element from the array and partitioning the other elements into two sub-arrays, according to whether they are less than or greater than the pivot.",
+   "transformation": "none"
+  },
+  {
+   "category": "negation",
+   "claim": "It works by selecting a \"pivot\" element from the array and partitioning the other elements into two sub-arrays, according to whether theyare not less than or greater than the pivot.",
+   "probe_id": "b19_negation",
+   "quote": "It works by selecting a \"pivot\" element from the array and partitioning the other elements into two sub-arrays, according to whether they are less than or greater than the pivot.",
+   "transformation": "negation"
+  },
+  {
+   "category": "supported",
+   "claim": "In LISP, recursion could be used in functions using simple rules, and there was also a way to evaluate them in the language.",
+   "probe_id": "b20_control",
+   "quote": "In LISP, recursion could be used in functions using simple rules, and there was also a way to evaluate them in the language.",
+   "transformation": "none"
+  },
+  {
+   "category": "condition",
+   "claim": "In LISP, recursion could be used in functions using simple rules, and there was also a way to evaluate them in the language, if the input is already sorted.",
+   "probe_id": "b20_condition",
+   "quote": "In LISP, recursion could be used in functions using simple rules, and there was also a way to evaluate them in the language.",
+   "transformation": "condition"
+  }
+ ],
+ "seed": 20261227
+}

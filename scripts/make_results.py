@@ -247,12 +247,28 @@ def main() -> int:
     lines += ["", "The families were each generated before the rule that fixes them, so each one measures",
               "transformation-aware generalisation. None is a blind test (D98).", ""]
 
-    lines += ["## What is not measured", "",
-              "- the 7B writer on a GPU: no endpoint, no model file and no key reachable from this sandbox",
+    env = _json(ROOT / "fixtures" / "environment.json")
+    seven_b = one_five = ram = cpus = None
+    if env:
+        models = env["models"]
+        seven_b = models["qwen2.5-7b-instruct-q4_k_m.gguf"]["bytes"] / 1e9
+        one_five = models["qwen2.5-1.5b-instruct-q4_k_m.gguf"]["bytes"] / 1e9
+        ram = env["sandbox"]["mem_total_kb"] / 1e6
+        cpus = env["sandbox"]["cpus"]
+    lines += ["## What is not measured", ""]
+    if env:
+        lines.append(f"- the 7B writer: the Q4_K_M file is {seven_b:.2f} GB and this sandbox has {ram:.2f} GB of "
+                     f"RAM on {cpus} vCPU, so the {one_five:.2f} GB 1.5B is the largest model that fits. The 1.5B "
+                     "floor is a hardware limit, not a choice of quality, and `scripts/measure_writer_fresh.py` "
+                     "takes the model path as an argument, so a machine with 8 GB closes this row with no code "
+                     "change (`fixtures/environment.json`)")
+    else:
+        lines.append("- the 7B writer: no model file and no key reachable from this sandbox")
+    lines += [
               "- a blind semantic test set: needs a person or a source outside this process (D98 round 3)",
               "- the checker on a family generated without reading the checker: none exists yet",
-              "- the writer rows above on a clone: their run files need the local model that wrote them, so a",
-              "  reader without it can check those rows only against the log of the run, not by re-running it", ""]
+              "- the writer rows on a clone: their run files need the model that wrote them, so a reader without",
+              "  it can check those rows only against the log, not by re-running them", ""]
 
     OUT_PAGE.write_text("\n".join(lines) + "\n")
     print(f"wrote {OUT_PAGE} with {len(lines)} lines")

@@ -1,0 +1,20 @@
+{
+ "note": "What the measurement machine is, so a row that says 'not measured' can say why in numbers. Every value here is read from the command beside it, not estimated.",
+ "measured_at": "2026-12-27",
+ "sandbox": {
+  "cpus": 1,
+  "cpus_command": "nproc",
+  "mem_total_kb": 2040788,
+  "mem_command": "grep MemTotal /proc/meminfo"
+ },
+ "models": {
+  "qwen2.5-1.5b-instruct-q4_k_m.gguf": {
+   "bytes": 1117320736,
+   "command": "curl -sIL https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf | grep -i x-linked-size"
+  },
+  "qwen2.5-7b-instruct-q4_k_m.gguf": {
+   "bytes": 4683073632,
+   "command": "sum of the two shards' x-linked-size (3993201344 + 689872288) from the Qwen2.5-7B-Instruct-GGUF repo"
+  }
+ }
+}

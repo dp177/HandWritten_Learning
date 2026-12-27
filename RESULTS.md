@@ -82,9 +82,9 @@ transformation-aware generalisation. None is a blind test (D98).
 
 ## What is not measured
 
-- the 7B writer on a GPU: no endpoint, no model file and no key reachable from this sandbox
+- the 7B writer: the Q4_K_M file is 4.68 GB and this sandbox has 2.04 GB of RAM on 1 vCPU, so the 1.12 GB 1.5B is the largest model that fits. The 1.5B floor is a hardware limit, not a choice of quality, and `scripts/measure_writer_fresh.py` takes the model path as an argument, so a machine with 8 GB closes this row with no code change (`fixtures/environment.json`)
 - a blind semantic test set: needs a person or a source outside this process (D98 round 3)
 - the checker on a family generated without reading the checker: none exists yet
-- the writer rows above on a clone: their run files need the local model that wrote them, so a
-  reader without it can check those rows only against the log of the run, not by re-running it
+- the writer rows on a clone: their run files need the model that wrote them, so a reader without
+  it can check those rows only against the log, not by re-running them
 
