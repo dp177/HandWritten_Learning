@@ -1,0 +1,55 @@
+# Round 70: three-way outcomes on the frozen refusal set
+
+The refusal decision was 40/40 each way last round, but a decision is not a line. This round runs the
+whole path on the same 80 frozen rows: the writer is asked for one line, the line is given the excerpt
+sentence it leans on as its quote, and the shipped checker decides whether it may be kept.
+
+| Half | Outcome | Count |
+| --- | --- | --- |
+| the 40 rows the notes do not answer | refused | 40 |
+| the 40 rows they do answer | kept (line written, checker accepted) | 15 |
+| | withheld (line written, checker refused) | 25 |
+
+Generation on the answerable half: 15/40, against the review's target of at least 36/40.
+
+Model: Qwen2.5-1.5B-Instruct Q4_K_M on CPU through llama.cpp. A floor, named as one.
+
+## Why 15/40, from the rows themselves
+
+The failures are not mainly about evidence. Reading the forty outputs:
+
+- 37 of 40 are more than one sentence, despite the instruction saying one line: the model writes the
+  whole paragraph it can see, then adds a preamble ("To revise the notes, I'll focus on...", "Here's the
+  factual line:") in 17 of them.
+- 3 of 40 are a single sentence, and all 3 were kept.
+- The checker's verdicts on the 40: 15 supported, 22 contradicted, 3 insufficient.
+
+So the row is dominated by instruction-following, which a 1.5B model does not have at this task, not by
+the writer's judgement about evidence, which was 40/40 last round on the same rows.
+
+## Two limits in this measurement, both real
+
+1. The quote is assigned by a heuristic (the excerpt sentence sharing most words with the line), not
+   chosen by the writer. A model that cites its own source sentence would be measured more fairly, and
+   the 22 contradicted verdicts include cases where the heuristic picked a neighbouring sentence. The
+   next version must have the writer emit its quote, and that is a change to the prompt and the parser,
+   not to the checker.
+2. `stop=["\n"]` and 64 tokens do not enforce one line; the outputs show the model ignoring both. The
+   generation row needs a model that follows a format instruction, which is the 7B, or a stricter parser
+   that takes the first sentence and discards the preamble before measuring.
+
+## What this does and does not say
+
+It says the path runs end to end on frozen rows and produces a countable outcome per row. It says the
+answerable half is where the cost is, exactly as the review predicted. It does not say the checker is too
+strict: 3 single-sentence lines were written and all 3 were kept, and the 22 contradictions are mostly
+multi-sentence claims whose assigned quote covers only part of them.
+
+## Numbers on the board
+
+- refusal decision: 40/40 refusal, 40/40 acceptance (1.5B floor)
+- three-way generation: kept 15/40, withheld 25/40, target 36/40, same model
+- tuned checker: 106/106 claim probes, 40/40 supported; held-out v2 30/30, v3 15/15, v4 24/24, v5 10/10,
+  v6 9/9, v7 5/5, v8 11/11, v9 0/26 (frozen)
+- independent audits: 12/12, 11/12, 17/20
+- extractive writer 17/17 with nothing withheld; naive 14/17 then 17/17

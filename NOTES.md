@@ -3189,3 +3189,22 @@ that the system is safe. The review's generation threshold needs a writer that e
 
 The next step is the one that costs something: three-way outcomes on these 80 rows, where the writer
 proposes a line, the checker verifies it, and every row is counted as kept, repaired or refused.
+
+## Round 70: the answerable half costs something, and it is not the evidence
+
+Three-way outcomes on the same 80 frozen rows: the unanswerable half refused 40/40, the answerable half
+kept 15/40 with 25 withheld, against a target of 36/40.
+
+Reading the forty outputs explains the number better than any theory would. Thirty-seven are more than
+one sentence despite the instruction saying one line, and seventeen open with a preamble ("To revise the
+notes, I'll focus on..."). Three are a single sentence, and all three were kept. So the row is measuring a
+1.5B model's inability to hold a format, not its judgement about evidence, which was 40/40 on the same
+rows in the previous round.
+
+Two things in my own measurement are unfair to the writer, and both are mine to fix rather than the
+model's: the quote is assigned by a word-overlap heuristic instead of being chosen by the writer, and the
+parser accepts whatever comes back instead of taking the first sentence and discarding the preamble.
+
+That is the difference between a number that says "the writer is bad" and one that says "the writer is
+unmeasured and my harness is blunt". The second is closer to the truth at 1.5B, and fixing the harness is
+next before blaming the model.

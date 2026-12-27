@@ -2701,3 +2701,30 @@ emits text and is not measured yet. The target 7B remains unmeasured and this ro
 
 **Next.** The three-way outcome path: the writer proposes a line, the checker verifies it, and the result
 is kept, repaired or refused, with all three counted on these 80 rows.
+
+## D100. Three-way outcomes on the frozen rows: kept 15/40, and the cause is instruction-following (2026-12-27, round 70)
+
+**Ran.** `scripts/measure_outcomes.py` over the same 80 frozen rows: the writer writes a line, the line is
+given the excerpt sentence it leans on as its quote, the shipped checker decides keep or withhold.
+
+**Result.** On the 40 unanswerable rows: refused 40. On the 40 answerable rows: kept 15, withheld 25.
+Generation 15/40 against the review's 36/40 target. Model: Qwen2.5-1.5B-Instruct Q4_K_M on CPU.
+Log: `eval/refusal-outcomes-2026-12-27.log`.
+
+**Cause, from the rows.** 37 of 40 outputs are more than one sentence despite the instruction, 17 carry a
+preamble ("To revise the notes, I'll..."). Three outputs are a single sentence and all three were kept.
+The checker's verdicts were 15 supported, 22 contradicted, 3 insufficient. So this row measures a 1.5B
+model's inability to follow a format instruction, not its judgement about evidence, which was 40/40 on
+the same rows last round.
+
+**Two limits in the measurement itself.** (1) The quote is assigned by a word-overlap heuristic rather
+than chosen by the writer, so some contradictions are the heuristic's fault; the writer must emit its own
+quote next. (2) `stop` and a token cap do not enforce one line, so the parser must take the first
+sentence and drop the preamble before scoring.
+
+**What it establishes.** The path runs end to end on frozen rows with a countable outcome per row, and the
+answerable half is where the cost is, as the review predicted. It does not establish that the checker is
+too strict: every well-formed output was kept.
+
+**Next.** Writer emits its own quote and one line; parser takes the first sentence; then re-measure the
+same frozen rows so the two numbers are comparable.

@@ -22,6 +22,18 @@ that reason alone.
 
 ## Latest round
 
+Round 70, 2026-12-27: three-way outcomes on the frozen refusal set (D100). Unanswerable half refused
+40/40; answerable half kept 15/40, withheld 25/40 (target 36/40), Qwen2.5-1.5B Q4 CPU. Cause from the
+rows: 37 of 40 outputs are multi-sentence despite the instruction and 17 carry a preamble; all 3
+single-sentence outputs were kept. Two harness limits: the quote is assigned by a word-overlap heuristic
+rather than by the writer, and the parser does not take just the first sentence. Log:
+`eval/refusal-outcomes-2026-12-27.log`.
+
+Next: writer emits its own quote and one line, parser takes the first sentence and drops the preamble,
+then re-measure the same frozen rows (hash `41b8f13a909d`) so the numbers stay comparable.
+
+## Latest round
+
 Round 69, 2026-12-27: the refusal row is frozen and measured (D99). `fixtures/probes/refusal_set.json`
 (hash `41b8f13a909d`): 40 requirements the notes do not answer, 40 they do, same top-3 retrieval on both
 halves. `scripts/measure_refusal.py` with Qwen2.5-1.5B Q4 on CPU: refusal 40/40 (0.91-1.00), acceptance
