@@ -577,3 +577,25 @@ the full probe (refusal rows included) at the shipped 7-word ceiling and refresh
 local-model number in README and SCORECARD from one run, so no row is left from a
 different ceiling. Then check whether the repair columns still help at this ceiling, since
 first pass improved and there may be less left to repair.
+
+## Round 30 (2026-12-27, head 183480c)
+
+One full run at the shipped ceiling refreshed every local-model row. Record:
+`eval/local-model-shipped-ceiling-2026-12-27.log`.
+
+  first-pass supported  7/15 (0.467) -> 11/19 (0.579)
+  writer's own median   13 words -> 7
+  copied share          6 of 15 -> 6 of 19
+  refusal probe         0/20 cited, 20/20 refused; control 12/20 and 13/20 refused, unchanged
+  repair paths          base withholds 2; either repair path withholds 1, 2 repairs written
+                        by the model; second attempt adds eight calls for nothing
+
+Recommendation recorded: default the append repair on, leave the second attempt available
+but off. README and SCORECARD refreshed from this run only.
+
+Next: the local writer now writes 11 of 19 lines itself at the notes' own line length, which
+is the best it has been. Two things to try, one per round: (1) the refusal probe still
+refuses 12 of 20 answerable requirements, and the prompt variants that helped were measured
+before the ceiling change, so re-measure the best variant (restate) at the shipped ceiling;
+(2) the repair default change needs a test that the shipped configuration withholds one
+fewer line. Prefer (1): it is the larger number.

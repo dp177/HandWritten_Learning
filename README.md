@@ -131,8 +131,8 @@ All of this is on synthetic fixtures, not my notebook. Read the caveats.
 
 The writer can run on an open model served by Ollama instead of the extractive
 writer, so no page leaves the machine. Measured on a free Kaggle T4 (x2) with
-`qwen2.5:7b-instruct` at 4-bit and `bge-m3` for embeddings: 101 model calls, 258 s
-of model time, 372 s wall clock including ingest. The numbers below were re-measured
+`qwen2.5:7b-instruct` at 4-bit and `bge-m3` for embeddings: 102 model calls, 97 s
+of model time, 115 s wall clock including ingest, all at the shipped ceiling. The numbers below were re-measured
 under the page-count banding that ships and reproduced exactly what the previous
 banding gave, because these three sections land in the same bands either way;
 `eval/refusal-probe-2026-12-27-widened.log` is that run, and the two earlier logs
@@ -145,9 +145,9 @@ are kept because what they measured changed as the sample grew.
 | Refuses on evidence that *does* answer the requirement (over-refusal) | 0 | 12 | 20 probes |
 | Refuses when the answer is in the evidence but ranked last | — | 13 | 20 paired probes |
 | Lines written on answerable evidence that then pass the verifier | 17 | 4 | 8 written |
-| First-pass supported lines, sections 3.1-3.3 | 17 | 11 | 17 / 19 claims |
+| First-pass supported lines, sections 3.1-3.3 | 17 | 11 | 17 / 19 claims (0.579) |
 | Lines repaired by falling back to the exact quote | 0 | 6 | — |
-| Lines withheld because no repair passed the checks | 0 | 2 | — |
+| Lines withheld because no repair passed the checks | 0 | 2 | 1 with either repair path, which rescues one line and two copies for about eight model calls |
 | Median words per line the writer wrote itself | 0 (all copies) | 7 | — |
 | Retrieval with bge-m3, single-page recall@6 | 1.00 | 1.00 | 20 prompts |
 

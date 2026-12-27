@@ -61,7 +61,7 @@ export PYTHONPATH=src
 | Second append repair attempt | 3 of 8 repaired by the model, same as one attempt, for 101 model calls against 85 | `NOTES_REPAIR_ATTEMPT=append2`, `eval/repair-retry-and-copied-share-2026-12-27.log` |
 | Rendered section states its copied share | `_lines: 6, of which 6 are the cited sentence word for word_` on a locally generated 3.1 | `python -m notes_after_midterms run --section 3.1`, then `head -4 runs/<run>/notes.md` |
 | Restate step on the section task | 6 of 14 first pass supported, 6 repaired, 2 withheld, 1 refusal, against base's 7 of 15, 6, 2, 0 | `eval/section-prompt-restate-2026-12-27.log`; the probe preference does not transfer, so the pipeline keeps base |
-| Local model, real task | 11/19 supported first pass with the 7-word ceiling, 6 repaired, 2 withheld, 6 of 19 kept lines copied | `bash eval/kaggle_run.sh` on a free T4, re-measured under the shipped banding |
+| Local model, real task | 11/19 first pass (0.579) at the shipped 7-word ceiling, 6 repaired, 2 withheld (1 with a repair path), 6 of 19 copied, writer's own median 7 words | `eval/local-model-shipped-ceiling-2026-12-27.log` | `bash eval/kaggle_run.sh` on a free T4, re-measured under the shipped banding |
 | Recorded local-model run | `eval/refusal-probe-2026-12-26.log` | that run's captured output |
 
 ## What this scorecard does not say
