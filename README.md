@@ -308,11 +308,16 @@ was run on them (D110, D112); the numbers below are in `RESULTS.md`, read from t
 | --- | --- | --- |
 | Does it refuse claims that are wrong, in wording nobody selected? | `family_blind1`, 40 probes | 33/40. Controls 20/20; number changed 4/4; negation 4/4; condition added 3/4; **antonym flipped 1/4; entity swapped 1/4** |
 | Does it refuse claims that are right but worded differently? | `family_paraphrase1`, 24 probes | 23/24 accepted. The one refusal is a reordered clause |
+| Does it refuse claims whose structure changed but whose meaning did not? | `family_paraphrase_heavy`, 21 probes | 21/21 accepted |
 
-Read together they say something specific, and it is not flattering: the verifier accepts unfamiliar *phrasing*
-almost completely and misses unfamiliar *contradictions*, because its rules recognise the vocabulary they were
-written from rather than the relation between the words. It is neither conservative nor permissive; it is
-vocabulary-bound, which is what the design review predicted and what these two sets measure.
+A third set tests structure rather than words (`family_paraphrase_heavy`, 21 probes, also pre-registered):
+a definition restated, two sentences merged, a because-clause turned into a so-clause. **21/21 accepted.**
+
+Read together they say something specific, and it is not flattering: the verifier accepts rewrites of every size
+that keep the words, and misses contradictions that change the relation between them, because its rules
+recognise the vocabulary they were written from rather than the relation between the words. It is neither
+conservative nor permissive; it is vocabulary-bound, which is what the design review predicted and what these
+three sets measure (D110, D112, D113).
 
 So the claim this project may make is narrow: **a kept line passed the deterministic checks.** It may not claim
 that a kept line is semantically correct, and a reader who needs that guarantee does not have it here. The

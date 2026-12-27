@@ -22,6 +22,24 @@ that reason alone.
 
 ## Latest round
 
+Round 85, 2026-12-27: the writer row moves without a bigger model (D114). Re-asking the model once, with the
+checker's refusal reason in the prompt, for the nine rows the checker withheld: **6 of 9 repaired, first pass
+31/40, final 37/40**, above the review's 36/40 target, for nine extra generations. The six repairs are the rows
+whose refusal reason was actionable (reversed pair, missing qualifiers, a universal where the quote hedges); the
+three that stayed withheld are two table-of-contents format failures and one where the quote's qualifiers leave
+nothing to write. Not default yet: it needs a fresh answerable set to confirm, per the project's own gate.
+
+README also carries the three-sided verifier finding now (blind1 13/20 transformed contradictions refused,
+paraphrase1 23/24, paraphrase_heavy 21/21) instead of the "light paraphrase only" caveat D113 superseded.
+
+Standing: writer fresh 19/19; tuned 31/40 first pass, 37/40 with repair; pre-fix 15/40; refusal 40/40 both ways;
+ablation A 40/40|40/40, B 31/40|3/40, C 40/40|0/40, D 31/40|0/40; checker 106/146; families v2-v8 closed,
+v9 8/34, blind1 33/40, paraphrase1 23/24, paraphrase_heavy 21/21. Suite 222 passed.
+
+Next: build a fresh answerable set the repair did not shape, and confirm 37/40 on it before making repair the
+default.
+
+
 Round 84, 2026-12-27: structural rewrites measured (D113). `family_paraphrase_heavy` (definition restated,
 two sentences merged, because turned into so; pre-registered as b2da1e4) is accepted **21/21, false refusal 0%
 (0.85-1.00)**. With D110 (13/20 transformed contradictions refused) and D112 (23/24 light paraphrases accepted)

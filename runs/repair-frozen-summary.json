@@ -1,0 +1,9 @@
+{
+ "model": "Qwen2.5-1.5B-Instruct Q4_K_M (CPU, llama.cpp)",
+ "first_pass_kept": 31,
+ "withheld": 9,
+ "repaired": 6,
+ "final_kept": 37,
+ "n": 40,
+ "kept_rows_untouched": true
+}

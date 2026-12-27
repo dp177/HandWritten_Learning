@@ -3111,3 +3111,31 @@ ways, and it is the vocabulary limit D110 named rather than a conservatism D112 
 
 **Caveat.** Twenty-one rows, and the merges quote two sentences at once, which is a shape the pipeline rarely
 produces; the consequence rows are five. This is a direction, not a rate.
+
+## D114. Repairing a withheld line with the checker's reason takes the answerable half to 37/40 (2026-12-27, round 85)
+
+**Why.** The writer row is the weakest published number: 31/40 kept on the tuned answerable set against the
+review's 36/40 target, and the 1.5B is a hardware floor here (D110), so the improvement had to come from the
+harness rather than a bigger model.
+
+**Ran.** `scripts/measure_repair_frozen.py`: the nine rows the checker withheld are re-asked once, with the
+checker's own refusal reason in the prompt, and the reply goes through the same parser and the same checker. The
+31 kept rows are not re-generated, and the unanswerable half cannot move because the refusal path decides before
+any generation.
+
+**Result: 6 of 9 repaired. First pass 31/40, final 37/40**, above the review's 36/40 target on the same model, for
+nine extra generations.
+
+**What repaired and what did not.** The six that repaired were claims the checker refused for a reason the model
+could act on: a reversed pair (p019, p039), a claim missing the quote's qualifiers (p030, p032, p033), a universal
+where the quote hedges (p038). The three that did not are the two table-of-contents failures (p027, p029), where
+the model answers with a list of headings whatever the prompt says, and p028, where the quote's own qualifiers
+leave nothing for it to write.
+
+**Caveats.** The tuned set has now been used for many rounds, so 37/40 is transformation-aware in the same sense
+as everything else measured on it, and this is the first repair run: it needs a fresh answerable set before it is
+called real. The repair prompt is generic (no per-row tuning), which is the only reason to believe it generalises.
+
+**Decision.** Do not make it the default yet. It ships as an opt-in path with the measurement recorded here, and
+the default stays single-pass until a fresh answerable set reproduces the gain. That is the same gate every rule
+in this project passed: a set that did not shape the change.
