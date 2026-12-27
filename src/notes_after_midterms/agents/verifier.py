@@ -417,6 +417,42 @@ def _connective_flip(claim_text: str, quote: str) -> dict:
     return {"flip": False, "overlap": round(overlap, 3)}
 
 
+# Mutually exclusive names for the same job: the three traversals, the two search orders, the sort
+# algorithms. A claim that swaps one for another states a different procedure with every other word
+# identical (D96). Counts are compared per member, because a sentence can name two of them and swap
+# one: "pre-order visits the node first and post-order visits it last" became "post-order ... and
+# post-order", which is a substitution even though no new name appears.
+ALGORITHM_GROUPS = [
+    ("in-order", "pre-order", "post-order"),
+    ("depth-first", "breadth-first"),
+    ("mergesort", "quicksort"),
+    ("insertion sort", "selection sort"),
+    ("binary search", "linear search"),
+]
+
+
+def _algorithm_swap(claim_text: str, quote: str) -> dict:
+    """One member of a group gained occurrences in the claim while another lost them."""
+    low_claim = claim_text.lower()
+    low_quote = quote.lower()
+    claim_words = {_stem(w) for w in re.findall(r"[a-z]+", low_claim)}
+    quote_words = {_stem(w) for w in re.findall(r"[a-z]+", low_quote)}
+    overlap = len(claim_words & quote_words) / len(quote_words) if quote_words else 0.0
+    if overlap < 0.8:
+        return {"swap": False, "overlap": round(overlap, 3)}
+    for group in ALGORITHM_GROUPS:
+        counts_claim = {name: low_claim.count(name) for name in group}
+        counts_quote = {name: low_quote.count(name) for name in group}
+        if not any(counts_quote.values()):
+            continue
+        gained = [n for n in group if counts_claim[n] > counts_quote[n]]
+        lost = [n for n in group if counts_claim[n] < counts_quote[n]]
+        if gained and lost:
+            return {"swap": True, "gained": gained[0], "lost": lost[0],
+                    "overlap": round(overlap, 3)}
+    return {"swap": False, "overlap": round(overlap, 3)}
+
+
 def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Verdict:
     checks: dict = {}
 
@@ -465,6 +501,13 @@ def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Ve
         return Verdict(claim.claim_id, "contradicted",
                        f"claim asserts '{polarity['claim']}' where the quote says "
                        f"'{polarity['quote']}' about '{polarity['term']}'", checks)
+
+    # -- algorithm substitution ----------------------------------------------
+    algorithm = _algorithm_swap(claim_text, quote)
+    checks["algorithm_swap"] = algorithm
+    if algorithm.get("swap"):
+        return Verdict(claim.claim_id, "contradicted",
+                       f"claim substitutes '{algorithm['gained']}' for '{algorithm['lost']}'", checks)
 
     # -- causal connective ---------------------------------------------------
     connective = _connective_flip(claim_text, quote)

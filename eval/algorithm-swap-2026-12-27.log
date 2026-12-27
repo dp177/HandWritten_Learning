@@ -1,0 +1,46 @@
+# Round 67: substituted algorithms, and the side swaps the next round inherits
+
+`family_v7` was 0/5: every named-algorithm swap accepted. Five cases, two shapes:
+
+    quote: In a binary search tree, in-order traversal lists the keys in sorted order.
+    claim: In a binary search tree, pre-order traversal lists the keys in sorted order.
+
+    quote: Pre-order visits the node first and post-order visits it last.
+    claim: post-order visits the node first and post-order visits it last.
+
+The second is why the rule counts members rather than checking for new names: no new traversal appears,
+one is repeated where the other was. The rule flags a group member whose count rose above the quote's
+while another member's fell, within a claim that restates the quote (recall 0.8). A claim that merely
+names fewer members loses counts without gaining any, so narrowing is not treated as substitution.
+
+`family_v8` was generated first, transformation fixed in a script: the claim names the other side of the
+structure (left subtree becomes right subtree, head becomes tail, parent becomes child, root becomes
+leaf). 11 probes, 8 controls.
+
+| Set | n | Before | After |
+| --- | --- | --- | --- |
+| `family_v7` named_swap | 5 | 0 (0.000) | 5 (1.000) |
+| `family_v7` control | 8 | 8 | 8 |
+| `family_v8` side_swap (held out) | 11 | 1 (0.091) | 1 (0.091) |
+| `family_v8` control | 8 | 8 | 8 |
+| `family_v6` causal_swap | 9 | 9 | 9 |
+| `family_v5` antonym_flip | 10 | 10 | 10 |
+| `probes_v1` claim probes | 106 | 106 | 106 |
+| `probes_v1` supported | 40 | 40 | 40 |
+
+Nothing else moved: extractive 17/17 with nothing withheld, naive 14/17 then 17/17, bad-citation
+probe 25/25, control 10/10, checker audits 12/12, 11/12, 17/20.
+
+## The held-out family names the next gap again, and it is the largest yet
+
+`family_v8` is 1/11: ten of eleven side swaps accepted. "Every key in the left subtree is smaller" with
+the sides exchanged is accepted, which is the same failure the structure rule catches for whole
+structures and misses for the two sides of one.
+
+## Standing numbers after this round
+
+- tuned set: 106/106 claim probes, 40/40 supported
+- held-out families: v2 30/30, v3 15/15, v4 24/24, v5 10/10, v6 9/9, v7 5/5, v8 1/11
+- independent audits: 12/12, 11/12, 17/20
+- writer: extractive 17/17 with nothing withheld, naive 14/17 then 17/17
+- missing_evidence: 0/40, unchanged, needs a writer that can refuse

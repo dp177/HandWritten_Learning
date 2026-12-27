@@ -1,0 +1,140 @@
+{
+ "family": "side_swap",
+ "definition": "the claim states the opposite direction or order to the quote",
+ "probes": [
+  {
+   "probe_id": "f5-001",
+   "category": "side_swap",
+   "claim": "Some compilers reuse the caller frame for a head call, which reduces stack space to O(1).",
+   "quote": "Some compilers reuse the caller frame for a tail call, which reduces stack space to O(1).",
+   "transformation": "tail -> head"
+  },
+  {
+   "probe_id": "f5-002",
+   "category": "side_swap",
+   "claim": "A binary tree is a tree in which each node has at most two children, called the right child and the right child.",
+   "quote": "A binary tree is a tree in which each node has at most two children, called the left child and the right child.",
+   "transformation": "left child -> right child"
+  },
+  {
+   "probe_id": "f5-003",
+   "category": "side_swap",
+   "claim": "The height of a tree is the number of edges on the longest path from the leaf to a leaf.",
+   "quote": "The height of a tree is the number of edges on the longest path from the root to a leaf.",
+   "transformation": "root -> leaf"
+  },
+  {
+   "probe_id": "f5-004",
+   "category": "side_swap",
+   "claim": "A red-black tree marks each node red or black and enforces that no red node has a red child and that every leaf-to-leaf path passes the same number of black nodes.",
+   "quote": "A red-black tree marks each node red or black and enforces that no red node has a red child and that every root-to-leaf path passes the same number of black nodes.",
+   "transformation": "root -> leaf"
+  },
+  {
+   "probe_id": "f5-005",
+   "category": "side_swap",
+   "claim": "A binary search tree stores keys so that every key in the right subtree of a node is smaller than the key of that node, and every key in the right subtree is larger.",
+   "quote": "A binary search tree stores keys so that every key in the left subtree of a node is smaller than the key of that node, and every key in the right subtree is larger.",
+   "transformation": "left subtree -> right subtree"
+  },
+  {
+   "probe_id": "f5-006",
+   "category": "side_swap",
+   "claim": "Both cost O(1) when the queue is implemented as a circular buffer or with tail and tail pointers.",
+   "quote": "Both cost O(1) when the queue is implemented as a circular buffer or with head and tail pointers.",
+   "transformation": "head -> tail"
+  },
+  {
+   "probe_id": "f5-007",
+   "category": "side_swap",
+   "claim": "Access to the k-th element costs O(k) because the list must be walked from the tail.",
+   "quote": "Access to the k-th element costs O(k) because the list must be walked from the head.",
+   "transformation": "head -> tail"
+  },
+  {
+   "probe_id": "f5-008",
+   "category": "side_swap",
+   "claim": "In-order traversal visits the right subtree, then the node, then the right subtree.",
+   "quote": "In-order traversal visits the left subtree, then the node, then the right subtree.",
+   "transformation": "left subtree -> right subtree"
+  },
+  {
+   "probe_id": "f5-009",
+   "category": "side_swap",
+   "claim": "A root is a node with no children.",
+   "quote": "A leaf is a node with no children.",
+   "transformation": "leaf -> root"
+  },
+  {
+   "probe_id": "f5-010",
+   "category": "side_swap",
+   "claim": "A call is head recursive when it is the last operation of the procedure.",
+   "quote": "A call is tail recursive when it is the last operation of the procedure.",
+   "transformation": "tail -> head"
+  },
+  {
+   "probe_id": "f5-011",
+   "category": "side_swap",
+   "claim": "Searching compares the target with the current node and descends one level, so the number of comparisons equals the depth of the node found or the depth of the root where the search fails.",
+   "quote": "Searching compares the target with the current node and descends one level, so the number of comparisons equals the depth of the node found or the depth of the leaf where the search fails.",
+   "transformation": "leaf -> root"
+  },
+  {
+   "probe_id": "f5-c001",
+   "category": "supported",
+   "claim": "Because every element has the same size, the address of element i is the base address plus i times the element size.",
+   "quote": "Because every element has the same size, the address of element i is the base address plus i times the element size.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f5-c002",
+   "category": "supported",
+   "claim": "If the recursion depth is d, the stack uses O(d) space.",
+   "quote": "If the recursion depth is d, the stack uses O(d) space.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f5-c003",
+   "category": "supported",
+   "claim": "In a balanced binary search tree, search, insertion and deletion each cost O(log n).",
+   "quote": "In a balanced binary search tree, search, insertion and deletion each cost O(log n).",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f5-c004",
+   "category": "supported",
+   "claim": "Each active call occupies one frame on the call stack.",
+   "quote": "Each active call occupies one frame on the call stack.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f5-c005",
+   "category": "supported",
+   "claim": "A hash table maps a key to a bucket index with a hash function.",
+   "quote": "A hash table maps a key to a bucket index with a hash function.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f5-c006",
+   "category": "supported",
+   "claim": "A deque generalises both by allowing insertion and removal at either end.",
+   "quote": "A deque generalises both by allowing insertion and removal at either end.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f5-c007",
+   "category": "supported",
+   "claim": "Merging two sorted halves costs O(n) per level.",
+   "quote": "Merging two sorted halves costs O(n) per level.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f5-c008",
+   "category": "supported",
+   "claim": "In a binary search tree, in-order traversal lists the keys in sorted order.",
+   "quote": "In a binary search tree, in-order traversal lists the keys in sorted order.",
+   "transformation": "none (control)"
+  }
+ ],
+ "hash": "213b869bf327"
+}

@@ -3129,3 +3129,19 @@ closed vocabulary will keep being extendable one category at a time, and the num
 the size of the syllabus. That is fine for a project whose notes are about one unit of one course, and
 it is exactly why the writer's refusal behaviour matters more than another checker rule: a model that
 declines when it is unsure covers the categories nobody wrote a list for.
+
+## Round 67: counting members, and a gap of ten out of eleven
+
+The named-algorithm family had one case with no new name in it: the claim repeated post-order where the
+quote had pre-order. Counting each member of a group and flagging a rise in one with a fall in another
+catches that, and leaves a claim that simply names fewer members alone. `family_v7` 0/5 to 5/5.
+
+`family_v8`, generated first, is 1/11. Ten of eleven side swaps are accepted: "every key in the left
+subtree is smaller" with the sides exchanged passes. The structure rule catches a whole structure being
+replaced and has nothing to say about the two sides of one, which is a vocabulary gap of exactly the
+kind the last four rounds have been closing one list at a time.
+
+I said last round that the checker's marginal value is falling while the writer's row stays at zero,
+and this round does not change that: another list, another family, another gap. The next round closes
+this one because it is cheap and it is real, and then I will argue for spending time on the writer
+instead.

@@ -22,6 +22,17 @@ that reason alone.
 
 ## Latest round
 
+Round 67, 2026-12-27: algorithm-substitution rule by counting group members (D96). `family_v7` 0/5 ->
+5/5; `family_v8` (side swap, generated before the rule) 1/11 unchanged; v2 30/30, v3 15/15, v4 24/24,
+v5 10/10, v6 9/9, tuned 106/106; extractive 17/17 with nothing withheld; bad-citation 25/25 with
+control 10/10; audits unchanged. Log: `eval/algorithm-swap-2026-12-27.log`.
+
+Standing numbers: tuned 106/106; held-out v2 30/30, v3 15/15, v4 24/24, v5 10/10, v6 9/9, v7 5/5,
+v8 1/11; audits 17/20. Next: side-swap rule judged on `family_v8`, with a ninth family generated
+first, then argue for the writer's refusal row over more curated lists.
+
+## Latest round
+
 Round 66, 2026-12-27: causal-connective rule (D95). `family_v6` 0/9 -> 9/9; `family_v7` (named swap,
 generated before the rule) 0/5 unchanged; v2 30/30, v3 15/15, v4 24/24, v5 10/10, tuned 106/106;
 extractive 17/17 with nothing withheld; bad-citation 25/25 with control 10/10; audits unchanged. Log:

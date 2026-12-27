@@ -2593,3 +2593,24 @@ bad-citation 25/25 with control 10/10; audits unchanged. Log: `eval/connective-f
 
 **Limit.** Both vocabularies are curated lists; a swap outside them is invisible, which is now the
 recurring shape of the checker's blind spots and should be stated wherever the numbers are.
+
+## D96. A substituted algorithm is caught by counting group members; side swaps are the next gap (2026-12-27, round 67)
+
+**Context.** `family_v7` was 0/5. One case had no new name at all: the claim repeated post-order where
+the quote had pre-order, so a "new name" test would have missed it.
+
+**Rule.** Within groups of mutually exclusive names (the three traversals, depth-first/breadth-first,
+mergesort/quicksort, insertion/selection sort, binary/linear search), a member whose count rises while
+another falls, inside a claim that restates the quote (recall 0.8), is a substitution and the claim is
+contradicted. A claim that only names fewer members loses counts without gaining any and is left alone.
+
+**Held-out discipline.** `family_v8` (side swap: left subtree to right subtree, head to tail, parent to
+child, root to leaf; 11 probes, 8 controls) generated first.
+
+**Result.** `family_v7` 0/5 to 5/5; `family_v8` 1/11 unchanged; `family_v6` 9/9, `family_v5` 10/10,
+v2 30/30, v3 15/15, v4 24/24; `probes_v1` 106/106 with supported 40/40; extractive 17/17 with nothing
+withheld; bad-citation 25/25 with control 10/10; audits unchanged. Log:
+`eval/algorithm-swap-2026-12-27.log`.
+
+**Next gap.** Ten of eleven side swaps are accepted: the structure rule catches a whole structure being
+replaced and misses the two sides of one being exchanged.
