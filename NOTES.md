@@ -2591,3 +2591,28 @@ The lesson is about probes, not about this checker. A probe with no control cann
 "catches everything wrong" from "catches everything", and a probe with two cases cannot
 tell either. Both were true here, and both were hiding a real defect that cost a supported
 line.
+
+## Round 47: a second label set, and what it says the checker cannot do
+
+First, the three repairs the naive writer needed this round, read one by one. All three are
+correct catches: a claim that dropped "when every node has only one child", a claim saying
+O(1) where the quote says O(log n), and a claim that dropped "when all keys collide". So
+the verifier was right and the writer was wrong, which is the story the note already told.
+The interesting work was elsewhere.
+
+The checker's 12/12 was a same-session consistency check, so this round wrote a second
+label set from the notes, stating the labelling rule before looking at any verdict: twelve
+pairs, six supported, three insufficient, three contradicted. Result before any fix: 8/12.
+Supported 6/6 and insufficient 3/3, contradicted 0/3.
+
+The three misses are exactly the failure a reader would call a mistake: a stack described as
+first-in-first-out, an inverted load-factor ratio, and separate chaining described with open
+addressing's behaviour. The first is fixable without a model, because it is a compound whose
+tokens match the quote's except one, so `_swapped_compound` now reports it. That took the set
+to 10/12. The other two need semantic knowledge: knowing that a ratio is inverted, or that a
+description belongs to another scheme, is not a regex.
+
+The number worth carrying: the checker's agreement fell from 1.0 to 0.833 the moment the
+labels stopped being written by the same reading that wrote the checker. That is the size of
+the bias a same-session audit hides, and it is why the README now carries both numbers next
+to each other.

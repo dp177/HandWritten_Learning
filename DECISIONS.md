@@ -2059,3 +2059,27 @@ absent from the quote before treating it as a strengthened guarantee. Measured: 
 **Why it matters.** A false rejection is a supported line the user loses, and it was
 invisible because the probe had no control: a checker that withholds everything would
 have scored 100% on it.
+
+## D74. The checker's real accuracy on contradictions is 1/3, and a compound swap is now caught (2026-12-27, round 47)
+
+**Context.** The checker's 12/12 against the hand audit was a same-session consistency
+check. A second label set was written from the notes with the labelling rule stated first:
+twelve pairs, six supported, three insufficient, three contradicted.
+
+**Measured.** 8/12 before any fix: supported 6/6, insufficient 3/3, contradicted 0/3. The
+three accepted contradictions were a stack described as first-in-first-out, an inverted
+load-factor ratio, and separate chaining described with open addressing's behaviour. Log:
+`eval/second-checker-audit-2026-12-27.log`.
+
+**Choice.** Add `_swapped_compound`: when the claim and the quote share a hyphenated
+compound whose tokens match except one, the claim is contradicted. It catches the first
+case and leaves the rest alone. After: 10/12, contradicted 1/3. Faithfulness, the
+wrong-citation probe, its control and the first audit are unchanged.
+
+**What is left.** An inverted ratio and a scheme described with another scheme's behaviour
+both need semantic knowledge the checker does not have. Naming that limit is more useful
+than another regex.
+
+**Caveat, stated in the file itself.** The second label set was written by the same agent a
+round later, from the notes rather than from the checker. It is closer to independent than
+the first audit and still not a second person.

@@ -6,6 +6,17 @@ summary; fix this file.
 
 ## Latest round
 
+Round 47, 2026-12-27: checked the naive writer's three repairs (all correct catches) and
+then wrote a second, less-dependent label set for the evidence checker: 12 pairs labelled
+from the notes with the rule stated first. It read 8/12 before any fix, with contradicted
+0/3. A one-token compound swap is now caught (first-in-first-out against last-in-first-out),
+taking it to 10/12 and contradicted 1/3. Everything else unchanged; tests 143. D74. Log:
+`eval/second-checker-audit-2026-12-27.log`. Next: contradictions expressed with different
+words need semantic knowledge the checker does not have, so the honest next step is either
+a model-backed check with its own labelled set or a decision to keep the checker narrow.
+
+## Latest round
+
 Round 46, 2026-12-27: back to the verifier after closing the layout work. The
 wrong-citation probe now covers every section (25 cases) and has a control (10 cases). It
 found that 3 of 22 self-citations were rejected as contradicted, from two narrow bugs in

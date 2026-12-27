@@ -606,6 +606,35 @@ def eval_faithfulness(settings: Settings, store: Store) -> dict:
         "note": "Quote taken from one section, span id pointing at the next section. Repair keeps the bad id, so the line must be withheld.",
     }
 
+    # A second label set, written without the checker's rules in view. The first audit
+    # and the checker were written in the same session, so it can only show consistency.
+    second = load_json(settings.fixtures / "heldout" / "checker_audit_v2.json")["pairs"]
+    agree2 = 0
+    disagreements2 = []
+    by_label: dict[str, list[int]] = {}
+    for item in second:
+        # The label set carries its own quotes, so the span is built from the quote, as
+        # the first audit does. A store lookup would tie the audit to one ingest run.
+        span_id = "span-v2"
+        span = PageSpan(span_id, "doc-v2", 0, 1, None, item["section_id"], ["v2"], 0,
+                        len(item["quote"]), item["quote"], 10)
+        verdict = verify_claim(Claim("c2", "b", item["claim"], span_id, item["quote"]), span,
+                               {span_id})
+        tally = by_label.setdefault(item["label"], [0, 0])
+        tally[1] += 1
+        if verdict.verdict == item["label"]:
+            agree2 += 1
+            tally[0] += 1
+        else:
+            disagreements2.append({"audit_id": item["audit_id"], "human": item["label"],
+                                   "checker": verdict.verdict, "reason": verdict.reason})
+    out["checker_vs_second_audit"] = {
+        "agreement": rate(agree2, len(second)),
+        "by_label": {k: rate(v[0], v[1]) for k, v in by_label.items()},
+        "disagreements": disagreements2,
+        "caveat": "Written by the same agent a round later, from the notes rather than from the checker. Closer to independent than the first audit, still not a second person.",
+    }
+
     out["checker_vs_human"] = {
         "agreement": rate(agree, len(audit)),
         "disagreements": disagreements,
@@ -926,6 +955,10 @@ def summary_text(report: dict) -> str:
     if control:
         lines.append(f"- bad-citation control: {control['accepted']}/{control['cases']} correct citations accepted")
     lines += [
+        f"- evidence checker vs a second label set: {f['checker_vs_second_audit']['agreement']['n']}"
+        f"/{f['checker_vs_second_audit']['agreement']['d']} "
+        f"({f['checker_vs_second_audit']['agreement']['value']}); by label "
+        + ", ".join(f"{k} {v['n']}/{v['d']}" for k, v in f["checker_vs_second_audit"]["by_label"].items()),
         f"- evidence checker vs hand labels: {f['checker_vs_human']['agreement']['value']} "
         f"({f['checker_vs_human']['agreement']['n']}/{f['checker_vs_human']['agreement']['d']}). "
         f"{f['checker_vs_human']['caveat']}",

@@ -83,6 +83,31 @@ def _qualifiers(text: str) -> set[str]:
     return {name for name, forms in QUALIFIERS.items() if any(f" {f} " in low for f in forms)}
 
 
+def _compounds(text: str) -> set[tuple[str, ...]]:
+    """Hyphenated compounds as token tuples, so first-in-first-out is comparable."""
+    return {tuple(part for part in token.split("-") if part)
+            for token in re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)+", text.lower())}
+
+
+def _swapped_compound(claim: str, quote: str) -> tuple[str, str] | None:
+    """A compound the claim states with exactly one token changed from the quote's.
+
+    "first-in-first-out" against "last-in-first-out" is the same structure with one word
+    swapped, which reverses the meaning without changing any other word. The second label
+    set (round 47) found the checker accepting three such claims, so this is the narrow
+    rule that catches the one shape it can catch without a model.
+    """
+    claim_parts = _compounds(claim)
+    quote_parts = _compounds(quote)
+    for a in claim_parts:
+        for b in quote_parts:
+            if len(a) == len(b) and len(a) >= 3:
+                diffs = [(x, y) for x, y in zip(a, b) if x != y]
+                if len(diffs) == 1:
+                    return "-".join(a), "-".join(b)
+    return None
+
+
 def _terms(text: str) -> list[str]:
     """Domain terms in the order they appear, longest match first, no overlaps."""
     low = text.lower()
@@ -190,6 +215,12 @@ def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Ve
         return Verdict(claim.claim_id, "insufficient",
                        f"the quote is conditional on {', '.join(dropped)} and the claim drops the condition",
                        checks)
+
+    # -- a compound with one word swapped ----------------------------------
+    swapped = _swapped_compound(claim_text, quote)
+    if swapped is not None:
+        return Verdict(claim.claim_id, "contradicted",
+                       f"the claim states {swapped[0]} where the quote states {swapped[1]}", checks)
 
     # -- relationships -----------------------------------------------------
     # Everything above asks whether the right words are present. These three ask

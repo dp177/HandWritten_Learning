@@ -85,3 +85,20 @@ def test_a_claim_repeating_the_quotes_own_universal_is_not_a_strengthened_guaran
     span = _span(text)
     verdict = verify_claim(Claim("c", "b", text, span.span_id, text), span, {span.span_id})
     assert verdict.verdict == "supported", verdict.reason
+
+
+def test_a_compound_with_one_word_swapped_is_contradicted():
+    """first-in-first-out against last-in-first-out reverses the meaning while keeping
+    every other word. The second label set found the checker accepting it (round 47)."""
+    from notes_after_midterms.agents.verifier import verify_claim
+    from notes_after_midterms.models import Claim
+
+    quote = "A stack is a collection with last-in-first-out order."
+    span = _span(quote)
+    verdict = verify_claim(
+        Claim("c", "b", "A stack is a collection with first-in-first-out order.", span.span_id, quote),
+        span, {span.span_id})
+    assert verdict.verdict == "contradicted", verdict.reason
+    # and the same compound with the same words is still supported
+    same = verify_claim(Claim("c2", "b", quote, span.span_id, quote), span, {span.span_id})
+    assert same.verdict == "supported", same.reason
