@@ -6,6 +6,18 @@ summary; fix this file.
 
 ## Latest round
 
+Round 61, 2026-12-27: bound-direction rule (D89). inverted_ratio 8/8; claim probes 106/106; all probes
+106/146 = 0.726; every control unchanged (supported 40/40, control 10/10, extractive 17/17 with
+nothing withheld, audits 12/12, 11/12, 17/20). Recorded that the probe set is exhausted as a measure of
+the checker and the audits are the estimate. Log: `eval/bound-direction-2026-12-27.log`.
+
+Next, in priority order: (1) the 40 missing_evidence probes need a writer that can refuse, which is the
+refusal-rate row the project exists to report, and the 7B is still unmeasured; (2) a new probe family
+generated without reading the checker would give the checker something untuned to face; (3) the entity
+set is a closed list of twelve.
+
+## Latest round
+
 Round 60, 2026-12-27: dropped-condition rule (D88): a claim whose words are a subsequence of its
 quote's, with the cut carrying a qualifier or number, is INSUFFICIENT. dropped_condition 10/16 ->
 16/16; claim probes 105/106 = 0.991; all probes 105/146 = 0.719. Supported 40/40, extractive 17/17

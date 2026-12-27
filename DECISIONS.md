@@ -2429,3 +2429,28 @@ answered INSUFFICIENT where CONTRADICTED was correct. (b) A cut introduced by be
 which, that or whereby is ignored, because dropping a reason narrows a claim rather than broadening
 it: "The cost does not grow with n" is fully supported by a quote that adds "because no scanning is
 required". Both were caught by tests from earlier rounds; the probe set rose either way.
+
+## D89. The probe set is exhausted as a measure of the checker; the audits are the estimate (2026-12-27, round 61)
+
+**Context.** The last accepted claim probe was a bound stated the other way: "at most floor(log2 n)"
+against a quote saying "at least".
+
+**Rule.** Recover every bound with the expression it governs; if the claim and the quote bound the
+same expression in opposite directions, contradicted. A claim keeping one of two bounds is left alone,
+because that narrows rather than reverses.
+
+**Result.** inverted_ratio 7/8 to 8/8; claim probes 105/106 to 106/106; all probes 105/146 to
+106/146 (0.726). Supported 40/40, control 10/10, extractive 17/17 with nothing withheld, audits
+unchanged. Log: `eval/bound-direction-2026-12-27.log`.
+
+**Decision.** Stop treating the probe set as evidence of generalisation. Five consecutive rounds wrote
+rules while reading its individual failures; a perfect score on it means the set is exhausted, not that
+the checker is right. The independent estimate is the three audits, 12/12, 11/12, 17/20, and the 17/20
+is the number to quote.
+
+**Where effort goes next.** The 40 missing_evidence probes are 0/40 and no checker rule can move them:
+the extractive writer copies spans and cannot refuse. That row is the generative writer's, and the
+refusal rate against the hosted run is the number the project exists to report.
+
+**What would reopen it.** A new probe family generated without reading the checker, or a writer that
+can refuse, either of which gives the checker something it has not been tuned against.

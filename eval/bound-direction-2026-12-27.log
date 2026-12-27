@@ -1,0 +1,43 @@
+# Round 61: the bound direction, and the end of the probe set as a measure
+
+The last accepted claim probe (p058) is a bound stated the other way:
+
+    quote: A binary tree with n nodes has height at least floor(log2 n) and at most n minus one.
+    claim: A binary tree with n nodes has height at most floor(log2 n) and at most n minus one.
+
+The rule: recover every bound the text states (at most, no more than, at maximum, up to, at least,
+no less than, at minimum, greater than or equal, ...) with the expression it governs, up to six words
+and stopping at and/but/so/then/while/whereas/or. If the claim and the quote bound the same expression
+in opposite directions, the claim is contradicted. A claim that keeps one of two bounds is left alone,
+because repeating one bound narrows the statement instead of reversing it.
+
+| Probe category | n | Round 60 | Round 61 |
+| --- | --- | --- | --- |
+| supported | 40 | 40 | 40 |
+| dropped_condition | 16 | 16 | 16 |
+| inverted_ratio | 8 | 7 | 8 |
+| wrong_entity | 30 | 30 | 30 |
+| negation | 12 | 12 | 12 |
+| all claim probes | 106 | 105 (0.991) | 106 (1.000) |
+| all probes | 146 | 105 (0.719) | 106 (0.726) |
+
+Nothing else moved: extractive 17/17 with nothing withheld, naive 14/17 then 17/17, bad-citation
+probe 25/25, control 10/10, checker audits 12/12, 11/12, 17/20.
+
+## 106/106 is not a generalisation claim
+
+Five consecutive rounds of rules were written while reading this probe set's individual failures. A
+perfect score on it means the set is exhausted as a measure of the checker, not that the checker is
+right. Every rule was gated on the supported set (40/40), the bad-citation control (10/10) and the
+extractive writer (17/17, nothing withheld), which is why the number is worth something; but a probe
+set a rule was written against cannot also be the evidence that the rule generalises.
+
+The one control that remains independent is the three checker audits, and they did not move: 12/12,
+11/12, 17/20. The 17/20 is the honest estimate of where the checker is, not the 106/106.
+
+## What is actually left
+
+The 40 missing_evidence probes are still 0/40, and no checker rule can move them: the extractive
+writer copies spans and has no refusal path. That row belongs to the generative writer, and the number
+the whole project is aimed at, refusal rate against the hosted run, is measured there. Everything on
+the checker side from here is polish on a set that has no more cases to give.

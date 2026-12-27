@@ -3002,3 +3002,27 @@ so, as, which, that or whereby is now ignored.
 
 Both were caught by tests written in earlier rounds. The probe set went up either way, which is the
 eighth time in this project a control caught what the headline number approved.
+
+## Round 61: 106/106, and why that number is the end of something
+
+The last accepted claim probe stated the same bound the other way: "at most floor(log2 n)" where the
+quote says "at least". The rule recovers each bound with the expression it governs and fails a claim
+that bounds the same expression in the opposite direction. It leaves alone a claim that keeps one of
+two bounds, because repeating one bound narrows a statement rather than reversing it.
+
+inverted_ratio 8/8, claim probes 106/106, all probes 106/146 = 0.726, and every control unchanged.
+
+Then the honest part. Five rounds of rules were written while reading this set's individual failures.
+A perfect score on a set that rules were written against is not evidence that the checker generalises;
+it is evidence that the set has no more cases to give. The number worth quoting is the audit row that
+did not move: 12/12, 11/12, 17/20, and the 17/20 is the estimate.
+
+So the checker work stops here as a source of gains. The remaining 40 missing_evidence probes are 0/40
+because the extractive writer copies spans and cannot refuse, and no rule in the verifier can change
+that. That row belongs to the writer, and the refusal rate against the hosted run is the number this
+project exists to report.
+
+It is worth saying plainly what the last four rounds bought, because 88/146 to 106/146 is not the
+point. What they bought is four rules that each came from reading individual failures rather than
+category names, two of which were rejected in draft because a control caught them, and a habit of
+checking the control before the headline. That habit is the transferable part.

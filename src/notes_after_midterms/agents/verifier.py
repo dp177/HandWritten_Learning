@@ -271,6 +271,48 @@ def _dropped_condition(claim_text: str, quote: str) -> dict:
     return {"truncation": False, "removed": removed_text[:80]}
 
 
+# Bound directions. A claim that says "at most x" where the quote says "at least x" has flipped the
+# direction of the same bound, which reverses the statement without changing any word in common.
+BOUND_UP = {"at most", "no more than", "not more than", "at maximum", "up to", "less than or equal"}
+BOUND_DOWN = {"at least", "no less than", "not less than", "at minimum", "from", "greater than or equal"}
+BOUND_STOP = {"and", "but", "so", "then", "while", "whereas", "or"}
+
+
+def _bounds(text: str) -> list[tuple[str, str, str]]:
+    """(direction, expression, phrase) for every bound the text states."""
+    low = " " + text.lower() + " "
+    out: list[tuple[str, str, str]] = []
+    for phrase in sorted(BOUND_UP | BOUND_DOWN, key=len, reverse=True):
+        start = 0
+        while True:
+            index = low.find(f" {phrase} ", start)
+            if index == -1:
+                break
+            tail = low[index + len(phrase) + 2 :].split()
+            words: list[str] = []
+            for word in tail[:6]:
+                if word in BOUND_STOP or word in BOUND_UP or word in BOUND_DOWN:
+                    break
+                words.append(word)
+            direction = "up" if phrase in BOUND_UP else "down"
+            out.append((direction, " ".join(words), phrase))
+            start = index + 1
+    return out
+
+
+def _bound_flip(claim_text: str, quote: str) -> dict:
+    """The claim bounds the same quantity as the quote, in the opposite direction."""
+    claim_bounds = _bounds(claim_text)
+    quote_bounds = _bounds(quote)
+    for c_dir, c_expr, c_phrase in claim_bounds:
+        if not c_expr:
+            continue
+        for q_dir, q_expr, q_phrase in quote_bounds:
+            if q_expr and c_expr == q_expr and c_dir != q_dir:
+                return {"flip": True, "claim": c_phrase, "quote": q_phrase, "term": c_expr}
+    return {"flip": False}
+
+
 def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Verdict:
     checks: dict = {}
 
@@ -328,6 +370,17 @@ def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Ve
         return Verdict(claim.claim_id, "contradicted",
                        f"claim names '{entity['claim']}' where the quote names "
                        f"'{entity['quote']}'", checks)
+
+    # -- bound direction -----------------------------------------------------
+    # "at most floor(log2 n)" against a quote that says "at least floor(log2 n)": the same quantity,
+    # bounded the other way. A claim that merely repeats one of two bounds is left alone, because
+    # that narrows the statement rather than reversing it.
+    bound = _bound_flip(claim_text, quote)
+    checks["bound_direction"] = bound
+    if bound.get("flip"):
+        return Verdict(claim.claim_id, "contradicted",
+                       f"claim says '{bound['claim']}' where the quote says '{bound['quote']}' "
+                       f"about '{bound['term']}'", checks)
 
     # -- direct contradictions --------------------------------------------
     for a_forms, b_forms in CONTRADICTIONS:
