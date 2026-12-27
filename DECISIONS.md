@@ -3407,3 +3407,31 @@ nobody has measured at scale.
 writer: `run_section` defaults to the extractive writer, and the ollama path is opt-in. Spending more rounds
 tuning prompts for a 1.5B that cannot cite reliably on this machine is not the highest-value work; making the
 limitation legible is.
+
+## D125. What actually fits: a 3B at Q2_K loads, a 3B at Q4 and a 7B at Q2_K do not (2026-12-28, round 99)
+
+**The question.** D110 priced the 7B as a hardware limit. The useful follow-up is whether any larger-than-1.5B model
+fits at all, since a bigger model is the one change that could move the writer row without more prompt work.
+
+**Measured, by file size against the machine's 1.73 GB of available memory (`free -m`):**
+
+| Model | File size | Fits |
+| --- | --- | --- |
+| Qwen2.5-1.5B-Instruct Q4_K_M (the floor used all along) | 1.12 GB | yes |
+| Qwen2.5-3B-Instruct Q2_K | 1.38 GB | **yes: loads and generates** (24 tokens in 6.9 s) |
+| Qwen2.5-3B-Instruct Q4_K_M | 2.10 GB | no |
+| Qwen2.5-7B-Instruct Q2_K | 3.02 GB | no |
+
+So the floor is not a single model: a 3B at Q2_K fits where a 3B at Q4 does not, and the trade is parameters against
+precision rather than parameters alone.
+
+**The head-to-head is not finished, and it is not a result.** Three of the twenty fresh rows ran on the 3B before the
+round ended: 1 kept, against the 1.5B's 2 on the same three rows. Three rows say nothing, and a row on the 3B now
+costs more than a 112-second slice on one vCPU, so finishing it needs either one row per run or more cores.
+
+**Decision.** The published writer rows stay on the 1.5B. The 3B at Q2_K is reachable, slower, and on three rows no
+better; the measurement is recorded so a later round can finish it from `runs/answerable-fresh2-single-3bq2k.jsonl`
+rather than start again, and so nobody re-derives the size table.
+
+**What this changes in the README's claim.** Nothing yet. "The 7B is a hardware limit" stands and is now joined by a
+measured sentence about what does fit, which is the honest form of the same fact.

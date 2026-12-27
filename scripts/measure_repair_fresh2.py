@@ -23,9 +23,12 @@ from notes_after_midterms.agents.verifier import verify_claim  # noqa: E402
 from notes_after_midterms.models import Claim, PageSpan  # noqa: E402
 
 SET = ROOT / "fixtures" / "probes" / "answerable_fresh2.json"
-SINGLE = ROOT / "runs" / "answerable-fresh2-single.jsonl"
-REPAIRED = ROOT / "runs" / "answerable-fresh2-repair.jsonl"
-SUMMARY = ROOT / "runs" / "answerable-fresh2-summary.json"
+# --tag keeps a second model's run beside the first instead of resuming into it (round 99: the 3B at Q2_K).
+_TAG = sys.argv[sys.argv.index("--tag") + 1] if "--tag" in sys.argv else ""
+_SUFFIX = f"-{_TAG}" if _TAG else ""
+SINGLE = ROOT / "runs" / f"answerable-fresh2-single{_SUFFIX}.jsonl"
+REPAIRED = ROOT / "runs" / f"answerable-fresh2-repair{_SUFFIX}.jsonl"
+SUMMARY = ROOT / "runs" / f"answerable-fresh2-summary{_SUFFIX}.json"
 
 REPAIR = (
     "Answer in exactly two lines and nothing else.\n"

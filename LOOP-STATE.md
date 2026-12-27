@@ -22,6 +22,18 @@ that reason alone.
 
 ## Latest round
 
+Round 99, 2026-12-28: what fits measured (D125). Against 1.73 GB of available memory: the 1.5B Q4_K_M (1.12 GB)
+fits, a **3B at Q2_K (1.38 GB) loads and generates**, a 3B at Q4_K_M (2.10 GB) does not, and a 7B at Q2_K (3.02 GB)
+does not. So the floor is parameters-against-precision, not a single model. The 3B head-to-head is 3 of 20 rows and
+not a result (1 kept against the 1.5B's 2 on the same rows); a row on the 3B costs more than one 112-second slice,
+so it needs one row per run or more cores.
+
+Standing: unchanged; suite 231 passed. The published writer rows stay on the 1.5B.
+
+Next: finish the 3B head-to-head from the stored file one row at a time, or take the reviewer's open question. Also
+worth noting: the loop has been running ~7 hours and every cheap measurement on this hardware is now done.
+
+
 Round 98, 2026-12-28: the README verified from a fresh clone of GitHub into /tmp/verify, fresh venv, every command
 in the two tables run in order. Everything reproduced exactly: probes 106/146, blind1 33/40, paraphrase1 23/24,
 paraphrase_heavy 21/21, families v2-v8 all perfect, suite 231 passed, `make_results.py` regenerating an identical
