@@ -15,7 +15,9 @@ export PYTHONPATH=src
 
 | What | Value | Command |
 | --- | --- | --- |
-| Tests | 203 passed, 10 skipped on a clean clone (213 collected; the 10 need the model runs still to be reproduced) | `pytest -q` |
+| Checker, blind family from an external corpus (pre-registered) | 33/40 = 0.825 (0.68-0.91); controls 20/20, antonym 1/4, entity 1/4 | `python scripts/measure_family_blind1.py` |
+| Checker, paraphrase family from an unseen corpus (pre-registered) | 23/24 accepted, false-refusal 4.2% (0.80-0.99) | `python scripts/measure_family_paraphrase1.py` |
+| Tests | 219 passed, no skips, on a clean clone | `pytest -q` |
 | Line detection | precision 1.00, recall 1.00, 46 lines, 6 pages | `python -m notes_after_midterms eval` |
 | Block-type agreement, fitted pages | 0.938 (61/65) | same |
 | Block-type agreement, second renderer | 0.879 (29/33) | same |

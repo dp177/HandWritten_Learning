@@ -86,14 +86,15 @@ the embedder falls back and the run report names the encoder it actually used.
 
 Re-checked from a clean clone on 2026-12-26 at head `06a6ea5`: fresh directory,
 fresh virtualenv, install from `requirements.txt` alone, then `pytest -q`, `make
-reproduce` and `make gate`. The suite printed 97 passed, and every number in the
+reproduce` and `make gate`. The suite printed 219 passed with no skips on
+2026-12-27 (`pytest -q`), and every number in the
 table below is what that run printed: line detection 46/46, 33/33, 20/20, 26/26;
 block typing 0.913, 0.818, 0.600, 0.731; faithfulness 17/17 extractive and 14/17
 deliberately-bad first pass, 17/17 after repair; coverage 6/10 and 7/10 with 24
 requirements and 9/10 outcomes fully covered; emphasis 8/12 exact on the shipped
 page-count rule; the gate keeping 17/20 lines with 3 withheld; retrieval unchanged. Two had
 drifted when the table was first re-checked: the faithfulness denominator is 17
-claims, not 16, and the suite is 213 tests, not 52. Both are corrected here rather
+claims, not 16, and the suite is 219 tests, not 52. Both are corrected here rather
 than dated to the old run, because a table a stranger cannot reproduce is worse
 than no table.
 
@@ -127,8 +128,8 @@ All of this is on synthetic fixtures, not my notebook. Read the caveats.
 | `RESULTS.md` generated from the run files | every number on one page, intervals recomputed from counts | `scripts/make_results.py`; nothing typed by hand | Generating it immediately caught a stored interval that belonged to the model row's last category rather than to the pipeline (106/146 had been stored as [0.193, 0.68]). Fixed, and pinned by a test. |
 | Fresh answerable set, after both sentence guards | kept 19/19 (interval 0.83 to 1.00), was 16/19 | same 19 rows, hash `d4557e9ac22b`; eval controls all unchanged | Two rules, written months apart, refused a correct line for where its sentence ended, and neither was visible on a set whose quotes are single sentences. Nineteen rows is a small sample and the set has now been used twice, so this is a transformation-aware number, not a blind one. Log: `eval/sentence-guard-shipped-2026-12-27.log`. |
 | Fresh answerable set, first run | kept 16/19 = 0.842 (0.62 to 0.94) | 19 rows, hash `d4557e9ac22b`, built from the families' untouched control sentences; no writer, parser or prompt decision was made against them | The tuned 40-row set scored 30/40 with the same harness, so it was not inflating the number. Two rules were refusing lines that are exactly one sentence of a two-sentence quote; one is fixed here, the second is written and held back for eval verification (`patches/2026-12-27-sentence-guards.patch`). Log: `eval/writer-fresh-2026-12-27.log`. |
-| Parser variants on the writer harness | shipped 30/40 kept, two alternatives 27/40 and 24/40, both rejected | same 40 stored replies, no model re-runs | The ten withheld rows are five model format failures and five parser shapes, none of them the checker being strict. Three defensible parsers rank in an order the reasoning did not predict, so the set can no longer choose between them and tuning stops. The ablation's 10/40 is an upper bound including five harness losses. Log: `eval/parser-variants-2026-12-27.log`. |
-| Ablation: which safeguard keeps unsupported lines out | A writer alone 40/40 unsupported kept; B writer+checker 1/40; C writer+refusal 0/40; D both 0/40. Answerable kept: A 40, B 30, C 40, D 30 | 80 frozen rows, hash `41b8f13a909d`, 40 forced generations on the unanswerable half, Qwen2.5-1.5B Q4 CPU | Refusal carries the row: all 40 removed, nothing lost on the answerable half. The checker catches 39/40 forced unsupported lines but withholds 25% of answerable rows, twelve times the review's 2pp tolerance. The one false accept is a line inventing a structure the notes never mention. Log: `eval/ablation-2026-12-27.log`. |
+| Parser variants on the writer harness | shipped 30/40 kept, two alternatives 27/40 and 24/40, both rejected; re-parsed on 2026-12-27 with the sentence guards in, all three read 31/31/30 (D109) | same 40 stored replies, no model re-runs | The ten withheld rows are five model format failures and five parser shapes, none of them the checker being strict. Three defensible parsers rank in an order the reasoning did not predict, so the set can no longer choose between them and tuning stops. The ablation's 10/40 is an upper bound including five harness losses. Log: `eval/parser-variants-2026-12-27.log`. |
+| Ablation: which safeguard keeps unsupported lines out | A writer alone 40/40 unsupported kept; B writer+checker 1/40; C writer+refusal 0/40; D both 0/40. Answerable kept: A 40, B 30, C 40, D 30. Re-run 2026-12-27: B 3/40 unsupported, answerable B 31/40, false rejection 22.5% (D108, D109) | 80 frozen rows, hash `41b8f13a909d`, 40 forced generations on the unanswerable half, Qwen2.5-1.5B Q4 CPU | Refusal carries the row: all 40 removed, nothing lost on the answerable half. The checker catches 39/40 forced unsupported lines but withholds 25% of answerable rows, twelve times the review's 2pp tolerance. The one false accept is a line inventing a structure the notes never mention. Log: `eval/ablation-2026-12-27.log`. |
 | Writer outcomes after the harness fix | kept 30/40 (was 15/40), withheld 10/40, target 36/40, model unchanged | 80 rows, hash `41b8f13a909d`, Qwen2.5-1.5B Q4 CPU | The writer now cites its own sentence and the parser takes one line, which doubled the row without touching the model. Only 14 of 40 citations were verbatim in the evidence, so 26 fell back to a heuristic. A second parser change scored 27/40 and was rejected. Log: `eval/refusal-outcomes-v2-2026-12-27.log`. |
 | Writer three-way outcomes, same frozen set | refused 40/40 on the unanswerable half; kept 15/40, withheld 25/40 on the answerable half (target 36/40) | 80 rows, hash `41b8f13a909d`, Qwen2.5-1.5B Q4 CPU | The cause is visible in the rows: 37 of 40 outputs are multi-sentence despite the instruction, and all 3 single-sentence outputs were kept. The quote is assigned by a heuristic rather than by the writer, which is a limit of this measurement and is fixed next. Log: `eval/refusal-outcomes-2026-12-27.log`. |
 | Writer refusal row, frozen set | refusal 40/40 (0.91 to 1.00) and acceptance 40/40 (0.91 to 1.00) on Qwen2.5-1.5B Q4 CPU | 80 rows, hash `41b8f13a909d`: 40 requirements the notes do not answer, 40 they do, same retrieval on both halves | Both halves, because a writer that always refuses would score 40/0. The model is a floor and is named as one: the 7B target is unmeasured. The task is a two-way judgement, not line generation, so this does not show the writer produces good notes. Log: `eval/refusal-row-2026-12-27.log`. |
@@ -145,7 +146,7 @@ All of this is on synthetic fixtures, not my notebook. Read the caveats.
 | Dropped-condition check | dropped_condition probes 16/16 (was 10/16), claim probes 105/106 = 0.991, all probes 105/146 = 0.719 | 146 probes, hash `7889e89aaa52`, supported 40/40, control 10/10, extractive 17/17 with nothing withheld | A claim that is its quote with the qualifier cut out asserts more than the quote: deletion keeps word order, so the rule recovers what was cut and checks it for a bound. It answers INSUFFICIENT, not CONTRADICTED, because the claim is broader than its evidence. Log: `eval/dropped-condition-2026-12-27.log`. |
 | Entity-swap check | wrong_entity probes 30/30 (was 25/30), claim probes 99/106 = 0.934, all probes 99/146 = 0.678 | 146 probes, hash `7889e89aaa52`, supported 40/40 and control 10/10 unchanged | A claim about the linked list where the quote is about the array restates the sentence with one word changed. The rule uses a closed set of twelve structures and an overlap guard, so its 30/30 is a statement about that vocabulary, not about entity swaps in general. Log: `eval/entity-swap-2026-12-27.log`. |
 | Quantifier-flip check | negation probes 12/12 (was 6/12), claim probes 94/106 = 0.887 (was 88/106 = 0.830), all probes 94/146 = 0.644 | 146 probes, hash `7889e89aaa52`, supported 40/40 and control 10/10 unchanged | A claim that says "some" of what the quote says "no" about reverses the meaning without adding a negator, so the negation check could not see six probes it should have caught. Two guards came from two failures: a self-quote carrying both "every" and "without" was rejected by the first version. Log: `eval/quantifier-polarity-2026-12-27.log`. |
-| Model row, small open model on CPU | 53/106 = 0.500 (interval 0.41 to 0.59) against the rules' 88/106 = 0.830 | 106 claim probes, hash `7889e89aaa52`, Qwen2.5-1.5B Q4, temp 0, grammar-constrained | It answers SUPPORTED on 53 of the 66 altered probes: 0 of 30 entity swaps and 0 of 16 dropped conditions caught, 8/8 on inverted ratios against the rules' 7/8. A small model is not a candidate checker, and this row does not stand in for the 7B. Log: `eval/model-row-local-2026-12-27.log`. |
+| Model row, small open model on CPU | 53/106 = 0.500 (interval 0.41 to 0.59) against the rules' 106/106 on the claim probes and 106/146 over all six categories | 106 claim probes, hash `7889e89aaa52`, Qwen2.5-1.5B Q4, temp 0, grammar-constrained | It answers SUPPORTED on 53 of the 66 altered probes: 0 of 30 entity swaps and 0 of 16 dropped conditions caught, 8/8 on inverted ratios against the rules' 7/8. A small model is not a candidate checker, and this row does not stand in for the 7B. Log: `eval/model-row-local-2026-12-27.log`. |
 | Depth-band experiment on 25 held-out topics | majority class 0.560, composite 0.400, page count 0.400, block count 0.320 | 25 topics, cut points frozen on 12 | The design review's condition for keeping automatic topic-level depth was that it beat simple baselines. It does not: 0.16 behind the majority class on exact agreement and 0.10 Spearman, which is noise. Per the review, topic-level depth is now the student's choice: `--depth brief|standard|deep`, defaulting to standard. The measured band is still reported, as a diagnostic. |
 | Connected-component marker rule | not adopted | 25/33, 7/20, 19/26 on the three independent sets | Worse than the current rule everywhere. Measured, published, and the code is behind a flag that stays off. See below. |
 | Character error rate | not measured | — | Characters come from the fixture sidecar. The metric itself is self-tested at 0.15 injected noise and returns 0.10–0.12. |
@@ -296,6 +297,26 @@ pull, the printed output and these numbers. The session it came from is a privat
 Kaggle notebook at
 https://www.kaggle.com/code/djp177/handwritten-learning-local-writer-refusal-probe
 (Kaggle, free T4 x2); the log is the copy anyone can read.
+
+### What the verifier establishes, and what it does not, 2026-12-27
+
+Two pre-registered sets now measure the checker from both sides. Both were built from external corpora with a
+fixed transformation schedule and a seeded draw, and both were committed to this repository before the checker
+was run on them (D110, D112); the numbers below are in `RESULTS.md`, read from the run files.
+
+| Question | Set | Result |
+| --- | --- | --- |
+| Does it refuse claims that are wrong, in wording nobody selected? | `family_blind1`, 40 probes | 33/40. Controls 20/20; number changed 4/4; negation 4/4; condition added 3/4; **antonym flipped 1/4; entity swapped 1/4** |
+| Does it refuse claims that are right but worded differently? | `family_paraphrase1`, 24 probes | 23/24 accepted. The one refusal is a reordered clause |
+
+Read together they say something specific, and it is not flattering: the verifier accepts unfamiliar *phrasing*
+almost completely and misses unfamiliar *contradictions*, because its rules recognise the vocabulary they were
+written from rather than the relation between the words. It is neither conservative nor permissive; it is
+vocabulary-bound, which is what the design review predicted and what these two sets measure.
+
+So the claim this project may make is narrow: **a kept line passed the deterministic checks.** It may not claim
+that a kept line is semantically correct, and a reader who needs that guarantee does not have it here. The
+reviewer's own summary of the risk: a student can be handed a wrong definition, marked as verified (D111).
 
 ### What the verifier does not check, 2026-12-26
 
