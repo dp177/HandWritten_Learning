@@ -37,8 +37,8 @@ def _prompt(variant: str, restatement: str | None = None) -> str:
     return writer._one_line_prompt(_plan(), REQUIREMENT, EVIDENCE, restatement)
 
 
-def test_the_four_variants_are_the_four_named_ones():
-    assert PROMPT_VARIANTS == ("base", "answer_criteria", "refusal_last", "restate")
+def test_the_variants_are_the_ones_that_were_measured():
+    assert PROMPT_VARIANTS == ("base", "answer_criteria", "refusal_last", "restate", "selfcheck")
 
 
 def test_an_unknown_variant_is_refused_rather_than_defaulted():
@@ -124,3 +124,33 @@ def test_without_a_profile_the_ceiling_stays_at_the_old_value():
     writer = OllamaWriter(client=DummyClient(), prompt_variant="base")
     writer.write(_plan(), [], [_outcome()], None, None)
     assert "at most 22 words" in writer.last_prompt
+
+
+class ScriptedClient:
+    """Answers the self-check first, then the writing call."""
+
+    def __init__(self, decision: str, line: str) -> None:
+        self.decision = decision
+        self.line = line
+        self.prompts: list[str] = []
+
+    def chat(self, prompt: str) -> str:
+        self.prompts.append(prompt)
+        return self.decision if len(self.prompts) == 1 else self.line
+
+
+def test_the_selfcheck_variant_refuses_without_a_second_call_on_no():
+    client = ScriptedClient("NO. No evidence line states the cost.", "- something [E1]")
+    writer = OllamaWriter(client=client, prompt_variant="selfcheck")
+    block, outcome = writer.write_one(_plan(), [], _outcome()["text"])
+    assert block is None
+    assert outcome["refused"] is True
+    assert len(client.prompts) == 1
+
+
+def test_the_selfcheck_variant_writes_after_a_yes():
+    client = ScriptedClient("YES. Line E1 states the cost.", "- Cost is O(1). [E1]")
+    writer = OllamaWriter(client=client, prompt_variant="selfcheck")
+    _, outcome = writer.write_one(_plan(), [], _outcome()["text"])
+    assert len(client.prompts) == 2
+    assert outcome["refused"] is False

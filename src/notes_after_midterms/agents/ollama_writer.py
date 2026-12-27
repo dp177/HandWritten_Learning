@@ -159,7 +159,7 @@ def _bullets(reply: str) -> list[str]:
 # The one-line probe prompt has four variants, so the refusal behaviour can be
 # compared with one thing changed at a time. "base" is the prompt the first two
 # recorded runs used; the others exist only for the probe.
-PROMPT_VARIANTS = ("base", "answer_criteria", "refusal_last", "restate")
+PROMPT_VARIANTS = ("base", "answer_criteria", "refusal_last", "restate", "selfcheck")
 
 
 class OllamaWriter(ExtractiveWriter):
@@ -232,6 +232,18 @@ class OllamaWriter(ExtractiveWriter):
                   trace=None) -> tuple[DraftBlock | None, dict]:
         """One line for one requirement, with an explicit refusal allowed."""
         evidence, by_label = _evidence_block([s for s in spans if not HEADING_SPAN.match(s.text.strip())])
+        if self.prompt_variant == "selfcheck":
+            # Split the decision in two: ask whether any evidence line states the fact,
+            # then ask for the line only if it said yes. A "no" is a refusal and costs no
+            # second call. The section task does not use this variant.
+            decision = self.client.chat(
+                "Does any line of the evidence below state the fact, cost or condition this "
+                "requirement asks about? Answer YES or NO on the first line, then the line you "
+                "mean.\n\nRequirement:\n" + requirement + "\n\nEVIDENCE\n" + evidence + "\n").strip()
+            verdict = decision.split()[0].strip(".:,").upper() if decision.split() else ""
+            if not verdict.startswith("YES"):
+                self.refusals = [{"text": decision[:200], "section_id": plan.section_id}]
+                return None, {"reply": decision[:400], "refused": True, "uncited": [], "decision": decision[:200]}
         restatement = None
         if self.prompt_variant == "restate":
             restatement = self.client.chat(

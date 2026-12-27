@@ -40,10 +40,9 @@ ollama list
 
 cd "$REPO" || exit 1
 export PYTHONPATH=src:.
-# Base and restate at the shipped ceiling, both full runs: the one-line probe's refusal
-# numbers and the writer task's support numbers in one session, so the variants are
-# compared under the ceiling that ships.
-for variant in base restate; do
+# Three variants at the shipped ceiling in one session: base, restate, and the two-step
+# self-check. The writer task does not use the self-check, so its column stays base's.
+for variant in base restate selfcheck; do
   echo "== variant $variant"
   python3 -m eval.refusal_probe --model qwen2.5:7b-instruct --skip-retrieval \
     --prompt-variant "$variant" --out "runs/variant-$variant"
