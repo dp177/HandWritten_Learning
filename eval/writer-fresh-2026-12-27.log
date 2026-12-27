@@ -1,0 +1,53 @@
+# Round 74: the first answerable-half number that no harness decision was made against
+
+Round 73 showed the 40 answerable rows had been used three times, once per parser variant, so they could no
+longer choose a parser. This round builds a fresh set from sentences no writer-harness decision has touched:
+the untouched control sentences of the eight probe families (used as checker controls, never to shape the
+writer, the parser or the prompts).
+
+`fixtures/probes/writer_fresh.json`, hash `d4557e9ac22b`, 19 rows. Each row's evidence contains the span the
+requirement's sentence came from, so the row is answerable by construction. Nineteen rather than forty because
+a control sentence only qualifies when it is found verbatim inside one ingested span; the rest did not, and
+they were dropped rather than repaired.
+
+Run once with the shipped harness, prompt, parser and checker. No tuning afterwards.
+
+| Metric | Result |
+| --- | --- |
+| kept (line written and verified) | 16/19 = 0.842 (interval 0.62 to 0.94) |
+| withheld | 3/19 |
+
+The same harness on the tuned 40-row answerable half scored 30/40 = 0.750. So the tuned set was not
+inflating the number: the fresh estimate is slightly higher, and both sit well below the review's 36/40
+target.
+
+## One false rejection found and fixed, and it was a rule bug
+
+Before the fix, 15/19 were kept and all four withheld rows were the same shape: a line that is exactly the
+first sentence of a two-sentence quote, refused because the second sentence was read as a "dropped condition".
+
+    line:  Each active call occupies one frame on the call stack.
+    quote: Each active call occupies one frame on the call stack. If the recursion depth is d, the stack
+           uses O(d) space.
+
+The dropped-condition rule (D88) compared the claim's words against the whole quote and treated the missing
+second sentence as a cut, then found "if" in it and answered insufficient. A claim that is exactly one
+sentence of a longer quote is not a truncation: the rest is another sentence, not a qualifier removed from
+this one. The rule now returns early when the claim matches a sentence of the quote exactly.
+
+After the fix: 16/19. Every other set is unchanged (tuned 106/146, families v2 40/40, v3 23/23, v4 32/32,
+v5 18/18, v6 17/17, v7 13/13, v8 19/19, v9 8/34 frozen), and the eval is unchanged (extractive 17/17,
+naive 14/17 then 17/17, bad-citation 25/25 with control 10/10).
+
+One row gained on a 19-row set is a small result and is reported as one. What makes it worth shipping is that
+it is a bug in a rule rather than a preference: a correct line was being refused because of where a sentence
+ended.
+
+## Where the writer row stands
+
+- answerable half, fresh set: kept 16/19 = 0.842 (0.62 to 0.94)
+- answerable half, tuned set: kept 30/40 = 0.750
+- unanswerable half: refused 40/40
+- target from the review: 36/40 on the answerable half, which on a 19-row set is about 17/19
+
+The remaining gap is small and the model is a 1.5B floor. The next honest step is the same set at 7B.

@@ -237,6 +237,12 @@ def _dropped_condition(claim_text: str, quote: str) -> dict:
     """
     claim_words = re.findall(r"[a-z0-9]+", claim_text.lower())
     quote_words = re.findall(r"[a-z0-9]+", quote.lower())
+    # A claim that is exactly one sentence of a longer quote is not a truncation: the rest of the quote is
+    # another sentence, not a qualifier cut out of this one. Without this, a line restating the first
+    # sentence of a two-sentence quote was refused whenever the second sentence contained "if" or "when".
+    for sentence in re.split(r"(?<=[.!?])\s+", quote):
+        if re.findall(r"[a-z0-9]+", sentence.lower()) == claim_words:
+            return {"truncation": False}
     if not claim_words or len(claim_words) >= len(quote_words):
         return {"truncation": False}
     positions: list[int] = []
