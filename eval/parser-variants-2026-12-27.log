@@ -1,0 +1,47 @@
+# Round 73: three parsers, one set, and the point where the set stops being able to tell
+
+Round 72's ablation priced the checker at 10 of 40 answerable rows withheld. Before blaming the checker,
+this round asked why each of those ten was withheld, by reading them.
+
+## The ten, classified
+
+| Probe | Verdict | What actually happened |
+| --- | --- | --- |
+| p019, p038, p039 | contradicted | the model put both markers on one line (`QUOTE: "..." LINE: "..."`), so the parser kept the marker text inside the line |
+| p027, p029 | contradicted | the model answered with a table of contents instead of a line |
+| p028, p030, p032, p033 | insufficient | the model answered with a QUOTE line only, no LINE |
+| p035 | insufficient | same shape: QUOTE only |
+
+So none of the ten is the checker being too strict about evidence. Five are the model failing to follow the
+format at all, and five are my parser not handling the three shapes the model actually emits.
+
+## The fix, and why it is not shipped
+
+A marker-aware parser (find `LINE:` and `QUOTE:` anywhere, fall back to the quote when there is no line,
+drop a table of contents) applied to the same stored replies scored **24/40 kept**, six worse than the
+parser it was meant to fix. The round-71b variant scored 27/40. The shipped parser remains the round-71 one
+at **30/40**.
+
+| Parser | Kept | Verdict |
+| --- | --- | --- |
+| round 71, line-based, first sentence | 30 | shipped |
+| round 71b, bare quotation counts as the line | 27 | rejected |
+| round 73, marker-aware, quote-only falls back | 24 | rejected |
+
+## What that means, and it is not flattering
+
+Three parsers, all defensible on their merits, and the ranking comes out in an order none of the reasoning
+predicted. That is what a 40-row set looks like once three variants have been tried against it: it can rank
+variants, but it can no longer tell me which parser is right, because each attempt has been informed by
+this set's failures. Continuing to tune here would produce a parser fitted to forty rows and a number that
+means nothing.
+
+So the parser stays as it is. The ten withheld rows are recorded as they are, five model failures and five
+parser shapes, and the false-rejection figure of 10/40 in the ablation should be read as an upper bound on
+the checker's cost that includes five harness losses.
+
+## What would actually settle it
+
+A fresh 40-row answerable set, generated the same way, never used to choose a parser. That is the same
+discipline as the probe families, applied to the writer's harness, and it is the next round's job if the
+writer row is still where the work is.

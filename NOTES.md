@@ -3247,3 +3247,23 @@ The one line that got through both safeguards is the most instructive row in the
 structure the notes never mention, and the checker accepted it because the quote shared the vocabulary of
 the second half of the sentence. No rule asks whether the line's subject is in the evidence. Refusal
 prevents that case already, which is exactly why the ablation was worth more than another rule.
+
+## Round 73: three parsers and the end of this set's usefulness
+
+The ten rows the checker withheld turned out to be five model failures (a table of contents, a QUOTE with no
+LINE) and five parser shapes (both markers on one line), and none of them the checker being strict about
+evidence.
+
+So I wrote a parser that handles all three shapes. It scored 24/40, six worse than the one it was meant to
+fix. The variant from round 71 scored 27. Three defensible parsers, ranked 30/27/24 in an order none of my
+reasoning predicted.
+
+That is the point where a 40-row set stops being able to tell me anything: it can rank variants, but every
+attempt has been informed by its failures, so the winner is the best on forty rows rather than the right
+parser. Tuning further would produce a number that means nothing, and I have made that mistake in the
+checker already and paid for it with a 106/106 that turned out to be 13/30 on a family nobody had tuned
+against.
+
+So the parser stays, the ten rows stay recorded as they are, and the ablation's 10/40 false rejection is
+labelled an upper bound that includes five harness losses. What would settle it is a fresh answerable set
+that no parser was chosen on, which is the next round's job.

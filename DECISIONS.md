@@ -2780,3 +2780,23 @@ the evidence; refusal already prevents this case, which is why the ablation matt
 
 **Next.** Report the ablation; the remaining lever is the model (7B) or a subject-coverage check, and the
 latter is a rule, so it waits for a writer that does not already refuse correctly.
+
+## D103. The ten withheld rows are five model failures and five parser shapes; the parser is not tuned further (2026-12-27, round 73)
+
+**Ran.** Read all ten answerable rows the checker withheld in the ablation (D102), then tried a
+marker-aware parser on the same stored replies.
+
+**Classification.** p019, p038, p039: both markers on one line, so marker text ended up inside the line.
+p027, p029: the model answered with a table of contents. p028, p030, p032, p033, p035: a QUOTE line with
+no LINE. None is the checker being too strict about evidence.
+
+**Result.** marker-aware parser 24/40 kept; round-71b variant 27/40; shipped round-71 parser 30/40. The two
+alternatives are rejected. Log: `eval/parser-variants-2026-12-27.log`.
+
+**Decision.** Stop tuning the parser against this set. Three defensible parsers rank 30/27/24 in an order
+none of the reasoning predicted, which means the 40 rows can rank variants but can no longer say which
+parser is right. The ablation's 10/40 false-rejection figure stands as an upper bound that includes five
+harness losses, and it is labelled that way wherever it is quoted.
+
+**Next.** A fresh answerable set generated the same way and never used to choose a parser, if the writer row
+is still where the work is. That is the probe-family discipline applied to the writer's harness.

@@ -22,6 +22,18 @@ that reason alone.
 
 ## Latest round
 
+Round 73, 2026-12-27: classified the ten withheld rows and stopped tuning the parser (D103). Five are model
+format failures (table of contents, QUOTE with no LINE), five are parser shapes (both markers on one line);
+none is the checker being strict. Marker-aware parser scored 24/40, round-71b 27/40, shipped round-71 30/40:
+three defensible variants, an order the reasoning did not predict, so the 40-row set can no longer choose.
+Ablation's 10/40 false rejection is an upper bound including five harness losses. Log:
+`eval/parser-variants-2026-12-27.log`.
+
+Next: a fresh answerable set generated the same way and never used to choose a parser, if the writer row is
+still where the work is.
+
+## Latest round
+
 Round 72, 2026-12-27: the ablation (D102). Same 80 frozen rows, 40 forced generations on the unanswerable
 half. A writer alone 40/40 unsupported kept; B writer+checker 1/40; C writer+refusal 0/40; D both 0/40.
 Answerable kept: A 40, B 30, C 40, D 30. Refusal removes everything at no cost; the checker catches 39/40
