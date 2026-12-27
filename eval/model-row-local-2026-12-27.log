@@ -1,0 +1,43 @@
+# The model row, filled on CPU with a small open model
+
+The 7B target still has no GPU here. Rather than leave the row empty, this fills it with the
+smallest open instruct model that will run on this machine, so the path is exercised end to end and
+the number exists. What it is not: the shipped configuration.
+
+Model: Qwen2.5-1.5B-Instruct, Q4_K_M GGUF, llama.cpp on CPU, temperature 0, grammar constrained to
+the three verdict words, seed 0. One prompt per probe, identical wording to the notebook export.
+
+Commands:
+    python -m pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+    curl -sL -o /tmp/models/qwen1.5b.gguf https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf
+    python scripts/export_probe_set.py                     # 106 claim probes, hash 7889e89aaa52
+    python scripts/model_row_local.py /tmp/models/qwen1.5b.gguf
+    python scripts/import_model_verdicts.py runs/model-verdicts-local.jsonl "Qwen2.5-1.5B-Instruct Q4_K_M (CPU, llama.cpp)"
+    python scripts/measure_probes.py
+
+106 probes answered in 132 s of CPU time, about 1.25 s per probe. 0 rejected rows, 0 missing.
+
+| Category | n | Rule (shipped checker) | Model (1.5B CPU) |
+| --- | --- | --- | --- |
+| supported | 40 | 40 | 40 |
+| dropped_condition | 16 | 10 | 0 |
+| inverted_ratio | 8 | 7 | 8 |
+| wrong_entity | 30 | 25 | 0 |
+| negation | 12 | 6 | 5 |
+| all claim probes | 106 | 88 | 53 |
+
+Model alone: 53/106 = 0.500, Wilson 0.41 to 0.59.
+Rule on the same 106: 88/106 = 0.830, Wilson 0.75 to 0.89.
+
+What the row says:
+
+* The 1.5B model is a yes-machine on this task. It answers SUPPORTED on all 40 supported probes,
+  which is correct, and on 53 of the 66 altered probes, which is not. Zero of 30 entity swaps and
+  zero of 16 dropped conditions were caught.
+* It beats the rule on exactly one category, inverted ratios, 8/8 against 7/8, by one case.
+* So a small model is not a candidate checker here, and as a second opinion it would currently add
+  one caught case and 53 false accepts. The 7B remains the configuration worth measuring, and this
+  row does not stand in for it.
+
+The row is now printed by `scripts/measure_probes.py` under its own heading, never folded into the
+pipeline's number, because the two checkers fail differently and a combined rate would hide which.

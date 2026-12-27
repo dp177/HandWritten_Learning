@@ -2335,3 +2335,26 @@ deep) and 4 (chosen brief), with the measured band reported as standard in all t
 prints the shipped default beside the measurement: the default agrees with the twelve labels on
 6/12 (0.5) against the measurement's 4/12 (0.333). Both numbers are in the same block, because a
 choice scoring higher than a prediction is not a better predictor and should not read as one.
+
+## D85. The model row is filled with a 1.5B CPU model, and it is not a candidate checker (2026-12-27, round 57)
+
+**Context.** D81 left the model-backed contradiction check unmeasured because this sandbox has no
+Ollama endpoint, no model file and no API key. The fill path was built and tested regardless.
+
+**What changed.** `llama-cpp-python` installs from a CPU wheel here and a quantised GGUF downloads in
+seconds, so the row can be filled locally: `scripts/model_row_local.py` runs the same prompts the
+notebook would, resumably, and writes the same JSON Lines the importer reads. Model: Qwen2.5-1.5B-
+Instruct Q4_K_M, temperature 0, grammar constrained to the three verdict words, seed 0. 106 probes in
+132 s.
+
+**Result.** 53/106 = 0.500 (Wilson 0.41 to 0.59) against the rules' 88/106 = 0.830 on the same 106.
+Per category: supported 40/40 both; dropped_condition 10 rule vs 0 model; wrong_entity 25 vs 0;
+negation 6 vs 5; inverted_ratio 7 vs 8. Log: `eval/model-row-local-2026-12-27.log`.
+
+**Decision.** The 1.5B model is not a candidate checker and is not adopted as a second opinion. It
+adds one caught case over the rules and 53 false accepts. The row stays in the repository as a floor
+and as proof the path works; the 7B on a GPU remains the configuration worth measuring, and this row
+does not stand in for it.
+
+**What would reopen it.** A 7B-class model on a GPU scoring above 88/106 on this probe set, or above
+the rules on the two categories where the small model collapses (entity swaps, dropped conditions).

@@ -6,6 +6,17 @@ summary; fix this file.
 
 ## Latest round
 
+Round 57, 2026-12-27: filled the model row locally. llama-cpp-python CPU wheel + Qwen2.5-1.5B-
+Instruct Q4_K_M; `scripts/model_row_local.py` is resumable and writes the importer's format. 106
+claim probes, 132 s. Model 53/106 = 0.500 (0.41-0.59) against the rules' 88/106 = 0.830; 0/30 entity
+swaps, 0/16 dropped conditions, 8/8 inverted ratios vs the rules' 7/8. Not adopted as a checker (D85).
+Row printed by `scripts/measure_probes.py` under its own heading. Log:
+`eval/model-row-local-2026-12-27.log`. Next: the 7B on a GPU is still unmeasured; everything else in
+the queue is unblocked, so pick the largest remaining weakness (negation 6/12 and dropped_condition
+10/16 are the rules' own soft spots) with a positive control and one unseen transformation family.
+
+## Latest round
+
 Round 56, 2026-12-27: made D84 real. `run_section(..., depth=)`, `--depth` on the CLI,
 `DEFAULT_DEPTH_BAND = "standard"`; the measured band is returned as `measured_depth_band` and no
 longer sets the length. Section 3.1: default 6 lines, deep 9, brief 4, measured band standard in all

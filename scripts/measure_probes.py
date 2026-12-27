@@ -86,8 +86,30 @@ def main() -> None:
     correct = sum(v["correct"] for v in summary.values())
     lo, hi = wilson(correct, total)
     print(f"{'all':18}{total:>4}{correct:>9}{total - correct:>7}  {lo:.2f} to {hi:.2f}")
+    # The model row, when a model has answered the same probes. It is a fixture from a
+    # separate run, so it is printed under its own heading and never folded into the
+    # pipeline's number: a small model's judgement and this repository's rules are two
+    # different checkers, and adding them together would hide which one failed.
+    model_payload = None
+    model_file = ROOT / "fixtures" / "probes" / "model_verdicts.json"
+    if model_file.exists():
+        model_payload = json.loads(model_file.read_text())
+        print("")
+        print(f"model row: {model_payload['model']}")
+        print(f"{'category':18}{'n':>4}{'correct':>9}{'wrong':>7}  95% interval on correctness")
+        for category, stats in model_payload["per_category"].items():
+            lo, hi = wilson(stats["correct"], stats["n"])
+            print(f"{category:18}{stats['n']:>4}{stats['correct']:>9}"
+                  f"{stats['n'] - stats['correct']:>7}  {lo:.2f} to {hi:.2f}")
+        print(f"{'all':18}{model_payload['n']:>4}{model_payload['correct']:>9}"
+              f"{model_payload['n'] - model_payload['correct']:>7}  "
+              f"{model_payload['interval'][0]:.2f} to {model_payload['interval'][1]:.2f}")
+        print("This row is the model alone, not the pipeline: the shipped checker keeps a line "
+              "only when its own rules accept it.")
+
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({"hash": payload["hash"], "summary": summary,
+                               "model_row": model_payload,
                                "overall": {"n": total, "correct": correct,
                                            "interval": [round(lo, 3), round(hi, 3)]},
                                "detail": detail}, indent=1) + "\n")

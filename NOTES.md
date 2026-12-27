@@ -2879,3 +2879,37 @@ prediction should not be mistaken for a prediction that got better.
 
 I also fixed the CLI's `--json` output, which crashed on `DraftBlock is not JSON serialisable`. It
 had been broken before this round and nothing tested it; the run command now emits its blocks.
+
+## Round 57: the model row, filled on the CPU, and what it says
+
+The row had been empty for rounds because no GPU, no Ollama and no key are reachable here. It turns
+out the sandbox has a fast enough pipe and pip has a CPU wheel for llama.cpp, so a 1.5B instruct model
+runs locally. Same prompts the notebook sends, same JSON Lines the importer reads.
+
+106 claim probes, 132 seconds, about 1.25 s each.
+
+| Category | n | Rules | Model |
+| --- | --- | --- | --- |
+| supported | 40 | 40 | 40 |
+| dropped_condition | 16 | 10 | 0 |
+| inverted_ratio | 8 | 7 | 8 |
+| wrong_entity | 30 | 25 | 0 |
+| negation | 12 | 6 | 5 |
+| all | 106 | 88 (0.830) | 53 (0.500) |
+
+The model answers SUPPORTED on every supported probe and on 53 of the 66 altered ones. Zero of 30
+entity swaps, zero of 16 dropped conditions. It wins one category by one case.
+
+That is a useful shape of failure. The rules are good at the two things that need comparing a
+symbol: an entity swap and a dropped condition are both "the claim names something the quote does
+not", and a small model reads the quote, recognises the topic, and agrees. The rules are weaker on
+negation (6/12) and inverted ratios (7/8), which need reading rather than matching, and there the
+model is not better either, just different.
+
+So the honest conclusion is the uncomfortable one: at 1.5B, the model is not the improvement the
+plan hoped for, and shipping it as a second opinion would cost 53 false accepts to gain one caught
+case. It stays in the repository as a floor with its name attached, and the 7B on a GPU is still
+the thing that would settle the question.
+
+The row is now printed by `scripts/measure_probes.py` under its own heading, never merged with the
+pipeline's number. Two checkers that fail differently must not share a rate.
