@@ -2694,3 +2694,26 @@ that need the meaning of a sentence rather than the words it shares.
 The intervals are half the point. At ten inverted-ratio probes the interval is 0.31 to 0.83,
 so the honest sentence is "between a third and five sixths", not "60%". That is the habit
 the twenty-probe refusal number lacked.
+
+## Round 50: the selector, and the number that flatters it
+
+The review's step two is a span selector with an explicit NONE. No model is reachable here, so I
+measured the floor instead: retrieval ranks spans, a score threshold chooses a span or NONE, and
+the shipped checker decides whether that span supports the claim.
+
+The first thing that came out is a trap worth keeping. A selector that refuses everything scores
+113/153 = 0.739 on the probe set at zero coverage, which is higher than the extractive pipeline's
+64/153. Correctness without coverage would have made refusing everything look like a 0.32
+improvement. That is the same species of error as the twenty-probe refusal rate, and it is now
+printed in the table and pinned by a test.
+
+The row that means something: answering only the most confident 39% gives 60 answers, 24 correct,
+36 unsupported. Among the answers the selector gives, 60% are wrong. The reason is not the
+selector. Sixteen of forty supported probes are refused because retrieval did not rank the right
+span first, and thirty-four of seventy-three altered claims are accepted because the checker
+cannot see the difference.
+
+So I am departing from the review's order in one place, and saying why. It put the selector before
+improving the checker; on this pipeline the selector's answer rate is decided by the two components
+around it, so measuring it now measures them. The checker by residual category is next, and the
+selector gets re-measured after it.

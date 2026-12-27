@@ -37,3 +37,19 @@ def test_every_claim_probe_carries_a_quote_that_appears_in_its_source():
         else:
             assert probe["quote"], probe["probe_id"]
             assert probe["span_id"], probe["probe_id"]
+
+
+def test_the_selector_reports_coverage_beside_correctness():
+    """A selector that refuses everything scores 0.739 on the probe set and answers nothing.
+    The measurement has to carry coverage, or that number reads as success."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("sel", ROOT / "scripts" / "measure_span_selector.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    payload = json.loads(PROBES.read_text())
+    refuse_all = sum(1 for p in payload["probes"] if p["category"] != "supported")
+    assert refuse_all / payload["total"] > 0.7   # the trap is real on this set
+    assert hasattr(module, "wilson")
+    lo, hi = module.wilson(64, 153)
+    assert 0.3 < lo < 0.45 and 0.45 < hi < 0.55

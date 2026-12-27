@@ -6,6 +6,16 @@ summary; fix this file.
 
 ## Latest round
 
+Round 50, 2026-12-27: measured a span-selector stand-in (retrieval, quantile threshold, shipped
+checker) on the 153-probe set. At the only cut that answers anything: 60 answered, 24 correct, 36
+unsupported, coverage 0.39, so 60% of answers are unsupported. Refusing everything scores 113/153 =
+0.739 at zero coverage, which is higher than the extractive baseline, so the metric now carries
+coverage everywhere. D79: the frontier is flat at zero coverage until the checker improves, so the
+checker by residual category comes next and the selector is re-measured after. Log:
+`eval/span-selector-2026-12-27.log`.
+
+## Latest round
+
 Round 49, 2026-12-27: built the frozen probe set the review asked for, `fixtures/probes/probes_v1.json`,
 153 probes over six categories with a content hash and two drift tests. Baseline on it: 64/153 =
 0.418 (interval 0.34 to 0.50); supported 40/40, dropped_condition 12/21, inverted_ratio 6/10,

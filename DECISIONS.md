@@ -2182,3 +2182,29 @@ review's order of work a fixed denominator.
 
 **Next.** Span selection with an explicit NONE, measured on this set against the extractive
 baseline, which is the review's step two.
+
+## D79. The selector stand-in is dominated by refusing everything, so the checker comes first (2026-12-27, round 50)
+
+**Context.** D77 adopted the review's order of work: probe set, then span selection with NONE,
+then a three-way writer comparison, then the checker by residual category.
+
+**Measured.** A deterministic stand-in for the selector (hybrid retrieval, a quantile score
+threshold, the shipped checker) on the 153-probe set. At the only cut that answers anything:
+60 answered, 24 correct, 36 unsupported, coverage 0.39. A selector that refuses everything
+scores 113/153 = 0.739 at zero coverage, higher than the extractive baseline's 64/153. Log:
+`eval/span-selector-2026-12-27.log`.
+
+**Choice.** Do not build the model selector yet, and do not report selector correctness without
+coverage. The frontier is flat at zero coverage because 16 of 40 supported probes are refused
+on retrieval order and 34 of 73 transformation probes are accepted by the checker.
+
+**Why this departs from the review's order.** The review put the selector second, before
+improving the checker. On this pipeline the selector's answer rate is decided by the two
+components around it, so measuring it now would measure them. Improving the checker by
+residual category, the review's step four, is what moves the frontier, and the selector is
+re-measured after it.
+
+**What would change the order back.** A model selector that reads the claim and the candidate
+spans together, rather than ranking by similarity, could beat retrieval order on the supported
+probes. That needs a model this sandbox does not have, and it is the first thing to try when
+one is reachable.

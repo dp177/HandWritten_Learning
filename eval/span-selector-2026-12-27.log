@@ -1,0 +1,47 @@
+# Round 50: a span selector with an explicit NONE, and the trap in the metric
+
+Command: `python scripts/measure_span_selector.py` against `fixtures/probes/probes_v1.json`.
+
+The review's step two: let the writer choose a span id or NONE and render the chosen extract
+with its citation, so it cannot invent a proposition. No model is reachable from this
+sandbox, so the selector measured here is a deterministic stand-in: hybrid retrieval ranks
+the spans, a score threshold decides between a span and NONE, and the shipped evidence
+checker decides whether the chosen span supports the claim. It is the floor a model has to
+beat, not the model the review wants.
+
+The retrieval scores are small and bunched (quantiles 0.016, 0.033, 0.033, 0.033, 0.033), so
+the thresholds are quantiles of the observed distribution rather than round numbers. At every
+cut above the lowest, the selector answers nothing.
+
+| Cut | Answered | Correct | Unsupported | Coverage | Unsupported of answered |
+| --- | --- | --- | --- | --- | --- |
+| 0.0164 (lowest) | 60 | 101 | 36 | 0.39 | 0.60 |
+| 0.0328 (25th pct) | 0 | 113 | 0 | 0.00 | 0.00 |
+
+The second row is the trap the review warned about, and it is worth stating in full: a
+selector that refuses everything scores **113/153 = 0.739** on this set with coverage zero.
+That is higher than the extractive baseline's 64/153, so a table without a coverage column
+would make refusing everything look like an improvement of 0.32.
+
+The row that means something is the first: 60 probes answered, 24 of them correctly, 36
+unsupported. Among the answers the selector gives, 60% are wrong. Per category at that cut:
+
+| Category | n | Correct | Outcomes |
+| --- | --- | --- | --- |
+| supported | 40 | 24 | 16 false refusals |
+| dropped condition | 21 | 13 | 8 unsupported accepted |
+| inverted ratio | 10 | 8 | 2 unsupported accepted |
+| wrong entity | 30 | 13 | 17 unsupported accepted |
+| negation | 12 | 5 | 7 unsupported accepted |
+| missing evidence | 40 | 38 | 2 answered anyway |
+
+So the stand-in selector is dominated by refusing everything, and the reason is not the
+selector: 16 of 40 supported probes are refused because retrieval did not put the right span
+first, and 34 of 73 transformation probes are accepted because the checker cannot see the
+difference. Both are upstream of the choice the selector makes.
+
+What this round establishes, in the review's own terms: the selective-prediction frontier of
+the current pipeline is flat at zero coverage. Answering only the most confident 39% costs 0.6
+unsupported answers per answer given, which no product should ship. The next step in the
+review's order is the one that fixes this, improving the checker by residual failure category,
+and the span selector should be re-measured after that rather than before it.
