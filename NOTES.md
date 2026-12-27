@@ -3080,3 +3080,17 @@ The lesson is one this project keeps relearning in new clothes: a similarity thr
 which question is being asked. Jaccard asks "are these two texts mostly the same text", which is not
 what the rule needed. Recall asks "does this claim restate its quote", which is. The four cases were
 invisible in the aggregate for two rounds because the threshold looked reasonable.
+
+## Round 64: a rule that fixes its target and a family that names the next gap
+
+log2 and log3 are different functions, and the checker treated them as the same quantity. Recovering
+the base from both texts and failing a disjoint pair takes `family_v4` from 22/24 to 24/24.
+
+`family_v5` was generated before the rule, and it did not move: 4/10 before, 4/10 after. That is the
+right result, and it is more useful than a gain would have been. It says the log rule is specific, and
+it names the next gap cleanly with no tuning in between: the checker accepts six of ten claims that
+state the opposite direction to their quote. "The cost grows with n" against a quote that says it
+shrinks is the kind of error a student cannot afford to carry into an exam.
+
+Generating the next family before writing the next rule is now the routine, and this round is the
+clearest argument for it: the gap arrived as a number before any code existed to close it.

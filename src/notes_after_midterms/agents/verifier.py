@@ -339,6 +339,29 @@ def _added_condition(claim_text: str, quote: str) -> dict:
     return {"added": True, "marker": sorted(added)[0], "overlap": round(overlap, 3)}
 
 
+# A logarithm carries its base in the token: log2 and log3 are different functions, and a claim that
+# changes the base states a different quantity while every word around it stays the same (D93).
+LOG_BASE = re.compile(r"log\s*_?\{?([0-9]+)\}?")
+
+
+def _log_base_swap(claim_text: str, quote: str) -> dict:
+    """The claim names a logarithm base the quote does not, in a text that otherwise restates it."""
+    claim_bases = set(LOG_BASE.findall(claim_text.lower()))
+    quote_bases = set(LOG_BASE.findall(quote.lower()))
+    if not claim_bases or not quote_bases or claim_bases == quote_bases:
+        return {"swap": False}
+    if claim_bases & quote_bases:
+        # The claim keeps a base the quote has and adds one; that is a weaker claim, not a swap.
+        return {"swap": False}
+    claim_words = {_stem(w) for w in re.findall(r"[a-z]+", claim_text.lower())}
+    quote_words = {_stem(w) for w in re.findall(r"[a-z]+", quote.lower())}
+    overlap = len(claim_words & quote_words) / len(quote_words) if quote_words else 0.0
+    if overlap < 0.8:
+        return {"swap": False, "overlap": round(overlap, 3)}
+    return {"swap": True, "claim": sorted(claim_bases)[0], "quote": sorted(quote_bases)[0],
+            "overlap": round(overlap, 3)}
+
+
 def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Verdict:
     checks: dict = {}
 
@@ -387,6 +410,14 @@ def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Ve
         return Verdict(claim.claim_id, "contradicted",
                        f"claim asserts '{polarity['claim']}' where the quote says "
                        f"'{polarity['quote']}' about '{polarity['term']}'", checks)
+
+    # -- logarithm base -----------------------------------------------------
+    log_swap = _log_base_swap(claim_text, quote)
+    checks["log_base"] = log_swap
+    if log_swap.get("swap"):
+        return Verdict(claim.claim_id, "contradicted",
+                       f"claim uses log base {log_swap['claim']} where the quote uses "
+                       f"base {log_swap['quote']}", checks)
 
     # -- entity swap --------------------------------------------------------
     # A claim about the linked list where the quote is about the array is not a paraphrase.

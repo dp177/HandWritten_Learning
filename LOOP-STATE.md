@@ -22,6 +22,17 @@ that reason alone.
 
 ## Latest round
 
+Round 64, 2026-12-27: logarithm-base rule (D93). `family_v4` 22/24 -> 24/24; `family_v5` (antonym flip,
+generated before the rule) 4/10 unchanged; `family_v2` 30/30, `family_v3` 15/15, tuned set 106/106;
+extractive 17/17 with nothing withheld; bad-citation 25/25 with control 10/10; audits unchanged. Log:
+`eval/log-base-2026-12-27.log`.
+
+Standing numbers: tuned 106/106; held-out v2 30/30, v3 15/15, v4 24/24, v5 4/10; audits 17/20.
+Next: antonym-flip rule judged on `family_v5`, with a sixth family generated first. The 40
+missing_evidence probes still need a writer that can refuse.
+
+## Latest round
+
 Round 63, 2026-12-27: added-condition overlap guard now measures recall against the quote (0.8) instead
 of Jaccard of the pair (D92). `family_v2` 26/30 -> 30/30; `family_v3` 15/15 unchanged; `family_v4`
 (number changed, generated before the change) 22/24 unchanged; tuned set 106/106; extractive 17/17 with

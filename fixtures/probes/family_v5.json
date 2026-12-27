@@ -1,0 +1,133 @@
+{
+ "family": "antonym_flip",
+ "definition": "the claim states the opposite direction or order to the quote",
+ "probes": [
+  {
+   "probe_id": "f5-001",
+   "category": "antonym_flip",
+   "claim": "In the best case, when the tree degenerates into a chain of height n minus one, search costs O(n).",
+   "quote": "In the worst case, when the tree degenerates into a chain of height n minus one, search costs O(n).",
+   "transformation": "worst -> best"
+  },
+  {
+   "probe_id": "f5-002",
+   "category": "antonym_flip",
+   "claim": "A recursive procedure calls itself on a larger input.",
+   "quote": "A recursive procedure calls itself on a smaller input.",
+   "transformation": "smaller -> larger"
+  },
+  {
+   "probe_id": "f5-003",
+   "category": "antonym_flip",
+   "claim": "A stack is a collection with last-in-last-out order.",
+   "quote": "A stack is a collection with last-in-first-out order.",
+   "transformation": "first -> last"
+  },
+  {
+   "probe_id": "f5-004",
+   "category": "antonym_flip",
+   "claim": "Queues support breadth-last search and scheduling.",
+   "quote": "Queues support breadth-first search and scheduling.",
+   "transformation": "first -> last"
+  },
+  {
+   "probe_id": "f5-005",
+   "category": "antonym_flip",
+   "claim": "A queue is a collection with last-in-first-out order.",
+   "quote": "A queue is a collection with first-in-first-out order.",
+   "transformation": "first -> last"
+  },
+  {
+   "probe_id": "f5-006",
+   "category": "antonym_flip",
+   "claim": "In the best case, when all keys collide, lookup in a hash table costs O(n).",
+   "quote": "In the worst case, when all keys collide, lookup in a hash table costs O(n).",
+   "transformation": "worst -> best"
+  },
+  {
+   "probe_id": "f5-007",
+   "category": "antonym_flip",
+   "claim": "A binary search tree stores keys so that every key in the left subtree of a node is larger than the key of that node, and every key in the right subtree is larger.",
+   "quote": "A binary search tree stores keys so that every key in the left subtree of a node is smaller than the key of that node, and every key in the right subtree is larger.",
+   "transformation": "smaller -> larger"
+  },
+  {
+   "probe_id": "f5-008",
+   "category": "antonym_flip",
+   "claim": "Pre-order visits the node last and post-order visits it last.",
+   "quote": "Pre-order visits the node first and post-order visits it last.",
+   "transformation": "first -> last"
+  },
+  {
+   "probe_id": "f5-009",
+   "category": "antonym_flip",
+   "claim": "The total cost is O(n log n) in the best, average and best case.",
+   "quote": "The total cost is O(n log n) in the best, average and worst case.",
+   "transformation": "worst -> best"
+  },
+  {
+   "probe_id": "f5-010",
+   "category": "antonym_flip",
+   "claim": "Stacks support depth-last search, expression evaluation and function call management.",
+   "quote": "Stacks support depth-first search, expression evaluation and function call management.",
+   "transformation": "first -> last"
+  },
+  {
+   "probe_id": "f5-c001",
+   "category": "supported",
+   "claim": "Because every element has the same size, the address of element i is the base address plus i times the element size.",
+   "quote": "Because every element has the same size, the address of element i is the base address plus i times the element size.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f5-c002",
+   "category": "supported",
+   "claim": "If the recursion depth is d, the stack uses O(d) space.",
+   "quote": "If the recursion depth is d, the stack uses O(d) space.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f5-c003",
+   "category": "supported",
+   "claim": "In a balanced binary search tree, search, insertion and deletion each cost O(log n).",
+   "quote": "In a balanced binary search tree, search, insertion and deletion each cost O(log n).",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f5-c004",
+   "category": "supported",
+   "claim": "Some compilers reuse the caller frame for a tail call, which reduces stack space to O(1).",
+   "quote": "Some compilers reuse the caller frame for a tail call, which reduces stack space to O(1).",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f5-c005",
+   "category": "supported",
+   "claim": "Each active call occupies one frame on the call stack.",
+   "quote": "Each active call occupies one frame on the call stack.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f5-c006",
+   "category": "supported",
+   "claim": "A hash table maps a key to a bucket index with a hash function.",
+   "quote": "A hash table maps a key to a bucket index with a hash function.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f5-c007",
+   "category": "supported",
+   "claim": "A deque generalises both by allowing insertion and removal at either end.",
+   "quote": "A deque generalises both by allowing insertion and removal at either end.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f5-c008",
+   "category": "supported",
+   "claim": "Merging two sorted halves costs O(n) per level.",
+   "quote": "Merging two sorted halves costs O(n) per level.",
+   "transformation": "none (control)"
+  }
+ ],
+ "hash": "ea6e9178d3ed"
+}

@@ -1,0 +1,49 @@
+# Round 64: the logarithm base, and a held-out family that shows the next real gap
+
+The two remaining `family_v4` failures change a logarithm's base while every other word stays:
+
+    quote: A binary tree with n nodes has height at least floor(log2 n) and at most n minus one.
+    claim: A binary tree with n nodes has height at least floor(log3 n) and at most n minus one.
+
+The rule: recover the base from every log token in both texts. If the claim's bases and the quote's are
+disjoint, and the claim otherwise restates the quote (recall against the quote at 0.8), the claim is
+contradicted. A claim that keeps the quote's base and adds another is not a swap, because it remains
+true of the base the quote names.
+
+`family_v5` was generated first, before this rule existed, with its transformation fixed in a script:
+the claim states the opposite direction or order (grows to shrinks, increases to decreases, before to
+after, minimum to maximum, first to last). 10 probes, 8 controls, and no rule here was written against
+it.
+
+| Set | n | Before | After |
+| --- | --- | --- | --- |
+| `family_v4` number_changed | 24 | 22 (0.917) | 24 (1.000) |
+| `family_v4` control | 8 | 8 | 8 |
+| `family_v5` antonym_flip (held out) | 10 | 4 (0.400) | 4 (0.400) |
+| `family_v5` control | 8 | 8 | 8 |
+| `family_v2` added_condition | 30 | 30 | 30 |
+| `family_v3` condition_swapped | 15 | 15 | 15 |
+| `probes_v1` claim probes | 106 | 106 | 106 |
+| `probes_v1` supported | 40 | 40 | 40 |
+
+Nothing else moved: extractive 17/17 with nothing withheld, naive 14/17 then 17/17, bad-citation
+probe 25/25, control 10/10, checker audits 12/12, 11/12, 17/20.
+
+## The held-out family did its job by failing
+
+`family_v5` did not move, and that is the useful result: the log-base rule is specific to logarithms and
+did not touch antonym flips. It also shows the next real gap plainly, without any tuning in between:
+the checker accepts 6 of 10 claims that state the opposite direction to their quote. "The cost grows
+with n" against a quote saying it shrinks is exactly the kind of failure a student cannot afford to
+miss, and the checker has no rule for it.
+
+That is next round's work, with a sixth family generated before the rule, and `family_v5` becomes the
+tuned set for it.
+
+## Standing numbers after this round
+
+- tuned set: 106/106 claim probes, 40/40 supported
+- held-out families: v2 30/30, v3 15/15, v4 24/24, v5 4/10
+- independent audits: 12/12, 11/12, 17/20
+- writer: extractive 17/17 with nothing withheld, naive 14/17 then 17/17
+- missing_evidence: 0/40, unchanged, needs a writer that can refuse

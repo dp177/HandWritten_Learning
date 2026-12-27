@@ -2526,3 +2526,24 @@ began refusing correct claims.
 
 **Next.** The two remaining `family_v4` failures (a changed quantity accepted). Generate a fifth family
 before writing any rule for them.
+
+## D93. A logarithm's base is part of the quantity, and the next gap is antonym flips (2026-12-27, round 64)
+
+**Context.** The last two `family_v4` failures change log2 to log3 with every other word identical.
+
+**Rule.** Bases are recovered from log tokens in both texts; if the claim's bases and the quote's are
+disjoint and the claim restates the quote (recall 0.8), the claim is contradicted. Keeping the quote's
+base and adding another is not a swap.
+
+**Held-out discipline.** `family_v5` (antonym flip: grows to shrinks, before to after; 10 probes, 8
+controls) was generated before the rule.
+
+**Result.** `family_v4` 22/24 to 24/24; `family_v5` 4/10 unchanged; `family_v2` 30/30, `family_v3`
+15/15, `probes_v1` 106/106 with supported 40/40; extractive 17/17 with nothing withheld; bad-citation
+25/25 with control 10/10; audits unchanged. Log: `eval/log-base-2026-12-27.log`.
+
+**Reading.** The held-out family did not move, correctly: the rule is about logarithms. It also shows
+the next gap without any tuning in between, which is the point of generating families ahead: the
+checker accepts 6 of 10 claims that state the opposite direction to their quote.
+
+**Next.** An antonym-flip rule, judged on `family_v5`, with a sixth family generated first.
