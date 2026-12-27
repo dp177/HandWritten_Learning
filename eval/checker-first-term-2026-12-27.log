@@ -1,0 +1,42 @@
+# Round 52: no model is reachable, and one more rule takes entity swaps to 25/30
+
+First, the model question, answered plainly: nothing is reachable from this sandbox. There is
+no Ollama endpoint on 127.0.0.1:11434, no model file under the home directory, and no API key
+in the environment. The model-backed contradiction check the review deferred to this point is
+therefore **unmeasured**, and it stays unmeasured until a model path exists. It is recorded as
+a gap rather than estimated.
+
+So the round extended the rule-only checker instead, on the same frozen probe set.
+
+What was added. A sentence is about the first entity it names. When the claim's first domain
+term differs from the quote's, neither contains the other, and the claim's term never appears
+in the quote, the claim has changed the subject even if it also names the quote's term later:
+"when the linked list is full, the array is reallocated" is about a linked list, and its quote
+is about an array.
+
+| Category | n | Before | After |
+| --- | --- | --- | --- |
+| supported | 40 | 40 | 40 |
+| dropped condition | 21 | 12 | 12 |
+| inverted ratio | 10 | 6 | 6 |
+| wrong entity | 30 | 18 | 25 |
+| negation | 12 | 6 | 6 |
+| missing evidence | 40 | 0 | 0 (by construction) |
+| **all** | **153** | **82** | **89** |
+
+89/153 = 0.582, interval 0.50 to 0.66. The three hand-labelled audits are unchanged at 12/12,
+11/12 and 17/20, so the gain costs nothing on the sets written by hand.
+
+Rejected in the same round, and recorded because it looked promising. A window rule for
+negation paraphrases: take the words around each negator in the quote and fire when the claim
+contains them in order. It took negations from 6/12 to 11/12, but it also took supported probes
+from 40/40 to 37/40 and the audits from 11/12 to 10/12 and 17/20 to 15/20. A rule that gains
+five lines and loses five, three of them on the control, is not a gain. Not shipped.
+
+Everything else holds: extractive faithfulness 17/17, naive writer 14/17 first pass and 17/17
+after repair, wrong-citation probe 25/25 with control 10/10, tests 149.
+
+Where the checker now stands on the probe set: 89/153. The failures are 9 dropped conditions,
+4 inverted ratios, 5 entity swaps, 6 negations, and the 40 missing-evidence probes that the
+extractive writer cannot refuse. Every remaining failure needs the meaning of a sentence rather
+than the words in it, which is the model-backed check, and that check cannot be measured here.

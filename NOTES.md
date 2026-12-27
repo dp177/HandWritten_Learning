@@ -2746,3 +2746,27 @@ of their quotes, because the generator's swap sometimes changed nothing. Fixed i
 the probe file regenerated, and both the before and after numbers are measured on the corrected
 set. That is the third fixture bug this loop has found, all of them of the same species: an
 artefact that made the code look better than it was.
+
+## Round 52: no model here, one more rule, and a rule refused
+
+The honest first line of this round is that nothing is reachable. No Ollama endpoint on
+127.0.0.1:11434, no model file, no API key. The model-backed contradiction check that the review
+put at this point in the order of work cannot be measured in this sandbox, so it is recorded as
+unmeasured rather than estimated, and the README carries a row that says so.
+
+What could be done without a model was one more rule, and it is a good one: a sentence is about
+the first entity it names. When the claim's first domain term differs from the quote's, neither
+contains the other, and the claim's term never appears in the quote, the claim has changed the
+subject even if it mentions the quote's term later. "When the linked list is full, the array is
+reallocated" is about a linked list; its quote is about an array. Entity swaps went from 18/30 to
+25/30, the probe set from 82/153 to 89/153, and the three hand-labelled audits did not move.
+
+One rule was written, measured and thrown away. A window rule for negation paraphrases, taking
+the words around each negator and firing when the claim contains them in order, took negations
+from 6/12 to 11/12 and looked like the best thing in the round until the control was read: it
+took supported probes from 40/40 to 37/40 and both audits down with them. Five gained, five lost,
+three of the losses on the control. That is the value of keeping a positive control in every
+measurement, and it is now the second rule this loop has rejected on exactly that evidence.
+
+The checker stands at 89/153. Every remaining failure needs the meaning of a sentence rather than
+the words in it.

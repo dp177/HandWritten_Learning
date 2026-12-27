@@ -2233,3 +2233,25 @@ on the corrected set.
 **What is left.** Half of each category: a swap inside a sentence that names several entities,
 and a prohibition paraphrased rather than repeated. Both need the meaning of a sentence, which
 is the model-backed check the review deferred until this point.
+
+## D81. A sentence is about its first entity, and the model-backed check stays unmeasured (2026-12-27, round 52)
+
+**Context.** D80 left half of each of the checker's two worst categories open, and the review's
+next step is a model-backed check. No model is reachable from this sandbox: no Ollama endpoint,
+no model file, no API key.
+
+**Choice.** Record the model row as unmeasured rather than estimated, and take the one
+rule-only gain still available: a claim whose first domain term differs from the quote's, with
+neither containing the other and the claim's term absent from the quote, has changed the subject
+even when it names the quote's term later.
+
+**Measured.** Probe set 82/153 to 89/153 (entity 18/30 to 25/30); audits unchanged at 12/12,
+11/12, 17/20; supported 40/40. Log: `eval/checker-first-term-2026-12-27.log`.
+
+**Rejected in the same round.** A window rule for negation paraphrases took negations 6/12 to
+11/12 but cost supported probes 40/40 to 37/40 and both audit sets. A rule that gains five and
+loses five, three on the control, is not a gain.
+
+**What is left.** 9 dropped conditions, 4 inverted ratios, 5 entity swaps, 6 negations, and the
+40 missing-evidence probes the extractive writer cannot refuse. Every one needs the meaning of a
+sentence. The model-backed check is the only thing that closes them, and it needs a model path.

@@ -6,6 +6,17 @@ summary; fix this file.
 
 ## Latest round
 
+Round 52, 2026-12-27: no model is reachable from this sandbox (no Ollama endpoint, no model file,
+no API key), so the model-backed contradiction check is recorded as unmeasured rather than
+estimated. One more rule-only gain shipped: a sentence is about its first entity, so a claim whose
+first domain term differs from the quote's has changed the subject. Entity swaps 18/30 to 25/30,
+probe set 82/153 to 89/153, audits unchanged at 12/12, 11/12, 17/20, supported 40/40. A negation
+window rule was measured and rejected: it gained five lines and lost five, three on the control.
+D81. Log: `eval/checker-first-term-2026-12-27.log`. Next: a model path is the blocker for the rest
+of the review's order, so either find one or work the categories that do not need it.
+
+## Latest round
+
 Round 51, 2026-12-27: two narrow checks closed most of the checker's worst two categories. Entity
 swaps 6/30 to 18/30 and negations 0/12 to 6/12, taking the frozen probe set from 64/153 to 82/153
 (interval 0.46 to 0.61); audits 12/12, 11/12, 17/20; faithfulness, the wrong-citation probe and

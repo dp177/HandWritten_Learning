@@ -139,3 +139,25 @@ def test_the_positive_of_a_prohibition_is_contradicted():
     ok = verify_claim(Claim("c2", "b", "The cost does not grow with the number of elements.",
                             neg_span.span_id, neg_quote), neg_span, {neg_span.span_id})
     assert ok.verdict == "supported", ok.reason
+
+
+def test_the_checker_catches_most_of_the_probe_sets_entity_swaps():
+    """A rate test tied to the frozen probe set, rather than one hand-written example: the
+    entity checks are worth what they catch on the probes, which is 25 of 30 after the
+    first-term rule and 18 of 30 before it."""
+    import json
+    from pathlib import Path
+
+    from notes_after_midterms.agents.verifier import verify_claim
+    from notes_after_midterms.models import Claim
+
+    root = Path(__file__).resolve().parents[1]
+    probes = json.loads((root / "fixtures" / "probes" / "probes_v1.json").read_text())["probes"]
+    swaps = [p for p in probes if p["category"] == "wrong_entity"]
+    caught = 0
+    for probe in swaps:
+        span = _span(probe["quote"])
+        verdict = verify_claim(Claim("c", "b", probe["claim"], span.span_id, probe["quote"]),
+                               span, {span.span_id})
+        caught += verdict.verdict != "supported"
+    assert caught >= 25, f"{caught}/{len(swaps)}"

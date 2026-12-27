@@ -236,6 +236,20 @@ def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Ve
     # while the quote names a different term of the same kind, is stating another thing.
     claim_terms_entities = [t for t in _terms(claim_text)]
     quote_terms_entities = set(_terms(quote))
+    # The first term each line names is the one the sentence is about. When those differ
+    # and neither contains the other, the claim has changed the subject even if it also
+    # mentions the quote's term somewhere later: "when the linked list is full, the array
+    # is reallocated" is about a linked list, and its quote is about an array.
+    if claim_terms_entities and quote_terms_entities:
+        first_claim = claim_terms_entities[0]
+        first_quote = _terms(quote)[0]
+        if (first_claim != first_quote
+                and first_claim not in quote_terms_entities
+                and first_quote not in claim_terms_entities
+                and first_claim not in first_quote and first_quote not in first_claim):
+            return Verdict(claim.claim_id, "contradicted",
+                           f"the claim is about {first_claim} where the quote is about {first_quote}",
+                           checks)
     for term in claim_terms_entities:
         if term in quote_terms_entities:
             continue
