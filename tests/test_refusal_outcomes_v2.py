@@ -29,11 +29,13 @@ def test_the_harness_fix_doubled_the_row_without_touching_the_model():
     assert len(V2.read_text().splitlines()) == 40
 
 
-def test_the_rejected_parser_scored_worse_and_stays_rejected():
-    """Recorded so a later round does not re-adopt it as an obvious improvement: it scored 27/40 on the
-    same stored replies, three worse than the parser it was meant to fix."""
-    assert _count(V2B, "kept") == 27
-    assert _count(V2B, "kept") < _count(V2, "kept")
+def test_the_rejected_parser_is_no_longer_worse_than_the_shipped_one():
+    """D101 rejected this parser on 27/40 against 30/40. On the 2026-12-27 re-run of the same stored replies
+    with the two sentence guards in the checker it scores 31/40, the same as the shipped parser: the reason it
+    was rejected no longer exists on this set, and the rejection stands on D103's ground instead (three parsers
+    within a row of each other cannot choose), not on it being worse."""
+    assert _count(V2B, "kept") == 31
+    assert _count(V2B, "kept") == _count(V2, "kept")
 
 
 def test_most_quotes_still_fall_back_to_the_heuristic():
