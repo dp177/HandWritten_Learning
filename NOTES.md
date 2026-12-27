@@ -2670,3 +2670,27 @@ Both recommendations cost more than the options I had framed, and both are more 
 the current numbers can support. The next rounds follow its order: a frozen balanced probe set,
 then span selection, then a three-way writer comparison on identical probes, then the checker by
 residual category, then the topic labels.
+
+## Round 49: the probe set the review asked for, and the baseline on it
+
+The review's first step was a frozen, balanced probe set, because twenty probes cannot
+support a rate. This round built it from the notes: 153 probes over six categories, hash
+frozen, covered by tests that fail if it drifts. The review asked for 200 and the source
+gives 153; the missing 47 are ratio and negation sentences that one textbook unit and six
+note pages do not contain, and I recorded the gap rather than padding it with paraphrases,
+which is exactly the failure the review warned about.
+
+The baseline is the interesting part. The shipped pipeline scores 64/153, interval 0.34 to
+0.50. Supported 40/40, dropped conditions 12/21, inverted ratios 6/10, entity swaps 6/30,
+negations 0/12, missing evidence 0/40.
+
+The last row is not a measurement: the extractive writer copies a span and has no refusal
+path, so it cannot score anything else. It is labelled as such in the run record, and the
+span selector is what will measure it. Everything else is the checker, and the pattern from
+the 32-pair audit holds at four times the sample: strong on restatements, weak on dropped
+conditions, and nearly blind to entity swaps and negations, which are the two categories
+that need the meaning of a sentence rather than the words it shares.
+
+The intervals are half the point. At ten inverted-ratio probes the interval is 0.31 to 0.83,
+so the honest sentence is "between a third and five sixths", not "60%". That is the habit
+the twenty-probe refusal number lacked.

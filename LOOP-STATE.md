@@ -6,6 +6,15 @@ summary; fix this file.
 
 ## Latest round
 
+Round 49, 2026-12-27: built the frozen probe set the review asked for, `fixtures/probes/probes_v1.json`,
+153 probes over six categories with a content hash and two drift tests. Baseline on it: 64/153 =
+0.418 (interval 0.34 to 0.50); supported 40/40, dropped_condition 12/21, inverted_ratio 6/10,
+wrong_entity 6/30, negation 0/12, missing_evidence 0/40 (true by construction, the extractive
+writer cannot refuse). D78. Log: `eval/probe-set-baseline-2026-12-27.log`. Next per the review's
+order: span selection with an explicit NONE, measured on this set.
+
+## Latest round
+
 2026-12-27, review round: Daksh had his ChatGPT review the two decisions open since D58 and D60
 (reply saved in `critique/2026-12-27-chatgpt-design-decisions.md`, recorded as D76 and D77). Depth
 band: label ~20 more topics with explicit criteria, baselines and unseen topics, and treat the

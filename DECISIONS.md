@@ -2157,3 +2157,28 @@ errors of that architecture are measured.
 selection with NONE; (3) compare extractive, generative and selector writers on identical probes;
 (4) improve the checker by residual failure category; (5) label topics and re-evaluate the depth
 composite against baselines.
+
+## D78. The frozen probe set exists, and the shipped pipeline scores 64/153 on it (2026-12-27, round 49)
+
+**Context.** D77 adopted the review's order of work, whose first step is a frozen, balanced
+evaluation set.
+
+**Built.** `fixtures/probes/probes_v1.json`: 153 probes over six categories, generated from
+the notes by `scripts/make_probe_set.py`, carrying a content hash and covered by two tests
+that fail if the set drifts. The review asked for 200; the source supplies 40 supported and
+40 missing-evidence probes in full and is short of ratio and negation sentences, so the set
+is 153 with the shortfall recorded rather than padded with paraphrases.
+
+**Baseline.** 64/153 = 0.418, interval 0.34 to 0.50. By category: supported 40/40,
+dropped_condition 12/21, inverted_ratio 6/10, wrong_entity 6/30, negation 0/12,
+missing_evidence 0/40. The last row is true by construction because the extractive writer
+has no refusal path, and the run record labels it that way. Log:
+`eval/probe-set-baseline-2026-12-27.log`.
+
+**What it establishes.** The checker's weakness is concentrated in the two categories that
+need meaning rather than shared words, entity swaps and negations, at a sample four times
+the size of the audit that first showed it. It also gives every later comparison in the
+review's order of work a fixed denominator.
+
+**Next.** Span selection with an explicit NONE, measured on this set against the extractive
+baseline, which is the review's step two.

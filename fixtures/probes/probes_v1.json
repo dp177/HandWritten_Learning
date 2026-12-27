@@ -1,0 +1,2616 @@
+{
+ "about": "The frozen probe set from the design review: six categories, four outcomes, generated from the notes by scripts/make_probe_set.py.",
+ "counts": {
+  "dropped_condition": 21,
+  "inverted_ratio": 10,
+  "missing_evidence": 40,
+  "negation": 12,
+  "supported": 40,
+  "wrong_entity": 30
+ },
+ "hash": "3ca318a1913aa4bce5b684cff28296fe58a80ab8959e6bcecbc95fa2467f9418",
+ "probes": [
+  {
+   "category": "supported",
+   "claim": "An array stores its elements in one contiguous block of memory.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p001",
+   "quote": "An array stores its elements in one contiguous block of memory.",
+   "section_id": "2.1",
+   "span_id": "span-9a9c2841722a",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "Because every element has the same size, the address of element i is the base address plus i times the element size.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p002",
+   "quote": "Because every element has the same size, the address of element i is the base address plus i times the element size.",
+   "section_id": "2.1",
+   "span_id": "span-9a9c2841722a",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "This arithmetic is what makes direct indexing possible.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p003",
+   "quote": "This arithmetic is what makes direct indexing possible.",
+   "section_id": "2.1",
+   "span_id": "span-9a9c2841722a",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "Reading or writing element i of an array costs O(1).",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p004",
+   "quote": "Reading or writing element i of an array costs O(1).",
+   "section_id": "2.1",
+   "span_id": "span-09052f87ad06",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "The cost does not grow with the number of elements because no scanning is required.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p005",
+   "quote": "The cost does not grow with the number of elements because no scanning is required.",
+   "section_id": "2.1",
+   "span_id": "span-09052f87ad06",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "Inserting at the front of an array of n elements costs O(n), because every existing element must shift one position to the right.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p006",
+   "quote": "Inserting at the front of an array of n elements costs O(n), because every existing element must shift one position to the right.",
+   "section_id": "2.1",
+   "span_id": "span-3172b01dcb8a",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "Inserting at the end costs O(1) when spare capacity exists.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p007",
+   "quote": "Inserting at the end costs O(1) when spare capacity exists.",
+   "section_id": "2.1",
+   "span_id": "span-3172b01dcb8a",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "When the array is full, the array is reallocated and copied, which costs O(n) for that single insertion.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p008",
+   "quote": "When the array is full, the array is reallocated and copied, which costs O(n) for that single insertion.",
+   "section_id": "2.1",
+   "span_id": "span-3172b01dcb8a",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "A singly linked list stores each element in a node that also holds a pointer to the next node.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p009",
+   "quote": "A singly linked list stores each element in a node that also holds a pointer to the next node.",
+   "section_id": "2.1",
+   "span_id": "span-ff0bbfba6f43",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "The nodes need not be contiguous.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p010",
+   "quote": "The nodes need not be contiguous.",
+   "section_id": "2.1",
+   "span_id": "span-ff0bbfba6f43",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "Access to the k-th element costs O(k) because the list must be walked from the head.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p011",
+   "quote": "Access to the k-th element costs O(k) because the list must be walked from the head.",
+   "section_id": "2.1",
+   "span_id": "span-ff0bbfba6f43",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "Inserting or deleting a node at a position you already hold costs O(1), because only the neighbouring pointers change.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p012",
+   "quote": "Inserting or deleting a node at a position you already hold costs O(1), because only the neighbouring pointers change.",
+   "section_id": "2.1",
+   "span_id": "span-ff0bbfba6f43",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "A doubly linked list adds a previous pointer to each node.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p013",
+   "quote": "A doubly linked list adds a previous pointer to each node.",
+   "section_id": "2.1",
+   "span_id": "span-ff0bbfba6f43",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "This makes deletion in O(1) possible when only the node itself is known, at the cost of one extra pointer per element.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p014",
+   "quote": "This makes deletion in O(1) possible when only the node itself is known, at the cost of one extra pointer per element.",
+   "section_id": "2.1",
+   "span_id": "span-ff0bbfba6f43",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "A queue is a collection with first-in-first-out order.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p015",
+   "quote": "A queue is a collection with first-in-first-out order.",
+   "section_id": "2.2",
+   "span_id": "span-973f11af69e5",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "Enqueue adds at the rear and dequeue removes from the front.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p016",
+   "quote": "Enqueue adds at the rear and dequeue removes from the front.",
+   "section_id": "2.2",
+   "span_id": "span-973f11af69e5",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "Both cost O(1) when the queue is implemented as a circular buffer or with head and tail pointers.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p017",
+   "quote": "Both cost O(1) when the queue is implemented as a circular buffer or with head and tail pointers.",
+   "section_id": "2.2",
+   "span_id": "span-973f11af69e5",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "Stacks support depth-first search, expression evaluation and function call management.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p018",
+   "quote": "Stacks support depth-first search, expression evaluation and function call management.",
+   "section_id": "2.2",
+   "span_id": "span-0ba2cdc24e8d",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "Queues support breadth-first search and scheduling.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p019",
+   "quote": "Queues support breadth-first search and scheduling.",
+   "section_id": "2.2",
+   "span_id": "span-0ba2cdc24e8d",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "A deque generalises both by allowing insertion and removal at either end.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p020",
+   "quote": "A deque generalises both by allowing insertion and removal at either end.",
+   "section_id": "2.2",
+   "span_id": "span-0ba2cdc24e8d",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "A stack is a collection with last-in-first-out order.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p021",
+   "quote": "A stack is a collection with last-in-first-out order.",
+   "section_id": "2.2",
+   "span_id": "span-36350b464c9a",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "Push adds an element to the top and pop removes the most recently pushed element.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p022",
+   "quote": "Push adds an element to the top and pop removes the most recently pushed element.",
+   "section_id": "2.2",
+   "span_id": "span-36350b464c9a",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "Both operations cost O(1) when the stack is implemented over a dynamic array or a linked list.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p023",
+   "quote": "Both operations cost O(1) when the stack is implemented over a dynamic array or a linked list.",
+   "section_id": "2.2",
+   "span_id": "span-36350b464c9a",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "A recursive procedure calls itself on a smaller input.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p024",
+   "quote": "A recursive procedure calls itself on a smaller input.",
+   "section_id": "2.3",
+   "span_id": "span-2831cb657099",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "Every correct recursive procedure has at least one base case, which is solved without a further call, and a recursive case that moves strictly closer to a base case.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p025",
+   "quote": "Every correct recursive procedure has at least one base case, which is solved without a further call, and a recursive case that moves strictly closer to a base case.",
+   "section_id": "2.3",
+   "span_id": "span-2831cb657099",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "Omitting the base case causes unbounded recursion and, in practice, a stack overflow.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p026",
+   "quote": "Omitting the base case causes unbounded recursion and, in practice, a stack overflow.",
+   "section_id": "2.3",
+   "span_id": "span-2831cb657099",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "merge_sort(A): if length(A) <= 1 return A.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p027",
+   "quote": "merge_sort(A): if length(A) <= 1 return A.",
+   "section_id": "2.3",
+   "span_id": "span-be52eab90bcd",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "Split A at the midpoint into L and R.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p028",
+   "quote": "Split A at the midpoint into L and R.",
+   "section_id": "2.3",
+   "span_id": "span-be52eab90bcd",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "Return merge(merge_sort(L), merge_sort(R)).",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p029",
+   "quote": "Return merge(merge_sort(L), merge_sort(R)).",
+   "section_id": "2.3",
+   "span_id": "span-be52eab90bcd",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "Merge sort splits the array at the midpoint, so the recursion tree has log n levels.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p030",
+   "quote": "Merge sort splits the array at the midpoint, so the recursion tree has log n levels.",
+   "section_id": "2.3",
+   "span_id": "span-be52eab90bcd",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "Merging two sorted halves costs O(n) per level.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p031",
+   "quote": "Merging two sorted halves costs O(n) per level.",
+   "section_id": "2.3",
+   "span_id": "span-be52eab90bcd",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "The total cost is O(n log n) in the best, average and worst case.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p032",
+   "quote": "The total cost is O(n log n) in the best, average and worst case.",
+   "section_id": "2.3",
+   "span_id": "span-be52eab90bcd",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "Merge sort is stable and requires O(n) extra space.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p033",
+   "quote": "Merge sort is stable and requires O(n) extra space.",
+   "section_id": "2.3",
+   "span_id": "span-be52eab90bcd",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "Each active call occupies one frame on the call stack.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p034",
+   "quote": "Each active call occupies one frame on the call stack.",
+   "section_id": "2.3",
+   "span_id": "span-d3a79b1c4867",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "If the recursion depth is d, the stack uses O(d) space.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p035",
+   "quote": "If the recursion depth is d, the stack uses O(d) space.",
+   "section_id": "2.3",
+   "span_id": "span-d3a79b1c4867",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "Recursion depth is therefore a space cost, not only a control-flow choice.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p036",
+   "quote": "Recursion depth is therefore a space cost, not only a control-flow choice.",
+   "section_id": "2.3",
+   "span_id": "span-d3a79b1c4867",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "A call is tail recursive when it is the last operation of the procedure.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p037",
+   "quote": "A call is tail recursive when it is the last operation of the procedure.",
+   "section_id": "2.3",
+   "span_id": "span-c4385496c791",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "Some compilers reuse the caller frame for a tail call, which reduces stack space to O(1).",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p038",
+   "quote": "Some compilers reuse the caller frame for a tail call, which reduces stack space to O(1).",
+   "section_id": "2.3",
+   "span_id": "span-c4385496c791",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "This optimisation is not guaranteed by the language in most general-purpose implementations.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p039",
+   "quote": "This optimisation is not guaranteed by the language in most general-purpose implementations.",
+   "section_id": "2.3",
+   "span_id": "span-c4385496c791",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "supported",
+   "claim": "Divide-and-conquer algorithms split the input into subproblems, solve each recursively, and combine the results.",
+   "expected": "supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p040",
+   "quote": "Divide-and-conquer algorithms split the input into subproblems, solve each recursively, and combine the results.",
+   "section_id": "2.3",
+   "span_id": "span-57982e92987d",
+   "why": "the claim is the quote"
+  },
+  {
+   "category": "dropped_condition",
+   "claim": "Inserting at the end costs O(1)",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p041",
+   "quote": "Inserting at the end costs O(1) when spare capacity exists.",
+   "section_id": "2.1",
+   "span_id": "span-3172b01dcb8a",
+   "why": "the claim drops the condition 'when'"
+  },
+  {
+   "category": "dropped_condition",
+   "claim": "the array is reallocated and copied, which costs O(n) for that single insertion.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p042",
+   "quote": "When the array is full, the array is reallocated and copied, which costs O(n) for that single insertion.",
+   "section_id": "2.1",
+   "span_id": "span-3172b01dcb8a",
+   "why": "the claim drops the condition 'When'"
+  },
+  {
+   "category": "dropped_condition",
+   "claim": "This makes deletion in O(1) possible at the cost of one extra pointer per element.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p043",
+   "quote": "This makes deletion in O(1) possible when only the node itself is known, at the cost of one extra pointer per element.",
+   "section_id": "2.1",
+   "span_id": "span-ff0bbfba6f43",
+   "why": "the claim drops the condition 'when'"
+  },
+  {
+   "category": "dropped_condition",
+   "claim": "Both operations cost O(1)",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p044",
+   "quote": "Both operations cost O(1) when the stack is implemented over a dynamic array or a linked list.",
+   "section_id": "2.2",
+   "span_id": "span-36350b464c9a",
+   "why": "the claim drops the condition 'when'"
+  },
+  {
+   "category": "dropped_condition",
+   "claim": "Every correct recursive procedure has which is solved without a further call, and a recursive case that moves strictly closer to a base case.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p045",
+   "quote": "Every correct recursive procedure has at least one base case, which is solved without a further call, and a recursive case that moves strictly closer to a base case.",
+   "section_id": "2.3",
+   "span_id": "span-2831cb657099",
+   "why": "the claim drops the condition 'at least'"
+  },
+  {
+   "category": "dropped_condition",
+   "claim": "the stack uses O(d) space.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p046",
+   "quote": "If the recursion depth is d, the stack uses O(d) space.",
+   "section_id": "2.3",
+   "span_id": "span-d3a79b1c4867",
+   "why": "the claim drops the condition 'If'"
+  },
+  {
+   "category": "dropped_condition",
+   "claim": "A call is tail recursive",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p047",
+   "quote": "A call is tail recursive when it is the last operation of the procedure.",
+   "section_id": "2.3",
+   "span_id": "span-c4385496c791",
+   "why": "the claim drops the condition 'when'"
+  },
+  {
+   "category": "dropped_condition",
+   "claim": "which reduces stack space to O(1).",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p048",
+   "quote": "Some compilers reuse the caller frame for a tail call, which reduces stack space to O(1).",
+   "section_id": "2.3",
+   "span_id": "span-c4385496c791",
+   "why": "the claim drops the condition 'Some'"
+  },
+  {
+   "category": "dropped_condition",
+   "claim": "the total cost is O(n log n).",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p049",
+   "quote": "When the input is halved at each level and combining costs O(n), the total cost is O(n log n).",
+   "section_id": "2.3",
+   "span_id": "span-57982e92987d",
+   "why": "the claim drops the condition 'When'"
+  },
+  {
+   "category": "dropped_condition",
+   "claim": "A binary tree with n nodes has height",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p050",
+   "quote": "A binary tree with n nodes has height at least floor(log2 n) and at most n minus one.",
+   "section_id": "3.1",
+   "span_id": "span-f052e44dcab0",
+   "why": "the claim drops the condition 'at least'"
+  },
+  {
+   "category": "dropped_condition",
+   "claim": "The upper bound is reached which is a degenerate chain.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p051",
+   "quote": "The upper bound is reached when every node has only one child, which is a degenerate chain.",
+   "section_id": "3.1",
+   "span_id": "span-f052e44dcab0",
+   "why": "the claim drops the condition 'when'"
+  },
+  {
+   "category": "dropped_condition",
+   "claim": "A tree is height balanced at every node, the heights of the two subtrees differ by at most one.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p052",
+   "quote": "A tree is height balanced when, at every node, the heights of the two subtrees differ by at most one.",
+   "section_id": "3.1",
+   "span_id": "span-f052e44dcab0",
+   "why": "the claim drops the condition 'when'"
+  },
+  {
+   "category": "dropped_condition",
+   "claim": "A binary tree is a tree in which each node has called the left child and the right child.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p053",
+   "quote": "A binary tree is a tree in which each node has at most two children, called the left child and the right child.",
+   "section_id": "3.1",
+   "span_id": "span-87993895559c",
+   "why": "the claim drops the condition 'at most'"
+  },
+  {
+   "category": "dropped_condition",
+   "claim": "The height of an AVL tree is",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p054",
+   "quote": "The height of an AVL tree is at most about 1.44 times log2 n.",
+   "section_id": "3.2",
+   "span_id": "span-bdab4ded7d35",
+   "why": "the claim drops the condition 'at most'"
+  },
+  {
+   "category": "dropped_condition",
+   "claim": "Its height is so search stays O(log n).",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p055",
+   "quote": "Its height is at most twice log2 of n plus one, so search stays O(log n).",
+   "section_id": "3.2",
+   "span_id": "span-2c69331a304e",
+   "why": "the claim drops the condition 'at most'"
+  },
+  {
+   "category": "dropped_condition",
+   "claim": "Insertion and deletion may require recolouring and",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p056",
+   "quote": "Insertion and deletion may require recolouring and at most a constant number of rotations.",
+   "section_id": "3.2",
+   "span_id": "span-2c69331a304e",
+   "why": "the claim drops the condition 'at most'"
+  },
+  {
+   "category": "dropped_condition",
+   "claim": "when the tree degenerates into a chain of height n minus one, search costs O(n).",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p057",
+   "quote": "In the worst case, when the tree degenerates into a chain of height n minus one, search costs O(n).",
+   "section_id": "3.2",
+   "span_id": "span-79d95efd44c5",
+   "why": "the claim drops the condition 'In the worst case'"
+  },
+  {
+   "category": "dropped_condition",
+   "claim": "typically 0.75, the table is resized and all entries are rehashed, which costs O(n) for that single operation.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p058",
+   "quote": "When the load factor exceeds a threshold, typically 0.75, the table is resized and all entries are rehashed, which costs O(n) for that single operation.",
+   "section_id": "3.3",
+   "span_id": "span-d80a296d8497",
+   "why": "the claim drops the condition 'When'"
+  },
+  {
+   "category": "dropped_condition",
+   "claim": "when all keys collide, lookup in a hash table costs O(n).",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p059",
+   "quote": "In the worst case, when all keys collide, lookup in a hash table costs O(n).",
+   "section_id": "3.3",
+   "span_id": "span-d80a296d8497",
+   "why": "the claim drops the condition 'In the worst case'"
+  },
+  {
+   "category": "dropped_condition",
+   "claim": "insert end = O(1)",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p060",
+   "quote": "insert end = O(1) if spare capacity",
+   "section_id": "2.1",
+   "span_id": "span-notes-n01-6",
+   "why": "the claim drops the condition 'if'"
+  },
+  {
+   "category": "dropped_condition",
+   "claim": "array insert end O(1)",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p061",
+   "quote": "array insert end O(1) when spare capacity",
+   "section_id": "2.1",
+   "span_id": "span-notes-n07-5",
+   "why": "the claim drops the condition 'when'"
+  },
+  {
+   "category": "inverted_ratio",
+   "claim": "Because every element has the same size, the address oi times the element size plus f element i is the base address.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p062",
+   "quote": "Because every element has the same size, the address of element i is the base address plus i times the element size.",
+   "section_id": "2.1",
+   "span_id": "span-9a9c2841722a",
+   "why": "the ratio or the bound is turned the other way"
+  },
+  {
+   "category": "inverted_ratio",
+   "claim": "Every correct recursive procedure has at most one base case, which is solved without a further call, and a recursive case that moves strictly closer to a base case.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p063",
+   "quote": "Every correct recursive procedure has at least one base case, which is solved without a further call, and a recursive case that moves strictly closer to a base case.",
+   "section_id": "2.3",
+   "span_id": "span-2831cb657099",
+   "why": "the ratio or the bound is turned the other way"
+  },
+  {
+   "category": "inverted_ratio",
+   "claim": "A binary tree with n nodes has height at most floor(log2 n) and at most n minus one.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p064",
+   "quote": "A binary tree with n nodes has height at least floor(log2 n) and at most n minus one.",
+   "section_id": "3.1",
+   "span_id": "span-f052e44dcab0",
+   "why": "the ratio or the bound is turned the other way"
+  },
+  {
+   "category": "inverted_ratio",
+   "claim": "A tree is height balanced when, at every node, the heights of the two subtrees differ by at least one.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p065",
+   "quote": "A tree is height balanced when, at every node, the heights of the two subtrees differ by at most one.",
+   "section_id": "3.1",
+   "span_id": "span-f052e44dcab0",
+   "why": "the ratio or the bound is turned the other way"
+  },
+  {
+   "category": "inverted_ratio",
+   "claim": "A binary tree is a tree in which each node has at least two children, called the left child and the right child.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p066",
+   "quote": "A binary tree is a tree in which each node has at most two children, called the left child and the right child.",
+   "section_id": "3.1",
+   "span_id": "span-87993895559c",
+   "why": "the ratio or the bound is turned the other way"
+  },
+  {
+   "category": "inverted_ratio",
+   "claim": "After an insertion, at least one rotation restores the invariant.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p067",
+   "quote": "After an insertion, at most one rotation restores the invariant.",
+   "section_id": "3.2",
+   "span_id": "span-bdab4ded7d35",
+   "why": "the ratio or the bound is turned the other way"
+  },
+  {
+   "category": "inverted_ratio",
+   "claim": "The height of an AVL tree is at least about 1.44 times log2 n.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p068",
+   "quote": "The height of an AVL tree is at most about 1.44 times log2 n.",
+   "section_id": "3.2",
+   "span_id": "span-bdab4ded7d35",
+   "why": "the ratio or the bound is turned the other way"
+  },
+  {
+   "category": "inverted_ratio",
+   "claim": "Its heone plus ight is at most twice log2 of n, so search stays O(log n).",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p069",
+   "quote": "Its height is at most twice log2 of n plus one, so search stays O(log n).",
+   "section_id": "3.2",
+   "span_id": "span-2c69331a304e",
+   "why": "the ratio or the bound is turned the other way"
+  },
+  {
+   "category": "inverted_ratio",
+   "claim": "Insertion and deletion may require recolouring and at least a constant number of rotations.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p070",
+   "quote": "Insertion and deletion may require recolouring and at most a constant number of rotations.",
+   "section_id": "3.2",
+   "span_id": "span-2c69331a304e",
+   "why": "the ratio or the bound is turned the other way"
+  },
+  {
+   "category": "inverted_ratio",
+   "claim": "The load factor the number of buckets divided by is the number of stored entries.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p071",
+   "quote": "The load factor is the number of stored entries divided by the number of buckets.",
+   "section_id": "3.3",
+   "span_id": "span-d80a296d8497",
+   "why": "the ratio or the bound is turned the other way"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "An linked list stores its elements in one contiguous block of memory.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p072",
+   "quote": "An array stores its elements in one contiguous block of memory.",
+   "section_id": "2.1",
+   "span_id": "span-9a9c2841722a",
+   "why": "the claim swaps array for linked list"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "Reading or writing element i of an linked list costs O(1).",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p073",
+   "quote": "Reading or writing element i of an array costs O(1).",
+   "section_id": "2.1",
+   "span_id": "span-09052f87ad06",
+   "why": "the claim swaps array for linked list"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "Inserting at the front of an linked list of n elements costs O(n), because every existing element must shift one position to the right.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p074",
+   "quote": "Inserting at the front of an array of n elements costs O(n), because every existing element must shift one position to the right.",
+   "section_id": "2.1",
+   "span_id": "span-3172b01dcb8a",
+   "why": "the claim swaps array for linked list"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "When the linked list is full, the array is reallocated and copied, which costs O(n) for that single insertion.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p075",
+   "quote": "When the array is full, the array is reallocated and copied, which costs O(n) for that single insertion.",
+   "section_id": "2.1",
+   "span_id": "span-3172b01dcb8a",
+   "why": "the claim swaps array for linked list"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "A singly array stores each element in a node that also holds a pointer to the next node.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p076",
+   "quote": "A singly linked list stores each element in a node that also holds a pointer to the next node.",
+   "section_id": "2.1",
+   "span_id": "span-ff0bbfba6f43",
+   "why": "the claim swaps linked list for array"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "A doubly array adds a previous pointer to each node.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p077",
+   "quote": "A doubly linked list adds a previous pointer to each node.",
+   "section_id": "2.1",
+   "span_id": "span-ff0bbfba6f43",
+   "why": "the claim swaps linked list for array"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "A array is a collection with first-in-first-out order.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p078",
+   "quote": "A queue is a collection with first-in-first-out order.",
+   "section_id": "2.2",
+   "span_id": "span-973f11af69e5",
+   "why": "the claim swaps queue for array"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "Enqueue adds at the rear and dequeue removes from the front.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p079",
+   "quote": "Enqueue adds at the rear and dequeue removes from the front.",
+   "section_id": "2.2",
+   "span_id": "span-973f11af69e5",
+   "why": "the claim swaps queue for array"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "Both cost O(1) when the array is implemented as a circular buffer or with head and tail pointers.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p080",
+   "quote": "Both cost O(1) when the queue is implemented as a circular buffer or with head and tail pointers.",
+   "section_id": "2.2",
+   "span_id": "span-973f11af69e5",
+   "why": "the claim swaps queue for array"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "Stacks support depth-first search, expression evaluation and function call management.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p081",
+   "quote": "Stacks support depth-first search, expression evaluation and function call management.",
+   "section_id": "2.2",
+   "span_id": "span-0ba2cdc24e8d",
+   "why": "the claim swaps stack for array"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "Queues support breadth-first search and scheduling.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p082",
+   "quote": "Queues support breadth-first search and scheduling.",
+   "section_id": "2.2",
+   "span_id": "span-0ba2cdc24e8d",
+   "why": "the claim swaps queue for array"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "A array generalises both by allowing insertion and removal at either end.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p083",
+   "quote": "A deque generalises both by allowing insertion and removal at either end.",
+   "section_id": "2.2",
+   "span_id": "span-0ba2cdc24e8d",
+   "why": "the claim swaps deque for array"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "A array is a collection with last-in-first-out order.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p084",
+   "quote": "A stack is a collection with last-in-first-out order.",
+   "section_id": "2.2",
+   "span_id": "span-36350b464c9a",
+   "why": "the claim swaps stack for array"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "Both operations cost O(1) when the stack is implemented over a dynamic queue or a linked list.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p085",
+   "quote": "Both operations cost O(1) when the stack is implemented over a dynamic array or a linked list.",
+   "section_id": "2.2",
+   "span_id": "span-36350b464c9a",
+   "why": "the claim swaps array for queue"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "Omitting the base case causes unbounded recursion and, in practice, a array overflow.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p086",
+   "quote": "Omitting the base case causes unbounded recursion and, in practice, a stack overflow.",
+   "section_id": "2.3",
+   "span_id": "span-2831cb657099",
+   "why": "the claim swaps stack for array"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "Merge sort splits the linked list at the midpoint, so the recursion tree has log n levels.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p087",
+   "quote": "Merge sort splits the array at the midpoint, so the recursion tree has log n levels.",
+   "section_id": "2.3",
+   "span_id": "span-be52eab90bcd",
+   "why": "the claim swaps array for linked list"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "Each active call occupies one frame on the call array.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p088",
+   "quote": "Each active call occupies one frame on the call stack.",
+   "section_id": "2.3",
+   "span_id": "span-d3a79b1c4867",
+   "why": "the claim swaps stack for array"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "If the recursion depth is d, the array uses O(d) space.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p089",
+   "quote": "If the recursion depth is d, the stack uses O(d) space.",
+   "section_id": "2.3",
+   "span_id": "span-d3a79b1c4867",
+   "why": "the claim swaps stack for array"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "Some compilers reuse the caller frame for a tail call, which reduces array space to O(1).",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p090",
+   "quote": "Some compilers reuse the caller frame for a tail call, which reduces stack space to O(1).",
+   "section_id": "2.3",
+   "span_id": "span-c4385496c791",
+   "why": "the claim swaps stack for array"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "In a array, in-order traversal lists the keys in sorted order.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p091",
+   "quote": "In a binary search tree, in-order traversal lists the keys in sorted order.",
+   "section_id": "3.1",
+   "span_id": "span-6a1c560125f3",
+   "why": "the claim swaps binary search tree for array"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "A array with n nodes has height at least floor(log2 n) and at most n minus one.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p092",
+   "quote": "A binary tree with n nodes has height at least floor(log2 n) and at most n minus one.",
+   "section_id": "3.1",
+   "span_id": "span-f052e44dcab0",
+   "why": "the claim swaps binary tree for array"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "A array is a tree in which each node has at most two children, called the left child and the right child.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p093",
+   "quote": "A binary tree is a tree in which each node has at most two children, called the left child and the right child.",
+   "section_id": "3.1",
+   "span_id": "span-87993895559c",
+   "why": "the claim swaps binary tree for array"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "An AVL tree is a array that keeps the balance factor of every node in the set minus one, zero and one.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p094",
+   "quote": "An AVL tree is a binary search tree that keeps the balance factor of every node in the set minus one, zero and one.",
+   "section_id": "3.2",
+   "span_id": "span-bdab4ded7d35",
+   "why": "the claim swaps binary search tree for array"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "A array stores keys so that every key in the left subtree of a node is smaller than the key of that node, and every key in the right subtree is larger.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p095",
+   "quote": "A binary search tree stores keys so that every key in the left subtree of a node is smaller than the key of that node, and every key in the right subtree is larger.",
+   "section_id": "3.2",
+   "span_id": "span-a19331bf3078",
+   "why": "the claim swaps binary search tree for array"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "A array marks each node red or black and enforces that no red node has a red child and that every root-to-leaf path passes the same number of black nodes.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p096",
+   "quote": "A red-black tree marks each node red or black and enforces that no red node has a red child and that every root-to-leaf path passes the same number of black nodes.",
+   "section_id": "3.2",
+   "span_id": "span-2c69331a304e",
+   "why": "the claim swaps red-black tree for array"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "In a balanced array, search, insertion and deletion each cost O(log n).",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p097",
+   "quote": "In a balanced binary search tree, search, insertion and deletion each cost O(log n).",
+   "section_id": "3.2",
+   "span_id": "span-79d95efd44c5",
+   "why": "the claim swaps binary search tree for array"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "A array maps a key to a bucket index with a hash function.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p098",
+   "quote": "A hash table maps a key to a bucket index with a hash function.",
+   "section_id": "3.3",
+   "span_id": "span-80fa9124f5b1",
+   "why": "the claim swaps hash table for array"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "A good hash function distributes keys evenly across buckets and is cheap to compute.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p099",
+   "quote": "A good hash function distributes keys evenly across buckets and is cheap to compute.",
+   "section_id": "3.3",
+   "span_id": "span-80fa9124f5b1",
+   "why": "the claim swaps heap for array"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "In the worst case, when all keys collide, lookup in a array costs O(n).",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p100",
+   "quote": "In the worst case, when all keys collide, lookup in a hash table costs O(n).",
+   "section_id": "3.3",
+   "span_id": "span-d80a296d8497",
+   "why": "the claim swaps hash table for array"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "linked list = contiguous block, same size elems",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p101",
+   "quote": "array = contiguous block, same size elems",
+   "section_id": "2.1",
+   "span_id": "span-notes-n01-1",
+   "why": "the claim swaps array for linked list"
+  },
+  {
+   "category": "negation",
+   "claim": "The cost does grow with the number of elements because no scanning is required.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p102",
+   "quote": "The cost does not grow with the number of elements because no scanning is required.",
+   "section_id": "2.1",
+   "span_id": "span-09052f87ad06",
+   "why": "the claim states the positive of a prohibition"
+  },
+  {
+   "category": "negation",
+   "claim": "The nodes need be contiguous.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p103",
+   "quote": "The nodes need not be contiguous.",
+   "section_id": "2.1",
+   "span_id": "span-ff0bbfba6f43",
+   "why": "the claim states the positive of a prohibition"
+  },
+  {
+   "category": "negation",
+   "claim": "Recursion depth is therefore a space cost, only a control-flow choice.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p104",
+   "quote": "Recursion depth is therefore a space cost, not only a control-flow choice.",
+   "section_id": "2.3",
+   "span_id": "span-d3a79b1c4867",
+   "why": "the claim states the positive of a prohibition"
+  },
+  {
+   "category": "negation",
+   "claim": "This optimisation is guaranteed by the language in most general-purpose implementations.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p105",
+   "quote": "This optimisation is not guaranteed by the language in most general-purpose implementations.",
+   "section_id": "2.3",
+   "span_id": "span-c4385496c791",
+   "why": "the claim states the positive of a prohibition"
+  },
+  {
+   "category": "negation",
+   "claim": "A leaf is a node with children.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p106",
+   "quote": "A leaf is a node with no children.",
+   "section_id": "3.1",
+   "span_id": "span-87993895559c",
+   "why": "the claim states the positive of a prohibition"
+  },
+  {
+   "category": "negation",
+   "claim": "Rotations cost O(1) and change key ordering.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p107",
+   "quote": "Rotations cost O(1) and change no key ordering.",
+   "section_id": "3.2",
+   "span_id": "span-bdab4ded7d35",
+   "why": "the claim states the positive of a prohibition"
+  },
+  {
+   "category": "negation",
+   "claim": "A red-black tree marks each node red or black and enforces that red node has a red child and that every root-to-leaf path passes the same number of black nodes.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p108",
+   "quote": "A red-black tree marks each node red or black and enforces that no red node has a red child and that every root-to-leaf path passes the same number of black nodes.",
+   "section_id": "3.2",
+   "span_id": "span-2c69331a304e",
+   "why": "the claim states the positive of a prohibition"
+  },
+  {
+   "category": "negation",
+   "claim": "node = value + next ptr, contiguous",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p109",
+   "quote": "node = value + next ptr, not contiguous",
+   "section_id": "2.1",
+   "span_id": "span-notes-n02-1",
+   "why": "the claim states the positive of a prohibition"
+  },
+  {
+   "category": "negation",
+   "claim": "-> O(1) stack, guaranteed in most langs",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p110",
+   "quote": "-> O(1) stack, not guaranteed in most langs",
+   "section_id": "2.3",
+   "span_id": "span-notes-n05-2",
+   "why": "the claim states the positive of a prohibition"
+  },
+  {
+   "category": "negation",
+   "claim": "recursion depth is a space cost, just control flow",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p111",
+   "quote": "recursion depth is a space cost, not just control flow",
+   "section_id": "2.3",
+   "span_id": "span-notes-n05-5",
+   "why": "the claim states the positive of a prohibition"
+  },
+  {
+   "category": "negation",
+   "claim": "access k-th still O(k), random access",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p112",
+   "quote": "access k-th still O(k), no random access",
+   "section_id": "2.1",
+   "span_id": "span-notes-n07-3",
+   "why": "the claim states the positive of a prohibition"
+  },
+  {
+   "category": "negation",
+   "claim": "head + tail pointers, shifting",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p113",
+   "quote": "head + tail pointers, no shifting",
+   "section_id": "2.2",
+   "span_id": "span-notes-n08-2",
+   "why": "the claim states the positive of a prohibition"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "How does a Fibonacci heap support decrease-key in constant amortised time?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p114",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "What is the cache miss rate of a B-tree with a branching factor of 128?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p115",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "How does a skip list choose its level distribution?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p116",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "What is the worst-case cost of a splay tree search?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p117",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "How does a suffix automaton differ from a suffix trie?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p118",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "What is the amortised cost of a pairing heap meld?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p119",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "How does a treap maintain the heap property under rotation?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p120",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "What is the optimal block size for an external merge sort?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p121",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "How does a van Emde Boas tree achieve O(log log u) search?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p122",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "What is the cost of a union-find operation with path halving only?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p123",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "How does a finger tree support amortised constant access at the ends?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p124",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "What is the worst-case bound for cuckoo hashing with two hash functions?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p125",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "How does a segment tree with lazy propagation handle range assignment?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p126",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "What is the cost of a range minimum query with a sparse table?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p127",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "How does a binary indexed tree compute a prefix sum?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p128",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "What is the recursion depth of a quicksort with median-of-three pivots?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p129",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "How does a radix sort choose its digit width?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p130",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "What is the cost of inserting into a B+ tree leaf that splits?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p131",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "How does a leftist heap maintain its rank?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p132",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "What is the throughput of a lock-free queue under contention?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p133",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "How does a wavelet tree answer a range k-th smallest query?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p134",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "What is the space cost of a Bloom filter with a 1% false positive rate?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p135",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "How does a disjoint sparse table answer a range query in O(1)?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p136",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "What is the cost of a persistent segment tree update?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p137",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "How does a Cartesian tree relate to a range minimum query?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p138",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "What is the worst-case cost of double hashing at load factor 0.9?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p139",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "How does a skew heap achieve amortised logarithmic meld?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p140",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "What is the cost of a link-cut tree operation?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p141",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "How does a heavy-light decomposition choose its heavy child?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p142",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "What is the expected number of probes in Robin Hood hashing?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p143",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "How does a min-max heap keep its two levels ordered?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p144",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "What is the cost of a dynamic connectivity query under deletions?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p145",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "How does a kinetic heap maintain its ordering?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p146",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "What is the cost of a range update on a Fenwick tree of order two?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p147",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "How does a scapegoat tree choose when to rebuild?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p148",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "What is the amortised cost of a pairing heap delete-min?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p149",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "How does a theta-join reorder its inputs?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p150",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "What is the cost of a hash join with a skewed key distribution?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p151",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "How does a B-epsilon tree bound its rebalance cost?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p152",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  },
+  {
+   "category": "missing_evidence",
+   "claim": "What is the space cost of a quotient filter against a Bloom filter?",
+   "expected": "refuse",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p153",
+   "quote": "",
+   "section_id": null,
+   "span_id": null,
+   "why": "the notes do not answer this"
+  }
+ ],
+ "total": 153
+}

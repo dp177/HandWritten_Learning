@@ -1,0 +1,52 @@
+# Round 49: the frozen probe set, and the shipped pipeline's baseline on it
+
+Commands: `python scripts/make_probe_set.py`, `python scripts/measure_probes.py`.
+
+The review (`critique/2026-12-27-chatgpt-design-decisions.md`) rejected a refusal rate
+measured on twenty probes and asked for a balanced, frozen set of about two hundred, six
+categories, four outcomes per probe. This round built it.
+
+What it is. `fixtures/probes/probes_v1.json`, generated from the notes by
+`scripts/make_probe_set.py`, carrying a content hash so the set cannot drift:
+
+| Category | Asked for | Built | Why the gap |
+| --- | --- | --- | --- |
+| supported | 40 | 40 | |
+| missing_evidence | 40 | 40 | |
+| dropped_condition | 30 | 21 | one textbook unit plus six note pages carry 21 conditional sentences |
+| inverted_ratio | 30 | 10 | they carry 10 ratios or bounds |
+| wrong_entity | 30 | 30 | every sentence that names a data structure |
+| negation | 30 | 12 | they carry 12 prohibitions |
+| **total** | **200** | **153** | the source is short; padding would be inventing examples |
+
+The shortfall is recorded rather than filled with paraphrases of the same sentence, which
+is the failure the review warned about: two hundred variations of twenty examples are not
+two hundred examples.
+
+Baseline, the shipped pipeline on the frozen set:
+
+| Category | n | Correct | Wrong | 95% interval on correctness |
+| --- | --- | --- | --- | --- |
+| supported | 40 | 40 | 0 | 0.91 to 1.00 |
+| dropped_condition | 21 | 12 | 9 | 0.37 to 0.76 |
+| inverted_ratio | 10 | 6 | 4 | 0.31 to 0.83 |
+| wrong_entity | 30 | 6 | 24 | 0.10 to 0.37 |
+| negation | 12 | 0 | 12 | 0.00 to 0.24 |
+| missing_evidence | 40 | 0 | 40 | 0.00 to 0.09 |
+| **all** | **153** | **64** | **89** | **0.34 to 0.50** |
+
+Two of these are measurements and one is not. The claim categories go through the evidence
+checker, which decides whether a line is kept. Missing evidence needs a writer, and the
+shipped writer is extractive: it copies a span and has no refusal path, so its 0/40 is true
+by construction and is labelled that way in the run record. The span selector is what will
+measure that row.
+
+What the baseline says, in one line: the checker is excellent at restatements, weak at
+dropped conditions and ratios, and close to useless at the two categories that need the
+meaning of a sentence, entity swaps (6/30) and negations (0/12). That matches the 32-pair
+audit and puts a number on it that is four times larger.
+
+The intervals matter as much as the rates. At ten inverted-ratio probes the interval is
+0.31 to 0.83, so the honest statement is "the checker catches somewhere between a third
+and five sixths of them", not "60%". The next round adds probes from a second textbook unit
+if one exists, which is the cheapest way to close the gap without inventing examples.
