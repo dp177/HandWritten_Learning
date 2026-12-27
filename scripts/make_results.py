@@ -47,7 +47,7 @@ INPUTS: list[dict[str, str]] = [
       for n in range(2, 10)],
 ]
 # Committed, so a clone can regenerate and check them. The rest need the local model that wrote them.
-IN_REPO = {"probes-baseline.json", "writer-fresh.jsonl"} | {f"family-v{n}-baseline.json" for n in range(2, 10)}
+IN_REPO = {"probes-baseline.json", "writer-fresh.jsonl", "refusal-decisions.jsonl"} | {f"family-v{n}-baseline.json" for n in range(2, 10)}
 
 
 def _json(path: Path):
@@ -128,9 +128,11 @@ def main() -> int:
     if refusal:
         refused = sum(1 for row in refusal if row["decision"] == "INSUFFICIENT")
         accepted = sum(1 for row in refusal if row["decision"] == "SUPPORTED")
+        label = "repo" if "refusal-decisions.jsonl" in IN_REPO else "recorded"
         lines.append(f"- sufficiency decision on the frozen refusal set (hash `{_hash('refusal_set.json')}`), "
-                     f"{len(refusal)} rows: refused {refused}, accepted {accepted}. The set is 40 rows the notes "
-                     "do not answer and 40 they do, so the two halves are the measurement, not the 80-row total")
+                     f"**{label}**, {len(refusal)} rows: refused {refused}, accepted {accepted}. The set is 40 rows "
+                     "the notes do not answer and 40 they do, so the two halves are the measurement, not the "
+                     "80-row total")
     else:
         lines.append("- sufficiency decision on the frozen refusal set: *missing* (`runs/refusal-decisions.jsonl`)")
     if summary:

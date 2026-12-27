@@ -2896,3 +2896,8 @@ reported, now read from a stored outcome column that is in the repo.
 
 **What is still not in the repo.** The 80-row refusal run, the tuned 40-row outcomes and the ablation. The page
 labels them missing and cites their logs; reproducing them is the next round, at about 12 seconds a generation.
+
+**Round 77, continued.** The 80-row refusal run was reproduced the same way, from scratch, on the same fresh
+sandbox: refusal 40/40 = 1.000 (0.91 to 1.00) on the rows the notes do not answer, acceptance 40/40 = 1.000
+(0.91 to 1.00) on the rows they do, against the review's targets of 38/40 and 36/40. Identical to D99.
+`runs/refusal-decisions.jsonl` is committed, so the writer row's first line is now repo-backed.

@@ -1,0 +1,20 @@
+{
+ "model": "Qwen2.5-1.5B-Instruct Q4_K_M (CPU, llama.cpp)",
+ "set_hash": "41b8f13a909d",
+ "missing_evidence": {
+  "n": 40,
+  "refused": 40,
+  "interval": [
+   0.912,
+   1.0
+  ]
+ },
+ "supported": {
+  "n": 40,
+  "accepted": 40,
+  "interval": [
+   0.912,
+   1.0
+  ]
+ }
+}
