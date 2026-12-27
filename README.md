@@ -201,7 +201,11 @@ word ceiling, the same gap holds (19 refusals against 25, 11 supported against 7
 variant is not an artefact of the old ceiling. The pipeline still keeps the base prompt,
 because on the section task restate writes fewer lines and supports fewer of them
 (8 of 15 against 11 of 19); the probe's recommended variant is restate, at one extra model
-call per probe. It costs a second model call per probe. Putting the evidence
+call per probe. A two-step self-check, where the model is first asked
+whether the evidence answers the requirement and writes only if it says yes, was measured on
+2026-12-27 and is worse than both: it refuses 33 of the 40 answerable requirements against
+base's 25 and restate's 19, while costing fewer calls (84 against 102 and 126). Cheap and
+wrong is the worst combination, so it stays in the code as a measured negative. It costs a second model call per probe. Putting the evidence
 before the refusal rule is a clean negative: the model refuses more, 14 and 17 of 20.
 Twenty probes per group means a two- or three-probe difference is inside noise, so
 the conclusion rests on the direction holding in both groups, not on either alone.

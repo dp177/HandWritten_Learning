@@ -623,3 +623,25 @@ the largest number left. Two candidates: a two-step prompt that asks the model f
 the evidence answers the requirement and then to write only if it said yes (a cheap
 self-check), or giving the probe the same requirement restatement plus an explicit "answer if
 any line states the fact, even partly". Try the self-check first and report both groups.
+
+## Round 32 (2026-12-27, head 7a02105)
+
+Two-step self-check measured against base and restate in one session. Record:
+`eval/selfcheck-variant-2026-12-27.log`.
+
+  variant     absent      top six refused   answer-last refused   supported/40   calls
+  base        0/20 cited  12/20 (0.60)      13/20 (0.65)          7              102
+  restate     0/20 cited   9/20 (0.45)      10/20 (0.50)          11             126
+  selfcheck   0/20 cited  15/20 (0.75)      18/20 (0.90)          6               84
+
+The self-check is worse than both and cheaper, which is the worst combination: asking the
+model a separate yes/no question makes it more cautious, not more accurate. Rejected and kept
+in the code as a measured negative.
+
+Next: the refusal rate has resisted two prompt designs, and the pattern across rounds is that
+asking the model to be careful makes it refuse more. The next honest move is not another
+prompt. Two options: (a) accept the rate, publish it as a property of a 7B model on this task,
+and stop spending rounds on it; (b) change the shape of the task instead, giving the model
+the requirement and asking it to pick which evidence line answers it (selection, not
+generation), which turns a refusal into a wrong pick that the verifier can catch. Write up (b)
+as a proposal with what it would cost, and recommend (a) unless the user wants the effort.

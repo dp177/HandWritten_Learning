@@ -1,0 +1,33 @@
+A two-step self-check prompt, and it makes things worse, 2026-12-27
+==================================================================
+
+Why. Even at its best the one-line probe refuses 19 of 40 answerable requirements. The
+next idea was to split the decision: ask the model first whether any evidence line states
+the fact, then ask for the line only if it said yes. A "no" costs no second call.
+
+Three variants in one session, fresh clone at 7a02105, free T4 x2, shipped word ceiling:
+
+  variant     absent evidence   top six refused   answer-last refused   supported (of 40)  calls
+  base        cited 0/20        12/20 (0.60)      13/20 (0.65)          7                  102
+  restate     cited 0/20         9/20 (0.45)      10/20 (0.50)          11                 126
+  selfcheck   cited 0/20        15/20 (0.75)      18/20 (0.90)          6                  84
+
+What it says
+------------
+The self-check is worse than both, and worse in the direction that matters: it refuses 33 of
+40 answerable requirements, against base's 25 and restate's 19. Asking the model a separate
+yes/no question about whether the evidence answers makes it more cautious, not more accurate,
+which is the same over-conservative behaviour the whole thread is trying to reduce. Its
+supported count, 6 of 40, is the lowest of the three.
+
+It is also the cheapest in calls, 84 against 102 and 126, because a "no" skips the writing
+call entirely. Cheap and wrong is the worst combination here, and the log keeps it visible.
+
+Absent evidence stays at 0 of 20 cited for all three, so nothing is being bought by writing
+bad lines. The problem was never the model citing absent evidence; it is the model refusing
+answerable evidence.
+
+Decision: the probe keeps restate as its recommended variant (19 refusals, 11 supported,
+126 calls). The self-check stays in the code as a measured and rejected variant, because a
+future attempt at the same idea should start from this number rather than from the
+intuition that a self-check must help.
