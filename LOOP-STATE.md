@@ -22,6 +22,22 @@ that reason alone.
 
 ## Latest round
 
+Round 82, 2026-12-27: the false-refusal half measured (D112). A pre-registered paraphrase family (six unseen
+Wikipedia articles, five meaning-preserving transformations, quota per transformation, committed as c291fb9
+before the measure script existed) scores **23/24 accepted, false-refusal 4.2% (0.80-0.99)**: synonym 8/8, hedge
+8/8, possessive 3/3, digit-to-word 1/1, clause reordering 3/4. With D110 that makes the checker's asymmetry
+explicit: it accepts unfamiliar phrasing and misses unfamiliar contradictions, which is a vocabulary limit, not a
+conservatism. Caveat: light paraphrases only.
+
+Standing: blind1 33/40; paraphrase1 23/24; checker 106/146; v2-v8 closed, v9 8/34 frozen; refusal 40/40 both
+ways; fresh 19/19; tuned 31/40; pre-fix 15/40; ablation A 40/40|40/40, B 31/40|3/40, C 40/40|0/40, D 31/40|0/40.
+Suite 219 passed.
+
+Next: with both sides of the ledger measured, the honest remaining work is depth, not breadth: a heavy-rewrite
+paraphrase set (voice change, clause merge) is the obvious next measurement, and the README has to carry the
+"passed the deterministic checks, not verified semantically correct" distinction the reviewer insisted on.
+
+
 Round 81, 2026-12-27: the design question went to the reviewer and came back decided (D111, verbatim in
 `critique/2026-12-27-blind-family-limitation.md`). Keep the two list-driven rules, publish the measured
 limitation, do not build a mechanically derived dictionary (still vocabulary-dependent, and it would contaminate

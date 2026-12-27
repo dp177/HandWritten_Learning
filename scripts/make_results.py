@@ -48,6 +48,7 @@ INPUTS: list[dict[str, str]] = [
 ]
 # Committed, so a clone can regenerate and check them. The rest need the local model that wrote them.
 IN_REPO = {"probes-baseline.json", "writer-fresh.jsonl", "refusal-decisions.jsonl",
+           "family-paraphrase1-baseline.json",
            "refusal-outcomes-v2.jsonl", "refusal-outcomes-v2-summary.json", "ablation-summary.json",
            "ablation-forced.jsonl", "family-blind1-baseline.json"} | {f"family-v{n}-baseline.json" for n in range(2, 10)}
 
@@ -236,6 +237,7 @@ def main() -> int:
         "v8": "side swap; generated before the vocabulary",
         "v9": "confused terms; frozen, unfixed by decision (D98)",
         "blind1": "external corpus, fixed schedule, pre-registered; the first family not written from a known failure (D110)",
+        "paraphrase1": "meaning-preserving paraphrases, every row expected supported, so the number is the false-refusal rate (D112)",
     }
     for key, note in notes.items():
         payload = _json(RUNS / f"family-{key}-baseline.json")
@@ -243,7 +245,8 @@ def main() -> int:
             lines.append(f"| {key} | - | *missing* | `runs/family-{key}-baseline.json` is not present |")
             continue
         total = sum(stats["n"] for stats in payload["summary"].values())
-        correct = sum(stats["correct"] for stats in payload["summary"].values())
+        # The paraphrase family stores "accepted" rather than "correct": its rows are all expected supported.
+        correct = sum(stats.get("correct", stats.get("accepted", 0)) for stats in payload["summary"].values())
         lines.append(f"| {key} | {payload['hash'][:12]} | {_pct(correct, total)} | {note} |")
     lines += ["", "v2 to v9 were each generated before the rule that fixes them, so they measure",
               "transformation-aware generalisation and none of them is blind (D98). blind1 is the exception: an",
@@ -251,7 +254,12 @@ def main() -> int:
               "was run on it (D110). Its control half is 20/20 and its transformed half is 13/20: the antonym and",
               "entity rules, which close those categories on the vocabularies they were written from, accept 3 of",
               "4 each on wording they have never seen. That is the closed-vocabulary limit the design review",
-              "predicted, measured instead of described.", ""]
+              "predicted, measured instead of described.", "",
+              "paraphrase1 measures the other side: claims that are right but worded differently, all expected to be",
+              "accepted. 23 of 24 are, a false-refusal rate of 4.2% (acceptance 0.80 to 0.99), with the one refusal",
+              "in a reordered clause. That is light paraphrase only (one substituted word, a leading hedge, a",
+              "possessive turned into an of-phrase), so it says the checker tolerates light rewording and says",
+              "nothing about heavy rewrites (D112).", ""]
 
     env = _json(ROOT / "fixtures" / "environment.json")
     seven_b = one_five = ram = cpus = None

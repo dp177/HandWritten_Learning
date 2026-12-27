@@ -77,6 +77,7 @@ Refusal carries the row; the checker's false rejection is 22% of the answerable 
 | v8 | 213b869bf327 | 19/19 = 1.000 | side swap; generated before the vocabulary |
 | v9 | 5a6f7e7a8603 | 8/34 = 0.235 | confused terms; frozen, unfixed by decision (D98) |
 | blind1 | ae8ff93571c2 | 33/40 = 0.825 | external corpus, fixed schedule, pre-registered; the first family not written from a known failure (D110) |
+| paraphrase1 | 1e1ed7fa5cb1 | 23/24 = 0.958 | meaning-preserving paraphrases, every row expected supported, so the number is the false-refusal rate (D112) |
 
 v2 to v9 were each generated before the rule that fixes them, so they measure
 transformation-aware generalisation and none of them is blind (D98). blind1 is the exception: an
@@ -85,6 +86,12 @@ was run on it (D110). Its control half is 20/20 and its transformed half is 13/2
 entity rules, which close those categories on the vocabularies they were written from, accept 3 of
 4 each on wording they have never seen. That is the closed-vocabulary limit the design review
 predicted, measured instead of described.
+
+paraphrase1 measures the other side: claims that are right but worded differently, all expected to be
+accepted. 23 of 24 are, a false-refusal rate of 4.2% (acceptance 0.80 to 0.99), with the one refusal
+in a reordered clause. That is light paraphrase only (one substituted word, a leading hedge, a
+possessive turned into an of-phrase), so it says the checker tolerates light rewording and says
+nothing about heavy rewrites (D112).
 
 ## What is not measured
 

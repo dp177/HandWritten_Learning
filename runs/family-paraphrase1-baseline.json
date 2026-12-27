@@ -1,0 +1,293 @@
+{
+ "hash": "1e1ed7fa5cb1",
+ "summary": {
+  "synonym": {
+   "n": 8,
+   "accepted": 8,
+   "refused": 0,
+   "counts": {
+    "accepted": 8
+   },
+   "interval": [
+    0.676,
+    1.0
+   ]
+  },
+  "number_word": {
+   "n": 1,
+   "accepted": 1,
+   "refused": 0,
+   "counts": {
+    "accepted": 1
+   },
+   "interval": [
+    0.207,
+    1.0
+   ]
+  },
+  "hedge_prefix": {
+   "n": 8,
+   "accepted": 8,
+   "refused": 0,
+   "counts": {
+    "accepted": 8
+   },
+   "interval": [
+    0.676,
+    1.0
+   ]
+  },
+  "possessive_of": {
+   "n": 3,
+   "accepted": 3,
+   "refused": 0,
+   "counts": {
+    "accepted": 3
+   },
+   "interval": [
+    0.438,
+    1.0
+   ]
+  },
+  "clause_front": {
+   "n": 4,
+   "accepted": 3,
+   "refused": 1,
+   "counts": {
+    "accepted": 3,
+    "refused": 1
+   },
+   "interval": [
+    0.301,
+    0.954
+   ]
+  }
+ },
+ "overall": {
+  "n": 24,
+  "accepted": 23,
+  "false_refusal_rate": 0.0417,
+  "interval": [
+   0.798,
+   0.993
+  ]
+ },
+ "detail": [
+  {
+   "probe_id": "p0101_synonym",
+   "transformation": "synonym",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "This permits the possibility of multiple different correctly sorted versions of the original list.",
+   "quote": "This allows the possibility of multiple different correctly sorted versions of the original list."
+  },
+  {
+   "probe_id": "p0102_synonym",
+   "transformation": "synonym",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "To be cost-effective, caches must be relatively little.",
+   "quote": "To be cost-effective, caches must be relatively small."
+  },
+  {
+   "probe_id": "p0103_synonym",
+   "transformation": "synonym",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "Nevertheless, the arrangement of particular nodes into the tree is not part of the conceptual information.",
+   "quote": "However, the arrangement of particular nodes into the tree is not part of the conceptual information."
+  },
+  {
+   "probe_id": "p0104_synonym",
+   "transformation": "synonym",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "Some authors employ rooted binary tree instead of binary tree to emphasize the fact that the tree is rooted, but as defined above, a binary tree is always rooted.",
+   "quote": "Some authors use rooted binary tree instead of binary tree to emphasize the fact that the tree is rooted, but as defined above, a binary tree is always rooted."
+  },
+  {
+   "probe_id": "p0105_synonym",
+   "transformation": "synonym",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "Interpreting is slower since the interpreter executes multiple machine-code instructions for the equivalent functionality in the native code.",
+   "quote": "Interpreting is slower because the interpreter executes multiple machine-code instructions for the equivalent functionality in the native code."
+  },
+  {
+   "probe_id": "p0106_synonym",
+   "transformation": "synonym",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "Threaded code interpreter A threaded code interpreter is similar to bytecode interpreter but instead of bytes, employs pointers.",
+   "quote": "Threaded code interpreter A threaded code interpreter is similar to bytecode interpreter but instead of bytes, uses pointers."
+  },
+  {
+   "probe_id": "p0107_synonym",
+   "transformation": "synonym",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "During a cache miss, some other previously existing cache entry is usually removed in order to make room for the newly retrieved data.",
+   "quote": "During a cache miss, some other previously existing cache entry is typically removed in order to make room for the newly retrieved data."
+  },
+  {
+   "probe_id": "p0108_synonym",
+   "transformation": "synonym",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "Before the widespread adoption of interpreters, the execution of computer programs frequently relied on compilers, which translate and compile source code into machine code.",
+   "quote": "Before the widespread adoption of interpreters, the execution of computer programs often relied on compilers, which translate and compile source code into machine code."
+  },
+  {
+   "probe_id": "p0201_number_word",
+   "transformation": "number_word",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "The COBOL design drew on A-zero and FLOW-MATIC.",
+   "quote": "The COBOL design drew on A-0 and FLOW-MATIC."
+  },
+  {
+   "probe_id": "p0301_hedge_prefix",
+   "transformation": "hedge_prefix",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "In general, many BASIC interpreters replace keywords with single byte tokens which can be used to find the instruction in a jump table.",
+   "quote": "Many BASIC interpreters replace keywords with single byte tokens which can be used to find the instruction in a jump table."
+  },
+  {
+   "probe_id": "p0302_hedge_prefix",
+   "transformation": "hedge_prefix",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "In general, an interpreted runtime environment differs from one that processes CPU-native executable code which requires translating source code before executing it.",
+   "quote": "An interpreted runtime environment differs from one that processes CPU-native executable code which requires translating source code before executing it."
+  },
+  {
+   "probe_id": "p0303_hedge_prefix",
+   "transformation": "hedge_prefix",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "In general, this helps avoid some kinds of errors: Dangling pointers, which occur when a piece of memory is freed while there are still pointers to it, and one of those pointers is dereferenced.",
+   "quote": "This helps avoid some kinds of errors: Dangling pointers, which occur when a piece of memory is freed while there are still pointers to it, and one of those pointers is dereferenced."
+  },
+  {
+   "probe_id": "p0304_hedge_prefix",
+   "transformation": "hedge_prefix",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "In general, in computing, binary trees can be used in two very different ways: First, as a means of accessing nodes based on some value or label associated with each node.",
+   "quote": "In computing, binary trees can be used in two very different ways: First, as a means of accessing nodes based on some value or label associated with each node."
+  },
+  {
+   "probe_id": "p0305_hedge_prefix",
+   "transformation": "hedge_prefix",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "In general, during a cache miss, some other previously existing cache entry is typically removed in order to make room for the newly retrieved data.",
+   "quote": "During a cache miss, some other previously existing cache entry is typically removed in order to make room for the newly retrieved data."
+  },
+  {
+   "probe_id": "p0306_hedge_prefix",
+   "transformation": "hedge_prefix",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "In general, therefore, the penalty for the convenience of not annotating object lifetime manually in the source code is overhead, which can impair program performance.",
+   "quote": "Therefore, the penalty for the convenience of not annotating object lifetime manually in the source code is overhead, which can impair program performance."
+  },
+  {
+   "probe_id": "p0307_hedge_prefix",
+   "transformation": "hedge_prefix",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "In general, therefore, the compiling process needed to be divided into several small programs.",
+   "quote": "Therefore, the compiling process needed to be divided into several small programs."
+  },
+  {
+   "probe_id": "p0308_hedge_prefix",
+   "transformation": "hedge_prefix",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "In general, before the widespread adoption of interpreters, the execution of computer programs often relied on compilers, which translate and compile source code into machine code.",
+   "quote": "Before the widespread adoption of interpreters, the execution of computer programs often relied on compilers, which translate and compile source code into machine code."
+  },
+  {
+   "probe_id": "p0401_possessive_of",
+   "transformation": "possessive_of",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "The count may be stored adjacent to the memory of the object or in a side table somewhere else, but in either case, every single reference-counted object requires additional storage for its reference count.",
+   "quote": "The count may be stored adjacent to the object's memory or in a side table somewhere else, but in either case, every single reference-counted object requires additional storage for its reference count."
+  },
+  {
+   "probe_id": "p0402_possessive_of",
+   "transformation": "possessive_of",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "On some systems, it may be possible to mitigate this overhead by using a tagged pointer to store the reference count in unused areas of the memory of the object.",
+   "quote": "On some systems, it may be possible to mitigate this overhead by using a tagged pointer to store the reference count in unused areas of the object's memory."
+  },
+  {
+   "probe_id": "p0403_possessive_of",
+   "transformation": "possessive_of",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "When the count reaches zero, the memory of the object is reclaimed.",
+   "quote": "When the count reaches zero, the object's memory is reclaimed."
+  },
+  {
+   "probe_id": "p0501_clause_front",
+   "transformation": "clause_front",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": " while a cache miss occurs when it cannot, a cache hit occurs when the requested data can be found in a cache",
+   "quote": "A cache hit occurs when the requested data can be found in a cache, while a cache miss occurs when it cannot."
+  },
+  {
+   "probe_id": "p0502_clause_front",
+   "transformation": "clause_front",
+   "accepted": false,
+   "verdict": "contradicted",
+   "reason": "claim asserts 'any' where the quote says 'not' about 'contain'",
+   "claim": " when the cache is checked and found not to contain any entry with the desired tag, is known as a cache miss, the alternative situation",
+   "quote": "The alternative situation, when the cache is checked and found not to contain any entry with the desired tag, is known as a cache miss."
+  },
+  {
+   "probe_id": "p0503_clause_front",
+   "transformation": "clause_front",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": " while environments with a bytecode-intermediate-form tends toward intermediate-speed, a program compiled to native code tends to run faster than when interpreted",
+   "quote": "A program compiled to native code tends to run faster than when interpreted, while environments with a bytecode-intermediate-form tends toward intermediate-speed."
+  },
+  {
+   "probe_id": "p0504_clause_front",
+   "transformation": "clause_front",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": " when the client updates the data in the cache, copies of that data in other caches will become stale, alternatively",
+   "quote": "Alternatively, when the client updates the data in the cache, copies of that data in other caches will become stale."
+  }
+ ]
+}

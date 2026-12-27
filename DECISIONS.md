@@ -3037,3 +3037,43 @@ on **valid paraphrases from unseen sources** rather than another contradiction f
 variation does the checker accept before it starts refusing supported claims? That is a false-refusal
 measurement on the other side of the ledger, and it is the number the review says must exist before any more
 conservative replacement is designed.
+
+## D112. The false-refusal half measured: 23 of 24 paraphrases accepted (2026-12-27, round 82)
+
+**Why.** D111's instruction from the reviewer: before designing anything more conservative, measure how much
+wording variation the checker accepts. blind1 measured the contradiction side (13/20 transformed claims refused);
+nothing measured the other side.
+
+**Built.** `scripts/make_paraphrase_family.py`: six Wikipedia articles that appear in neither the blind corpus nor
+any earlier fixture (Sorting algorithm, Compiler, Interpreter, Garbage collection, Binary tree, Cache), a fixed
+quota of eight rows per transformation drawn from its own seeded shuffle, and five transformations that preserve
+meaning by construction (one-word synonym swap, digit to number word, leading hedge, possessive to of-phrase,
+subordinate clause moved to the front). Committed as `c291fb9` before the measure script existed.
+
+**Result: 23/24 accepted, a false-refusal rate of 1/24 = 4.2% (acceptance 0.80 to 0.99).**
+
+| Transformation | Accepted |
+| --- | --- |
+| synonym swap | 8/8 |
+| leading hedge ("In general, …") | 8/8 |
+| possessive → of-phrase | 3/3 |
+| digit → number word | 1/1 |
+| subordinate clause moved to the front | 3/4 |
+
+**What it says.** The checker tolerates light rewording almost completely; the single refusal is the only
+transformation here that changes word order rather than a word. Read with D110, the checker is asymmetric in a
+way worth stating plainly: it accepts unfamiliar *phrasing* and misses unfamiliar *contradictions* (antonym 1/4,
+entity 1/4 on the blind family). That is the opposite of a conservative verifier and the opposite of a
+permissive one, and it is exactly the behaviour the reviewer's warning describes: what the rules recognise is
+vocabulary, not meaning.
+
+**What it does not say.** These are light paraphrases. Nothing here tests a heavy rewrite (voice change, two
+clauses merged, an explanation replaced by its consequence), so "the checker tolerates paraphrase" would be a
+false generalisation from this set. The set is 24 rows, four transformations have fewer than eight, and
+`number_word` reached one row because the corpus rarely carries a small integer.
+
+**Two generator revisions, both before any measurement.** The first corpus (Linked list, Big O, Priority queue,
+Dynamic programming) left three usable rows and mangled mathematics, so it was replaced; and the first selection
+let each sentence take whichever transformation it could, which produced 31 of 40 rows as the leading hedge. Both
+changes were committed before `measure_family_paraphrase1.py` existed, which is the property the pre-registration
+rests on; the discarded corpus and its reason are recorded in the corpus file itself.
