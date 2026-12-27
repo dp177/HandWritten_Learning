@@ -44,6 +44,12 @@ EMPHASIS_WEIGHTS = {
 
 BAND_ORDER = ["brief", "standard", "deep"]
 
+# Depth is the student's call, not a measurement (D84). On 25 held-out topics the
+# measured composite scored 0.400 against 0.560 for "everything is standard", so the
+# default is the band that assumption would give, and the measurement is reported
+# beside it as a diagnostic rather than allowed to set the length.
+DEFAULT_DEPTH_BAND = "standard"
+
 
 @dataclass
 class Settings:

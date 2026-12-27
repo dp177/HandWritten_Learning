@@ -34,6 +34,12 @@ from notes_after_midterms.style import style_rubric
 from .metrics import band_agreement, cer, precision_recall, rate, recall_at_k, score_vs_bands, wer
 
 
+def _default_depth() -> str:
+    from notes_after_midterms.config import DEFAULT_DEPTH_BAND
+
+    return DEFAULT_DEPTH_BAND
+
+
 def _sections(settings: Settings) -> list[dict]:
     return load_json(settings.fixtures / "book" / "book_manifest.json")["sections"]
 
@@ -934,6 +940,12 @@ def summary_text(report: dict) -> str:
         f"- continuous score against the label bands: spearman {m['continuous'].get('spearman_score_vs_band')}, "
         f"mean score by label band {m['continuous'].get('mean_score_by_label_band')}",
         f"- frozen reference: {m['reference']['source_nodes']} earlier nodes, cut points {m['reference']['cut_points']}",
+        # D84: the measurement above is a diagnostic; the shipped behaviour is the student's
+        # choice, defaulting to standard. Both numbers belong in the same block.
+        f"- shipped default (D84): every section at '{_default_depth()}' unless the student chooses, "
+        f"which agrees with these labels on {m['by_rule'].get('uniform_standard', {}).get('exact')}"
+        f"/{m['by_rule'].get('uniform_standard', {}).get('scored')} "
+        f"({m['by_rule'].get('uniform_standard', {}).get('exact_rate')})",
         f"- same labels at section granularity: exact {m['section_level_same_rule']['exact']}/{m['section_level_same_rule']['scored']} "
         f"({m['section_level_same_rule']['exact_rate']})",
         f"- section-level ceiling on these labels: {m['section_level_ceiling']['best_exact']}/{m['section_level_ceiling']['scored']} "

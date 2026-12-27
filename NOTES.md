@@ -2854,3 +2854,28 @@ came in: notebook emphasis and required study depth are different variables. A s
 a page about a topic they already know. Measuring how much ink a topic got and calling it depth
 was measuring the wrong thing, and no amount of labelling was going to fix a target that was not
 the quantity being predicted.
+
+## Round 56: depth is the student's call, and the measurement is a footnote
+
+The change D84 called for, made in the three places the composite reached: `run_section` in the
+orchestrator, the `--depth` flag on the CLI, and `DEFAULT_DEPTH_BAND` in config. The measured band
+still runs on every request and comes back as `measured_depth_band` with its reason, so a reader
+can see what the notes would have suggested, but it no longer decides how long the section is.
+
+Same section, three settings:
+
+| Depth | Band used | Reason reported | Lines |
+| --- | --- | --- | --- |
+| not given | standard | "no depth chosen; the default is 'standard' (D84)" | 6 |
+| `--depth deep` | deep | "the student chose 'deep'" | 9 |
+| `--depth brief` | brief | "the student chose 'brief'" | 4 |
+
+The measured band for that section was standard in all three runs.
+
+The eval now prints the two side by side: the measurement agrees with the twelve labels on 4/12
+(0.333), and the shipped default on 6/12 (0.5). The second number is not a better predictor. It is
+what the product does now, and the point of printing both is that a choice scoring above a
+prediction should not be mistaken for a prediction that got better.
+
+I also fixed the CLI's `--json` output, which crashed on `DraftBlock is not JSON serialisable`. It
+had been broken before this round and nothing tested it; the run command now emits its blocks.

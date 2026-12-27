@@ -16,7 +16,7 @@ from . import retrieve as R
 from .agents.planner import plan_section
 from .agents.verifier import verify_blocks
 from .agents.writer import get_writer
-from .config import Settings
+from .config import BAND_ORDER, DEFAULT_DEPTH_BAND, Settings
 from .embed import VectorIndex, get_embedder
 from .emphasis import transfer_band
 from .topics import apply_reference, build_reference, segment_topics
@@ -173,6 +173,7 @@ def run_section(
     writer_name: str = "extractive",
     mode: str = "hybrid",
     save: bool = True,
+    depth: str | None = None,
 ) -> dict:
     """One section in, notes out, every line carrying a page reference."""
     store = Store(settings.db_path)
@@ -186,7 +187,18 @@ def run_section(
     taught = {t.section_id for t in topics if t.status == "observed" and t.section_id}
 
     linked = [nb["section_id"] for nb in neighbours(store, section_id)]
-    transfer = transfer_band(titles.get(section_id, section_id), topics, linked)
+    # What the earlier notes measured, kept as a diagnostic.
+    measured = transfer_band(titles.get(section_id, section_id), topics, linked)
+    # What the notes will actually be written at: the student's choice, or the
+    # default band when they have not made one (D84). The measurement does not set it.
+    chosen = depth or DEFAULT_DEPTH_BAND
+    if chosen not in BAND_ORDER:
+        raise ValueError(f"depth must be one of {BAND_ORDER}, got {chosen!r}")
+    transfer = (
+        chosen,
+        f"the student chose '{chosen}'" if depth else f"no depth chosen; the default is '{chosen}' (D84)",
+        measured[2],
+    )
     callbacks = callbacks_for(store, section_id, taught)
 
     allowed = store.span_ids()
@@ -309,6 +321,8 @@ def run_section(
         "embedder": embedder_name,
         "depth_band": plan.depth_band,
         "depth_reason": transfer[1],
+        "measured_depth_band": measured[0],
+        "measured_depth_reason": measured[1],
         "markdown": markdown,
         "html_path": str(out_dir / "notes.html"),
         "markdown_path": str(out_dir / "notes.md"),

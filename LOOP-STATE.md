@@ -6,6 +6,16 @@ summary; fix this file.
 
 ## Latest round
 
+Round 56, 2026-12-27: made D84 real. `run_section(..., depth=)`, `--depth` on the CLI,
+`DEFAULT_DEPTH_BAND = "standard"`; the measured band is returned as `measured_depth_band` and no
+longer sets the length. Section 3.1: default 6 lines, deep 9, brief 4, measured band standard in all
+three. Eval prints both numbers (measurement 4/12 = 0.333, shipped default 6/12 = 0.5). Fixed the
+CLI's `--json` crash on DraftBlock. 152 tests passing. Next: the model-backed contradiction check
+needs one GPU notebook run (export/import/runner/notebook all built and tested); nothing else in the
+queue is blocked on the user.
+
+## Latest round
+
 Round 55, 2026-12-27: ran the depth-band experiment the review asked for. Criteria written first,
 25 new topics labelled and held out, cut points fitted on the original 12 and frozen. Majority class
 0.560 exact, composite 0.400, page count 0.400, block count 0.320; composite Spearman 0.10. Per the

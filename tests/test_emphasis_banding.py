@@ -47,3 +47,21 @@ def test_the_composite_does_not_beat_the_majority_class_on_the_held_out_labels()
     result = json.loads((root / "runs" / "emphasis-experiment.json").read_text())
     assert result["results"]["majority"]["exact_rate"] > result["results"]["composite"]["exact_rate"]
     assert result["results"]["composite"]["spearman"] < 0.3
+
+
+def test_depth_is_the_students_choice_and_the_measurement_is_only_a_diagnostic(tmp_path):
+    """D84: on 25 held-out topics the measured band lost to "everything is standard", so the
+    measurement no longer sets the length. A section with no choice gets the default; a section
+    with a choice gets the choice; the measured band is still reported beside it."""
+    from notes_after_midterms.config import DEFAULT_DEPTH_BAND
+
+    assert DEFAULT_DEPTH_BAND == "standard"
+
+    from notes_after_midterms import orchestrator
+    import inspect
+
+    params = inspect.signature(orchestrator.run_section).parameters
+    assert "depth" in params and params["depth"].default is None
+    source = inspect.getsource(orchestrator.run_section)
+    assert "measured_depth_band" in source, "the measured band must still be reported"
+    assert "chosen = depth or DEFAULT_DEPTH_BAND" in source, "the measurement must not set the band"

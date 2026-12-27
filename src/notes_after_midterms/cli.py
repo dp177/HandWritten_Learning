@@ -28,6 +28,9 @@ def main(argv: list[str] | None = None) -> int:
     p_run.add_argument("--section", default="3.1")
     p_run.add_argument("--writer", default="extractive", choices=["extractive", "naive"])
     p_run.add_argument("--mode", default="hybrid", choices=["dense", "hybrid", "graph"])
+    p_run.add_argument("--depth", default=None, choices=["brief", "standard", "deep"],
+                       help="how deeply to write this section; the earlier notes' measured band is "
+                            "reported beside it as a diagnostic, not used to set the length (D84)")
     p_run.add_argument("--json", action="store_true")
 
     p_eval = sub.add_parser("eval", help="run the evaluation harness on the fixtures")
@@ -51,9 +54,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "run":
         from .orchestrator import run_section
 
-        result = run_section(settings, args.section, writer_name=args.writer, mode=args.mode)
+        result = run_section(settings, args.section, writer_name=args.writer, mode=args.mode,
+                             depth=args.depth)
         if args.json:
-            print(json.dumps(result, indent=2))
+            # Draft blocks are dataclasses; json needs their fields, not a repr.
+            print(json.dumps(result, indent=2,
+                             default=lambda o: getattr(o, "__dict__", str(o))))
         else:
             print(result["markdown"])
             print(f"\n-- {result['lines']} lines, {result['supported']}/{result['claims']} supported, "

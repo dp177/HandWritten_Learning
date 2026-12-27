@@ -2326,3 +2326,12 @@ listed.
 **What would reopen it.** A feature that beats the majority class on these 25 topics. Nothing in
 the current feature set does: extract counts, formula density and page span are all measured and
 all fail.
+
+**Implemented (round 56).** Depth is now the student's: `run_section(..., depth=...)`, `--depth` on the
+CLI, and `DEFAULT_DEPTH_BAND = "standard"` when they have not chosen. The measured band is still
+computed and returned as `measured_depth_band` / `measured_depth_reason`, so nothing is hidden, it
+just no longer sets the length. On section 3.1 the three paths print 6 lines (default), 9 (chosen
+deep) and 4 (chosen brief), with the measured band reported as standard in all three. The eval now
+prints the shipped default beside the measurement: the default agrees with the twelve labels on
+6/12 (0.5) against the measurement's 4/12 (0.333). Both numbers are in the same block, because a
+choice scoring higher than a prediction is not a better predictor and should not read as one.
