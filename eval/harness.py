@@ -110,6 +110,51 @@ def eval_extraction(settings: Settings, store: Store) -> dict:
     }
 
 
+def marker_templates_excluding(settings: Settings, held_out: str):
+    """A token table built from every independent page set except the one being scored.
+
+    Scoring a set against templates drawn from its own pages would measure memorisation,
+    so the eval builds a fresh table per set. Returns None when no other set is
+    available, which leaves the geometric rules in charge.
+    """
+    from notes_after_midterms.ingest.ocr.layout import segment
+    from notes_after_midterms.ingest.ocr.markers import FIXTURE_TOKENS, MarkerTemplates
+
+    labelled = []
+    for subdir, tokens in FIXTURE_TOKENS.items():
+        if subdir == held_out:
+            continue
+        page_dir = settings.fixtures / subdir
+        manifest = load_json(page_dir / "MANIFEST.json")
+        for page in manifest["pages"]:
+            page_id = page["page_id"]
+            truth = load_json(page_dir / f"{page_id}.json")["lines"]
+            lines, _meta = segment(str(page_dir / page["png"]))
+            used: set[int] = set()
+            for line in lines:
+                cy = (line.top + line.bottom) / 2
+                best, best_d = None, 1e9
+                for idx, item in enumerate(truth):
+                    if idx in used:
+                        continue
+                    ty = (item["bbox"][1] + item["bbox"][3]) / 2
+                    left, right = item["bbox"][0], item["bbox"][2]
+                    overlap = min(line.right, right) - max(line.left, left)
+                    if overlap < 0.5 * max(1, right - left):
+                        continue
+                    if abs(ty - cy) < best_d:
+                        best, best_d = idx, abs(ty - cy)
+                if best is None or best_d > 42 or not line.has_marker:
+                    continue
+                used.add(best)
+                token = tokens.get(truth[best]["block_type"])
+                if token is not None and line.marker_crop is not None:
+                    labelled.append((token, line.marker_crop))
+    if not labelled:
+        return None
+    return MarkerTemplates.from_crops(labelled, mode="shape")
+
+
 def layout_confusion(settings: Settings, subdirs: list[str]) -> dict:
     """Label-by-prediction counts over page sets the thresholds were not fitted on.
 
@@ -121,6 +166,7 @@ def layout_confusion(settings: Settings, subdirs: list[str]) -> dict:
 
     counts: dict[tuple[str, str], int] = {}
     for subdir in subdirs:
+        templates = marker_templates_excluding(settings, subdir)
         page_dir = settings.fixtures / subdir
         manifest = load_json(page_dir / "MANIFEST.json")
         for page in manifest["pages"]:
@@ -146,7 +192,7 @@ def layout_confusion(settings: Settings, subdirs: list[str]) -> dict:
                     continue
                 used.add(best)
                 item = truth[best]
-                predicted = classify(line, item["text"], body)
+                predicted = classify(line, item["text"], body, templates=templates)
                 key = (item["block_type"], predicted)
                 counts[key] = counts.get(key, 0) + 1
     labels = ["heading", "subheading", "bullet", "numbered", "example", "symbol", "prose",
@@ -178,7 +224,9 @@ def eval_heldout_layout(settings: Settings, subdir: str = "heldout/pages",
     that says whether the layout code generalises to a page it did not draw.
     """
     from notes_after_midterms.ingest.ocr.layout import body_reference, classify, segment
+    from notes_after_midterms.ingest.ocr.markers import MarkerTemplates
 
+    templates = marker_templates_excluding(settings, subdir)
     page_dir = settings.fixtures / subdir
     manifest = load_json(page_dir / "MANIFEST.json")
     per_page = []
@@ -213,7 +261,8 @@ def eval_heldout_layout(settings: Settings, subdir: str = "heldout/pages",
             matched += 1
             item = truth[best]
             block_total += 1
-            predicted = classify(line, item["text"], body, use_components=use_components)
+            predicted = classify(line, item["text"], body, use_components=use_components,
+                                 templates=templates)
             if predicted == item["block_type"]:
                 block_ok += 1
             elif len(failures) < 15:

@@ -1,0 +1,56 @@
+# Round 43: a shape descriptor lets the token table travel between hands
+
+Commands: `python scripts/measure_recogniser_crosshand.py`,
+`python -m notes_after_midterms eval`.
+
+Round 42 measured a template table that never fired across hands: the nearest template
+was 28 to 41 grid cells away against a 26-cell threshold. The cause was the descriptor,
+not the idea. A 12x12 occupancy grid encodes where the ink falls in a fixed frame, so the
+same token drawn in another font at another size lands in different cells.
+
+The replacement describes the ink's shape rather than its pixels: aspect ratio, ink
+density, and horizontal and vertical projection profiles, all taken inside the ink's own
+bounding box, so size and stroke width drop out. Eighteen numbers per crop.
+
+Leave one set out, templates from the other three:
+
+| Scored set | Rules only | Grid descriptor | Shape descriptor | Lines the recogniser spoke on |
+| --- | --- | --- | --- | --- |
+| second renderer | 27/33 | 27/33 | 29/33 | 19 |
+| third renderer | 13/20 | 13/20 | 14/20 | 13 |
+| fourth renderer | 18/26 | 18/26 | 18/26 | 10 |
+| fifth renderer | 15/23 | 15/23 | 17/23 | 13 |
+| all four | 73/102 | 73/102 | 78/102 | 55 |
+
+The grid descriptor spoke on one line out of 102; the shape descriptor speaks on 55 and
+is right often enough to gain five lines with no set losing one.
+
+Shipped, with the eval building a fresh table per scored set from the other three, so no
+set is scored against templates drawn from its own pages:
+
+| Page set | Before | After |
+| --- | --- | --- |
+| fitted pages | 61/65 = 0.938 | 61/65 = 0.938 |
+| second renderer | 27/33 = 0.818 | 29/33 = 0.879 |
+| third renderer | 13/20 = 0.650 | 14/20 = 0.700 |
+| fourth renderer | 18/26 = 0.692 | 18/26 = 0.692 |
+| fifth renderer | 15/23 = 0.652 | 17/23 = 0.739 |
+| confusion over the four independent sets | 73/102 = 0.716 | 78/102 = 0.765 |
+
+The fitted pages do not move because they have no token metadata, so the eval leaves
+them on the geometric rules. That is honest rather than convenient: the fitted set is
+the one set whose markers were never described as tokens.
+
+What the confusion matrix says changed, over the four independent sets:
+
+| Class | Before | After |
+| --- | --- | --- |
+| bullet | 36/37 | 37/37 |
+| numbered | 0/10 | 4/10 |
+| example | 1/10 | 3/10 |
+| prose | 11/11 | 8/11 |
+
+The recogniser buys its ten lines on the written-marker classes and pays three back on
+prose: a prose line whose first word happens to resemble a token now gets that token's
+type. That trade is positive and it is the next thing to fix, by making the recogniser
+refuse when the crop is wider than a token can be.

@@ -6,6 +6,16 @@ summary; fix this file.
 
 ## Latest round
 
+Round 43, 2026-12-27: replaced the marker-token descriptor with a shape descriptor (aspect
+ratio, density, projection profiles inside the ink's bounding box) and wired it into the
+eval, building a fresh table per scored set from the other three. Second renderer 27/33 to
+29/33, third 13/20 to 14/20, fourth 18/26, fifth 15/23 to 17/23, confusion 73/102 to
+78/102, fitted pages unchanged at 61/65. Cost: prose 11/11 to 8/11. D70. Log:
+`eval/shape-descriptor-2026-12-27.log`. Next: make the recogniser refuse a crop wider than
+a token can be, which is the prose cost.
+
+## Latest round
+
 Round 42, 2026-12-27: wired the marker-token recogniser into classify and measured it
 across hands. It never fires across hands (nearest template 28 to 41 grid cells against a
 26-cell threshold), so the numbers are identical: 27/33, 13/20, 18/26, 15/23, 73/102 with

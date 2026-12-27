@@ -1973,3 +1973,26 @@ occupancy grid is not robust to a change of font or stroke width.
 **What would reopen it.** A descriptor built on the ink's shape rather than its pixels:
 an aspect ratio plus a projection profile, or a moment-based descriptor. Measured on the
 same leave-one-set-out split, that is the next number worth publishing.
+
+## D70. A shape descriptor makes the token table travel between hands, and it is wired in (2026-12-27, round 43)
+
+**Context.** D69 found that a 12x12 occupancy grid never fires across hands, because it
+encodes where ink falls in a fixed frame. The idea was not wrong; the descriptor was.
+
+**Choice.** Describe the ink's shape instead: aspect ratio, ink density, and horizontal
+and vertical projection profiles inside the ink's own bounding box, eighteen numbers per
+crop. Build the table per scored set from the other three, so no set is scored against
+templates drawn from its own pages.
+
+**Measured.** Second renderer 27/33 to 29/33, third 13/20 to 14/20, fourth 18/26
+unchanged, fifth 15/23 to 17/23, confusion over the four independent sets 73/102 to
+78/102. The fitted pages stay at 61/65 because they carry no token metadata and the eval
+leaves them on the geometric rules. Log: `eval/shape-descriptor-2026-12-27.log`.
+
+**Cost, stated.** Numbered and example move from 1/20 to 7/20, bullets reach 37/37, and
+prose drops from 11/11 to 8/11: three prose lines whose first word resembles a token are
+now typed as that token's class. The trade is positive by five lines.
+
+**Next.** Make the recogniser refuse when the crop is wider than a token can be. That is
+the same first-word problem as D61, seen from the other side, and it is now measurable in
+the confusion matrix.

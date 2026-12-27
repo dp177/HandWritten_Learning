@@ -182,3 +182,35 @@ def test_the_marker_crop_reaches_past_a_gap_inside_the_token():
     assert all(l.marker_crop.shape[1] >= l.marker_width for l in marked)
     # the "(a)" markers are cropped whole (17 px) where the width rule saw 4 px
     assert max(l.marker_crop.shape[1] - l.marker_width for l in marked) >= 8
+
+
+def test_the_shape_descriptor_ignores_size_and_stroke_width():
+    """The descriptor has to survive the same token drawn larger, or a template table
+    cannot travel between hands: that is exactly what failed with the grid (D69)."""
+    import numpy as np
+    from notes_after_midterms.ingest.ocr.markers import descriptor
+
+    small = np.zeros((9, 6), bool)
+    small[2:7, 1:4] = True          # a short vertical bar
+    big = np.zeros((36, 24), bool)
+    big[8:28, 4:16] = True          # the same bar, four times the size
+    thin = np.zeros((9, 6), bool)
+    thin[2:7, 2:3] = True           # the same bar, one third the stroke
+    d = lambda a, b: float(np.abs(descriptor(a) - descriptor(b)).sum())
+    assert d(small, big) < 0.25, d(small, big)
+    assert d(small, thin) < 0.45, d(small, thin)
+    # and a different shape is further away than the same shape at another size
+    other = np.zeros((9, 6), bool)
+    other[1:8, 0:6] = True
+    assert d(small, other) > d(small, big)
+
+
+def test_a_template_table_types_a_crop_by_its_shape():
+    import numpy as np
+    from notes_after_midterms.ingest.ocr.markers import MarkerTemplates
+
+    dot = np.zeros((6, 6), bool); dot[2:5, 2:5] = True
+    bar = np.zeros((18, 8), bool); bar[2:16, 3:5] = True
+    table = MarkerTemplates.from_crops([("dot", dot), ("1)", bar)], mode="shape")
+    assert table.block_type(dot) == "bullet"
+    assert table.block_type(bar) == "numbered"

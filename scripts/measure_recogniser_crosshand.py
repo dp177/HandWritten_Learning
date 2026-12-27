@@ -59,8 +59,8 @@ def pages_of(subdir: str) -> list[dict]:
     return out
 
 
-def templates_from(subdirs: list[str]) -> MarkerTemplates:
-    grids: dict[str, list] = {}
+def templates_from(subdirs: list[str], mode: str = "grid") -> MarkerTemplates:
+    labelled = []
     for subdir in subdirs:
         tokens = SETS[subdir]
         for page in pages_of(subdir):
@@ -68,8 +68,8 @@ def templates_from(subdirs: list[str]) -> MarkerTemplates:
                 token = tokens.get(item["block_type"])
                 if token is None or not line.has_marker or line.marker_crop is None:
                     continue
-                grids.setdefault(token, []).append(normalise(line.marker_crop))
-    return MarkerTemplates([(t, sum(g) / len(g)) for t, g in grids.items()])
+                labelled.append((token, line.marker_crop))
+    return MarkerTemplates.from_crops(labelled, mode=mode)
 
 
 def score(subdir: str, templates: MarkerTemplates | None) -> tuple[int, int]:
@@ -85,18 +85,21 @@ def score(subdir: str, templates: MarkerTemplates | None) -> tuple[int, int]:
 
 
 def main() -> None:
-    print(f"{'scored set':16}{'rules only':>14}{'with recogniser':>18}{'templates from':>34}")
-    totals = [0, 0]
-    for subdir in SETS:
-        others = [s for s in SETS if s != subdir]
-        table = templates_from(others)
-        base = score(subdir, None)
-        with_rec = score(subdir, table)
-        totals[0] += base[0]
-        totals[1] += with_rec[0]
-        print(f"{subdir:16}{base[0]:>7}/{base[1]:<6}{with_rec[0]:>10}/{with_rec[1]:<7}"
-              f"{' + '.join(o.split('/')[0] for o in others):>34}")
-    print(f"\nall four sets: rules only {totals[0]}/102, with the recogniser {totals[1]}/102")
+    for mode in ["grid", "shape"]:
+        print(f"== descriptor: {mode}")
+        print(f"{'scored set':16}{'rules only':>14}{'with recogniser':>18}")
+        totals = [0, 0]
+        for subdir in SETS:
+            others = [s for s in SETS if s != subdir]
+            table = templates_from(others, mode=mode)
+            base = score(subdir, None)
+            with_rec = score(subdir, table)
+            totals[0] += base[0]
+            totals[1] += with_rec[0]
+            spoke = sum(1 for page in pages_of(subdir) for line, _item in page["lines"]
+                        if line.marker_crop is not None and table.block_type(line.marker_crop))
+            print(f"{subdir:16}{base[0]:>7}/{base[1]:<6}{with_rec[0]:>10}/{with_rec[1]:<7}  spoke on {spoke} lines")
+        print(f"all four sets: rules only {totals[0]}/102, with the recogniser {totals[1]}/102\n")
 
 
 if __name__ == "__main__":

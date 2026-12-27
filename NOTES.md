@@ -2494,3 +2494,26 @@ measurement scripts are committed, so the next step is a better descriptor rathe
 better table. A 12x12 occupancy grid is not robust to a change of font or stroke width;
 an aspect ratio plus a projection profile, or a moment-based shape descriptor, is the
 next thing to measure on the same split.
+
+## Round 43: the descriptor was the problem, not the idea
+
+Round 42's template table never fired across hands. The cause was the descriptor: a
+12x12 occupancy grid records where ink falls in a fixed frame, so the same token in
+another font at another size lands in different cells. Replace it with eighteen numbers
+that describe the shape inside the ink's own bounding box, an aspect ratio, a density,
+and horizontal and vertical projection profiles, and the same table starts working.
+
+Leave one set out, templates from the other three: second renderer 27/33 to 29/33, third
+13/20 to 14/20, fourth 18/26 unchanged, fifth 15/23 to 17/23. Over the four independent
+sets, 73/102 to 78/102. The grid descriptor spoke on one line out of 102; this one speaks
+on 55.
+
+The shape of the gain is worth reading in the confusion matrix. Numbered and example go
+from 1/20 to 7/20, bullets reach 37/37, and prose drops from 11/11 to 8/11. Three prose
+lines whose first word resembles a token are now typed as that token's class. That is the
+same first-word problem as D61, now visible from the recogniser's side, and the fix is
+the same kind of rule: refuse when the crop is wider than a token can be.
+
+It is wired into the eval, with a fresh table built per scored set from the other three,
+so no page set is scored against templates from its own pages. The fitted pages stay at
+61/65 because they carry no token metadata; that is stated rather than papered over.
