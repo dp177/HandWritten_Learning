@@ -28,8 +28,8 @@ from notes_after_midterms.agents.verifier import verify_claim  # noqa: E402
 from notes_after_midterms.models import Claim, PageSpan  # noqa: E402
 
 SET = ROOT / "fixtures" / "probes" / "answerable_fresh2.json"
-OUT = ROOT / "runs" / "prompt-shape.jsonl"
-SUMMARY = ROOT / "runs" / "prompt-shape-summary.json"
+OUT = ROOT / "runs" / "prompt-shape-symmetric.jsonl"
+SUMMARY = ROOT / "runs" / "prompt-shape-symmetric-summary.json"
 
 
 class Recorder:
@@ -86,17 +86,23 @@ def main(argv: list[str]) -> None:
         started = time.time()
         with OUT.open("a") as handle:
             for index, row in enumerate(todo, 1):
-                quote = row["source_sentence"]
-                span = PageSpan("span-ps", "doc-ps", 0, 1, None, "s", ["ps"], 0, len(quote), quote, 10)
-                record = {"probe_id": row["probe_id"], "model": label}
-                # One side per row, chosen by the side that is missing, so a call that runs out of time still
-                # finishes a whole generation: two generations a row do not fit in one call on this machine.
-                shipped_prompt = writer._one_line_prompt(Plan(), row["requirement"], row["evidence"])
+                # The evidence must be labelled the way the shipped prompt promises ([E1], [E2], ...), or the
+                # model is asked to cite lines that carry no labels - which is what made the first comparison
+                # asymmetric (D120). The citation is then resolved to the sentence it names.
+                sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", row["evidence"]) if s.strip()]
+                labelled = "\n".join(f"[E{i + 1}] {s}" for i, s in enumerate(sentences))
+                shipped_prompt = writer._one_line_prompt(Plan(), row["requirement"], labelled)
                 shipped_reply = recorder.chat(shipped_prompt)
                 shipped_line = first_bullet(shipped_reply)
-                record["shipped_line"] = shipped_line
-                record["shipped_kept"] = bool(shipped_line) and verify_claim(
-                    Claim("c", "b", shipped_line, "span-ps", quote), span, {"span-ps"}).verdict == "supported"
+                cite = re.search(r"\[E(\d+)\]", shipped_reply)
+                cited = sentences[int(cite.group(1)) - 1] if cite and int(cite.group(1)) <= len(sentences) else ""
+                kept = False
+                if shipped_line and cited:
+                    span = PageSpan("span-ps", "doc-ps", 0, 1, None, "s", ["ps"], 0, len(cited), cited, 10)
+                    kept = verify_claim(Claim("c", "b", shipped_line, "span-ps", cited),
+                                        span, {"span-ps"}).verdict == "supported"
+                record = {"probe_id": row["probe_id"], "model": label, "shipped_line": shipped_line,
+                          "cited": cited[:120], "uncited": not bool(cite), "shipped_kept": kept}
                 handle.write(json.dumps(record) + "\n")
                 handle.flush()
                 done[row["probe_id"]] = record

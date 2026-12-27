@@ -3306,3 +3306,28 @@ may be weak, and because the confound is the kind that would have made a shipped
 
 **Cost note.** One row is about 60 seconds of generation plus a 30-second model load on this machine, so a
 twenty-row two-arm comparison is roughly forty minutes: it needs two rounds, or a machine with more than one vCPU.
+
+## D121. Symmetric, the shipped first-pass prompt keeps 0 of 9 rows where the skeleton keeps 7 of 10 (2026-12-28, round 93)
+
+**Fixed the confound from D120.** The shipped arm was malformed, not just scored differently: the prompt tells the
+model to end the line with the evidence line it came from as `[E<n>]`, but the script handed it an unlabelled
+paragraph, so the model was asked to cite labels that did not exist. It now labels the evidence sentences
+`[E1]...[En]` and resolves the model's citation to the sentence it names; a reply with no citation is counted as
+uncited rather than as a refusal.
+
+**Result on the first nine rows of `answerable_fresh2` (the tenth did not finish inside the round):** shipped prose
+prompt **0 of 9 kept**, 4 of 9 replies carried no citation at all; harness `LINE:`/`QUOTE:` prompt **7 of 10 kept**
+on the same rows. Both arms now resolve a citation and verify the line against the sentence it names, so the
+comparison is between prompt shapes, not scoring rules.
+
+**What it says.** The prose prompt asks for a bullet with a word ceiling and a rule list; this model answers with
+sentences that do not match the sentence they cite. The skeleton prompt asks for two labelled lines; the model
+follows it, and the quote it names usually supports the line. The same effect that made the repair prompt change
+ship in D119 shows up in the first pass, and larger.
+
+**Why nothing shipped this round.** The skeleton needs the `QUOTE:` line wired into the probe path: `write_one`
+resolves spans through the `[E<n>]` labels in the evidence block, and a reply that names its own quote has no
+`[E<n>]` to resolve. That is a parser and caller change, not a prompt string, and it needs the full eval behind it.
+Recorded with the numbers so the next round starts from a measurement rather than from an impression.
+
+**Sample.** Nine rows, one arm; ten rows for the other. Enough to justify the change, not enough to call it a rate.
