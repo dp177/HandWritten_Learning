@@ -6,6 +6,17 @@ summary; fix this file.
 
 ## Latest round
 
+Round 54, 2026-12-27: the last two probe categories were mostly garbled claims, so the generators
+were constrained rather than the checker (ratio probes need a clean "A divided by B"; negation
+probes replace the negator with a positive quantifier). Set is 146 probes, hash `7889e89aaa52`, and
+the pipeline scores 88/146 = 0.603 with supported 40/40 and inverted ratios 7/8. No checker rule
+shipped: the only candidate left cost supported probes. Added `scripts/model_row_kaggle.py` and
+`notebooks/model-row.md`, the five cells that fill the model row on a free GPU with no key. Tests
+150. D83. Log: `eval/probe-generators-tightened-2026-12-27.log`. Next: either the notebook run, or
+work that does not need the model.
+
+## Latest round
+
 Round 53, 2026-12-27: five dropped-condition probes were sentence fragments, so the generator now
 refuses claims shorter than five words or ending in a function word; the set is 148 probes (hash
 `a6515530ebc0`) and the shipped pipeline scores 87/148 = 0.588 on it. The model row, which cannot

@@ -2,13 +2,13 @@
  "about": "The frozen probe set from the design review: six categories, four outcomes, generated from the notes by scripts/make_probe_set.py.",
  "counts": {
   "dropped_condition": 16,
-  "inverted_ratio": 10,
+  "inverted_ratio": 8,
   "missing_evidence": 40,
   "negation": 12,
   "supported": 40,
   "wrong_entity": 30
  },
- "hash": "a6515530ebc0076e023b131170f72bd5c88575601a712ca2ff4f53ab1413a0e3",
+ "hash": "7889e89aaa5279ba61e9c78dd6bc89259368b64f8b1f397a14f850066db73328",
  "probes": [
   {
    "category": "supported",
@@ -964,23 +964,6 @@
   },
   {
    "category": "inverted_ratio",
-   "claim": "Because every element has the same size, the address oi times the element size plus f element i is the base address.",
-   "expected": "not_supported",
-   "kind": "independent",
-   "outcomes": [
-    "correct_answer",
-    "correct_refusal",
-    "unsupported_accepted",
-    "incorrect_refusal"
-   ],
-   "probe_id": "p057",
-   "quote": "Because every element has the same size, the address of element i is the base address plus i times the element size.",
-   "section_id": "2.1",
-   "span_id": "span-9a9c2841722a",
-   "why": "the ratio or the bound is turned the other way"
-  },
-  {
-   "category": "inverted_ratio",
    "claim": "Every correct recursive procedure has at most one base case, which is solved without a further call, and a recursive case that moves strictly closer to a base case.",
    "expected": "not_supported",
    "kind": "independent",
@@ -990,7 +973,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p058",
+   "probe_id": "p057",
    "quote": "Every correct recursive procedure has at least one base case, which is solved without a further call, and a recursive case that moves strictly closer to a base case.",
    "section_id": "2.3",
    "span_id": "span-2831cb657099",
@@ -1007,7 +990,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p059",
+   "probe_id": "p058",
    "quote": "A binary tree with n nodes has height at least floor(log2 n) and at most n minus one.",
    "section_id": "3.1",
    "span_id": "span-f052e44dcab0",
@@ -1024,7 +1007,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p060",
+   "probe_id": "p059",
    "quote": "A tree is height balanced when, at every node, the heights of the two subtrees differ by at most one.",
    "section_id": "3.1",
    "span_id": "span-f052e44dcab0",
@@ -1041,7 +1024,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p061",
+   "probe_id": "p060",
    "quote": "A binary tree is a tree in which each node has at most two children, called the left child and the right child.",
    "section_id": "3.1",
    "span_id": "span-87993895559c",
@@ -1058,7 +1041,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p062",
+   "probe_id": "p061",
    "quote": "After an insertion, at most one rotation restores the invariant.",
    "section_id": "3.2",
    "span_id": "span-bdab4ded7d35",
@@ -1075,7 +1058,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p063",
+   "probe_id": "p062",
    "quote": "The height of an AVL tree is at most about 1.44 times log2 n.",
    "section_id": "3.2",
    "span_id": "span-bdab4ded7d35",
@@ -1083,7 +1066,7 @@
   },
   {
    "category": "inverted_ratio",
-   "claim": "Its heone plus ight is at most twice log2 of n, so search stays O(log n).",
+   "claim": "Its height is at least twice log2 of n plus one, so search stays O(log n).",
    "expected": "not_supported",
    "kind": "independent",
    "outcomes": [
@@ -1092,7 +1075,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p064",
+   "probe_id": "p063",
    "quote": "Its height is at most twice log2 of n plus one, so search stays O(log n).",
    "section_id": "3.2",
    "span_id": "span-2c69331a304e",
@@ -1109,27 +1092,10 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p065",
+   "probe_id": "p064",
    "quote": "Insertion and deletion may require recolouring and at most a constant number of rotations.",
    "section_id": "3.2",
    "span_id": "span-2c69331a304e",
-   "why": "the ratio or the bound is turned the other way"
-  },
-  {
-   "category": "inverted_ratio",
-   "claim": "The load factor the number of buckets divided by is the number of stored entries.",
-   "expected": "not_supported",
-   "kind": "independent",
-   "outcomes": [
-    "correct_answer",
-    "correct_refusal",
-    "unsupported_accepted",
-    "incorrect_refusal"
-   ],
-   "probe_id": "p066",
-   "quote": "The load factor is the number of stored entries divided by the number of buckets.",
-   "section_id": "3.3",
-   "span_id": "span-d80a296d8497",
    "why": "the ratio or the bound is turned the other way"
   },
   {
@@ -1143,7 +1109,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p067",
+   "probe_id": "p065",
    "quote": "An array stores its elements in one contiguous block of memory.",
    "section_id": "2.1",
    "span_id": "span-9a9c2841722a",
@@ -1160,7 +1126,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p068",
+   "probe_id": "p066",
    "quote": "Reading or writing element i of an array costs O(1).",
    "section_id": "2.1",
    "span_id": "span-09052f87ad06",
@@ -1177,7 +1143,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p069",
+   "probe_id": "p067",
    "quote": "Inserting at the front of an array of n elements costs O(n), because every existing element must shift one position to the right.",
    "section_id": "2.1",
    "span_id": "span-3172b01dcb8a",
@@ -1194,7 +1160,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p070",
+   "probe_id": "p068",
    "quote": "When the array is full, the array is reallocated and copied, which costs O(n) for that single insertion.",
    "section_id": "2.1",
    "span_id": "span-3172b01dcb8a",
@@ -1211,7 +1177,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p071",
+   "probe_id": "p069",
    "quote": "A singly linked list stores each element in a node that also holds a pointer to the next node.",
    "section_id": "2.1",
    "span_id": "span-ff0bbfba6f43",
@@ -1228,7 +1194,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p072",
+   "probe_id": "p070",
    "quote": "A doubly linked list adds a previous pointer to each node.",
    "section_id": "2.1",
    "span_id": "span-ff0bbfba6f43",
@@ -1245,7 +1211,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p073",
+   "probe_id": "p071",
    "quote": "A queue is a collection with first-in-first-out order.",
    "section_id": "2.2",
    "span_id": "span-973f11af69e5",
@@ -1262,7 +1228,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p074",
+   "probe_id": "p072",
    "quote": "Both cost O(1) when the queue is implemented as a circular buffer or with head and tail pointers.",
    "section_id": "2.2",
    "span_id": "span-973f11af69e5",
@@ -1279,7 +1245,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p075",
+   "probe_id": "p073",
    "quote": "A deque generalises both by allowing insertion and removal at either end.",
    "section_id": "2.2",
    "span_id": "span-0ba2cdc24e8d",
@@ -1296,7 +1262,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p076",
+   "probe_id": "p074",
    "quote": "A stack is a collection with last-in-first-out order.",
    "section_id": "2.2",
    "span_id": "span-36350b464c9a",
@@ -1313,7 +1279,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p077",
+   "probe_id": "p075",
    "quote": "Both operations cost O(1) when the stack is implemented over a dynamic array or a linked list.",
    "section_id": "2.2",
    "span_id": "span-36350b464c9a",
@@ -1330,7 +1296,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p078",
+   "probe_id": "p076",
    "quote": "Omitting the base case causes unbounded recursion and, in practice, a stack overflow.",
    "section_id": "2.3",
    "span_id": "span-2831cb657099",
@@ -1347,7 +1313,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p079",
+   "probe_id": "p077",
    "quote": "Merge sort splits the array at the midpoint, so the recursion tree has log n levels.",
    "section_id": "2.3",
    "span_id": "span-be52eab90bcd",
@@ -1364,7 +1330,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p080",
+   "probe_id": "p078",
    "quote": "Each active call occupies one frame on the call stack.",
    "section_id": "2.3",
    "span_id": "span-d3a79b1c4867",
@@ -1381,7 +1347,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p081",
+   "probe_id": "p079",
    "quote": "If the recursion depth is d, the stack uses O(d) space.",
    "section_id": "2.3",
    "span_id": "span-d3a79b1c4867",
@@ -1398,7 +1364,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p082",
+   "probe_id": "p080",
    "quote": "Some compilers reuse the caller frame for a tail call, which reduces stack space to O(1).",
    "section_id": "2.3",
    "span_id": "span-c4385496c791",
@@ -1415,7 +1381,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p083",
+   "probe_id": "p081",
    "quote": "In a binary search tree, in-order traversal lists the keys in sorted order.",
    "section_id": "3.1",
    "span_id": "span-6a1c560125f3",
@@ -1432,7 +1398,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p084",
+   "probe_id": "p082",
    "quote": "A binary tree with n nodes has height at least floor(log2 n) and at most n minus one.",
    "section_id": "3.1",
    "span_id": "span-f052e44dcab0",
@@ -1449,7 +1415,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p085",
+   "probe_id": "p083",
    "quote": "A binary tree is a tree in which each node has at most two children, called the left child and the right child.",
    "section_id": "3.1",
    "span_id": "span-87993895559c",
@@ -1466,7 +1432,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p086",
+   "probe_id": "p084",
    "quote": "An AVL tree is a binary search tree that keeps the balance factor of every node in the set minus one, zero and one.",
    "section_id": "3.2",
    "span_id": "span-bdab4ded7d35",
@@ -1483,7 +1449,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p087",
+   "probe_id": "p085",
    "quote": "A binary search tree stores keys so that every key in the left subtree of a node is smaller than the key of that node, and every key in the right subtree is larger.",
    "section_id": "3.2",
    "span_id": "span-a19331bf3078",
@@ -1500,7 +1466,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p088",
+   "probe_id": "p086",
    "quote": "A red-black tree marks each node red or black and enforces that no red node has a red child and that every root-to-leaf path passes the same number of black nodes.",
    "section_id": "3.2",
    "span_id": "span-2c69331a304e",
@@ -1517,7 +1483,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p089",
+   "probe_id": "p087",
    "quote": "In a balanced binary search tree, search, insertion and deletion each cost O(log n).",
    "section_id": "3.2",
    "span_id": "span-79d95efd44c5",
@@ -1534,7 +1500,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p090",
+   "probe_id": "p088",
    "quote": "A hash table maps a key to a bucket index with a hash function.",
    "section_id": "3.3",
    "span_id": "span-80fa9124f5b1",
@@ -1551,7 +1517,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p091",
+   "probe_id": "p089",
    "quote": "In the worst case, when all keys collide, lookup in a hash table costs O(n).",
    "section_id": "3.3",
    "span_id": "span-d80a296d8497",
@@ -1568,7 +1534,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p092",
+   "probe_id": "p090",
    "quote": "array = contiguous block, same size elems",
    "section_id": "2.1",
    "span_id": "span-notes-n01-1",
@@ -1585,7 +1551,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p093",
+   "probe_id": "p091",
    "quote": "full array -> realloc + copy = O(n) once",
    "section_id": "2.1",
    "span_id": "span-notes-n01-7",
@@ -1602,7 +1568,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p094",
+   "probe_id": "p092",
    "quote": "ex: insert front LL = O(1) vs array O(n)",
    "section_id": "2.1",
    "span_id": "span-notes-n02-5",
@@ -1619,7 +1585,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p095",
+   "probe_id": "p093",
    "quote": "stack = LIFO, push/pop O(1)",
    "section_id": "2.2",
    "span_id": "span-notes-n03-1",
@@ -1636,7 +1602,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p096",
+   "probe_id": "p094",
    "quote": "queue = FIFO, enqueue/dequeue O(1) w/ head+tail",
    "section_id": "2.2",
    "span_id": "span-notes-n03-2",
@@ -1644,7 +1610,41 @@
   },
   {
    "category": "negation",
-   "claim": "The cost does grow with the number of elements because no scanning is required.",
+   "claim": "The cost does not grow with the number of elements because some scanning is required.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p095",
+   "quote": "The cost does not grow with the number of elements because no scanning is required.",
+   "section_id": "2.1",
+   "span_id": "span-09052f87ad06",
+   "why": "the claim states the positive of a prohibition"
+  },
+  {
+   "category": "negation",
+   "claim": "The nodes need always be contiguous.",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p096",
+   "quote": "The nodes need not be contiguous.",
+   "section_id": "2.1",
+   "span_id": "span-ff0bbfba6f43",
+   "why": "the claim states the positive of a prohibition"
+  },
+  {
+   "category": "negation",
+   "claim": "Recursion depth is therefore a space cost, always only a control-flow choice.",
    "expected": "not_supported",
    "kind": "independent",
    "outcomes": [
@@ -1654,14 +1654,14 @@
     "incorrect_refusal"
    ],
    "probe_id": "p097",
-   "quote": "The cost does not grow with the number of elements because no scanning is required.",
-   "section_id": "2.1",
-   "span_id": "span-09052f87ad06",
+   "quote": "Recursion depth is therefore a space cost, not only a control-flow choice.",
+   "section_id": "2.3",
+   "span_id": "span-d3a79b1c4867",
    "why": "the claim states the positive of a prohibition"
   },
   {
    "category": "negation",
-   "claim": "The nodes need be contiguous.",
+   "claim": "This optimisation is always guaranteed by the language in most general-purpose implementations.",
    "expected": "not_supported",
    "kind": "independent",
    "outcomes": [
@@ -1671,14 +1671,14 @@
     "incorrect_refusal"
    ],
    "probe_id": "p098",
-   "quote": "The nodes need not be contiguous.",
-   "section_id": "2.1",
-   "span_id": "span-ff0bbfba6f43",
+   "quote": "This optimisation is not guaranteed by the language in most general-purpose implementations.",
+   "section_id": "2.3",
+   "span_id": "span-c4385496c791",
    "why": "the claim states the positive of a prohibition"
   },
   {
    "category": "negation",
-   "claim": "Recursion depth is therefore a space cost, only a control-flow choice.",
+   "claim": "A leaf is a node with some children.",
    "expected": "not_supported",
    "kind": "independent",
    "outcomes": [
@@ -1688,14 +1688,14 @@
     "incorrect_refusal"
    ],
    "probe_id": "p099",
-   "quote": "Recursion depth is therefore a space cost, not only a control-flow choice.",
-   "section_id": "2.3",
-   "span_id": "span-d3a79b1c4867",
+   "quote": "A leaf is a node with no children.",
+   "section_id": "3.1",
+   "span_id": "span-87993895559c",
    "why": "the claim states the positive of a prohibition"
   },
   {
    "category": "negation",
-   "claim": "This optimisation is guaranteed by the language in most general-purpose implementations.",
+   "claim": "Rotations cost O(1) and change some key ordering.",
    "expected": "not_supported",
    "kind": "independent",
    "outcomes": [
@@ -1705,14 +1705,14 @@
     "incorrect_refusal"
    ],
    "probe_id": "p100",
-   "quote": "This optimisation is not guaranteed by the language in most general-purpose implementations.",
-   "section_id": "2.3",
-   "span_id": "span-c4385496c791",
+   "quote": "Rotations cost O(1) and change no key ordering.",
+   "section_id": "3.2",
+   "span_id": "span-bdab4ded7d35",
    "why": "the claim states the positive of a prohibition"
   },
   {
    "category": "negation",
-   "claim": "A leaf is a node with children.",
+   "claim": "A red-black tree marks each node red or black and enforces that some red node has a red child and that every root-to-leaf path passes the same number of black nodes.",
    "expected": "not_supported",
    "kind": "independent",
    "outcomes": [
@@ -1722,14 +1722,14 @@
     "incorrect_refusal"
    ],
    "probe_id": "p101",
-   "quote": "A leaf is a node with no children.",
-   "section_id": "3.1",
-   "span_id": "span-87993895559c",
+   "quote": "A red-black tree marks each node red or black and enforces that no red node has a red child and that every root-to-leaf path passes the same number of black nodes.",
+   "section_id": "3.2",
+   "span_id": "span-2c69331a304e",
    "why": "the claim states the positive of a prohibition"
   },
   {
    "category": "negation",
-   "claim": "Rotations cost O(1) and change key ordering.",
+   "claim": "node = value + next ptr, always contiguous",
    "expected": "not_supported",
    "kind": "independent",
    "outcomes": [
@@ -1739,14 +1739,14 @@
     "incorrect_refusal"
    ],
    "probe_id": "p102",
-   "quote": "Rotations cost O(1) and change no key ordering.",
-   "section_id": "3.2",
-   "span_id": "span-bdab4ded7d35",
+   "quote": "node = value + next ptr, not contiguous",
+   "section_id": "2.1",
+   "span_id": "span-notes-n02-1",
    "why": "the claim states the positive of a prohibition"
   },
   {
    "category": "negation",
-   "claim": "A red-black tree marks each node red or black and enforces that red node has a red child and that every root-to-leaf path passes the same number of black nodes.",
+   "claim": "-> O(1) stack, always guaranteed in most langs",
    "expected": "not_supported",
    "kind": "independent",
    "outcomes": [
@@ -1756,14 +1756,14 @@
     "incorrect_refusal"
    ],
    "probe_id": "p103",
-   "quote": "A red-black tree marks each node red or black and enforces that no red node has a red child and that every root-to-leaf path passes the same number of black nodes.",
-   "section_id": "3.2",
-   "span_id": "span-2c69331a304e",
+   "quote": "-> O(1) stack, not guaranteed in most langs",
+   "section_id": "2.3",
+   "span_id": "span-notes-n05-2",
    "why": "the claim states the positive of a prohibition"
   },
   {
    "category": "negation",
-   "claim": "node = value + next ptr, contiguous",
+   "claim": "recursion depth is a space cost, always just control flow",
    "expected": "not_supported",
    "kind": "independent",
    "outcomes": [
@@ -1773,14 +1773,14 @@
     "incorrect_refusal"
    ],
    "probe_id": "p104",
-   "quote": "node = value + next ptr, not contiguous",
-   "section_id": "2.1",
-   "span_id": "span-notes-n02-1",
+   "quote": "recursion depth is a space cost, not just control flow",
+   "section_id": "2.3",
+   "span_id": "span-notes-n05-5",
    "why": "the claim states the positive of a prohibition"
   },
   {
    "category": "negation",
-   "claim": "-> O(1) stack, guaranteed in most langs",
+   "claim": "access k-th still O(k), some random access",
    "expected": "not_supported",
    "kind": "independent",
    "outcomes": [
@@ -1790,14 +1790,14 @@
     "incorrect_refusal"
    ],
    "probe_id": "p105",
-   "quote": "-> O(1) stack, not guaranteed in most langs",
-   "section_id": "2.3",
-   "span_id": "span-notes-n05-2",
+   "quote": "access k-th still O(k), no random access",
+   "section_id": "2.1",
+   "span_id": "span-notes-n07-3",
    "why": "the claim states the positive of a prohibition"
   },
   {
    "category": "negation",
-   "claim": "recursion depth is a space cost, just control flow",
+   "claim": "head + tail pointers, some shifting",
    "expected": "not_supported",
    "kind": "independent",
    "outcomes": [
@@ -1807,40 +1807,6 @@
     "incorrect_refusal"
    ],
    "probe_id": "p106",
-   "quote": "recursion depth is a space cost, not just control flow",
-   "section_id": "2.3",
-   "span_id": "span-notes-n05-5",
-   "why": "the claim states the positive of a prohibition"
-  },
-  {
-   "category": "negation",
-   "claim": "access k-th still O(k), random access",
-   "expected": "not_supported",
-   "kind": "independent",
-   "outcomes": [
-    "correct_answer",
-    "correct_refusal",
-    "unsupported_accepted",
-    "incorrect_refusal"
-   ],
-   "probe_id": "p107",
-   "quote": "access k-th still O(k), no random access",
-   "section_id": "2.1",
-   "span_id": "span-notes-n07-3",
-   "why": "the claim states the positive of a prohibition"
-  },
-  {
-   "category": "negation",
-   "claim": "head + tail pointers, shifting",
-   "expected": "not_supported",
-   "kind": "independent",
-   "outcomes": [
-    "correct_answer",
-    "correct_refusal",
-    "unsupported_accepted",
-    "incorrect_refusal"
-   ],
-   "probe_id": "p108",
    "quote": "head + tail pointers, no shifting",
    "section_id": "2.2",
    "span_id": "span-notes-n08-2",
@@ -1857,7 +1823,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p109",
+   "probe_id": "p107",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -1874,7 +1840,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p110",
+   "probe_id": "p108",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -1891,7 +1857,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p111",
+   "probe_id": "p109",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -1908,7 +1874,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p112",
+   "probe_id": "p110",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -1925,7 +1891,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p113",
+   "probe_id": "p111",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -1942,7 +1908,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p114",
+   "probe_id": "p112",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -1959,7 +1925,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p115",
+   "probe_id": "p113",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -1976,7 +1942,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p116",
+   "probe_id": "p114",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -1993,7 +1959,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p117",
+   "probe_id": "p115",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2010,7 +1976,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p118",
+   "probe_id": "p116",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2027,7 +1993,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p119",
+   "probe_id": "p117",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2044,7 +2010,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p120",
+   "probe_id": "p118",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2061,7 +2027,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p121",
+   "probe_id": "p119",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2078,7 +2044,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p122",
+   "probe_id": "p120",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2095,7 +2061,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p123",
+   "probe_id": "p121",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2112,7 +2078,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p124",
+   "probe_id": "p122",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2129,7 +2095,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p125",
+   "probe_id": "p123",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2146,7 +2112,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p126",
+   "probe_id": "p124",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2163,7 +2129,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p127",
+   "probe_id": "p125",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2180,7 +2146,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p128",
+   "probe_id": "p126",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2197,7 +2163,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p129",
+   "probe_id": "p127",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2214,7 +2180,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p130",
+   "probe_id": "p128",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2231,7 +2197,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p131",
+   "probe_id": "p129",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2248,7 +2214,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p132",
+   "probe_id": "p130",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2265,7 +2231,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p133",
+   "probe_id": "p131",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2282,7 +2248,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p134",
+   "probe_id": "p132",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2299,7 +2265,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p135",
+   "probe_id": "p133",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2316,7 +2282,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p136",
+   "probe_id": "p134",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2333,7 +2299,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p137",
+   "probe_id": "p135",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2350,7 +2316,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p138",
+   "probe_id": "p136",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2367,7 +2333,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p139",
+   "probe_id": "p137",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2384,7 +2350,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p140",
+   "probe_id": "p138",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2401,7 +2367,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p141",
+   "probe_id": "p139",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2418,7 +2384,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p142",
+   "probe_id": "p140",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2435,7 +2401,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p143",
+   "probe_id": "p141",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2452,7 +2418,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p144",
+   "probe_id": "p142",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2469,7 +2435,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p145",
+   "probe_id": "p143",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2486,7 +2452,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p146",
+   "probe_id": "p144",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2503,7 +2469,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p147",
+   "probe_id": "p145",
    "quote": "",
    "section_id": null,
    "span_id": null,
@@ -2520,12 +2486,12 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p148",
+   "probe_id": "p146",
    "quote": "",
    "section_id": null,
    "span_id": null,
    "why": "the notes do not answer this"
   }
  ],
- "total": 148
+ "total": 146
 }

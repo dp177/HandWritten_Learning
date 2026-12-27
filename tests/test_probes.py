@@ -66,7 +66,7 @@ def test_the_model_row_round_trips_from_export_to_import(tmp_path):
     importer = ROOT / "scripts" / "import_model_verdicts.py"
     subprocess.run([sys.executable, str(export)], check=True, capture_output=True)
     rows = [line for line in (ROOT / "runs" / "probes-for-model.jsonl").read_text().splitlines() if line.strip()]
-    assert len(rows) == 108  # every claim probe; the missing-evidence probes have no quote
+    assert len(rows) == 106  # every claim probe; the missing-evidence probes have no quote
     answers = tmp_path / "verdicts.jsonl"
     payload = []
     for index, line in enumerate(rows):
@@ -76,9 +76,9 @@ def test_the_model_row_round_trips_from_export_to_import(tmp_path):
     answers.write_text("\n".join(payload) + "\n")
     result = subprocess.run([sys.executable, str(importer), str(answers), "self-check"],
                             check=True, capture_output=True, text=True)
-    assert "imported 108 verdicts" in result.stdout
+    assert "imported 106 verdicts" in result.stdout
     # answering SUPPORTED to everything is right on the 40 supported probes and wrong elsewhere
-    assert "all 39/108" in result.stdout, result.stdout
+    assert "all 39/106" in result.stdout, result.stdout
     written = ROOT / "fixtures" / "probes" / "model_verdicts.json"
     assert written.exists()
     written.unlink()  # the fixture only exists when a real model has answered

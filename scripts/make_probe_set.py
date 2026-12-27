@@ -85,7 +85,10 @@ MISSING = [
 ]
 
 CONDITION = re.compile(r"\b(when|if|only when|in the worst case|in the best case|some|at most|at least)\b", re.I)
-RATIO = re.compile(r"(\w[\w ]{2,30}) (divided by|times|plus) (\w[\w ]{2,30})", re.I)
+# Only a clean "A divided by B" with short noun phrases, because the first version matched
+# "of element i is the base address" as a phrase and produced claims like "the address oi
+# times the element size plus f elem". A garbled claim is not an inverted ratio.
+RATIO = re.compile(r"\b([a-z][a-z ]{2,20}?) divided by ([a-z][a-z ]{2,20}?)\b", re.I)
 BOUND = re.compile(r"\bat (least|most)\b", re.I)
 NEGATION = re.compile(r"\b(no|not|never|cannot)\b", re.I)
 
@@ -180,8 +183,9 @@ def build() -> dict:
         if counter["inverted_ratio"] >= 30:
             break
         m = RATIO.search(sent)
-        if m:
-            claim = sent.replace(m.group(0), f"{m.group(3)} {m.group(2)} {m.group(1)}", 1)
+        if m and not any(v in m.group(1).lower().split() + m.group(2).lower().split()
+                         for v in ("is", "are", "was", "of", "the", "a", "an")):
+            claim = sent.replace(m.group(0), f"{m.group(2)} divided by {m.group(1)}", 1)
         else:
             b = BOUND.search(sent)
             if not b:
@@ -216,9 +220,18 @@ def build() -> dict:
             break
         if not NEGATION.search(sent):
             continue
-        claim = re.sub(r"\b(no|not|never|cannot)\b\s*", "", sent, count=1, flags=re.I)
+        # Replacing the negator with a positive quantifier keeps the claim grammatical, where
+        # deleting it produced "The nodes need be contiguous". "no X" becomes "some X" and
+        # "not" becomes "always", both of which reverse the meaning and still read as English.
+        if re.search(r"\bno\b", sent, re.I):
+            claim = re.sub(r"\bno\b", "some", sent, count=1, flags=re.I)
+        else:
+            claim = re.sub(r"\bnot\b", "always", sent, count=1, flags=re.I)
         claim = re.sub(r"\s+", " ", claim).strip()
-        if claim == sent or len(claim.split()) < 4:
+        # The same guard as dropped conditions: a fragment is not a claim. "The nodes need
+        # be contiguous" and "node = value + next ptr, contiguous" were emitted before it.
+        if (claim == sent or len(claim.split()) < 5
+                or claim.split()[-1] in FRAGMENT_ENDINGS):
             continue
         add("negation", claim, sent, sp, "not_supported",
             "the claim states the positive of a prohibition")

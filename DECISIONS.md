@@ -2277,3 +2277,25 @@ that scores 39/108 and is cleaned up so a fake model result cannot be committed.
 
 **What this unblocks.** One notebook run on a free GPU fills the row, and the comparison against
 87/148 becomes mechanical.
+
+## D83. The last two probe categories were mostly garbled, and the model row has a runner (2026-12-27, round 54)
+
+**Context.** Inverted ratios (6/10) and negations (6/12) were the remaining rule-only gaps. Reading
+the accepted probes showed that most were not claims: the ratio transform matched verb phrases and
+the negation transform deleted the negator outright.
+
+**Choice.** Constrain both generators rather than add rules. A ratio probe needs a clean "A
+divided by B" of short noun phrases with no verb; a negation probe replaces the negator with a
+positive quantifier and carries the same guard as dropped-condition probes. Set regenerated to 146
+probes, hash `7889e89aaa52`.
+
+**Measured.** 88/146 = 0.603 on the corrected set, inverted ratios 7/8, supported 40/40. No
+checker rule shipped: both candidates failed the control, one measured this round and one in D81.
+Log: `eval/probe-generators-tightened-2026-12-27.log`.
+
+**And the runner.** `scripts/model_row_kaggle.py` asks an Ollama or transformers model for one word
+per claim at temperature 0 and writes verdicts the importer accepts; `notebooks/model-row.md` is
+the five cells that run it on a free GPU and commit the fixture back. No key needed.
+
+**What is left.** The six remaining negation probes and five entity swaps need the meaning of a
+sentence. The model row is the only instrument that closes them, and it is one notebook away.

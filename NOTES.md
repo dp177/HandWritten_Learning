@@ -2795,3 +2795,29 @@ category. The fixture the test writes is deleted, so a fake model result cannot 
 
 When a GPU notebook exists, the model row is one command away, and the comparison against
 87/148 is mechanical.
+
+## Round 54: the categories were garbled, and a runner for the row that cannot run here
+
+The round set out to improve inverted ratios and negations. Reading the accepted probes first,
+instead of writing rules, saved the round: most of them were not claims. The ratio transform had
+matched a verb phrase and produced "Its heone plus ight is at most twice log2 of n"; the negation
+transform had deleted the negator and produced "The nodes need be contiguous". A checker that
+accepts those is not wrong, and a rule written to reject them would be fitting the generator.
+
+So both generators were constrained: a ratio probe needs a clean "A divided by B" of short noun
+phrases, and a negation probe replaces the negator with a positive quantifier so the claim stays
+grammatical. The set is 146 probes and the pipeline scores 88/146 = 0.603, with inverted ratios
+7/8 and supported still 40/40.
+
+No checker rule shipped. The one candidate left, a window rule for negation paraphrases, was
+measured in round 52 and cost three supported probes; the six negation probes that remain are
+claims the rules genuinely cannot separate from supported ones without understanding them.
+
+Which is why the second half of the round is the runner: `scripts/model_row_kaggle.py` asks a
+model for one word per claim at temperature 0, and `notebooks/model-row.md` is the five cells that
+run it on a free GPU and commit the fixture back. The row that has been unmeasured for four rounds
+now needs one notebook run and no key.
+
+The pattern across the last few rounds is worth naming: every time a category looked like a
+checker failure, the first job was to check whether the probe was a fair test. Three of the four
+times it was not.

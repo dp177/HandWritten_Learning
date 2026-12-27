@@ -1,0 +1,44 @@
+# Round 54: the last two categories were mostly generator artefacts, and the model row has a runner
+
+The round was asked to improve inverted ratios (6/10) and negations (6/12) without losing the
+supported control. Neither category yielded a rule that passed that test, and reading the
+accepted probes showed why: most of them were not claims.
+
+What was wrong with the probes:
+
+* the ratio transform matched any text around "divided by", including a verb phrase, and
+  produced "the address oi times the element size plus f elem" and "Its heone plus ight is at
+  most twice log2 of n". A garbled claim is not an inverted ratio, and a checker that accepts it
+  is not wrong;
+* the negation transform deleted the negator, producing "The nodes need be contiguous" and
+  "node = value + next ptr, contiguous".
+
+Both generators are now constrained. A ratio probe needs a clean "A divided by B" with short noun
+phrases and no verb inside either side. A negation probe replaces the negator with a positive
+quantifier ("no" becomes "some", "not" becomes "always") so the claim stays grammatical, and it
+carries the same five-word, no-function-word-ending guard as the dropped-condition probes.
+
+| Category | Before | After |
+| --- | --- | --- |
+| supported | 40 | 40 |
+| missing evidence | 40 | 40 |
+| dropped condition | 16 | 16 |
+| inverted ratio | 10 | 8 |
+| wrong entity | 30 | 30 |
+| negation | 12 | 12 |
+| **total** | **148** | **146** |
+
+Probe hash `7889e89aaa52`. On the corrected set the shipped pipeline scores **88/146 = 0.603**
+(interval 0.52 to 0.68), with inverted ratios 7/8, entity swaps 25/30, negations 6/12, dropped
+conditions 10/16, supported 40/40.
+
+No checker rule was shipped this round. The two candidate rules were tried and both failed the
+control: a negation window rule took negations to 11/12 and cost supported probes three lines
+(round 52), and the remaining six negation probes are claims the rules cannot separate from
+supported ones without the meaning of the sentence.
+
+So the second half of the round is the runner for the model row, which is the only thing that
+can close these categories: `scripts/model_row_kaggle.py` asks an Ollama or transformers model
+for one word per claim at temperature 0 and writes verdicts the importer accepts, and
+`notebooks/model-row.md` is the five cells that run it on a free GPU and commit the fixture back.
+Nothing in that path needs a key.
