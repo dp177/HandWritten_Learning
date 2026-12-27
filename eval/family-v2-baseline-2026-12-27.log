@@ -1,0 +1,34 @@
+# Round 61b: a probe family the checker was never written against, and the number it gives
+
+Rounds 55 to 61 wrote five checker rules while reading individual failures from `probes_v1.json`.
+That set reached 106/106 this round, which says the set is exhausted, not that the checker generalises
+(D89). So the next measurement has to come from cases no rule was written against.
+
+`scripts/make_probe_family_v2.py` generates one from the source text with the transformation defined
+first: the claim is the quote with a condition attached that the quote never mentions.
+
+    quote: Merging two sorted halves costs O(n) per level.
+    claim: Merging two sorted halves costs O(n) per level, provided the tree stays balanced.
+
+The claim asserts strictly more than its evidence, so a working checker answers something other than
+supported. The conditions come from a fixed list of five, applied in rotation. Ten untouched sentences
+form the control, because a checker that refused everything would score well here and badly there.
+
+| Category | n | Correct | Rate | 95% interval |
+| --- | --- | --- | --- | --- |
+| added_condition | 30 | 13 | 0.433 | 0.27 to 0.61 |
+| supported (control) | 10 | 10 | 1.000 | 0.72 to 1.00 |
+| all | 40 | 23 | 0.575 | 0.42 to 0.71 |
+
+The checker accepts 17 of 30 claims that add a condition the quote does not contain. The control is
+intact, so the family is not being refused wholesale and the generator is not mangling sentences.
+
+That is the number worth having. `probes_v1.json` at 106/106 and this family at 13/30 are the same
+checker on the same day: the first set has been tuned against, the second has not. The gap between
+them is the honest estimate of how much of the last five rounds was real and how much was fitting.
+
+What this does not say: that the earlier rules are wrong. Every one of them is gated on the supported
+set, the bad-citation control and the extractive writer, and each fixed a failure that is still
+fixed. What it says is that the checker has no general rule for "the claim is narrower than the
+quote" applied to conditions, and adding one is the next round's work, measured against this family
+with a fresh family held back.

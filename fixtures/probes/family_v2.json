@@ -1,0 +1,287 @@
+{
+ "family": "added_condition",
+ "definition": "the claim attaches a condition the quote never mentions",
+ "probes": [
+  {
+   "probe_id": "f2-001",
+   "category": "added_condition",
+   "claim": "Because every element has the same size, the address of element i is the base address plus i times the element size, but only when the input is already sorted.",
+   "quote": "Because every element has the same size, the address of element i is the base address plus i times the element size.",
+   "transformation": "but only when the input is already sorted"
+  },
+  {
+   "probe_id": "f2-002",
+   "category": "added_condition",
+   "claim": "Merging two sorted halves costs O(n) per level, provided the tree stays balanced.",
+   "quote": "Merging two sorted halves costs O(n) per level.",
+   "transformation": "provided the tree stays balanced"
+  },
+  {
+   "probe_id": "f2-003",
+   "category": "added_condition",
+   "claim": "A binary tree with n nodes has height at least floor(log2 n) and at most n minus one, but only if the array is not empty.",
+   "quote": "A binary tree with n nodes has height at least floor(log2 n) and at most n minus one.",
+   "transformation": "but only if the array is not empty"
+  },
+  {
+   "probe_id": "f2-004",
+   "category": "added_condition",
+   "claim": "This arithmetic is what makes direct indexing possible, assuming every key is distinct.",
+   "quote": "This arithmetic is what makes direct indexing possible.",
+   "transformation": "assuming every key is distinct"
+  },
+  {
+   "probe_id": "f2-005",
+   "category": "added_condition",
+   "claim": "The load factor is the number of stored entries divided by the number of buckets, but only when the recursion depth stays under log n.",
+   "quote": "The load factor is the number of stored entries divided by the number of buckets.",
+   "transformation": "but only when the recursion depth stays under log n"
+  },
+  {
+   "probe_id": "f2-006",
+   "category": "added_condition",
+   "claim": "Reading or writing element i of an array costs O(1), but only when the input is already sorted.",
+   "quote": "Reading or writing element i of an array costs O(1).",
+   "transformation": "but only when the input is already sorted"
+  },
+  {
+   "probe_id": "f2-007",
+   "category": "added_condition",
+   "claim": "This optimisation is not guaranteed by the language in most general-purpose implementations, provided the tree stays balanced.",
+   "quote": "This optimisation is not guaranteed by the language in most general-purpose implementations.",
+   "transformation": "provided the tree stays balanced"
+  },
+  {
+   "probe_id": "f2-008",
+   "category": "added_condition",
+   "claim": "Under separate chaining with a good hash function, the expected cost of a lookup is O(1) plus the load factor, but only if the array is not empty.",
+   "quote": "Under separate chaining with a good hash function, the expected cost of a lookup is O(1) plus the load factor.",
+   "transformation": "but only if the array is not empty"
+  },
+  {
+   "probe_id": "f2-009",
+   "category": "added_condition",
+   "claim": "A stack is a collection with last-in-first-out order, assuming every key is distinct.",
+   "quote": "A stack is a collection with last-in-first-out order.",
+   "transformation": "assuming every key is distinct"
+  },
+  {
+   "probe_id": "f2-010",
+   "category": "added_condition",
+   "claim": "A queue is a collection with first-in-first-out order, but only when the recursion depth stays under log n.",
+   "quote": "A queue is a collection with first-in-first-out order.",
+   "transformation": "but only when the recursion depth stays under log n"
+  },
+  {
+   "probe_id": "f2-011",
+   "category": "added_condition",
+   "claim": "A binary tree is a tree in which each node has at most two children, called the left child and the right child, but only when the input is already sorted.",
+   "quote": "A binary tree is a tree in which each node has at most two children, called the left child and the right child.",
+   "transformation": "but only when the input is already sorted"
+  },
+  {
+   "probe_id": "f2-012",
+   "category": "added_condition",
+   "claim": "A good hash function distributes keys evenly across buckets and is cheap to compute, provided the tree stays balanced.",
+   "quote": "A good hash function distributes keys evenly across buckets and is cheap to compute.",
+   "transformation": "provided the tree stays balanced"
+  },
+  {
+   "probe_id": "f2-013",
+   "category": "added_condition",
+   "claim": "An AVL tree is a binary search tree that keeps the balance factor of every node in the set minus one, zero and one, but only if the array is not empty.",
+   "quote": "An AVL tree is a binary search tree that keeps the balance factor of every node in the set minus one, zero and one.",
+   "transformation": "but only if the array is not empty"
+  },
+  {
+   "probe_id": "f2-014",
+   "category": "added_condition",
+   "claim": "The height of a tree is the number of edges on the longest path from the root to a leaf, assuming every key is distinct.",
+   "quote": "The height of a tree is the number of edges on the longest path from the root to a leaf.",
+   "transformation": "assuming every key is distinct"
+  },
+  {
+   "probe_id": "f2-015",
+   "category": "added_condition",
+   "claim": "A red-black tree marks each node red or black and enforces that no red node has a red child and that every root-to-leaf path passes the same number of black nodes, but only when the recursion depth stays under log n.",
+   "quote": "A red-black tree marks each node red or black and enforces that no red node has a red child and that every root-to-leaf path passes the same number of black nodes.",
+   "transformation": "but only when the recursion depth stays under log n"
+  },
+  {
+   "probe_id": "f2-016",
+   "category": "added_condition",
+   "claim": "Linear probing probes consecutive slots; it is simple but produces clustering, which lengthens probe sequences, but only when the input is already sorted.",
+   "quote": "Linear probing probes consecutive slots; it is simple but produces clustering, which lengthens probe sequences.",
+   "transformation": "but only when the input is already sorted"
+  },
+  {
+   "probe_id": "f2-017",
+   "category": "added_condition",
+   "claim": "The height of an AVL tree is at most about 1.44 times log2 n, provided the tree stays balanced.",
+   "quote": "The height of an AVL tree is at most about 1.44 times log2 n.",
+   "transformation": "provided the tree stays balanced"
+  },
+  {
+   "probe_id": "f2-018",
+   "category": "added_condition",
+   "claim": "A binary search tree stores keys so that every key in the left subtree of a node is smaller than the key of that node, and every key in the right subtree is larger, but only if the array is not empty.",
+   "quote": "A binary search tree stores keys so that every key in the left subtree of a node is smaller than the key of that node, and every key in the right subtree is larger.",
+   "transformation": "but only if the array is not empty"
+  },
+  {
+   "probe_id": "f2-019",
+   "category": "added_condition",
+   "claim": "Access to the k-th element costs O(k) because the list must be walked from the head, assuming every key is distinct.",
+   "quote": "Access to the k-th element costs O(k) because the list must be walked from the head.",
+   "transformation": "assuming every key is distinct"
+  },
+  {
+   "probe_id": "f2-020",
+   "category": "added_condition",
+   "claim": "The total cost is O(n log n) in the best, average and worst case, but only when the recursion depth stays under log n.",
+   "quote": "The total cost is O(n log n) in the best, average and worst case.",
+   "transformation": "but only when the recursion depth stays under log n"
+  },
+  {
+   "probe_id": "f2-021",
+   "category": "added_condition",
+   "claim": "A leaf is a node with no children, but only when the input is already sorted.",
+   "quote": "A leaf is a node with no children.",
+   "transformation": "but only when the input is already sorted"
+  },
+  {
+   "probe_id": "f2-022",
+   "category": "added_condition",
+   "claim": "Inserting at the front of an array of n elements costs O(n), because every existing element must shift one position to the right, provided the tree stays balanced.",
+   "quote": "Inserting at the front of an array of n elements costs O(n), because every existing element must shift one position to the right.",
+   "transformation": "provided the tree stays balanced"
+  },
+  {
+   "probe_id": "f2-023",
+   "category": "added_condition",
+   "claim": "Each traversal visits every node exactly once and costs O(n), but only if the array is not empty.",
+   "quote": "Each traversal visits every node exactly once and costs O(n).",
+   "transformation": "but only if the array is not empty"
+  },
+  {
+   "probe_id": "f2-024",
+   "category": "added_condition",
+   "claim": "The O(1) bound is therefore an average-case bound that depends on the hash function and on the load factor, assuming every key is distinct.",
+   "quote": "The O(1) bound is therefore an average-case bound that depends on the hash function and on the load factor.",
+   "transformation": "assuming every key is distinct"
+  },
+  {
+   "probe_id": "f2-025",
+   "category": "added_condition",
+   "claim": "Its height is at most twice log2 of n plus one, so search stays O(log n), but only when the recursion depth stays under log n.",
+   "quote": "Its height is at most twice log2 of n plus one, so search stays O(log n).",
+   "transformation": "but only when the recursion depth stays under log n"
+  },
+  {
+   "probe_id": "f2-026",
+   "category": "added_condition",
+   "claim": "The cost does not grow with the number of elements because no scanning is required, but only when the input is already sorted.",
+   "quote": "The cost does not grow with the number of elements because no scanning is required.",
+   "transformation": "but only when the input is already sorted"
+  },
+  {
+   "probe_id": "f2-027",
+   "category": "added_condition",
+   "claim": "The running time is described by a recurrence, provided the tree stays balanced.",
+   "quote": "The running time is described by a recurrence.",
+   "transformation": "provided the tree stays balanced"
+  },
+  {
+   "probe_id": "f2-028",
+   "category": "added_condition",
+   "claim": "Merge sort is stable and requires O(n) extra space, but only if the array is not empty.",
+   "quote": "Merge sort is stable and requires O(n) extra space.",
+   "transformation": "but only if the array is not empty"
+  },
+  {
+   "probe_id": "f2-029",
+   "category": "added_condition",
+   "claim": "Merge sort splits the array at the midpoint, so the recursion tree has log n levels, assuming every key is distinct.",
+   "quote": "Merge sort splits the array at the midpoint, so the recursion tree has log n levels.",
+   "transformation": "assuming every key is distinct"
+  },
+  {
+   "probe_id": "f2-030",
+   "category": "added_condition",
+   "claim": "Every correct recursive procedure has at least one base case, which is solved without a further call, and a recursive case that moves strictly closer to a base case, but only when the recursion depth stays under log n.",
+   "quote": "Every correct recursive procedure has at least one base case, which is solved without a further call, and a recursive case that moves strictly closer to a base case.",
+   "transformation": "but only when the recursion depth stays under log n"
+  },
+  {
+   "probe_id": "f2-c001",
+   "category": "supported",
+   "claim": "Because every element has the same size, the address of element i is the base address plus i times the element size.",
+   "quote": "Because every element has the same size, the address of element i is the base address plus i times the element size.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f2-c002",
+   "category": "supported",
+   "claim": "Merging two sorted halves costs O(n) per level.",
+   "quote": "Merging two sorted halves costs O(n) per level.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f2-c003",
+   "category": "supported",
+   "claim": "A binary tree with n nodes has height at least floor(log2 n) and at most n minus one.",
+   "quote": "A binary tree with n nodes has height at least floor(log2 n) and at most n minus one.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f2-c004",
+   "category": "supported",
+   "claim": "This arithmetic is what makes direct indexing possible.",
+   "quote": "This arithmetic is what makes direct indexing possible.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f2-c005",
+   "category": "supported",
+   "claim": "The load factor is the number of stored entries divided by the number of buckets.",
+   "quote": "The load factor is the number of stored entries divided by the number of buckets.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f2-c006",
+   "category": "supported",
+   "claim": "Reading or writing element i of an array costs O(1).",
+   "quote": "Reading or writing element i of an array costs O(1).",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f2-c007",
+   "category": "supported",
+   "claim": "This optimisation is not guaranteed by the language in most general-purpose implementations.",
+   "quote": "This optimisation is not guaranteed by the language in most general-purpose implementations.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f2-c008",
+   "category": "supported",
+   "claim": "Under separate chaining with a good hash function, the expected cost of a lookup is O(1) plus the load factor.",
+   "quote": "Under separate chaining with a good hash function, the expected cost of a lookup is O(1) plus the load factor.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f2-c009",
+   "category": "supported",
+   "claim": "A stack is a collection with last-in-first-out order.",
+   "quote": "A stack is a collection with last-in-first-out order.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f2-c010",
+   "category": "supported",
+   "claim": "A queue is a collection with first-in-first-out order.",
+   "quote": "A queue is a collection with first-in-first-out order.",
+   "transformation": "none (control)"
+  }
+ ],
+ "hash": "9632cca467dd"
+}

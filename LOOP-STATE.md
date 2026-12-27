@@ -6,6 +6,18 @@ summary; fix this file.
 
 ## Latest round
 
+Round 61, 2026-12-27: two things. The bound-direction rule finished the tuned set (D89: claim probes
+106/106, all probes 106/146 = 0.726, every control unchanged). Then a held-out family the checker was
+never written against (D90): `family_v2`, 30 added-condition probes plus 10 controls, 13/30 = 0.433
+against a 10/10 control. Logs: `eval/bound-direction-2026-12-27.log`,
+`eval/family-v2-baseline-2026-12-27.log`.
+
+Next: add a general rule for "the claim is narrower than its quote through a condition", measured
+against `family_v2`, with a third family (condition swapped, not added) generated and held back so the
+next measurement is again untuned. Report every checker number against both sets from now on.
+
+## Latest round
+
 Round 61, 2026-12-27: bound-direction rule (D89). inverted_ratio 8/8; claim probes 106/106; all probes
 106/146 = 0.726; every control unchanged (supported 40/40, control 10/10, extractive 17/17 with
 nothing withheld, audits 12/12, 11/12, 17/20). Recorded that the probe set is exhausted as a measure of

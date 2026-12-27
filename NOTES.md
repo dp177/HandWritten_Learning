@@ -3026,3 +3026,20 @@ It is worth saying plainly what the last four rounds bought, because 88/146 to 1
 point. What they bought is four rules that each came from reading individual failures rather than
 category names, two of which were rejected in draft because a control caught them, and a habit of
 checking the control before the headline. That habit is the transferable part.
+
+## Round 61b: 106/106 was fitting, and 13/30 is the number
+
+Having reached 106/106 on the probe set, the only useful next measurement was one from cases no rule
+had seen. The family: the claim is the quote with a condition attached that the quote never mentions.
+Thirty probes, ten untouched controls, transformation defined before any rule was read.
+
+13/30 correct. Seventeen claims that add "provided the tree stays balanced" to a sentence about merge
+sort are accepted as supported. The control is 10/10, so the family is not being refused wholesale.
+
+Both numbers are the same checker on the same day. The tuned set says 106/106; this says 13/30. The
+difference is what the last five rounds of rules actually bought: they fixed five specific
+transformations and did not produce a checker that notices a claim is narrower than its quote.
+
+I would rather have found this now than after another five rules. It also changes how the checker gets
+reported from here: every claim about it goes against both sets, and a number from a set the rules were
+written from never gets quoted alone again.

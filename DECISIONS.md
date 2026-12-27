@@ -2454,3 +2454,28 @@ refusal rate against the hosted run is the number the project exists to report.
 
 **What would reopen it.** A new probe family generated without reading the checker, or a writer that
 can refuse, either of which gives the checker something it has not been tuned against.
+
+## D90. The checker scores 13/30 on a family it was not written against, and that is the number to trust (2026-12-27, round 61)
+
+**Context.** D89 recorded that `probes_v1.json` is exhausted as a measure. A checker cannot be judged
+only on cases its rules were written from.
+
+**Ran.** `scripts/make_probe_family_v2.py`: 30 probes whose claim is the quote plus a condition the
+quote never mentions ("provided the tree stays balanced"), generated from the source text with the
+transformation defined before any rule was read, plus 10 untouched controls. Scored by
+`scripts/measure_family_v2.py`.
+
+**Result.** added_condition 13/30 = 0.433 (0.27 to 0.61); control 10/10. Log:
+`eval/family-v2-baseline-2026-12-27.log`.
+
+**What it means.** 106/106 on the tuned set and 13/30 on this one are the same checker on the same day.
+The gap is the estimate of how much of five rounds of rules was fitting, and it is large. The earlier
+rules are not wrong: each fixed a failure that is still fixed, and each is gated on the supported set,
+the control and the extractive writer. What is missing is a general rule for a claim that is narrower
+than its quote through a condition.
+
+**Next.** Add that rule, measured against this family, with a third family (condition swapped rather
+than added) held back so the next measurement is again untuned.
+
+**Standing consequence.** Every future checker claim is reported against both sets. A single number
+from a set rules were written from will not be quoted again on its own.
