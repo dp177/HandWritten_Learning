@@ -4,6 +4,22 @@ For whoever picks this up next. Updated at the end of every round. If this file
 disagrees with DECISIONS.md or NOTES.md, those are the record and this is the
 summary; fix this file.
 
+## Commit gate (learned the hard way, twice)
+
+Never chain a commit after a test run with `;` or after a pipeline: `pytest | tail` returns tail's
+status, so a red suite commits anyway. This happened twice (round 59, round 62) and both times the fix
+was a follow-up commit. Use:
+
+    set -o pipefail; if PYTHONPATH=src:. /tmp/clean/.venv/bin/python -m pytest tests -q | tail -2; then
+      git add -A && git commit ... && git push ...
+    else
+      echo "SUITE RED, NOT COMMITTING"
+    fi
+
+Also: a new rule's tests must assert the rule's own check (`result.checks["..."]`) when an older rule
+may decide the verdict first; three tests this run asserted a verdict another rule owns and failed for
+that reason alone.
+
 ## Latest round
 
 Round 62, 2026-12-27: added-condition rule (D91). `family_v2` 13/30 -> 26/30; `family_v3` (generated
