@@ -3226,3 +3226,29 @@ pair, and RESULTS.md should carry both once the chat-path comparison exists.
 
 **Next.** Ask the reviewer which repair prompt should ship, with these two numbers and the call-format caveat, or
 run the comparison through a real chat template here if one can be built from the GGUF's metadata.
+
+## D118. Through the model's own chat template the shipped repair prompt is still a copy machine (2026-12-28, round 89)
+
+**Ran.** D117 measured the shipped repair prompt on a raw prompt and found 0 of 16 model repairs. The obvious
+confound was the missing chat template, so the same sixteen rows were re-run with Qwen2.5's ChatML template
+rendered from the GGUF's own metadata, which is how the product's Ollama call presents the prompt.
+
+**Result with the template: 2 of 16 repaired by the model, 14 of 16 by the quote fallback, 0 still withheld.** And
+the two "model" repairs are not rewrites: both are the model echoing code text from the evidence
+("Change: merge_sort(A): if length(A) <= 1 return A..."), which happens to verify. So the effective number is 0 of
+16 genuine rewrites, against 11 of 16 for the two harness prompts measured in D114 and D115 (6 of 9 and 5 of 7).
+
+**The comparison is no longer ambiguous.** Under the product's own call format the shipped repair prompt produces
+verbatim copies; the harness prompt produces lines the checker accepts as written. The likely cause is visible in
+the prompt: it asks the model to "change as little as possible" and add a clause, with no output skeleton, and a
+1.5B model responds by repeating the evidence or the rejection reason rather than editing.
+
+**The pair that has to travel together.** With the shipped repair the writer row reads **40/40 kept, 16 of them
+verbatim copies of the evidence sentence**; without repair it reads **31/40 kept with nine withheld** (frozen), and
+**20/20 with seven copies** against **13/20 with seven withheld** (fresh). The first looks perfect and is not
+better: a copied line is not a written line, and this project already tracks the copied share for that reason.
+
+**Decision.** Replace the shipped repair prompt with the harness one (ask for a corrected line that the evidence
+supports, in the `LINE:`/`QUOTE:` shape this model follows), keep the quote fallback, and measure it on both sets
+with the full eval before it ships. Not done in this round: a prompt change to the product path needs the eval, and
+the eval needs a run of its own.

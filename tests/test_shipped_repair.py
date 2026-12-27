@@ -22,3 +22,13 @@ def test_the_shipped_repair_keeps_every_row_by_falling_back_to_the_quote():
         assert summary[kind]["repaired_by_quote"] == summary[kind]["n_withheld"]
     rows = [json.loads(line) for line in RUN.read_text().splitlines() if line.strip()]
     assert len(rows) == 16 and all(row["method"] == "quote" for row in rows)
+
+
+def test_the_chat_template_does_not_rescue_the_shipped_prompt():
+    """D118: with Qwen2.5's ChatML template the shipped prompt still repairs 2 of 16 by the model, and both of
+    those are the model echoing code text rather than editing a line. If this moves, D118 has to be rewritten."""
+    summary = json.loads((ROOT / "runs" / "shipped-repair-chatml-summary.json").read_text())
+    assert summary["frozen"]["repaired_by_model"] == 2
+    assert summary["fresh2"]["repaired_by_model"] == 0
+    assert summary["frozen"]["repaired_by_quote"] == 7 and summary["fresh2"]["repaired_by_quote"] == 7
+    assert summary["frozen"]["still_withheld"] == 0 and summary["fresh2"]["still_withheld"] == 0

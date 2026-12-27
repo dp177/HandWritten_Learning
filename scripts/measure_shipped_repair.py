@@ -27,22 +27,35 @@ SETS = [
     ("frozen", ROOT / "runs" / "refusal-outcomes-v2.jsonl", ROOT / "fixtures" / "probes" / "refusal_set.json"),
     ("fresh2", ROOT / "runs" / "answerable-fresh2-single.jsonl", ROOT / "fixtures" / "probes" / "answerable_fresh2.json"),
 ]
-OUT = ROOT / "runs" / "shipped-repair.jsonl"
-SUMMARY = ROOT / "runs" / "shipped-repair-summary.json"
+OUT = ROOT / "runs" / ("shipped-repair-chatml.jsonl" if "--chatml" in sys.argv else "shipped-repair.jsonl")
+SUMMARY = ROOT / "runs" / ("shipped-repair-chatml-summary.json" if "--chatml" in sys.argv
+                              else "shipped-repair-summary.json")
 
 
 class LlamaClient:
-    """The writer's own client interface, backed by the local model instead of an Ollama server."""
+    """The writer's own client interface, backed by the local model instead of an Ollama server.
 
-    def __init__(self, llm) -> None:
+    `chatml=True` renders the model's own chat template (Qwen2.5 uses ChatML, read from the GGUF metadata) the way
+    an Ollama chat call would. Without it the prompt goes in raw, which is the format every other number in this
+    repo was measured with and is not how the product calls the model.
+    """
+
+    def __init__(self, llm, chatml: bool = False) -> None:
         self.llm = llm
+        self.chatml = chatml
         self.calls = 0
 
     def chat(self, user: str, system: str = "", temperature: float = 0.0, num_ctx: int = 8192,
              seed: int = 0) -> str:
-        prompt = (system + "\n\n" + user) if system else user
+        if self.chatml:
+            persona = system or "You are Qwen, created by Alibaba Cloud. You are a helpful assistant."
+            prompt = ("<|im_start|>system\n" + persona + "<|im_end|>\n"
+                      "<|im_start|>user\n" + user + "<|im_end|>\n"
+                      "<|im_start|>assistant\n")
+        else:
+            prompt = (system + "\n\n" + user) if system else user
         self.calls += 1
-        return self.llm(prompt, max_tokens=90, temperature=0.0)["choices"][0]["text"].strip()
+        return self.llm(prompt, max_tokens=120, temperature=0.0)["choices"][0]["text"].strip()
 
 
 def evidence_for(rows: dict, pid: str, kind: str) -> str:
@@ -56,8 +69,9 @@ def main(argv: list[str]) -> None:
 
     model_path = argv[1] if len(argv) > 1 else "/tmp/models/qwen1.5b.gguf"
     label = argv[2] if len(argv) > 2 else "Qwen2.5-1.5B-Instruct Q4_K_M (CPU, llama.cpp)"
+    chatml = "--chatml" in argv
     llm = Llama(model_path=model_path, n_ctx=2048, n_threads=8, verbose=False, seed=0)
-    writer = OllamaWriter(client=LlamaClient(llm))
+    writer = OllamaWriter(client=LlamaClient(llm, chatml=chatml))
 
     jobs = []
     for kind, outcomes_path, set_path in SETS:

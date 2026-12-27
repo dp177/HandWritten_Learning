@@ -298,6 +298,15 @@ Kaggle notebook at
 https://www.kaggle.com/code/djp177/handwritten-learning-local-writer-refusal-probe
 (Kaggle, free T4 x2); the log is the copy anyone can read.
 
+### The writer row, and why it is quoted as a pair, 2026-12-28
+
+Two numbers describe the local writer and neither is honest alone. Single pass, a line the checker refuses is
+withheld: **31/40 kept on the tuned answerable set, 13/20 on the fresh one**. With the repair step the pipeline
+ships, every refused line is re-asked once with the rejection reason and, failing that, replaced by the exact
+evidence sentence: **40/40 and 20/20 kept, of which 16 and 7 are verbatim copies**. A copied line is not a written
+line; the copied share is tracked for exactly that reason, and a reader who sees only the kept count will think the
+product is better than it is (D116, D117, D118).
+
 ### What the verifier establishes, and what it does not, 2026-12-27
 
 Two pre-registered sets now measure the checker from both sides. Both were built from external corpora with a
