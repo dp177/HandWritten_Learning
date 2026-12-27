@@ -1950,3 +1950,26 @@ not the same evidence.
 **What is left.** Five recogniser errors, four of them the fifth set's monospace "e.g.",
 whose first gap is wider than 6 px. Recognising it needs a per-token gap, or a template
 match that tolerates a truncated crop.
+
+## D69. The marker-token table is per hand, and the recogniser stays out of the eval (2026-12-27, round 42)
+
+**Context.** Round 41 measured the recogniser at 52/57 = 0.912 with one page held out and
+templates from the other pages of the same hands. This round wired it into `classify` and
+asked whether a table built from three hands works on a fourth.
+
+**Measurement.** Leave one set out: 27/33, 13/20, 18/26 and 15/23, identical with and
+without the recogniser, 73/102 both ways. The recogniser never fires: the nearest
+template across hands is 28 to 41 grid cells away against a 26-cell threshold, where
+within a hand it is a few cells. Log: `eval/recogniser-cross-hand-2026-12-27.log`.
+
+**Choice.** Keep the recogniser in the tree as an optional table (`markers.py`, plus the
+build and measurement scripts) and keep it out of the eval, so every published
+block-typing number remains rules-only. A per-hand table is the right shape for the
+product: a real notebook is one hand, and its first labelled pages supply the templates.
+
+**What this rules out.** Shipping one template table for all handwriting. The 12x12
+occupancy grid is not robust to a change of font or stroke width.
+
+**What would reopen it.** A descriptor built on the ink's shape rather than its pixels:
+an aspect ratio plus a projection profile, or a moment-based descriptor. Measured on the
+same leave-one-set-out split, that is the next number worth publishing.

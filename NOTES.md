@@ -2469,3 +2469,28 @@ gap is wider than 6 px, so the crop still stops at the "e"; the fifth is a "1)" 
 "x". The next round wires the recogniser into `classify` with templates held out by
 page, which is the first change that would move the block-typing number through
 recognition rather than through another threshold.
+
+## Round 42: the recogniser works within a hand and not across hands
+
+Round 41's 0.912 was measured with one page held out and templates from the other pages
+of the same hands. This round wired the recogniser into `classify` and asked the harder
+question: build the table from three hands, score the fourth. Result: no change at all,
+73/102 with and without, on all four sets.
+
+The reason is not that it answers wrongly. It never answers. Measured on the fifth set
+with templates from the other three, the nearest template is 28.1 grid cells away at
+best and 39.0 at the median, against a 26-cell threshold, so every line falls back to
+the rules. Within a hand the nearest template is a few cells away.
+
+Two measurements now sit next to each other and say different things, which is the
+useful part: a template table transfers between pages of one hand (52/57) and not
+between hands (it stays silent). For the product that is not bad news. A notebook is one
+hand, and its first labelled pages are exactly the templates it needs. What it rules out
+is shipping one table for all handwriting.
+
+The recogniser is kept out of the eval, so nothing published moved: fitted 61/65, second
+27/33, third 13/20, fourth 18/26, fifth 15/23, confusion 73/102. The code and both
+measurement scripts are committed, so the next step is a better descriptor rather than a
+better table. A 12x12 occupancy grid is not robust to a change of font or stroke width;
+an aspect ratio plus a projection profile, or a moment-based shape descriptor, is the
+next thing to measure on the same split.

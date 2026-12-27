@@ -1,0 +1,51 @@
+# Round 42: a marker-token table works within a hand and does not fire across hands
+
+Commands: `python scripts/build_marker_templates.py`,
+`python scripts/measure_recogniser_crosshand.py`, `python -m notes_after_midterms eval`.
+
+Round 41 left the recogniser at 52/57 = 0.912 tokens, measured with one page held out
+and templates drawn from the other pages of the same hands. This round asked the
+question a real notebook asks: does a table built from hands you have work on a hand
+you do not?
+
+Method. For each of the four independent sets in turn, build templates from the other
+three and score the held-out set, once with the geometric rules only and once with the
+recogniser wired into `classify`. The token table is data, built by
+`scripts/build_marker_templates.py` from whichever sets are not being scored.
+
+| Scored set | Rules only | With the recogniser | Templates from |
+| --- | --- | --- | --- |
+| second renderer | 27/33 | 27/33 | third, fourth, fifth |
+| third renderer | 13/20 | 13/20 | second, fourth, fifth |
+| fourth renderer | 18/26 | 18/26 | second, third, fifth |
+| fifth renderer | 15/23 | 15/23 | second, third, fourth |
+| all four | 73/102 | 73/102 | |
+
+No gain anywhere. The reason is not that the recogniser is wrong; it never speaks.
+Measured on the fifth set with templates from the other three, the nearest template was
+28.1 grid cells away at best and 39.0 at the median, against a 26.0 acceptance
+threshold, so every line fell back to the rules. The same check on the third set gives
+27.8 at best and 41.0 at the median. Within a hand the nearest template is a few cells
+away, which is why the leave-one-page-out number is 0.912.
+
+So the honest reading of the two measurements together:
+
+| Templates from | Nearest template | Token accuracy |
+| --- | --- | --- |
+| other pages of the same hand | a few cells | 52/57 = 0.912 |
+| other hands | 28 to 41 cells, never under the threshold | the recogniser stays silent |
+
+What this means for the product: a template library has to be built per hand, which for
+a real notebook is fine, because the notebook is one hand and its first labelled pages
+can supply the templates. What it rules out is shipping one table for all handwriting.
+
+The recogniser is not wired into the eval, so every published block-typing number is
+still rules-only and uncontaminated: fitted 61/65, second 27/33, third 13/20, fourth
+18/26, fifth 15/23, confusion 73/102. The code that was measured is in
+`src/notes_after_midterms/ingest/ocr/markers.py` and takes an optional table, so the
+next round can improve the descriptor without touching the rules.
+
+The next measurement is the obvious one: the 12x12 occupancy grid is not robust to a
+change of font or stroke width. A descriptor built on the ink's shape rather than its
+pixels, such as an aspect ratio plus a projection profile, is what would make a table
+travel between hands.

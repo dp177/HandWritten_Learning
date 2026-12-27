@@ -6,6 +6,17 @@ summary; fix this file.
 
 ## Latest round
 
+Round 42, 2026-12-27: wired the marker-token recogniser into classify and measured it
+across hands. It never fires across hands (nearest template 28 to 41 grid cells against a
+26-cell threshold), so the numbers are identical: 27/33, 13/20, 18/26, 15/23, 73/102 with
+and without. Within one hand it is 52/57. D69: the template table is per hand, and the
+recogniser stays out of the eval so every published number is rules-only. Log:
+`eval/recogniser-cross-hand-2026-12-27.log`. Next: a shape descriptor that survives a
+change of font or stroke width (aspect ratio plus projection profile), measured on the
+same leave-one-set-out split.
+
+## Latest round
+
 Round 41, 2026-12-27: split the marker gap into two constants. `MARKER_GAP = 5` still
 decides where a marker ends for the width rules, so every block-typing number is
 unchanged (fitted 61/65, second 27/33, third 13/20, fourth 18/26, fifth 15/23).

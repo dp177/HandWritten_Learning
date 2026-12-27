@@ -434,7 +434,8 @@ def _region_lines(mask: np.ndarray, x_offset: int, column: str) -> tuple[list[Li
     return lines, {"lines": len(lines)}
 
 
-def classify(line: LineBox, text: str, body_stroke: float, use_components: bool = False) -> str:
+def classify(line: LineBox, text: str, body_stroke: float, use_components: bool = False,
+             templates=None) -> str:
     """Block type from geometry first, then from the characters inside.
 
     Order of evidence, strongest first:
@@ -489,6 +490,14 @@ def classify(line: LineBox, text: str, body_stroke: float, use_components: bool 
     # heights tall, so the size bands would read it as a heading.
     if text and (_math_share(text) >= 0.5 or _operator_count(text) >= 2):
         return "symbol"
+    # The recogniser answers the one question the geometry cannot: which token sits
+    # in the margin. It only speaks when a template is close and the line is body
+    # size, so a heading with a marker is still a heading and an unknown hand falls
+    # back to the rules below.
+    if templates is not None and line.marker_crop is not None and ratio < 1.15:
+        recognised = templates.block_type(line.marker_crop)
+        if recognised is not None:
+            return recognised
     if ratio >= 1.50:
         return "heading"
     if ratio >= 1.15:
