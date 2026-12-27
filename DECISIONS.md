@@ -1926,3 +1926,27 @@ that has limited the width rules since round 34.
 
 **What would reopen the threshold route.** Nothing so far: four attempts have failed,
 and this one is measured at seventeen points better on the same lines.
+
+## D68. Two marker cuts: 5 px for the width rules, 6 px for the recogniser's crop (2026-12-27, round 41)
+
+**Context.** All ten of the recogniser's errors were the crop stopping at the first
+inter-glyph gap. Raising the single gap constant fixes the crop and also changes the
+width rules, which were fitted at 5 px.
+
+**Measurement.** At 6 px everywhere: recogniser 47/57 to 52/57, second renderer 27/33 to
+28/33, fitted pages 61/65 to 59/65. At 7 px and beyond the marker starts swallowing the
+first word of the line. Log: `eval/wider-marker-crop-2026-12-27.log`.
+
+**Choice.** Keep `MARKER_GAP = 5` for the width rules and add `MARKER_TOKEN_GAP = 6` for
+the crop a recogniser reads. Recogniser 0.825 to 0.912, every block-typing number
+unchanged. The two constants are named and tested together, so a future change cannot
+silently move one without the other.
+
+**Why not one cut.** A wider cut is right for a crop and wrong for a width threshold,
+and the two were only coupled because they shared a constant. Splitting them is the
+same principle as D66: the features the rules use and the evidence a recogniser uses are
+not the same evidence.
+
+**What is left.** Five recogniser errors, four of them the fifth set's monospace "e.g.",
+whose first gap is wider than 6 px. Recognising it needs a per-token gap, or a template
+match that tolerates a truncated crop.

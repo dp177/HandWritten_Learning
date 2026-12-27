@@ -2442,3 +2442,30 @@ so fixing it once would pay twice.
 Nothing was wired into `classify`. The number published here is a measurement of a
 component, not of the pipeline, and the estimate for the pipeline (0.716 to about 0.814)
 is labelled as an estimate.
+
+## Round 41: one cut for the rules, another for the recogniser
+
+Round 40's ten recogniser errors were all the same thing: the crop stopped at the first
+inter-glyph gap, so "(a)" was cropped to its "(" and "e.g." to its "e". The fix looked
+like one constant. The sweep showed it is two.
+
+Raising the gap to 6 px everywhere takes the recogniser from 47/57 to 52/57 and the
+second renderer from 27/33 to 28/33, but it also takes the fitted pages from 61/65 to
+59/65, because the width rules were fitted at the narrower cut. At 7 px and beyond the
+marker starts swallowing the first word of the line and the numbers collapse.
+
+So there are now two cuts. `MARKER_GAP = 5` still decides where a marker ends for the
+width rules, and every block-typing number is unchanged. `MARKER_TOKEN_GAP = 6` decides
+where the crop handed to a recogniser ends, so a written token is whole in the crop. The
+recogniser reads 52/57 = 0.912; the classifier reads exactly what it read before.
+
+The general lesson, which is D66 again in miniature: the features a threshold rule uses
+and the evidence a recogniser needs are not the same evidence, and coupling them behind
+one constant made both worse. Splitting a constant is cheap; discovering later that a
+recogniser was starved by a threshold's fitted value is not.
+
+Five recogniser errors remain. Four are the fifth set's monospace "e.g.", whose first
+gap is wider than 6 px, so the crop still stops at the "e"; the fifth is a "1)" read as
+"x". The next round wires the recogniser into `classify` with templates held out by
+page, which is the first change that would move the block-typing number through
+recognition rather than through another threshold.

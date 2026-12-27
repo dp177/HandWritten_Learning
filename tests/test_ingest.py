@@ -160,3 +160,25 @@ def test_a_marked_line_keeps_its_marker_ink_and_an_unmarked_one_does_not():
     for line in lines:
         if not line.has_marker:
             assert line.marker_crop is None
+
+
+def test_the_marker_crop_reaches_past_a_gap_inside_the_token():
+    """A written marker is not cut at its first inter-glyph gap.
+
+    At a minimum gap of 5 px the "(a)" marker on the fifth page was cropped to its
+    "(" and measured 4 px wide, which is why it read as a bullet. The gap between
+    the marker and the text is wider than the gaps inside the token, so raising the
+    minimum to 6 px reaches the end of the token without reaching the text.
+    """
+    from notes_after_midterms.ingest.ocr.layout import MARKER_GAP, MARKER_TOKEN_GAP
+
+    # The width rules keep the cut they were fitted at; the recogniser's crop uses
+    # a wider one, so a written token is whole in the crop and unchanged in width.
+    assert (MARKER_GAP, MARKER_TOKEN_GAP) == (5, 6)
+    lines, _meta = segment(str(FIX / "fifth" / "pages" / "v02.png"))
+    widths = sorted(l.marker_width for l in lines if l.has_marker)
+    assert min(widths) <= 10, widths           # the "o" bullets, unchanged
+    marked = [l for l in lines if l.has_marker and l.marker_crop is not None]
+    assert all(l.marker_crop.shape[1] >= l.marker_width for l in marked)
+    # the "(a)" markers are cropped whole (17 px) where the width rule saw 4 px
+    assert max(l.marker_crop.shape[1] - l.marker_width for l in marked) >= 8

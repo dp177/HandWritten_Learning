@@ -1,0 +1,43 @@
+# Round 41: the recogniser's crop, widened without touching the width rules
+
+Command: `python scripts/measure_marker_tokens.py` and `python -m notes_after_midterms eval`.
+
+Round 40's ten recogniser errors were all the crop being cut at the first inter-glyph
+gap: "(a)" cropped to its "(" measured 4 px, "e.g." kept only its "e". The obvious fix
+is a wider minimum gap. The measurement says that fix helps the recogniser and hurts
+the classifier, so it was split in two.
+
+First, the sweep. Raising the one gap constant moves both the classifier and the
+recogniser, because the crop and the width rules came from the same cut:
+
+| Minimum gap | fitted | second | third | fourth | fifth | recogniser tokens |
+| --- | --- | --- | --- | --- | --- | --- |
+| 5 px (shipped before) | 61/65 | 27/33 | 13/20 | 18/26 | 15/23 | 47/57 = 0.825 |
+| 6 px, everything | 59/65 | 28/33 | 13/20 | 18/26 | 15/23 | 52/57 = 0.912 |
+| 7 px, everything | not run | 28/33 | 10/20 | 18/26 | 16/23 | 48/54 = 0.889 |
+| 10 px, everything | not run | 25/33 | 4/20 | 9/26 | 16/23 | not run |
+
+At 6 px the recogniser gains five tokens and the second renderer gains a line, but the
+fitted set loses two (61/65 to 59/65), and beyond 7 px the marker starts swallowing the
+first word of the line. So the wider cut is right for the crop and wrong for the width
+rules, which were fitted at 5 px.
+
+What shipped: two constants. `MARKER_GAP = 5` still decides where a marker ends for the
+width rules, so every block-typing number is unchanged. `MARKER_TOKEN_GAP = 6` decides
+where the crop handed to a recogniser ends, so a written token is whole in the crop.
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Recogniser token accuracy, leave one page out | 47/57 = 0.825 | 52/57 = 0.912 |
+| Block typing, fitted pages | 61/65 = 0.938 | 61/65 = 0.938 |
+| Block typing, second renderer | 27/33 = 0.818 | 27/33 = 0.818 |
+| Block typing, third renderer | 13/20 = 0.650 | 13/20 = 0.650 |
+| Block typing, fourth renderer | 18/26 = 0.692 | 18/26 = 0.692 |
+| Block typing, fifth renderer | 15/23 = 0.652 | 15/23 = 0.652 |
+
+The remaining five recogniser errors are one shape of confusion: two "e.g." crops read
+as a dot, one "1)" as "x", one dot as "=>", one "=>" as a dot. The two "e.g." cases are
+on the fifth set, whose "e.g." token is drawn in a monospace hand with wide letter
+spacing, so its first gap is wider than 6 px and the crop still stops at the "e".
+
+Nothing was wired into `classify`: the recogniser is still a measured component.

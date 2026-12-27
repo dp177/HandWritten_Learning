@@ -30,6 +30,12 @@ MARKER_MAX_WIDTH = 42
 HEADING_RATIO = 1.50
 SUBHEADING_RATIO = 1.15
 TRAILING_GAP = 26
+MARKER_GAP = 5          # a marker ends at the first gap at least this wide
+# The crop handed to a recogniser is cut at a wider gap than the one the width
+# rules use. A written token has gaps inside it ("(a)", "e.g.") that are wider than
+# an inter-glyph gap but narrower than the space before the text, so the crop has to
+# reach past them; the width rules were fitted at the narrower cut and stay there.
+MARKER_TOKEN_GAP = 6
 SYMBOL_MARKER_WIDTH = 14    # a marker narrower than this is one glyph, not a written token
 
 
@@ -332,7 +338,7 @@ def _region_lines(mask: np.ndarray, x_offset: int, column: str) -> tuple[list[Li
         if ink_cols.size == 0:
             continue
         stroke = float(np.median(col_counts[col_counts > 0]))
-        gap = _first_gap(col_counts)
+        gap = _first_gap(col_counts, min_gap=MARKER_GAP)
         marker_width = 0
         marker_extent = 0.0
         has_marker = False
@@ -356,7 +362,13 @@ def _region_lines(mask: np.ndarray, x_offset: int, column: str) -> tuple[list[Li
                     marker_components = shape.components
                     marker_tallest = shape.tallest
                     marker_signature = _ink_signature(seg)
-                    marker_crop = seg > 0
+                    token_gap = _first_gap(col_counts, min_gap=MARKER_TOKEN_GAP)
+                    crop_end = gap_start
+                    if token_gap is not None:
+                        t_start = token_gap[0]
+                        if int(ink_cols[0]) < t_start <= int(ink_cols[0]) + 2 * MARKER_MAX_WIDTH:
+                            crop_end = t_start
+                    marker_crop = band[:, int(ink_cols[0]) : crop_end] > 0
                     text_start = gap_start + gap_w + 1
         # A long thin horizontal run inside the band is an underline, which is how
         # a heading is marked in the notes. It is a convention, so it only fires

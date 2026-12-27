@@ -6,6 +6,16 @@ summary; fix this file.
 
 ## Latest round
 
+Round 41, 2026-12-27: split the marker gap into two constants. `MARKER_GAP = 5` still
+decides where a marker ends for the width rules, so every block-typing number is
+unchanged (fitted 61/65, second 27/33, third 13/20, fourth 18/26, fifth 15/23).
+`MARKER_TOKEN_GAP = 6` decides where the crop a recogniser reads ends, and the recogniser
+goes from 47/57 = 0.825 to 52/57 = 0.912. D68. Log:
+`eval/wider-marker-crop-2026-12-27.log`. Next: wire the recogniser into classify with
+templates held out by page, and re-run the full eval.
+
+## Latest round
+
 Round 40, 2026-12-27: measured a marker-token recogniser before wiring it in. 57 marked
 lines over 14 pages from four hands, 12x12 ink grid, one page held out at a time,
 nearest template: token accuracy 47/57 = 0.825 against 37/57 = 0.649 for the shipped
