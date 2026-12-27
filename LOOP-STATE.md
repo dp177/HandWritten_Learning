@@ -533,3 +533,23 @@ Next: measure the local-model bullet change on Kaggle, since it is the one part 
 round that has a prompt change and no number. Run eval/kaggle_run.sh and report the
 local writer's bullet median and the style probe's item scores for the model column, plus
 whether first-pass support moved now that lines are capped at 8 words.
+
+## Round 28 (2026-12-27, head 4f069dd)
+
+Measured the 8-word ceiling. Record: `eval/word-ceiling-measured-2026-12-27.log`.
+
+  ollama base       16 claims, 6 first pass (0.375), 7 repaired, 3 withheld, 7 copied
+  repair columns    20 claims, 11 first pass (0.550), 8 repaired, 3 by model, 5 copied
+
+Against the 22-word ceiling (7/15, 6, 2, 6) the base column got slightly worse, so the
+8-word ceiling is not obviously right. The repair columns look much better but produced
+20 claims where base produced 16 from the same prompt at temperature 0, so that gap is
+draft variance and the run cannot rank the ceilings.
+
+Defect found in the metric added this round: `bullet_words_median` is computed over kept
+lines, which include copies, so it reads 41 words for the base column and measures the
+copies rather than the writer's prose.
+
+Next: fix the metric to median over non-copy lines, then re-run with three ceilings (8,
+the band median 7, and the old 22) in one run and rank them on first-pass support and the
+non-copy word median. Report the ranking and keep all three rows.

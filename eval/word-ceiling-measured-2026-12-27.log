@@ -1,0 +1,43 @@
+The 8-word ceiling, measured, 2026-12-27
+========================================
+
+Why. Round 27 took the local writer's bullet ceiling from the style profile's band
+(5-8 words) instead of a flat 22. This run measures what that did to the writer's
+output, on a fresh clone at 4f069dd, free T4 x2.
+
+Printed by the run
+------------------
+  column                mode     claims  first pass  repaired  by model  copied  withheld
+  extractive            quote    17      17 (1.00)   0         0         17      0
+  ollama                quote    16       6 (0.375)  7         0          7      3
+  ollama_model_repair   model    20      11 (0.550)  8         3          5      1
+  ollama_append_repair  append   20      11 (0.550)  8         3          5      1
+  ollama_append_twice   append2  20      11 (0.550)  8         3          5      1
+
+  105 model calls, 262.8 s model time, 389.9 s wall clock
+
+What it says, and what it does not
+----------------------------------
+Against the previous run under the 22-word ceiling (7/15 first pass, 6 repaired, 2
+withheld, 6 copied), the base column now gives 6/16 first pass, 7 repaired, 3 withheld,
+7 copied. Shorter lines did not help: one fewer line passed on the first attempt and one
+more was withheld, which is the failure mode predicted when a line is squeezed below the
+words a condition needs. The ceiling is not obviously right at 8.
+
+The repair columns read 11/20 (0.550) with 3 model repairs and 5 copies, which looks
+much better than the base column, but the comparison is not clean: those columns produced
+20 claims where the base column produced 16, from the same prompt at temperature 0. That
+is draft variance across separate generations, not a treatment effect, and the run cannot
+separate the two. Saying "the model repair path now reaches 0.550" would be wrong.
+
+A defect in the metric this round added: `bullet_words_median` reads 41 words for the
+base column and 12 for the repair columns, because it is computed over kept lines and
+kept lines include the copies, which are full evidence sentences. It therefore measures
+the copies, not the writer's prose. The right number is the median over lines that are
+not copies, and that is what the next run reports; the ceiling's effect on the writer's
+own line length is not measurable from this run.
+
+What is settled: the 8-word ceiling does not improve first-pass support, and the numbers
+are noisy enough across columns that a single run cannot rank the ceilings. What is not
+settled: which ceiling is best, and whether the model can obey a short ceiling at all
+without dropping conditions.

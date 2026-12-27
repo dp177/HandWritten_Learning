@@ -31,7 +31,7 @@ export PYTHONPATH=src
 | Retrieval, cross-section all-pages | dense 0.625 (10/16), hybrid 0.812 (13/16), graph 0.875 (14/16) | `python -m notes_after_midterms eval`, `eval/retrieval-ablation-widened-2026-12-27.log` |
 | Style rubric, on the inferred profile | 0.75 of 4 structural items | same |
 | Style rubric, on the writer's output | 0.417 (5/12 item-sections); bullets 13.5-14.5 words against the notes' 5-8, heading depth 2 against 3 | `python -m eval.style_probe`, `eval/style-fixes-2026-12-27.log` |
-| Local-model bullet ceiling | prompt now asks for at most 8 words from the profile band instead of 22; unmeasured until a GPU run | `tests/test_prompt_variants.py`, `eval/style-fixes-2026-12-27.log` |
+| Local-model bullet ceiling, 8 words | first pass 6/16 (0.375), 7 repaired, 3 withheld, 7 copied: slightly worse than the 22-word ceiling's 7/15, 6, 2, 6 | `eval/word-ceiling-measured-2026-12-27.log` |
 | Emphasis, shipped rule (sections on page count, topics on the composite) | 4/12 exact, spearman 0.335 | `python -m notes_after_midterms eval`, `eval/banding-cuts-fixed-2026-12-27.log` |
 | Emphasis composite, diagnostic only | 6/12 exact, MAE 0.500, spearman 0.581 | same |
 | Emphasis, page count | 8/12 exact (tercile on page ids) | same |
