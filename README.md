@@ -298,6 +298,15 @@ Kaggle notebook at
 https://www.kaggle.com/code/djp177/handwritten-learning-local-writer-refusal-probe
 (Kaggle, free T4 x2); the log is the copy anyone can read.
 
+### The local writer's section task, measured, 2026-12-28
+
+With the 1.5B floor model, the shipped section prompt produces **no cited line at all** on the three second-half
+sections: it asks for bullets ending in `[E<n>]` and the model writes bullets with no citation, so every line is
+dropped as uncited before the checker sees it (0 kept, 17 uncited). A variant that asks for `LINE:`/`QUOTE:` pairs
+keeps five lines, six are withheld and two of the five are verbatim copies of the evidence sentence. The variant is
+in the code and is not the default: five lines across three sections is a direction, not a rate (D123, D124). The
+shipped writer is the extractive one; the local-model path is opt-in.
+
 ### The writer row, and why it is quoted as a pair, 2026-12-28
 
 Two numbers describe the local writer and neither is honest alone. Single pass, a line the checker refuses is

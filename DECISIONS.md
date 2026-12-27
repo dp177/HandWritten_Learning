@@ -3381,3 +3381,29 @@ The honest next step is more sections and the word ceiling the notes use, not a 
 
 **Also worth noting.** This does not contradict the published 11/19 local-model number: that run used the one-line
 per-requirement path, not the section prompt, so the two measure different prompts.
+
+## D124. The section comparison is complete, and it stays a measured limitation rather than a default change (2026-12-28, round 96)
+
+**Scope.** The book's second half is three sections (3.1, 3.2, 3.3), so the round-95 comparison already covered
+every section the eval writes. Nothing was extended; what was missing was the decision and the reporting.
+
+| Arm | Kept | Withheld | Copied | Uncited | Copied share of kept |
+| --- | --- | --- | --- | --- | --- |
+| shipped prose section prompt | 0 | 0 | 0 | 17 | - |
+| skeleton (LINE/QUOTE pairs) | 5 | 6 | 2 | 4 | 40% |
+
+**Decision: the skeleton does not become the default.** It keeps five lines where prose keeps none, which sounds
+decisive until the numbers are read as a rate: five lines across three sections, two of them verbatim copies, from a
+15-line attempt. The project's rule for shipping a prompt change was "keeps more lines and the copied share is not
+worse"; with the prose arm at zero kept there is no share to compare, so the rule does not license the change, and
+five lines is not a sample to set a product default on.
+
+**What does change: the README says it.** A reader choosing the local writer now learns that the shipped section
+prompt produces no cited line at all with this model, and that the skeleton variant produces five, two of them
+copies. That is the honest description of the local writer's section task, and it is more useful than a default
+nobody has measured at scale.
+
+**Why this is the right place to stop.** The local writer is a floor by hardware (D110) and is not the shipped
+writer: `run_section` defaults to the extractive writer, and the ollama path is opt-in. Spending more rounds
+tuning prompts for a 1.5B that cannot cite reliably on this machine is not the highest-value work; making the
+limitation legible is.

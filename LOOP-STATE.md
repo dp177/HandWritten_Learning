@@ -22,6 +22,23 @@ that reason alone.
 
 ## Latest round
 
+Round 96, 2026-12-28: the section comparison is complete (D124). The book's second half is three sections, so
+round 95 already covered all of them: prose arm 0 kept / 17 uncited, skeleton 5 kept / 6 withheld / 4 uncited with
+2 of the 5 kept lines copied. The skeleton does **not** become the default: five lines across three sections is a
+direction, not a rate, and with the prose arm at zero kept there is no copied share to compare against. What did
+change is the README, which now says the local writer's section prompt produces no cited line with this model and
+that the variant produces five, two of them copies. Suite 231 passed.
+
+Standing: repair prompt shipped (D119); skeleton variant in the one-line path (D122); writer tuned 31/40 single
+pass, fresh2 13/20; shipped repair frozen 40/40 with 4 copies, fresh 20/20 with 0; refusal 40/40 both ways;
+ablation A 40/40|40/40, B 31/40|3/40, C 40/40|0/40, D 31/40|0/40; checker 106/146; families v2-v8 closed,
+v9 8/34, blind1 33/40, paraphrase1 23/24, paraphrase_heavy 21/21.
+
+Next: the writer is at the end of what prompt shape can do on this hardware. The highest-value remaining work is
+either the 7B on a machine that can hold it (fixtures/environment.json says what is needed), or the README/SCORECARD
+pass that makes the whole set of numbers legible to a reviewer in one place.
+
+
 Round 95, 2026-12-28: the section prompt measured on 3.1-3.3 (D123). Shipped prose arm: 0 kept, 17 uncited — this
 model writes bullets with no `[E<n>]` citation at all, so every line is dropped before the checker sees it. Skeleton
 arm: 5 kept, 6 withheld, 4 uncited, 2 of the 5 kept lines verbatim copies. Two parser fixes found by reading the
