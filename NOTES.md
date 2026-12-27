@@ -2643,3 +2643,30 @@ different words.
 The five contradictions it still accepts all need the same thing: knowing what a sentence
 means rather than which words it shares. That is the first place in this project where a
 model would earn its cost, and the 32 labelled pairs now exist to judge whether it does.
+
+## The ChatGPT review of the two open decisions, and what changes
+
+Daksh answered the two questions I had put to him by having his ChatGPT review them. The reply is
+saved verbatim in `critique/2026-12-27-chatgpt-design-decisions.md` and the two decisions are
+recorded as D76 and D77.
+
+On the depth band it picked labelling about twenty more topics and re-fitting, with conditions I
+had not imposed: explicit band criteria written down first, topics from more than one course, simple
+baselines beside the composite, some topics unseen during fitting, thresholds frozen before scoring.
+Its reframing is the part worth keeping: notebook emphasis and required study depth are different
+variables, because a student writes half a page about something they already know. Emphasis should
+set the level of detail, the user should set the depth, and the syllabus should act as a coverage
+constraint rather than a replacement. That is a better answer than either of my options.
+
+On the refusal rate it rejected the question and the sample. At twenty probes, 12/20 is 60% with a
+95% interval of 39 to 78%, and 0/20 is 0% with an interval of 0 to 16%: a diagnostic, not an
+estimate. It wants a balanced 200-probe set with four outcomes per probe, and it wants the product
+question asked instead: at what coverage does the pipeline keep the unsupported rate acceptable. Its
+architecture answer is a span selector with an explicit NONE, so the model chooses evidence instead
+of composing propositions, with a model in the checker deferred until that architecture's residual
+errors are known.
+
+Both recommendations cost more than the options I had framed, and both are more honest about what
+the current numbers can support. The next rounds follow its order: a frozen balanced probe set,
+then span selection, then a three-way writer comparison on identical probes, then the checker by
+residual category, then the topic labels.

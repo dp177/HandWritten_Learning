@@ -2105,3 +2105,55 @@ that the quote never mentions.
 **Next.** A model-backed contradiction check, measured on these same 32 pairs. That is the
 first place in this project where a model would earn its cost, and the label sets already
 exist to judge it.
+
+## D76. The depth band: label more topics, and treat the syllabus as a coverage constraint (2026-12-27, review)
+
+**Context.** D58 put this question to Daksh. He answered by asking his ChatGPT to review it and
+told this loop to apply the recommendation. The review is in
+`critique/2026-12-27-chatgpt-design-decisions.md`.
+
+**The review's pick.** Label about twenty more topics and re-fit, with conditions: state explicit
+criteria for the three bands, draw topics from different notebooks or courses, evaluate simple
+baselines alongside the composite, keep some topics unseen while fitting, and freeze thresholds
+before scoring them. Report exact band accuracy, mean absolute band error, Spearman correlation
+and a majority-class baseline. Twenty more topics is an exploratory experiment, not a proof.
+
+**The reframing, which is the more valuable part.** Structural emphasis in the notes and the
+required study depth are two variables, not one: a student may write half a page on something they
+already understand. The review's structure: notebook emphasis decides the preferred level of
+detail; the target depth band comes from the user's choice; the syllabus is a coverage constraint
+on the final note budget, not a replacement for personalization. If the composite cannot beat
+simple baselines after the next experiment, drop automatic topic-level depth and let the user pick.
+
+**What this loop does with it.** Keep the shipped composite (option a) until the labelled set
+exists, then run the experiment as specified, baselines included. Record the syllabus-as-constraint
+model in the README's description of depth, since it changes what the product claims.
+
+**Why not option (c) now.** The review's reason is better than mine was: sizing from requirements
+measures curriculum importance, not student emphasis, so it changes the product instead of fixing
+the measurement.
+
+## D77. The refusal rate: a span selector with an explicit NONE, and 200 probes (2026-12-27, review)
+
+**Context.** D60 published the refusal rate as a property of the 7B model. The review rejects the
+framing and the sample size.
+
+**On the sample.** At 20 probes the numbers are a diagnostic, not an estimate: 12/20 = 60% with a
+95% Wilson interval of 39 to 78%, 13/20 = 65% with 43 to 82%, and 0/20 incorrect citations with 0
+to 16%. A balanced set of about 200 probes is what makes the rate a rate: 40 supported, 40 missing
+evidence, 30 dropped conditions, 30 inverted ratios, 30 wrong entity, 30 negation, with four
+mutually exclusive outcomes per probe (correct answer, correct refusal, unsupported accepted,
+incorrect refusal), and independent probes distinguished from paraphrases of the same example.
+
+**On the framing.** "How often does the model refuse" is the wrong question; the right one is at
+what coverage the pipeline keeps the unsupported rate acceptable, which is selective prediction.
+
+**The pick.** Build a span-selection task: the model chooses a span id or NONE, and the pipeline
+renders the chosen extract with its citation. That removes the chance to invent a proposition
+instead of relying on a checker to catch it. A model in the checker is deferred until the residual
+errors of that architecture are measured.
+
+**Order of work the review recommends, adopted.** (1) a frozen, balanced evaluation set; (2) span
+selection with NONE; (3) compare extractive, generative and selector writers on identical probes;
+(4) improve the checker by residual failure category; (5) label topics and re-evaluate the depth
+composite against baselines.

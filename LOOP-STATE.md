@@ -6,6 +6,17 @@ summary; fix this file.
 
 ## Latest round
 
+2026-12-27, review round: Daksh had his ChatGPT review the two decisions open since D58 and D60
+(reply saved in `critique/2026-12-27-chatgpt-design-decisions.md`, recorded as D76 and D77). Depth
+band: label ~20 more topics with explicit criteria, baselines and unseen topics, and treat the
+syllabus as a coverage constraint rather than a replacement. Refusal rate: 20 probes are a
+diagnostic (12/20 = 60%, 95% interval 39 to 78%), so build a balanced 200-probe set with four
+outcomes, and build a span selector with an explicit NONE instead of asking a model in the checker
+first. Work order adopted: frozen probe set, span selection, three-way writer comparison, checker by
+residual category, topic labels.
+
+## Latest round
+
 Round 48, 2026-12-27: grew the checker's label sets to 32 pairs written from the notes.
 The third set read 14/20 before any fix and 15/20 after reading multiplier words as numbers
 ("twice log2 n" carried none, so it could not disagree with a quote's 1.44). Across both
