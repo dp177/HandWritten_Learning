@@ -38,7 +38,9 @@ def _prompt(variant: str, restatement: str | None = None) -> str:
 
 
 def test_the_variants_are_the_ones_that_were_measured():
-    assert PROMPT_VARIANTS == ("base", "answer_criteria", "refusal_last", "restate", "selfcheck")
+    """The five original variants plus "skeleton", added in D122 after the prompt-shape measurement: the model
+    follows LINE/QUOTE and ignores the prose rule list, so the variant asks for exactly that shape."""
+    assert PROMPT_VARIANTS == ("base", "answer_criteria", "refusal_last", "restate", "selfcheck", "skeleton")
 
 
 def test_an_unknown_variant_is_refused_rather_than_defaulted():
@@ -83,7 +85,12 @@ def test_the_restate_variant_spends_one_extra_model_call():
 def test_every_variant_still_asks_for_the_citation_and_the_conditions():
     for variant in PROMPT_VARIANTS:
         prompt = _prompt(variant)
-        assert "[E<n>]" in prompt
+        if variant == "skeleton":
+            # D121: this variant asks the model to name the sentence it used instead of an [E<n>] label, and the
+            # caller resolves that quote to its span. Everything else about the contract is the same.
+            assert "QUOTE: copy, word for word" in prompt
+        else:
+            assert "[E<n>]" in prompt
         assert "Keep every condition, quantity and bound" in prompt
         assert REQUIREMENT in prompt
 

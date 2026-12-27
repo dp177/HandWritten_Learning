@@ -144,6 +144,19 @@ def _evidence_block(spans: list[PageSpan]) -> tuple[str, dict[str, PageSpan]]:
     return "\n".join(lines), by_label
 
 
+def _parse_skeleton(reply: str) -> tuple[str, str]:
+    """LINE and QUOTE from a reply that follows the skeleton prompt. Empty strings when absent."""
+    line = quote = ""
+    for raw in reply.splitlines():
+        stripped = raw.strip()
+        upper = stripped.upper()
+        if upper.startswith("LINE:") and not line:
+            line = stripped.split(":", 1)[1].strip().rstrip(".").strip()
+        elif upper.startswith("QUOTE:") and not quote:
+            quote = stripped.split(":", 1)[1].strip().strip('"').rstrip(".").strip()
+    return line, quote
+
+
 def _bullets(reply: str) -> list[str]:
     out = []
     for raw in reply.splitlines():
@@ -159,7 +172,7 @@ def _bullets(reply: str) -> list[str]:
 # The one-line probe prompt has four variants, so the refusal behaviour can be
 # compared with one thing changed at a time. "base" is the prompt the first two
 # recorded runs used; the others exist only for the probe.
-PROMPT_VARIANTS = ("base", "answer_criteria", "refusal_last", "restate", "selfcheck")
+PROMPT_VARIANTS = ("base", "answer_criteria", "refusal_last", "restate", "selfcheck", "skeleton")
 
 
 class OllamaWriter(ExtractiveWriter):
@@ -252,6 +265,12 @@ class OllamaWriter(ExtractiveWriter):
         prompt = self._one_line_prompt(plan, requirement, evidence, restatement)
         self.last_prompt = prompt
         reply = self.client.chat(prompt)
+        if self.prompt_variant == "skeleton":
+            blocks = self._blocks_from_skeleton(reply, plan, spans, trace)
+            outcome = {"reply": reply.strip(), "refused": bool(self.refusals),
+                       "uncited": list(self.uncited)}
+            self.refusals, self.uncited = [], []
+            return (blocks[0] if blocks else None), outcome
         blocks = self._blocks_from_reply(reply, plan, by_label, trace, stage="probe", limit=1)
         outcome = {"reply": reply.strip(), "refused": bool(self.refusals),
                    "uncited": list(self.uncited)}
@@ -277,6 +296,15 @@ class OllamaWriter(ExtractiveWriter):
                       "different words or in a single clause. If it does, write the line. Only when no "
                       "evidence line states it, write exactly:\n"
                       "REFUSE: no evidence in these lines\n")
+        if self.prompt_variant == "skeleton":
+            # D121: this model follows a labelled two-line skeleton and ignores prose rules. Measured on the same
+            # rows as the prose prompt: 7/10 kept against 0/9.
+            return (f"Answer in exactly two lines and nothing else.\n"
+                    f"LINE: one factual sentence for revision notes, using only the evidence below. "
+                    f"Keep every condition, quantity and bound the evidence states.\n"
+                    f"QUOTE: copy, word for word, the single evidence sentence that LINE is based on.\n\n"
+                    f"Evidence:\n{evidence}\n\n"
+                    f"Requirement: {requirement}\n")
         if self.prompt_variant == "refusal_last":
             return (f"{head}{rules}\nEVIDENCE\n{evidence}\n\n"
                     "3. If the EVIDENCE above does not contain what the requirement asks for, write "
@@ -331,6 +359,39 @@ class OllamaWriter(ExtractiveWriter):
                 return None
             return CITE.sub("", line).strip().rstrip(".").strip() + "."
         return None
+
+    def _blocks_from_skeleton(self, reply: str, plan: SectionPlan, spans: list[PageSpan],
+                              trace) -> list[DraftBlock]:
+        """One block from a LINE/QUOTE reply: the model names the sentence, and the span is the one containing it.
+
+        The prose path resolves spans through the [E<n>] labels in the evidence block. A reply that names its own
+        quote has no label to resolve, so the quote is matched against the spans; a quote that matches none is
+        uncited, which the caller records rather than silently accepting.
+        """
+        line, quote = _parse_skeleton(reply)
+        if not line:
+            self.refusals.append({"text": reply.strip()[:200] or "REFUSE", "section_id": plan.section_id})
+            return []
+        span = None
+        if quote:
+            span = next((s for s in spans if quote and quote in s.text), None)
+        if span is None:
+            self.uncited.append(line)
+            if trace is not None:
+                trace.decide("writer", "ollama_skeleton_uncited", {"section_id": plan.section_id,
+                                                                   "quote": quote[:120]})
+            return []
+        block_id = stable_id("dblk", plan.plan_id, "ollama", "skeleton")
+        claim_id = stable_id("clm", plan.plan_id, "ollama", "skeleton")
+        text = _trim(line.rstrip(".").strip() + ".")
+        if trace is not None:
+            trace.decide("writer", "ollama_skeleton", {"section_id": plan.section_id,
+                                                       "model": self.client.model, "lines": 1})
+        return [DraftBlock(
+            block_id=block_id, block_type="bullet", indent_level=1, text=text,
+            claims=[Claim(claim_id=claim_id, block_id=block_id, text=text, span_id=span.span_id,
+                          quote=quote or span.text.strip(), kind="fact")],
+            section_id=plan.section_id, depth_band=plan.depth_band)]
 
     # -- shared parsing ---------------------------------------------------
     def _blocks_from_reply(self, reply: str, plan: SectionPlan, by_label: dict[str, PageSpan],

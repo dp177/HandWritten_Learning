@@ -22,6 +22,21 @@ that reason alone.
 
 ## Latest round
 
+Round 94, 2026-12-28: the skeleton variant is in the code (D122), behind `prompt_variant="skeleton"`, with the
+model's QUOTE resolved to the span that contains it and an unmatched quote recorded as uncited. Full eval
+unchanged: extractive 17/17, naive 14/17 to 17/17, bad-citation 25/25 with control 10/10, retrieval rows unchanged;
+suite 230 passing. Not the default: the variant covers the one-line probe path, and the section task's prompt is a
+separate measurement.
+
+Standing: repair prompt shipped (D119); writer tuned 31/40 single pass, fresh2 13/20; shipped repair frozen 40/40
+with 4 copies, fresh 20/20 with 0; refusal 40/40 both ways; ablation A 40/40|40/40, B 31/40|3/40, C 40/40|0/40,
+D 31/40|0/40; checker 106/146; families v2-v8 closed, v9 8/34, blind1 33/40, paraphrase1 23/24,
+paraphrase_heavy 21/21.
+
+Next: the section task's prompt, which is where the product actually writes notes. Measure the skeleton shape
+there against the shipped prose section prompt on the same sections, and ship only if every control holds.
+
+
 Round 93, 2026-12-28: the prompt-shape comparison made symmetric (D121). The confound was that the shipped arm was
 handed an unlabelled evidence block, so the model was asked to cite `[E<n>]` labels that did not exist. With the
 evidence labelled and the citation resolved on both arms: **shipped prose prompt 0/9 kept (4 of 9 uncited), harness

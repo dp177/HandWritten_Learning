@@ -3331,3 +3331,25 @@ resolves spans through the `[E<n>]` labels in the evidence block, and a reply th
 Recorded with the numbers so the next round starts from a measurement rather than from an impression.
 
 **Sample.** Nine rows, one arm; ten rows for the other. Enough to justify the change, not enough to call it a rate.
+
+## D122. The skeleton variant ships as a variant, with the quote resolved to its span (2026-12-28, round 94)
+
+**Added.** `PROMPT_VARIANTS` gains `"skeleton"`. Its one-line prompt asks for `LINE:` and `QUOTE:` with the
+labelled evidence, and `write_one` resolves the model's quote to the span that contains it instead of looking for
+an `[E<n>]` label. A quote that matches no span is recorded as uncited rather than accepted; the `[E<n>]` path is
+unchanged for the other five variants.
+
+**Why this shape.** D121 measured the prose prompt at 0 of 9 kept (4 of 9 replies uncited) against the skeleton's
+7 of 10 on the same rows, once both arms resolved a citation. The model follows a labelled two-line skeleton and
+ignores a prose rule list; the repair prompt change in D119 was the same finding on the repair side.
+
+**Controls, all unchanged:** extractive 17/17 first pass, 0 repaired; naive 14/17 with 3 repaired to 17/17;
+bad-citation 25/25 with control 10/10; retrieval and graph rows unchanged; suite 230 passing.
+
+**What it is not.** Not the default. The variant changes the one-line probe path, not the section task, so nothing
+the product writes for a user changes yet. Making it the section-task default is a separate measurement on the
+section prompt, and that prompt has a different job (several lines, a depth budget, an `[E<n>]` citation per line).
+
+**Tests.** `tests/test_skeleton_variant.py` pins the prompt shape, the quote-to-span resolution, the uncited path,
+and the parser's tolerance of extra lines; `tests/test_prompt_variants.py` now records the six variants and exempts
+the skeleton from the `[E<n>]` assertion for the reason above.
