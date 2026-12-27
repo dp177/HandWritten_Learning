@@ -229,6 +229,49 @@ def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Ve
                        f"the quote is conditional on {', '.join(dropped)} and the claim drops the condition",
                        checks)
 
+    # -- an entity the quote does not mention -------------------------------
+    # The probe set (round 49) found the checker accepting 24 of 30 claims that swap one
+    # data structure for another: every word matches except the subject, so nothing in
+    # the word-level checks notices. A claim that names a term the quote never mentions,
+    # while the quote names a different term of the same kind, is stating another thing.
+    claim_terms_entities = [t for t in _terms(claim_text)]
+    quote_terms_entities = set(_terms(quote))
+    for term in claim_terms_entities:
+        if term in quote_terms_entities:
+            continue
+        # A narrower claim ("a binary search tree is a binary tree") is not a swap: the
+        # quote's term contains the claim's, so the claim is speaking about it.
+        if any(term in other or other in term for other in quote_terms_entities):
+            continue
+        # A claim that mentions the quote's own subject is adding a narrower one, not
+        # swapping: "the nodes of a singly linked list need not be contiguous" against
+        # "the nodes need not be contiguous" is supported, and an earlier version of this
+        # check rejected it (v3-03).
+        if any(other in claim_terms_entities for other in quote_terms_entities):
+            continue
+        if quote_terms_entities:
+            other = sorted(quote_terms_entities)[0]
+            return Verdict(claim.claim_id, "contradicted",
+                           f"the claim names {term} where the quote names {other}", checks)
+
+    # -- the positive of a prohibition -------------------------------------
+    # The mirror of the negation check above: a quote that forbids something and a claim
+    # that states it positively is a reversal. It only fires when the claim reuses the
+    # words the quote negates, so a quote saying "does not grow with n" still supports a
+    # claim about constant cost.
+    if quote_neg and not claim_neg:
+        negated: set[str] = set()
+        words = re.findall(r"[a-z0-9]+", quote.lower())
+        for index, word in enumerate(words):
+            if word in NEGATORS:
+                negated.update(w for w in words[index + 1 : index + 7] if len(w) > 3)
+        claim_words = set(re.findall(r"[a-z0-9]+", claim_text.lower()))
+        shared = negated & claim_words
+        if len(shared) >= 2:
+            return Verdict(claim.claim_id, "contradicted",
+                           f"the quote denies {', '.join(sorted(shared))} and the claim states it",
+                           checks)
+
     # -- a compound with one word swapped ----------------------------------
     swapped = _swapped_compound(claim_text, quote)
     if swapped is not None:

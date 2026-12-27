@@ -1,0 +1,57 @@
+# Round 51: two checks that close most of the checker's worst two categories
+
+Commands: `python scripts/measure_probes.py`, `python -m notes_after_midterms eval`.
+
+The probe set said the checker's worst categories were entity swaps (6/30 caught) and
+negations (0/12). Both are the same failure: every word matches except the one that carries
+the meaning, so no word-level check notices.
+
+Two checks added, both narrow:
+
+1. **An entity the quote does not mention.** If the claim names a domain term the quote never
+   names, and the quote names a different term of the same kind, the claim is stating
+   something else. It does not fire when the claim also names the quote's own term, because
+   then the claim is narrowing rather than swapping: "the nodes of a singly linked list need
+   not be contiguous" against "the nodes need not be contiguous" is supported, and the first
+   version of this check rejected it.
+2. **The positive of a prohibition.** The existing negation check only caught a claim that
+   adds a negative the quote lacks. The mirror case, a quote that forbids and a claim that
+   states it positively, is now caught too, and it only fires when the claim reuses two or
+   more of the words the quote negates, so a quote saying "does not grow with n" still
+   supports a claim that keeps its words.
+
+Before and after, on the frozen probe set:
+
+| Category | n | Before | After |
+| --- | --- | --- | --- |
+| supported | 40 | 40 | 40 |
+| dropped condition | 21 | 12 | 12 |
+| inverted ratio | 10 | 6 | 6 |
+| wrong entity | 30 | 6 | 18 |
+| negation | 12 | 0 | 6 |
+| missing evidence | 40 | 0 | 0 (by construction) |
+| **all** | **153** | **64** | **82** |
+
+Overall 64/153 = 0.418 to 82/153 = 0.536, interval 0.46 to 0.61.
+
+The three hand-labelled audits moved the same way and none regressed:
+
+| Audit | Before | After |
+| --- | --- | --- |
+| first, same-session | 12/12 | 12/12 |
+| second, 12 pairs | 10/12 | 11/12 |
+| third, 20 pairs | 15/20 | 17/20 |
+
+Everything else held: extractive faithfulness 17/17, naive writer 14/17 first pass and 17/17
+after repair, wrong-citation probe 25/25 with its control 10/10, tests 148.
+
+A fixture bug found on the way. Four of the thirty "wrong entity" probes were unaltered copies
+of their quotes, because the generator's swap sometimes replaced a term with one that did not
+change the sentence. The generator now skips a swap that changes nothing, and the probe file
+was regenerated: hash `33c0de0afa2d`, same counts. Both the before and after rows above are on
+the corrected set, so the comparison is like for like.
+
+What is still open. Entity swaps are 18/30 and negations 6/12, so half of each category still
+gets through: a swap inside a sentence that names several entities, and a prohibition whose
+words the claim paraphrases rather than repeats. Both need meaning, which is the case for a
+model-backed check that the review put after this work.

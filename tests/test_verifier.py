@@ -102,3 +102,40 @@ def test_a_compound_with_one_word_swapped_is_contradicted():
     # and the same compound with the same words is still supported
     same = verify_claim(Claim("c2", "b", quote, span.span_id, quote), span, {span.span_id})
     assert same.verdict == "supported", same.reason
+
+
+def test_a_swapped_entity_is_contradicted_but_a_narrower_claim_is_not():
+    """The probe set found 24 of 30 entity swaps accepted: every word matched except the
+    subject. A claim that adds a subject the quote also names is narrowing, not swapping."""
+    from notes_after_midterms.agents.verifier import verify_claim
+    from notes_after_midterms.models import Claim
+
+    quote = "A stack is a collection with last-in-first-out order."
+    span = _span(quote)
+    swap = verify_claim(Claim("c", "b", "A queue is a collection with last-in-first-out order.",
+                              span.span_id, quote), span, {span.span_id})
+    assert swap.verdict == "contradicted", swap.reason
+    # narrowing: the claim names the quote's own subject as well as its own
+    narrow_quote = "The nodes need not be contiguous."
+    narrow_span = _span(narrow_quote)
+    narrow = verify_claim(Claim("c2", "b", "The nodes of a singly linked list need not be contiguous.",
+                                narrow_span.span_id, narrow_quote), narrow_span, {narrow_span.span_id})
+    assert narrow.verdict == "supported", narrow.reason
+
+
+def test_the_positive_of_a_prohibition_is_contradicted():
+    from notes_after_midterms.agents.verifier import verify_claim
+    from notes_after_midterms.models import Claim
+
+    quote = ("A red-black tree enforces that no red node has a red child and that every "
+             "root-to-leaf path passes the same number of black nodes.")
+    span = _span(quote)
+    verdict = verify_claim(Claim("c", "b", "A red-black tree allows a red node to have a red child.",
+                                 span.span_id, quote), span, {span.span_id})
+    assert verdict.verdict == "contradicted", verdict.reason
+    # and a quote phrased with a negation still supports a claim that keeps its words
+    neg_quote = "The cost does not grow with the number of elements because no scanning is required."
+    neg_span = _span(neg_quote)
+    ok = verify_claim(Claim("c2", "b", "The cost does not grow with the number of elements.",
+                            neg_span.span_id, neg_quote), neg_span, {neg_span.span_id})
+    assert ok.verdict == "supported", ok.reason

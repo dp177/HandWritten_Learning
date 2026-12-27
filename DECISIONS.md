@@ -2208,3 +2208,28 @@ re-measured after it.
 spans together, rather than ranking by similarity, could beat retrieval order on the supported
 probes. That needs a model this sandbox does not have, and it is the first thing to try when
 one is reachable.
+
+## D80. An entity the quote does not name, and the positive of a prohibition, are both contradictions (2026-12-27, round 51)
+
+**Context.** The frozen probe set (D78) put the checker's worst categories at entity swaps
+6/30 and negations 0/12, which are 36 of its 89 failures.
+
+**Choice.** Two narrow checks. A claim that names a domain term the quote never names, while
+the quote names a different term of the same kind, is contradicted, unless the claim also names
+the quote's own term, which makes it a narrowing rather than a swap. And a claim that states the
+positive of a prohibition is contradicted, firing only when the claim reuses two or more of the
+words the quote negates.
+
+**Measured.** Probe set 64/153 to 82/153 (entity 6 to 18, negation 0 to 6, supported unchanged
+at 40/40). Audits 12/12 unchanged, 10/12 to 11/12, 15/20 to 17/20. Faithfulness, the
+wrong-citation probe and its control unchanged. Tests 148. Log:
+`eval/checker-entity-negation-2026-12-27.log`.
+
+**A fixture bug fixed in the same round.** Four of the thirty wrong-entity probes were
+unaltered copies of their quotes, because the generator's swap sometimes changed nothing. The
+generator now skips those and the probe file was regenerated; before and after are both measured
+on the corrected set.
+
+**What is left.** Half of each category: a swap inside a sentence that names several entities,
+and a prohibition paraphrased rather than repeated. Both need the meaning of a sentence, which
+is the model-backed check the review deferred until this point.

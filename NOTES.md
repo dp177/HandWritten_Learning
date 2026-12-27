@@ -2717,3 +2717,32 @@ So I am departing from the review's order in one place, and saying why. It put t
 improving the checker; on this pipeline the selector's answer rate is decided by the two components
 around it, so measuring it now measures them. The checker by residual category is next, and the
 selector gets re-measured after it.
+
+## Round 51: the two worst categories, halved
+
+The probe set said where the checker fails: entity swaps 6/30 and negations 0/12. Both are the
+same shape of failure. Every word matches except the one carrying the meaning, so nothing that
+compares words notices.
+
+Two checks, both narrow enough to be explainable in a sentence. A claim that names a domain term
+the quote never names, while the quote names a different term of the same kind, is stating
+something else; the check stays silent when the claim also names the quote's own term, because
+then it is narrowing. And a claim that states the positive of a prohibition is contradicted, but
+only when it reuses two or more of the words the quote negates, so "does not grow with n" still
+supports a claim that keeps its words.
+
+Probe set 64/153 to 82/153, entity swaps 6 to 18, negations 0 to 6, supported still 40/40. The
+three hand-labelled audits moved the same way and none regressed: 12/12, 11/12, 17/20. Everything
+downstream held.
+
+The first version of the entity check was too blunt and rejected a legitimate narrowing, "the
+nodes of a singly linked list need not be contiguous" against "the nodes need not be
+contiguous". That is the difference between a rule that catches swaps and a rule that punishes
+specificity, and the fix is one condition: a claim that mentions the quote's own subject is
+adding to it, not replacing it.
+
+The round also found a fixture bug: four of the thirty wrong-entity probes were unaltered copies
+of their quotes, because the generator's swap sometimes changed nothing. Fixed in the generator,
+the probe file regenerated, and both the before and after numbers are measured on the corrected
+set. That is the third fixture bug this loop has found, all of them of the same species: an
+artefact that made the code look better than it was.

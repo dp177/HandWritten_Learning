@@ -194,6 +194,11 @@ def build() -> dict:
             continue
         other = next(e for e in ENTITIES if e != hit and e not in low)
         claim = re.sub(rf"\b{re.escape(hit)}\b", other, sent, count=1, flags=re.I)
+        # The first version of this generator emitted probes whose swap had not changed
+        # the sentence, so four "wrong entity" probes were unaltered copies of their
+        # quotes. A probe that is its own quote is a supported probe, not a swap.
+        if claim == sent:
+            continue
         add("wrong_entity", claim, sent, sp, "not_supported",
             f"the claim swaps {hit} for {other}")
 

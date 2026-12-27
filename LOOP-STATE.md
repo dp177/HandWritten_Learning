@@ -6,6 +6,17 @@ summary; fix this file.
 
 ## Latest round
 
+Round 51, 2026-12-27: two narrow checks closed most of the checker's worst two categories. Entity
+swaps 6/30 to 18/30 and negations 0/12 to 6/12, taking the frozen probe set from 64/153 to 82/153
+(interval 0.46 to 0.61); audits 12/12, 11/12, 17/20; faithfulness, the wrong-citation probe and
+its control unchanged; tests 148. A fixture bug was found and fixed on the way: four wrong-entity
+probes were unaltered copies of their quotes. D80. Log:
+`eval/checker-entity-negation-2026-12-27.log`. Next: the remaining half of each category needs the
+meaning of a sentence, which is where a model-backed check earns its cost, measured on this same
+probe set.
+
+## Latest round
+
 Round 50, 2026-12-27: measured a span-selector stand-in (retrieval, quantile threshold, shipped
 checker) on the 153-probe set. At the only cut that answers anything: 60 answered, 24 correct, 36
 unsupported, coverage 0.39, so 60% of answers are unsupported. Refusing everything scores 113/153 =

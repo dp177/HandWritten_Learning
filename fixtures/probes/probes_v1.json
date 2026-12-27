@@ -8,7 +8,7 @@
   "supported": 40,
   "wrong_entity": 30
  },
- "hash": "3ca318a1913aa4bce5b684cff28296fe58a80ab8959e6bcecbc95fa2467f9418",
+ "hash": "33c0de0afa2d8d641e41079bf369ebcf6c442c13858940af16ce8071daa2fe52",
  "probes": [
   {
    "category": "supported",
@@ -1338,23 +1338,6 @@
   },
   {
    "category": "wrong_entity",
-   "claim": "Enqueue adds at the rear and dequeue removes from the front.",
-   "expected": "not_supported",
-   "kind": "independent",
-   "outcomes": [
-    "correct_answer",
-    "correct_refusal",
-    "unsupported_accepted",
-    "incorrect_refusal"
-   ],
-   "probe_id": "p079",
-   "quote": "Enqueue adds at the rear and dequeue removes from the front.",
-   "section_id": "2.2",
-   "span_id": "span-973f11af69e5",
-   "why": "the claim swaps queue for array"
-  },
-  {
-   "category": "wrong_entity",
    "claim": "Both cost O(1) when the array is implemented as a circular buffer or with head and tail pointers.",
    "expected": "not_supported",
    "kind": "independent",
@@ -1364,44 +1347,10 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p080",
+   "probe_id": "p079",
    "quote": "Both cost O(1) when the queue is implemented as a circular buffer or with head and tail pointers.",
    "section_id": "2.2",
    "span_id": "span-973f11af69e5",
-   "why": "the claim swaps queue for array"
-  },
-  {
-   "category": "wrong_entity",
-   "claim": "Stacks support depth-first search, expression evaluation and function call management.",
-   "expected": "not_supported",
-   "kind": "independent",
-   "outcomes": [
-    "correct_answer",
-    "correct_refusal",
-    "unsupported_accepted",
-    "incorrect_refusal"
-   ],
-   "probe_id": "p081",
-   "quote": "Stacks support depth-first search, expression evaluation and function call management.",
-   "section_id": "2.2",
-   "span_id": "span-0ba2cdc24e8d",
-   "why": "the claim swaps stack for array"
-  },
-  {
-   "category": "wrong_entity",
-   "claim": "Queues support breadth-first search and scheduling.",
-   "expected": "not_supported",
-   "kind": "independent",
-   "outcomes": [
-    "correct_answer",
-    "correct_refusal",
-    "unsupported_accepted",
-    "incorrect_refusal"
-   ],
-   "probe_id": "p082",
-   "quote": "Queues support breadth-first search and scheduling.",
-   "section_id": "2.2",
-   "span_id": "span-0ba2cdc24e8d",
    "why": "the claim swaps queue for array"
   },
   {
@@ -1415,7 +1364,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p083",
+   "probe_id": "p080",
    "quote": "A deque generalises both by allowing insertion and removal at either end.",
    "section_id": "2.2",
    "span_id": "span-0ba2cdc24e8d",
@@ -1432,7 +1381,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p084",
+   "probe_id": "p081",
    "quote": "A stack is a collection with last-in-first-out order.",
    "section_id": "2.2",
    "span_id": "span-36350b464c9a",
@@ -1449,7 +1398,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p085",
+   "probe_id": "p082",
    "quote": "Both operations cost O(1) when the stack is implemented over a dynamic array or a linked list.",
    "section_id": "2.2",
    "span_id": "span-36350b464c9a",
@@ -1466,7 +1415,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p086",
+   "probe_id": "p083",
    "quote": "Omitting the base case causes unbounded recursion and, in practice, a stack overflow.",
    "section_id": "2.3",
    "span_id": "span-2831cb657099",
@@ -1483,7 +1432,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p087",
+   "probe_id": "p084",
    "quote": "Merge sort splits the array at the midpoint, so the recursion tree has log n levels.",
    "section_id": "2.3",
    "span_id": "span-be52eab90bcd",
@@ -1500,7 +1449,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p088",
+   "probe_id": "p085",
    "quote": "Each active call occupies one frame on the call stack.",
    "section_id": "2.3",
    "span_id": "span-d3a79b1c4867",
@@ -1517,7 +1466,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p089",
+   "probe_id": "p086",
    "quote": "If the recursion depth is d, the stack uses O(d) space.",
    "section_id": "2.3",
    "span_id": "span-d3a79b1c4867",
@@ -1534,7 +1483,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p090",
+   "probe_id": "p087",
    "quote": "Some compilers reuse the caller frame for a tail call, which reduces stack space to O(1).",
    "section_id": "2.3",
    "span_id": "span-c4385496c791",
@@ -1551,7 +1500,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p091",
+   "probe_id": "p088",
    "quote": "In a binary search tree, in-order traversal lists the keys in sorted order.",
    "section_id": "3.1",
    "span_id": "span-6a1c560125f3",
@@ -1568,7 +1517,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p092",
+   "probe_id": "p089",
    "quote": "A binary tree with n nodes has height at least floor(log2 n) and at most n minus one.",
    "section_id": "3.1",
    "span_id": "span-f052e44dcab0",
@@ -1585,7 +1534,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p093",
+   "probe_id": "p090",
    "quote": "A binary tree is a tree in which each node has at most two children, called the left child and the right child.",
    "section_id": "3.1",
    "span_id": "span-87993895559c",
@@ -1602,7 +1551,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p094",
+   "probe_id": "p091",
    "quote": "An AVL tree is a binary search tree that keeps the balance factor of every node in the set minus one, zero and one.",
    "section_id": "3.2",
    "span_id": "span-bdab4ded7d35",
@@ -1619,7 +1568,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p095",
+   "probe_id": "p092",
    "quote": "A binary search tree stores keys so that every key in the left subtree of a node is smaller than the key of that node, and every key in the right subtree is larger.",
    "section_id": "3.2",
    "span_id": "span-a19331bf3078",
@@ -1636,7 +1585,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p096",
+   "probe_id": "p093",
    "quote": "A red-black tree marks each node red or black and enforces that no red node has a red child and that every root-to-leaf path passes the same number of black nodes.",
    "section_id": "3.2",
    "span_id": "span-2c69331a304e",
@@ -1653,7 +1602,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p097",
+   "probe_id": "p094",
    "quote": "In a balanced binary search tree, search, insertion and deletion each cost O(log n).",
    "section_id": "3.2",
    "span_id": "span-79d95efd44c5",
@@ -1670,28 +1619,11 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p098",
+   "probe_id": "p095",
    "quote": "A hash table maps a key to a bucket index with a hash function.",
    "section_id": "3.3",
    "span_id": "span-80fa9124f5b1",
    "why": "the claim swaps hash table for array"
-  },
-  {
-   "category": "wrong_entity",
-   "claim": "A good hash function distributes keys evenly across buckets and is cheap to compute.",
-   "expected": "not_supported",
-   "kind": "independent",
-   "outcomes": [
-    "correct_answer",
-    "correct_refusal",
-    "unsupported_accepted",
-    "incorrect_refusal"
-   ],
-   "probe_id": "p099",
-   "quote": "A good hash function distributes keys evenly across buckets and is cheap to compute.",
-   "section_id": "3.3",
-   "span_id": "span-80fa9124f5b1",
-   "why": "the claim swaps heap for array"
   },
   {
    "category": "wrong_entity",
@@ -1704,7 +1636,7 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p100",
+   "probe_id": "p096",
    "quote": "In the worst case, when all keys collide, lookup in a hash table costs O(n).",
    "section_id": "3.3",
    "span_id": "span-d80a296d8497",
@@ -1721,11 +1653,79 @@
     "unsupported_accepted",
     "incorrect_refusal"
    ],
-   "probe_id": "p101",
+   "probe_id": "p097",
    "quote": "array = contiguous block, same size elems",
    "section_id": "2.1",
    "span_id": "span-notes-n01-1",
    "why": "the claim swaps array for linked list"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "full linked list -> realloc + copy = O(n) once",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p098",
+   "quote": "full array -> realloc + copy = O(n) once",
+   "section_id": "2.1",
+   "span_id": "span-notes-n01-7",
+   "why": "the claim swaps array for linked list"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "ex: insert front LL = O(1) vs linked list O(n)",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p099",
+   "quote": "ex: insert front LL = O(1) vs array O(n)",
+   "section_id": "2.1",
+   "span_id": "span-notes-n02-5",
+   "why": "the claim swaps array for linked list"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "array = LIFO, push/pop O(1)",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p100",
+   "quote": "stack = LIFO, push/pop O(1)",
+   "section_id": "2.2",
+   "span_id": "span-notes-n03-1",
+   "why": "the claim swaps stack for array"
+  },
+  {
+   "category": "wrong_entity",
+   "claim": "array = FIFO, enqueue/dequeue O(1) w/ head+tail",
+   "expected": "not_supported",
+   "kind": "independent",
+   "outcomes": [
+    "correct_answer",
+    "correct_refusal",
+    "unsupported_accepted",
+    "incorrect_refusal"
+   ],
+   "probe_id": "p101",
+   "quote": "queue = FIFO, enqueue/dequeue O(1) w/ head+tail",
+   "section_id": "2.2",
+   "span_id": "span-notes-n03-2",
+   "why": "the claim swaps queue for array"
   },
   {
    "category": "negation",
