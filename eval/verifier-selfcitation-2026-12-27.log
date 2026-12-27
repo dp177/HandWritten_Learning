@@ -1,0 +1,50 @@
+# Round 46: the wrong-citation probe was too small, and it found two verifier bugs
+
+Command: `python -m notes_after_midterms eval`.
+
+The bad-citation probe used to run on the first section only and pair adjacent spans
+inside it, which gave two cases. Two cases is not a rate. It now pairs every span of
+every section with a span from the next section, three passes, and adds the control the
+probe always needed: the same quote against its own span must be accepted, or a checker
+that withheld everything would score 100% on the probe.
+
+First measurement, before any fix:
+
+| Measure | Number |
+| --- | --- |
+| wrong citations caught and withheld | 25/25 |
+| correct citations accepted (control) | 9/10 |
+
+One correct citation in ten was being withheld, which is a supported line lost to a false
+rejection. All three rejections found by the probe were of the same kind: a claim that is
+character for character its own quote was judged `contradicted`.
+
+Two causes, both in the relationship checks that were added for D47:
+
+1. The bound-subject check matched the bound with `quote.find(...)`, which returns the
+   *first* occurrence. A quote carrying `O(n)` twice had the claim's second occurrence
+   compared against the quote's first, and the subjects differ, so a self-citation was
+   reported as attaching a bound to the wrong subject.
+2. The guarantee check fired when the claim carried a universal and the quote carried "not
+   guaranteed", without asking whether the quote carried the same universal. A
+   self-citation always does, so it was rejected for strengthening a guarantee it had
+   simply repeated.
+
+Both fixes are narrow: match the nth occurrence of a bound rather than the first, and
+require that the claim's universal is absent from the quote before calling it a
+strengthened guarantee.
+
+After:
+
+| Measure | Before | After |
+| --- | --- | --- |
+| bad-citation probe | 25/25 | 25/25 |
+| bad-citation control | 9/10 | 10/10 |
+| extractive faithfulness, after repair | 17/17 | 17/17 |
+| naive writer, after repair | 17/17 | 17/17 |
+| checker against the hand audit | 12/12 | 12/12 |
+| tests | 140 | 142 |
+
+The probe did not get weaker while the control got stronger, which is the check that
+matters: the verifier still withholds every wrong citation and now stops withholding a
+correct one.

@@ -557,24 +557,53 @@ def eval_faithfulness(settings: Settings, store: Store) -> dict:
                                   "reason": verdict.reason})
     # A wrong citation is the failure a repair cannot rescue. This probes the
     # withhold path directly instead of assuming it works.
+    # Every section against the next one: the quote is real text from these notes and
+    # the span id points at a different part of them, which is the wrong-citation a
+    # repair cannot rescue. One section's spans gave two cases, which is not a rate.
+    from notes_after_midterms.agents.verifier import verify_blocks as _vb
+    from notes_after_midterms.models import Claim as _C, DraftBlock as _D
     probe_total = probe_caught = 0
-    for section in sections[:1]:
-        result = run_section(settings, section, writer_name="extractive", mode="hybrid", save=False)
-        spans = [sp for sp in store.spans_for_section(section) if sp.text and not sp.text[:1].isdigit()]
-        if len(spans) < 2:
+    probe_misses = []
+    per_section_spans = [
+        [sp for sp in store.spans_for_section(section) if sp.text and not sp.text[:1].isdigit()]
+        for section in sections
+    ]
+    for i, spans in enumerate(per_section_spans):
+        if not spans:
             continue
-        from notes_after_midterms.agents.verifier import verify_blocks as _vb
-        from notes_after_midterms.models import Claim as _C, DraftBlock as _D
-        for a, b in zip(spans, spans[1:]):
+        other = per_section_spans[(i + 1) % len(per_section_spans)]
+        if not other:
+            continue
+        for a, b in zip(spans * 3, (other * 3)[1:]):
             block = _D("probe", "bullet", 1, "probe line",
                        [_C("probe-claim", "probe", "probe line", b.span_id, a.text)])
             _, verdicts, withheld, repaired = _vb([block], store, store.span_ids())
             probe_total += 1
-            probe_caught += int(len(withheld) == 1 and withheld[0]["verdict"] == "unsupported_source" and not repaired)
+            caught = len(withheld) == 1 and withheld[0]["verdict"] == "unsupported_source" and not repaired
+            probe_caught += int(caught)
+            if not caught and len(probe_misses) < 5:
+                probe_misses.append({"quote": a.text[:60], "cited": b.text[:60],
+                                     "verdicts": [v.verdict for v in verdicts]})
+    # The control: the same quote against its own span must be accepted, or the probe
+    # above would score well simply by withholding everything.
+    control_total = control_accepted = 0
+    for spans in per_section_spans:
+        for sp in spans:
+            block = _D("probe", "bullet", 1, sp.text,
+                       [_C("probe-claim", "probe", sp.text, sp.span_id, sp.text)])
+            _, _verdicts, withheld, _repaired = _vb([block], store, store.span_ids())
+            control_total += 1
+            control_accepted += int(not withheld)
+    out["bad_citation_control"] = {
+        "cases": control_total,
+        "accepted": control_accepted,
+        "note": "The same quote against its own span. A probe that withheld everything would score 100% above and 0% here.",
+    }
     out["bad_citation_probe"] = {
         "cases": probe_total,
         "caught_and_withheld": probe_caught,
-        "note": "Quote taken from one span, span id pointing at another. Repair keeps the bad id, so the line must be withheld.",
+        "misses": probe_misses,
+        "note": "Quote taken from one section, span id pointing at the next section. Repair keeps the bad id, so the line must be withheld.",
     }
 
     out["checker_vs_human"] = {
@@ -893,6 +922,9 @@ def summary_text(report: dict) -> str:
             lines.append(f"  - first-pass failure reasons: {w['first_pass_failure_reasons']}")
     probe = f["bad_citation_probe"]
     lines.append(f"- bad-citation probe: {probe['caught_and_withheld']}/{probe['cases']} wrong citations caught and withheld")
+    control = f.get("bad_citation_control", {})
+    if control:
+        lines.append(f"- bad-citation control: {control['accepted']}/{control['cases']} correct citations accepted")
     lines += [
         f"- evidence checker vs hand labels: {f['checker_vs_human']['agreement']['value']} "
         f"({f['checker_vs_human']['agreement']['n']}/{f['checker_vs_human']['agreement']['d']}). "

@@ -54,3 +54,34 @@ def test_the_dropped_condition_is_named_in_the_reason():
     assert verdict.verdict == "insufficient"
     assert "when" in verdict.reason
     assert verdict.reason.startswith("the quote is conditional on")
+
+
+def _span(text: str, span_id: str = "s-1"):
+    from notes_after_midterms.models import PageSpan
+
+    return PageSpan(span_id, "doc-1", 0, 1, None, "sec-1", ["t"], 0, len(text), text, 10)
+
+
+def test_a_claim_that_is_its_own_quote_is_supported_even_with_two_bounds():
+    """The bound-subject check used to compare the claim's second O(n) to the quote's
+    first, which invented a contradiction on a self-citation (3 of 22 in round 46)."""
+    from notes_after_midterms.agents.verifier import verify_claim
+    from notes_after_midterms.models import Claim
+
+    text = ("merge sort splits the array in O(n) and merges the halves in O(n), "
+            "so the tree costs O(n log n)")
+    span = _span(text)
+    verdict = verify_claim(Claim("c", "b", text, span.span_id, text), span, {span.span_id})
+    assert verdict.verdict == "supported", verdict.reason
+
+
+def test_a_claim_repeating_the_quotes_own_universal_is_not_a_strengthened_guarantee():
+    """A universal the quote itself carries cannot be the claim adding a guarantee."""
+    from notes_after_midterms.agents.verifier import verify_claim
+    from notes_after_midterms.models import Claim
+
+    text = ("every call is tail recursive when it is the last operation of the procedure, "
+            "but that is not guaranteed on every compiler")
+    span = _span(text)
+    verdict = verify_claim(Claim("c", "b", text, span.span_id, text), span, {span.span_id})
+    assert verdict.verdict == "supported", verdict.reason

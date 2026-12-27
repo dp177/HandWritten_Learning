@@ -2038,3 +2038,24 @@ this fixture convention.
 **What would reopen it.** A real notebook page. Real notes usually hang a marker in a
 margin, which makes the text-column signal work and makes the recogniser's job easier; and
 real ink would say whether any of these thresholds survive contact with a pen.
+
+## D73. A self-citation can never contradict, and the wrong-citation probe has a control (2026-12-27, round 46)
+
+**Context.** The bad-citation probe ran on one section, paired adjacent spans, and had
+two cases and no control. Widened to every section against the next, with a control that
+the same quote against its own span is accepted, it read 25/25 caught and 9/10 accepted.
+
+**Finding.** Three of twenty-two self-citations were rejected as `contradicted`, for two
+reasons, both in the D47 relationship checks: the bound-subject check compared the claim's
+second occurrence of a bound with the quote's first, and the guarantee check fired without
+asking whether the quote carried the same universal.
+
+**Choice.** Match the nth occurrence of a bound; require the claim's universal to be
+absent from the quote before treating it as a strengthened guarantee. Measured: control
+9/10 to 10/10, probe unchanged at 25/25, extractive and naive faithfulness unchanged at
+17/17, checker against the hand audit unchanged at 12/12, tests 140 to 142. Log:
+`eval/verifier-selfcitation-2026-12-27.log`.
+
+**Why it matters.** A false rejection is a supported line the user loses, and it was
+invisible because the probe had no control: a checker that withholds everything would
+have scored 100% on it.

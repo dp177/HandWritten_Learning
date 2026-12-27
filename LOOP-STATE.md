@@ -6,6 +6,17 @@ summary; fix this file.
 
 ## Latest round
 
+Round 46, 2026-12-27: back to the verifier after closing the layout work. The
+wrong-citation probe now covers every section (25 cases) and has a control (10 cases). It
+found that 3 of 22 self-citations were rejected as contradicted, from two narrow bugs in
+the D47 relationship checks. Fixed both: control 9/10 to 10/10, probe 25/25 unchanged,
+faithfulness and the hand audit unchanged, tests 142. D73. Log:
+`eval/verifier-selfcitation-2026-12-27.log`. Next candidates: the checker-vs-human audit is
+still a same-session consistency check, and the naive writer's 3 repairs are unexplained
+line by line.
+
+## Latest round
+
 Round 45, 2026-12-27: measured the last untried evidence source, the page's text column.
 13 of 90 marked lines sit at the page's leftmost body column, so the signal is inverted:
 these fixtures draw markers inline, and the leftmost column belongs to unmarked lines.

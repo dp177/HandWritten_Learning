@@ -150,7 +150,13 @@ def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Ve
     checks["negation"] = {"claim": sorted(claim_neg), "quote": sorted(quote_neg)}
     if claim_neg and not quote_neg:
         return Verdict(claim.claim_id, "contradicted", "claim asserts a negative the quote does not state", checks)
-    if claim_universal and ("not guaranteed" in low_quote or "not always" in low_quote or "not in every" in low_quote):
+    # A claim that asserts a guarantee the quote denies is a contradiction, but only
+    # when the claim actually adds the guarantee: if the quote carries the same
+    # universal, the claim is repeating it, not strengthening it. Before this, a claim
+    # that was character-for-character its own quote was rejected 3 times in 22.
+    quote_universal = any(u in low_quote for u in UNIVERSALS)
+    if (claim_universal and not quote_universal
+            and ("not guaranteed" in low_quote or "not always" in low_quote or "not in every" in low_quote)):
         return Verdict(claim.claim_id, "contradicted",
                        "claim states a guarantee that the quote explicitly denies", checks)
 
@@ -193,11 +199,20 @@ def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Ve
     quote_terms = _terms(quote)
 
     # A bound must sit next to the same subject in both.
-    for bound in COMPLEXITY.finditer(claim_text):
+    claim_bounds = list(COMPLEXITY.finditer(claim_text))
+    for index, bound in enumerate(claim_bounds):
         claim_subject = _nearest_term(claim_text[:bound.start()])
         if claim_subject is None:
             continue
-        quote_subject = _nearest_term(quote[:max(0, quote.find(bound.group(0)))]) if bound.group(0) in quote else None
+        # Match the same occurrence of the bound, not the first one: a quote can carry
+        # "O(n)" twice, and comparing the claim's second to the quote's first invents a
+        # contradiction. The ordinal is the count of earlier matches of the same text.
+        ordinal = sum(1 for earlier in claim_bounds[:index] if earlier.group(0) == bound.group(0))
+        occurrences = [m.start() for m in COMPLEXITY.finditer(quote) if m.group(0) == bound.group(0)]
+        quote_subject = None
+        if occurrences:
+            position = occurrences[min(ordinal, len(occurrences) - 1)]
+            quote_subject = _nearest_term(quote[:position])
         if quote_subject is not None and quote_subject != claim_subject:
             return Verdict(claim.claim_id, "contradicted",
                            f"the claim attaches {bound.group(0)} to {claim_subject} while the quote attaches it to {quote_subject}",

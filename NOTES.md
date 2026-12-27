@@ -2564,3 +2564,30 @@ what they can. The remaining layout error is a marker convention these fixtures 
 Real notebook pages were asked for several rounds ago and would settle both the convention
 and whether any of these thresholds survive real ink. Until they arrive, the honest work is
 to stop tuning layout and take up something the fixtures can still measure.
+
+## Round 46: a bigger probe, a control, and two verifier bugs
+
+Layout work is closed for now (D72), so this round went back to the verifier, where one
+number had been resting on two cases: the bad-citation probe ran on the first section and
+paired adjacent spans inside it.
+
+It now pairs every span of every section with a span from the next section, and it carries
+the control it always needed: the same quote against its own span must be accepted. Without
+that control a checker that withheld everything would score 100%.
+
+First run: 25/25 wrong citations withheld, 9/10 correct ones accepted. The probe found
+what the small version could not. Three self-citations were being rejected as
+`contradicted`, from two narrow bugs in the D47 relationship checks. The bound-subject
+check used `quote.find`, which returns the first occurrence, so a quote carrying `O(n)`
+twice had the claim's second compared against the quote's first. The guarantee check fired
+on "not guaranteed" in the quote without asking whether the claim's universal was also in
+the quote, which for a self-citation it always is.
+
+After the two fixes: control 10/10, probe still 25/25, faithfulness still 17/17 extractive
+and 17/17 after repair for the naive writer, checker against the hand audit still 12/12,
+tests 142.
+
+The lesson is about probes, not about this checker. A probe with no control cannot tell
+"catches everything wrong" from "catches everything", and a probe with two cases cannot
+tell either. Both were true here, and both were hiding a real defect that cost a supported
+line.
