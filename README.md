@@ -832,10 +832,12 @@ are listed so that nobody has to guess which is which.
   inferred profile, not preference, and applied to the writer's own output the same
   items score 5 of 12, with bullets twice as long as the earlier notes'. No person has compared output to my notes blind, so there is no
   number for "looks like I wrote it".
-* **That the local model is careful.** Ten probes and fifteen claims say its
-  refusal is prompt-sensitive and its first pass is weak; they do not say why. A
-  larger probe set with the same fixtures would start to separate an over-cautious
-  threshold from an unclear instruction, and that has not been run.
+* **That the local model is careful.** It is the opposite: on forty answerable
+  requirements it refuses nineteen even under the prompt that suits it best, and it
+  never writes a line on evidence that cannot answer. Three prompt designs have been
+  measured and the best helps by six requirements; the rate is published as a property
+  of a 7B model on this task (DECISIONS.md D60), not as a defect waiting for a better
+  sentence.
 * **That 6/12 and 8/12 are different.** Twelve labels cannot separate them. Page
   count stays the default because it is simpler, not because the composite was
   shown worse.

@@ -1713,3 +1713,37 @@ recommendation rather than implementing either branch.
 option B removes a goal rather than fixing a number. If no more labels are coming,
 option B, because a length rule that agrees with human judgement four times in twelve is
 not worth a section-shaped promise in the README.
+
+## D60. The refusal rate is published as a property, not chased with a third prompt
+
+**Problem.** The local writer refuses answerable requirements. Two prompt designs have been
+measured against the base prompt, and the better one helps by six requirements out of forty.
+
+**Measured.**
+* base prompt: refuses 12 of 20 with the answer in the top six and 13 of 20 with it ranked
+  last; 7 of 40 supported.
+* restate (the model restates the requirement before answering): refuses 9 and 10 of 20;
+  11 of 40 supported, for one extra model call per probe.
+* two-step self-check (ask whether the evidence answers, then write only if yes): refuses 15
+  and 18 of 20; 6 of 40 supported, for fewer calls because a "no" skips the writing call.
+* absent evidence: 0 of 20 cited under every variant. The model never writes a line on
+  evidence that cannot answer; it refuses evidence that can.
+
+**The proposal not taken.** Turn the one-line task into a selection task: give the model the
+requirement and the evidence lines, ask which line answers it, and let the verifier check the
+pick. A refusal then becomes a wrong pick, which is measurable. Cost: a second probe path,
+re-measured baselines for every local-model row, and a real risk that a wrong pick is harder
+to detect than a missing line, because a line that quotes the wrong evidence looks exactly
+like a line that quotes the right one until the verifier's relationship checks run. What it
+would prove: whether this model can locate an answer when it is not asked to compose one.
+What it would not: whether the composed notes are better, which is what the pipeline needs.
+
+**Choice.** Publish the refusal rate as a property of a 7B instruct model on this task and
+stop spending rounds on prompt wording. The evidence for stopping: three designs measured,
+the best at 19 refusals out of 40, and every instruction to be careful moving the rate the
+wrong way. Further prompt work would be fitting a small model's quirk rather than improving
+the product, and the product's shipped writer is the extractive one.
+
+**What would reopen it.** A larger model on the same probes (the probe is model-agnostic and
+costs about a hundred calls), or real notebook pages, where the requirements will be messier
+than the syllabus's and the refusal rate may stop being the interesting number.

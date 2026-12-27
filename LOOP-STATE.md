@@ -645,3 +645,20 @@ and stop spending rounds on it; (b) change the shape of the task instead, giving
 the requirement and asking it to pick which evidence line answers it (selection, not
 generation), which turns a refusal into a wrong pick that the verifier can catch. Write up (b)
 as a proposal with what it would cost, and recommend (a) unless the user wants the effort.
+
+## Round 33 (2026-12-27, head after D60)
+
+Wrote the refusal-rate decision up instead of trying a third prompt. DECISIONS.md D60 records
+the three measured designs, the selection-task proposal and why it is not taken, and the
+choice: publish the rate as a property of a 7B model on this task.
+
+README's "what this file does not claim" bullet was wrong in the other direction (it said the
+probes were too small to say why); it now says the model refuses nineteen of forty answerable
+requirements even under its best prompt and never cites absent evidence, which is what the
+numbers show.
+
+Next: the local-model thread is closed pending a decision from the user. Go back to the
+shipped product: the extractive path is what the hosted demo runs, and its weakest measured
+number is block typing on the fourth page set (19/26 = 0.731, never tuned against). Read that
+section, find the one defect that would move it most, and fix only that, reporting the number
+before and after and leaving the fitted sets alone.
