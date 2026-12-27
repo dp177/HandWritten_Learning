@@ -1,0 +1,65 @@
+{
+ "section": "3.1",
+ "results": {
+  "base": {
+   "kept": 0,
+   "withheld": 0,
+   "copied": 0,
+   "uncited": 4,
+   "refusals": 0
+  },
+  "skeleton": {
+   "kept": 1,
+   "withheld": 3,
+   "copied": 1,
+   "uncited": 1,
+   "refusals": 0
+  }
+ },
+ "base": {
+  "3.1": {
+   "kept": 0,
+   "withheld": 0,
+   "copied": 0,
+   "uncited": 4,
+   "refusals": 0
+  },
+  "3.2": {
+   "kept": 0,
+   "withheld": 0,
+   "copied": 0,
+   "uncited": 6,
+   "refusals": 0
+  },
+  "3.3": {
+   "kept": 0,
+   "withheld": 0,
+   "copied": 0,
+   "uncited": 7,
+   "refusals": 0
+  }
+ },
+ "skeleton": {
+  "3.1": {
+   "kept": 1,
+   "withheld": 3,
+   "copied": 1,
+   "uncited": 1,
+   "refusals": 0
+  },
+  "3.2": {
+   "kept": 2,
+   "withheld": 1,
+   "copied": 1,
+   "uncited": 2,
+   "refusals": 0
+  },
+  "3.3": {
+   "kept": 2,
+   "withheld": 2,
+   "copied": 0,
+   "uncited": 1,
+   "refusals": 0
+  }
+ }
+}

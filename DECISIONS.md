@@ -3353,3 +3353,31 @@ section prompt, and that prompt has a different job (several lines, a depth budg
 **Tests.** `tests/test_skeleton_variant.py` pins the prompt shape, the quote-to-span resolution, the uncited path,
 and the parser's tolerance of extra lines; `tests/test_prompt_variants.py` now records the six variants and exempts
 the skeleton from the `[E<n>]` assertion for the reason above.
+
+## D123. The section prompt: the prose arm produces no cited line at all, the skeleton five (2026-12-28, round 95)
+
+**Why.** D121 measured the one-line probe path; the section task is what a user receives, and it asks for several
+lines in one call, so it needed its own measurement.
+
+**Ran.** `scripts/measure_section_prompt.py` on sections 3.1, 3.2 and 3.3, same retrieved spans, same checker, both
+prompts, one sample each.
+
+| Arm | Kept | Withheld | Copied | Uncited |
+| --- | --- | --- | --- | --- |
+| shipped prose section prompt | 0 | 0 | 0 | 17 |
+| skeleton (LINE/QUOTE pairs) | 5 | 6 | 2 | 4 |
+
+**What it says.** The prose section prompt asks for bullets ending in `[E<n>]` and this model writes bullets with no
+citation at all on all three sections, so every line is dropped as uncited before the checker sees it. The skeleton
+gets citations but a third of its cited lines still fail, and 2 of the 5 kept lines are the evidence sentence
+verbatim.
+
+**Two parser fixes this round, both found by looking at the reply.** The model writes `LINE 1:` as often as `LINE:`,
+and it copies the `[E1]` label into the quote it names; the first version of the parser matched neither and read
+every pair as nothing, which would have reported both arms at zero.
+
+**Not shipped.** Three sections, one sample each, and the skeleton's own numbers are poor: 5 kept of 15 produced.
+The honest next step is more sections and the word ceiling the notes use, not a default change on five lines.
+
+**Also worth noting.** This does not contradict the published 11/19 local-model number: that run used the one-line
+per-requirement path, not the section prompt, so the two measure different prompts.

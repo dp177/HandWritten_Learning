@@ -236,8 +236,27 @@ class OllamaWriter(ExtractiveWriter):
             f"REFUSE: <the requirement you cannot answer> and go on.\n\n"
             f"EVIDENCE\n{evidence}\n"
         )
+        if self.prompt_variant == "skeleton":
+            # D123: the same finding as the one-line path (D121), asked as pairs so several lines can come back
+            # from one call. Each QUOTE names the sentence its LINE is based on, and the span is resolved from it.
+            prompt = (
+                f"Section {plan.section_id}: {heading}\n"
+                f"The earlier notes gave this section the depth band '{plan.depth_band}', so the budget is {hi} "
+                f"factual lines.\n\nRequirements this section must answer:\n{wanted}\n\n"
+                f"Write {hi} pairs of lines. Each pair is exactly two lines, in this shape:\n"
+                f"LINE: one factual statement, at most {word_ceiling} words, using only the evidence\n"
+                f"QUOTE: the single evidence sentence that LINE is based on, copied word for word\n"
+                f"Keep every condition, quantity, bound and qualifier the evidence states. Do not add anything "
+                f"the evidence does not say. If the evidence cannot answer a requirement, write REFUSE: <the "
+                f"requirement> and go on.\n\nEVIDENCE\n{evidence}\n")
+            self.last_prompt = prompt
+            reply = self.client.chat(prompt)
+            self.last_reply = reply
+            return self._blocks_from_skeleton_multi(reply, plan, [s for s in spans
+                                                                 if not HEADING_SPAN.match(s.text.strip())], trace)
         self.last_prompt = prompt
         reply = self.client.chat(prompt)
+        self.last_reply = reply
         return self._blocks_from_reply(reply, plan, by_label, trace, stage="write")
 
     # -- one requirement, for the refusal probe ---------------------------
@@ -359,6 +378,47 @@ class OllamaWriter(ExtractiveWriter):
                 return None
             return CITE.sub("", line).strip().rstrip(".").strip() + "."
         return None
+
+    def _blocks_from_skeleton_multi(self, reply: str, plan: SectionPlan, spans: list[PageSpan],
+                                    trace) -> list[DraftBlock]:
+        """Several LINE/QUOTE pairs from one reply, each quote resolved to the span that contains it."""
+        pairs: list[tuple[str, str]] = []
+        current_line = ""
+        # The model writes "LINE 1:" and "QUOTE 1:" as often as "LINE:", and it copies the "[E1]" label into the
+        # quote it names. Both are accepted here; a parser that only matched "LINE:" read every pair as nothing.
+        pair_re = re.compile(r"^\s*(LINE|QUOTE)\s*\d*\s*:\s*(.*)$", re.I)
+        for raw in reply.splitlines():
+            stripped = raw.strip()
+            if stripped.upper().startswith("REFUSE"):
+                self.refusals.append({"text": stripped, "section_id": plan.section_id})
+                continue
+            match = pair_re.match(stripped)
+            if not match:
+                continue
+            kind, value = match.group(1).upper(), match.group(2).strip()
+            if kind == "LINE":
+                current_line = value.rstrip(".").strip()
+            elif current_line:
+                quote = re.sub(r"^\[E\d+\]\s*", "", value).strip().strip('"').rstrip(".").strip()
+                pairs.append((current_line, quote))
+                current_line = ""
+        blocks: list[DraftBlock] = []
+        for index, (line, quote) in enumerate(pairs):
+            span = next((s for s in spans if quote and quote in s.text), None)
+            if span is None:
+                self.uncited.append(line)
+                continue
+            block_id = stable_id("dblk", plan.plan_id, "ollama", f"skel{index}")
+            claim_id = stable_id("clm", plan.plan_id, "ollama", f"skel{index}")
+            text = _trim(line.rstrip(".").strip() + ".")
+            blocks.append(DraftBlock(block_id=block_id, block_type="bullet", indent_level=1, text=text,
+                                     claims=[Claim(claim_id=claim_id, block_id=block_id, text=text,
+                                                   span_id=span.span_id, quote=quote, kind="fact")],
+                                     section_id=plan.section_id, depth_band=plan.depth_band))
+        if trace is not None:
+            trace.decide("writer", "ollama_skeleton_section", {"section_id": plan.section_id,
+                                                               "lines": len(blocks), "pairs": len(pairs)})
+        return blocks
 
     def _blocks_from_skeleton(self, reply: str, plan: SectionPlan, spans: list[PageSpan],
                               trace) -> list[DraftBlock]:

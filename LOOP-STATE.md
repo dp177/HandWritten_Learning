@@ -22,6 +22,21 @@ that reason alone.
 
 ## Latest round
 
+Round 95, 2026-12-28: the section prompt measured on 3.1-3.3 (D123). Shipped prose arm: 0 kept, 17 uncited — this
+model writes bullets with no `[E<n>]` citation at all, so every line is dropped before the checker sees it. Skeleton
+arm: 5 kept, 6 withheld, 4 uncited, 2 of the 5 kept lines verbatim copies. Two parser fixes found by reading the
+reply: `LINE 1:` and `[E1]` inside the quoted sentence. Not shipped: three sections, one sample each, and five kept
+lines is not a rate.
+
+Standing: repair prompt shipped (D119); skeleton variant in the one-line path (D122); writer tuned 31/40 single
+pass, fresh2 13/20; shipped repair frozen 40/40 with 4 copies, fresh 20/20 with 0; refusal 40/40 both ways;
+ablation A 40/40|40/40, B 31/40|3/40, C 40/40|0/40, D 31/40|0/40; checker 106/146; families v2-v8 closed,
+v9 8/34, blind1 33/40, paraphrase1 23/24, paraphrase_heavy 21/21. Suite 230 passed.
+
+Next: extend the section comparison to every section the eval writes, with the notes' word ceiling, and only then
+decide the section default.
+
+
 Round 94, 2026-12-28: the skeleton variant is in the code (D122), behind `prompt_variant="skeleton"`, with the
 model's QUOTE resolved to the span that contains it and an unmatched quote recorded as uncited. Full eval
 unchanged: extractive 17/17, naive 14/17 to 17/17, bad-citation 25/25 with control 10/10, retrieval rows unchanged;
