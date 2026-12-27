@@ -40,6 +40,11 @@ ollama list
 
 cd "$REPO" || exit 1
 export PYTHONPATH=src:.
-# One full run at the shipped ceiling (the notes' bullet median, taken from the style
-# profile), so every local-model number in the README comes from the same run.
-python3 -m eval.refusal_probe --model qwen2.5:7b-instruct --skip-retrieval
+# Base and restate at the shipped ceiling, both full runs: the one-line probe's refusal
+# numbers and the writer task's support numbers in one session, so the variants are
+# compared under the ceiling that ships.
+for variant in base restate; do
+  echo "== variant $variant"
+  python3 -m eval.refusal_probe --model qwen2.5:7b-instruct --skip-retrieval \
+    --prompt-variant "$variant" --out "runs/variant-$variant"
+done
