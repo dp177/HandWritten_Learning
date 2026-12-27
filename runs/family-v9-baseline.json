@@ -1,0 +1,267 @@
+{
+ "hash": "5a6f7e7a8603",
+ "summary": {
+  "term_confused": {
+   "n": 26,
+   "correct": 0,
+   "counts": {
+    "unsupported_accepted": 26
+   },
+   "interval": [
+    0.0,
+    0.129
+   ]
+  },
+  "supported": {
+   "n": 8,
+   "correct": 8,
+   "counts": {
+    "correct_answer": 8
+   },
+   "interval": [
+    0.676,
+    1.0
+   ]
+  }
+ },
+ "detail": [
+  {
+   "probe_id": "f5-001",
+   "category": "term_confused",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-002",
+   "category": "term_confused",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-003",
+   "category": "term_confused",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-004",
+   "category": "term_confused",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-005",
+   "category": "term_confused",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-006",
+   "category": "term_confused",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-007",
+   "category": "term_confused",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-008",
+   "category": "term_confused",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-009",
+   "category": "term_confused",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-010",
+   "category": "term_confused",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-011",
+   "category": "term_confused",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-012",
+   "category": "term_confused",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-013",
+   "category": "term_confused",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-014",
+   "category": "term_confused",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-015",
+   "category": "term_confused",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-016",
+   "category": "term_confused",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-017",
+   "category": "term_confused",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-018",
+   "category": "term_confused",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-019",
+   "category": "term_confused",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-020",
+   "category": "term_confused",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-021",
+   "category": "term_confused",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-022",
+   "category": "term_confused",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-023",
+   "category": "term_confused",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-024",
+   "category": "term_confused",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-025",
+   "category": "term_confused",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-026",
+   "category": "term_confused",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-c001",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-c002",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-c003",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-c004",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-c005",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-c006",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-c007",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-c008",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  }
+ ]
+}

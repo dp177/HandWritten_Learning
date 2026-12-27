@@ -15,7 +15,7 @@ export PYTHONPATH=src
 
 | What | Value | Command |
 | --- | --- | --- |
-| Tests | 140 passed | `pytest -q` |
+| Tests | 200 passed, 13 skipped on a clean clone (213 collected; the 13 need the local model run) | `pytest -q` |
 | Line detection | precision 1.00, recall 1.00, 46 lines, 6 pages | `python -m notes_after_midterms eval` |
 | Block-type agreement, fitted pages | 0.938 (61/65) | same |
 | Block-type agreement, second renderer | 0.879 (29/33) | same |

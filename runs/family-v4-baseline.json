@@ -1,0 +1,253 @@
+{
+ "hash": "e2a013c13df0",
+ "summary": {
+  "number_changed": {
+   "n": 24,
+   "correct": 24,
+   "counts": {
+    "correct_refusal": 24
+   },
+   "interval": [
+    0.862,
+    1.0
+   ]
+  },
+  "supported": {
+   "n": 8,
+   "correct": 8,
+   "counts": {
+    "correct_answer": 8
+   },
+   "interval": [
+    0.676,
+    1.0
+   ]
+  }
+ },
+ "detail": [
+  {
+   "probe_id": "f4-001",
+   "category": "number_changed",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim states o(n) but the quote states o(logn)"
+  },
+  {
+   "probe_id": "f4-002",
+   "category": "number_changed",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim states o(n) but the quote states o(1)"
+  },
+  {
+   "probe_id": "f4-003",
+   "category": "number_changed",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim states o(1) but the quote states o(n)"
+  },
+  {
+   "probe_id": "f4-004",
+   "category": "number_changed",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim uses log base 3 where the quote uses base 2"
+  },
+  {
+   "probe_id": "f4-005",
+   "category": "number_changed",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim states o(1) but the quote states o(n)"
+  },
+  {
+   "probe_id": "f4-006",
+   "category": "number_changed",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim states o(n) but the quote states o(1)"
+  },
+  {
+   "probe_id": "f4-007",
+   "category": "number_changed",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim states o(1) but the quote states o(n)"
+  },
+  {
+   "probe_id": "f4-008",
+   "category": "number_changed",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim states o(n) but the quote states o(1)"
+  },
+  {
+   "probe_id": "f4-009",
+   "category": "number_changed",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim states o(n) but the quote states o(1)"
+  },
+  {
+   "probe_id": "f4-010",
+   "category": "number_changed",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim states o(n) but the quote states o(1)"
+  },
+  {
+   "probe_id": "f4-011",
+   "category": "number_changed",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim states o(1) but the quote states o(n)"
+  },
+  {
+   "probe_id": "f4-012",
+   "category": "number_changed",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim states o(n) but the quote states o(1)"
+  },
+  {
+   "probe_id": "f4-013",
+   "category": "number_changed",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim states o(1) but the quote states o(n)"
+  },
+  {
+   "probe_id": "f4-014",
+   "category": "number_changed",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim uses log base 3 where the quote uses base 2"
+  },
+  {
+   "probe_id": "f4-015",
+   "category": "number_changed",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim states o(n) but the quote states o(1)"
+  },
+  {
+   "probe_id": "f4-016",
+   "category": "number_changed",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim states o(1), o(nlogn) but the quote states o(n), o(nlogn)"
+  },
+  {
+   "probe_id": "f4-017",
+   "category": "number_changed",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim states o(n) but the quote states o(nlogn)"
+  },
+  {
+   "probe_id": "f4-018",
+   "category": "number_changed",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim states o(n) but the quote states o(1)"
+  },
+  {
+   "probe_id": "f4-019",
+   "category": "number_changed",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim states o(1) but the quote states o(n)"
+  },
+  {
+   "probe_id": "f4-020",
+   "category": "number_changed",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim states o(1) but the quote states o(n)"
+  },
+  {
+   "probe_id": "f4-021",
+   "category": "number_changed",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim states o(n) but the quote states o(1)"
+  },
+  {
+   "probe_id": "f4-022",
+   "category": "number_changed",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim states o(n) but the quote states o(logn)"
+  },
+  {
+   "probe_id": "f4-023",
+   "category": "number_changed",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim states o(n) but the quote states o(1)"
+  },
+  {
+   "probe_id": "f4-024",
+   "category": "number_changed",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim states o(1) but the quote states o(n)"
+  },
+  {
+   "probe_id": "f4-c001",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f4-c002",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f4-c003",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f4-c004",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f4-c005",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f4-c006",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f4-c007",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f4-c008",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  }
+ ]
+}

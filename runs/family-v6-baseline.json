@@ -1,0 +1,148 @@
+{
+ "hash": "ae3e4afb771f",
+ "summary": {
+  "causal_swap": {
+   "n": 9,
+   "correct": 9,
+   "counts": {
+    "correct_refusal": 9
+   },
+   "interval": [
+    0.701,
+    1.0
+   ]
+  },
+  "supported": {
+   "n": 8,
+   "correct": 8,
+   "counts": {
+    "correct_answer": 8
+   },
+   "interval": [
+    0.676,
+    1.0
+   ]
+  }
+ },
+ "detail": [
+  {
+   "probe_id": "f5-001",
+   "category": "causal_swap",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim says 'despite' where the quote says 'because'"
+  },
+  {
+   "probe_id": "f5-002",
+   "category": "causal_swap",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim says 'despite' where the quote says 'because'"
+  },
+  {
+   "probe_id": "f5-003",
+   "category": "causal_swap",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim says 'nevertheless' where the quote says 'therefore'"
+  },
+  {
+   "probe_id": "f5-004",
+   "category": "causal_swap",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim says 'although' where the quote says 'so that'"
+  },
+  {
+   "probe_id": "f5-005",
+   "category": "causal_swap",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim says 'despite' where the quote says 'because'"
+  },
+  {
+   "probe_id": "f5-006",
+   "category": "causal_swap",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim says 'nevertheless' where the quote says 'therefore'"
+  },
+  {
+   "probe_id": "f5-007",
+   "category": "causal_swap",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim says 'despite' where the quote says 'because'"
+  },
+  {
+   "probe_id": "f5-008",
+   "category": "causal_swap",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim says 'nevertheless' where the quote says 'therefore'"
+  },
+  {
+   "probe_id": "f5-009",
+   "category": "causal_swap",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim says 'despite' where the quote says 'because'"
+  },
+  {
+   "probe_id": "f5-c001",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-c002",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-c003",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-c004",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-c005",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-c006",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-c007",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-c008",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  }
+ ]
+}

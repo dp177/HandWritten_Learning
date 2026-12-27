@@ -6,6 +6,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
+import _runfiles  # noqa: E402
+
+pytestmark = _runfiles.skip_mark(
+    ('refusal-outcomes-v2.jsonl', 'refusal-outcomes-v2b.jsonl', 'refusal-outcomes-v2c.jsonl'),
+    command='python scripts/measure_outcomes_v2.py, then scripts/reparse_outcomes.py and scripts/reparse_outcomes_v2c.py',
+)
+
 
 def _kept(name: str) -> int:
     rows = [json.loads(line) for line in (ROOT / "runs" / name).read_text().splitlines() if line.strip()]

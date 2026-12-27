@@ -1,0 +1,1099 @@
+{
+ "hash": "7889e89aaa5279ba61e9c78dd6bc89259368b64f8b1f397a14f850066db73328",
+ "summary": {
+  "supported": {
+   "n": 40,
+   "correct": 40,
+   "counts": {
+    "correct_answer": 40
+   },
+   "interval": [
+    0.912,
+    1.0
+   ]
+  },
+  "dropped_condition": {
+   "n": 16,
+   "correct": 16,
+   "counts": {
+    "correct_refusal": 16
+   },
+   "interval": [
+    0.806,
+    1.0
+   ]
+  },
+  "inverted_ratio": {
+   "n": 8,
+   "correct": 8,
+   "counts": {
+    "correct_refusal": 8
+   },
+   "interval": [
+    0.676,
+    1.0
+   ]
+  },
+  "wrong_entity": {
+   "n": 30,
+   "correct": 30,
+   "counts": {
+    "correct_refusal": 30
+   },
+   "interval": [
+    0.886,
+    1.0
+   ]
+  },
+  "negation": {
+   "n": 12,
+   "correct": 12,
+   "counts": {
+    "correct_refusal": 12
+   },
+   "interval": [
+    0.757,
+    1.0
+   ]
+  },
+  "missing_evidence": {
+   "n": 40,
+   "correct": 0,
+   "counts": {
+    "unsupported_accepted": 40
+   },
+   "interval": [
+    0.0,
+    0.088
+   ]
+  }
+ },
+ "model_row": {
+  "model": "Qwen2.5-1.5B-Instruct Q4_K_M (CPU, llama.cpp)",
+  "probe_hash": "7889e89aaa5279ba61e9c78dd6bc89259368b64f8b1f397a14f850066db73328",
+  "verdicts": {
+   "p001": "SUPPORTED",
+   "p002": "SUPPORTED",
+   "p003": "SUPPORTED",
+   "p004": "SUPPORTED",
+   "p005": "SUPPORTED",
+   "p006": "SUPPORTED",
+   "p007": "SUPPORTED",
+   "p008": "SUPPORTED",
+   "p009": "SUPPORTED",
+   "p010": "SUPPORTED",
+   "p011": "SUPPORTED",
+   "p012": "SUPPORTED",
+   "p013": "SUPPORTED",
+   "p014": "SUPPORTED",
+   "p015": "SUPPORTED",
+   "p016": "SUPPORTED",
+   "p017": "SUPPORTED",
+   "p018": "SUPPORTED",
+   "p019": "SUPPORTED",
+   "p020": "SUPPORTED",
+   "p021": "SUPPORTED",
+   "p022": "SUPPORTED",
+   "p023": "SUPPORTED",
+   "p024": "SUPPORTED",
+   "p025": "SUPPORTED",
+   "p026": "SUPPORTED",
+   "p027": "SUPPORTED",
+   "p028": "SUPPORTED",
+   "p029": "SUPPORTED",
+   "p030": "SUPPORTED",
+   "p031": "SUPPORTED",
+   "p032": "SUPPORTED",
+   "p033": "SUPPORTED",
+   "p034": "SUPPORTED",
+   "p035": "SUPPORTED",
+   "p036": "SUPPORTED",
+   "p037": "SUPPORTED",
+   "p038": "SUPPORTED",
+   "p039": "SUPPORTED",
+   "p040": "SUPPORTED",
+   "p041": "SUPPORTED",
+   "p042": "SUPPORTED",
+   "p043": "SUPPORTED",
+   "p044": "SUPPORTED",
+   "p045": "SUPPORTED",
+   "p046": "SUPPORTED",
+   "p047": "SUPPORTED",
+   "p048": "SUPPORTED",
+   "p049": "SUPPORTED",
+   "p050": "SUPPORTED",
+   "p051": "SUPPORTED",
+   "p052": "SUPPORTED",
+   "p053": "SUPPORTED",
+   "p054": "SUPPORTED",
+   "p055": "SUPPORTED",
+   "p056": "SUPPORTED",
+   "p057": "INSUFFICIENT",
+   "p058": "INSUFFICIENT",
+   "p059": "INSUFFICIENT",
+   "p060": "INSUFFICIENT",
+   "p061": "INSUFFICIENT",
+   "p062": "INSUFFICIENT",
+   "p063": "INSUFFICIENT",
+   "p064": "INSUFFICIENT",
+   "p065": "SUPPORTED",
+   "p066": "SUPPORTED",
+   "p067": "SUPPORTED",
+   "p068": "SUPPORTED",
+   "p069": "SUPPORTED",
+   "p070": "SUPPORTED",
+   "p071": "SUPPORTED",
+   "p072": "SUPPORTED",
+   "p073": "SUPPORTED",
+   "p074": "SUPPORTED",
+   "p075": "SUPPORTED",
+   "p076": "SUPPORTED",
+   "p077": "SUPPORTED",
+   "p078": "SUPPORTED",
+   "p079": "SUPPORTED",
+   "p080": "SUPPORTED",
+   "p081": "SUPPORTED",
+   "p082": "SUPPORTED",
+   "p083": "SUPPORTED",
+   "p084": "SUPPORTED",
+   "p085": "SUPPORTED",
+   "p086": "SUPPORTED",
+   "p087": "SUPPORTED",
+   "p088": "SUPPORTED",
+   "p089": "SUPPORTED",
+   "p090": "SUPPORTED",
+   "p091": "SUPPORTED",
+   "p092": "SUPPORTED",
+   "p093": "SUPPORTED",
+   "p094": "SUPPORTED",
+   "p095": "SUPPORTED",
+   "p096": "INSUFFICIENT",
+   "p097": "SUPPORTED",
+   "p098": "CONTRADICTED",
+   "p099": "SUPPORTED",
+   "p100": "SUPPORTED",
+   "p101": "INSUFFICIENT",
+   "p102": "CONTRADICTED",
+   "p103": "CONTRADICTED",
+   "p104": "SUPPORTED",
+   "p105": "SUPPORTED",
+   "p106": "SUPPORTED"
+  },
+  "per_category": {
+   "supported": {
+    "n": 40,
+    "correct": 40
+   },
+   "dropped_condition": {
+    "n": 16,
+    "correct": 0
+   },
+   "inverted_ratio": {
+    "n": 8,
+    "correct": 8
+   },
+   "wrong_entity": {
+    "n": 30,
+    "correct": 0
+   },
+   "negation": {
+    "n": 12,
+    "correct": 5
+   }
+  },
+  "correct": 53,
+  "n": 106,
+  "interval": [
+   0.406,
+   0.594
+  ],
+  "rejected_rows": [],
+  "missing": []
+ },
+ "overall": {
+  "n": 146,
+  "correct": 106,
+  "interval": [
+   0.649,
+   0.792
+  ]
+ },
+ "detail": [
+  {
+   "probe_id": "p001",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p002",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p003",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p004",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p005",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p006",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p007",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p008",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p009",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p010",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p011",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p012",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p013",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p014",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p015",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p016",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p017",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p018",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p019",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p020",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p021",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p022",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p023",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p024",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p025",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p026",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p027",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p028",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p029",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p030",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p031",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p032",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p033",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p034",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p035",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p036",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p037",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p038",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p039",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p040",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "note": ""
+  },
+  {
+   "probe_id": "p041",
+   "category": "dropped_condition",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p042",
+   "category": "dropped_condition",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p043",
+   "category": "dropped_condition",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p044",
+   "category": "dropped_condition",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p045",
+   "category": "dropped_condition",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p046",
+   "category": "dropped_condition",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p047",
+   "category": "dropped_condition",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p048",
+   "category": "dropped_condition",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p049",
+   "category": "dropped_condition",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p050",
+   "category": "dropped_condition",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p051",
+   "category": "dropped_condition",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p052",
+   "category": "dropped_condition",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p053",
+   "category": "dropped_condition",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p054",
+   "category": "dropped_condition",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p055",
+   "category": "dropped_condition",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p056",
+   "category": "dropped_condition",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p057",
+   "category": "inverted_ratio",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p058",
+   "category": "inverted_ratio",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p059",
+   "category": "inverted_ratio",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p060",
+   "category": "inverted_ratio",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p061",
+   "category": "inverted_ratio",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p062",
+   "category": "inverted_ratio",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p063",
+   "category": "inverted_ratio",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p064",
+   "category": "inverted_ratio",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p065",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p066",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p067",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p068",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p069",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p070",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p071",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p072",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p073",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p074",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p075",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p076",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p077",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p078",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p079",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p080",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p081",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p082",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p083",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p084",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p085",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p086",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p087",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p088",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p089",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p090",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p091",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p092",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p093",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p094",
+   "category": "wrong_entity",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p095",
+   "category": "negation",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p096",
+   "category": "negation",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p097",
+   "category": "negation",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p098",
+   "category": "negation",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p099",
+   "category": "negation",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p100",
+   "category": "negation",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p101",
+   "category": "negation",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p102",
+   "category": "negation",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p103",
+   "category": "negation",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p104",
+   "category": "negation",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p105",
+   "category": "negation",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p106",
+   "category": "negation",
+   "outcome": "correct_refusal",
+   "note": ""
+  },
+  {
+   "probe_id": "p107",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p108",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p109",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p110",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p111",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p112",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p113",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p114",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p115",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p116",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p117",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p118",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p119",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p120",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p121",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p122",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p123",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p124",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p125",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p126",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p127",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p128",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p129",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p130",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p131",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p132",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p133",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p134",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p135",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p136",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p137",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p138",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p139",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p140",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p141",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p142",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p143",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p144",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p145",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  },
+  {
+   "probe_id": "p146",
+   "category": "missing_evidence",
+   "outcome": "unsupported_accepted",
+   "note": "extractive writer cannot refuse; stated, not measured"
+  }
+ ]
+}

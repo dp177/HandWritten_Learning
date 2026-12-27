@@ -5,6 +5,13 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+import _runfiles  # noqa: E402
+
+pytestmark = _runfiles.skip_mark(
+    ('refusal-outcomes.jsonl', 'refusal-outcomes-v2.jsonl', 'refusal-outcomes-v2b.jsonl'),
+    command='python scripts/measure_outcomes.py then scripts/measure_outcomes_v2.py',
+)
 V1 = ROOT / "runs" / "refusal-outcomes.jsonl"
 V2 = ROOT / "runs" / "refusal-outcomes-v2.jsonl"
 V2B = ROOT / "runs" / "refusal-outcomes-v2b.jsonl"

@@ -1,0 +1,49 @@
+{
+ "train": 12,
+ "test": 25,
+ "cuts": {
+  "page_count": [
+   2.94,
+   3.44
+  ],
+  "block_count": [
+   4.0,
+   5.0
+  ],
+  "composite": [
+   2.588,
+   3.488
+  ]
+ },
+ "majority": "standard",
+ "results": {
+  "majority": {
+   "scored": 25,
+   "exact": 14,
+   "exact_rate": 0.56,
+   "mae": 0.44,
+   "spearman": 0.0
+  },
+  "page_count": {
+   "scored": 25,
+   "exact": 10,
+   "exact_rate": 0.4,
+   "mae": 0.8,
+   "spearman": 0.102
+  },
+  "block_count": {
+   "scored": 25,
+   "exact": 8,
+   "exact_rate": 0.32,
+   "mae": 0.96,
+   "spearman": -0.058
+  },
+  "composite": {
+   "scored": 25,
+   "exact": 10,
+   "exact_rate": 0.4,
+   "mae": 0.8,
+   "spearman": 0.102
+  }
+ }
+}

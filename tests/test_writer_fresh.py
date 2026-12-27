@@ -8,6 +8,13 @@ from notes_after_midterms.agents.verifier import verify_claim
 from notes_after_midterms.models import Claim, PageSpan
 
 ROOT = Path(__file__).resolve().parents[1]
+
+import _runfiles  # noqa: E402
+
+pytestmark = _runfiles.skip_mark(
+    ('writer-fresh.jsonl',),
+    command='python scripts/measure_writer_fresh.py /tmp/models/qwen1.5b.gguf',
+)
 SET = ROOT / "fixtures" / "probes" / "writer_fresh.json"
 RUN = ROOT / "runs" / "writer-fresh.jsonl"
 

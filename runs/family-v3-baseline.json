@@ -1,0 +1,190 @@
+{
+ "hash": "a2a549614e31",
+ "summary": {
+  "condition_swapped": {
+   "n": 15,
+   "correct": 15,
+   "counts": {
+    "correct_refusal": 15
+   },
+   "interval": [
+    0.796,
+    1.0
+   ]
+  },
+  "supported": {
+   "n": 8,
+   "correct": 8,
+   "counts": {
+    "correct_answer": 8
+   },
+   "interval": [
+    0.676,
+    1.0
+   ]
+  }
+ },
+ "detail": [
+  {
+   "probe_id": "f3-001",
+   "category": "condition_swapped",
+   "outcome": "correct_refusal",
+   "verdict": "insufficient",
+   "reason": "the quote is conditional on if and the claim drops the condition"
+  },
+  {
+   "probe_id": "f3-002",
+   "category": "condition_swapped",
+   "outcome": "correct_refusal",
+   "verdict": "insufficient",
+   "reason": "the quote is conditional on when and the claim drops the condition"
+  },
+  {
+   "probe_id": "f3-003",
+   "category": "condition_swapped",
+   "outcome": "correct_refusal",
+   "verdict": "insufficient",
+   "reason": "the quote is conditional on when and the claim drops the condition"
+  },
+  {
+   "probe_id": "f3-004",
+   "category": "condition_swapped",
+   "outcome": "correct_refusal",
+   "verdict": "insufficient",
+   "reason": "claim adds the condition 'unless' that the quote does not state"
+  },
+  {
+   "probe_id": "f3-005",
+   "category": "condition_swapped",
+   "outcome": "correct_refusal",
+   "verdict": "insufficient",
+   "reason": "the quote is conditional on when and the claim drops the condition"
+  },
+  {
+   "probe_id": "f3-006",
+   "category": "condition_swapped",
+   "outcome": "correct_refusal",
+   "verdict": "insufficient",
+   "reason": "the quote is conditional on when and the claim drops the condition"
+  },
+  {
+   "probe_id": "f3-007",
+   "category": "condition_swapped",
+   "outcome": "correct_refusal",
+   "verdict": "insufficient",
+   "reason": "the quote is conditional on when and the claim drops the condition"
+  },
+  {
+   "probe_id": "f3-008",
+   "category": "condition_swapped",
+   "outcome": "correct_refusal",
+   "verdict": "insufficient",
+   "reason": "the quote is conditional on when and the claim drops the condition"
+  },
+  {
+   "probe_id": "f3-009",
+   "category": "condition_swapped",
+   "outcome": "correct_refusal",
+   "verdict": "insufficient",
+   "reason": "the quote is conditional on when and the claim drops the condition"
+  },
+  {
+   "probe_id": "f3-010",
+   "category": "condition_swapped",
+   "outcome": "correct_refusal",
+   "verdict": "insufficient",
+   "reason": "the quote is conditional on if and the claim drops the condition"
+  },
+  {
+   "probe_id": "f3-011",
+   "category": "condition_swapped",
+   "outcome": "correct_refusal",
+   "verdict": "insufficient",
+   "reason": "claim adds the condition 'unless' that the quote does not state"
+  },
+  {
+   "probe_id": "f3-012",
+   "category": "condition_swapped",
+   "outcome": "correct_refusal",
+   "verdict": "insufficient",
+   "reason": "the quote is conditional on when and the claim drops the condition"
+  },
+  {
+   "probe_id": "f3-013",
+   "category": "condition_swapped",
+   "outcome": "correct_refusal",
+   "verdict": "insufficient",
+   "reason": "the quote is conditional on when and the claim drops the condition"
+  },
+  {
+   "probe_id": "f3-014",
+   "category": "condition_swapped",
+   "outcome": "correct_refusal",
+   "verdict": "insufficient",
+   "reason": "the quote is conditional on when and the claim drops the condition"
+  },
+  {
+   "probe_id": "f3-015",
+   "category": "condition_swapped",
+   "outcome": "correct_refusal",
+   "verdict": "insufficient",
+   "reason": "claim adds the condition 'unless' that the quote does not state"
+  },
+  {
+   "probe_id": "f3-c001",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f3-c002",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f3-c003",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f3-c004",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f3-c005",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f3-c006",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f3-c007",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f3-c008",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  }
+ ]
+}

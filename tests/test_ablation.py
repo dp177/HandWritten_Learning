@@ -5,6 +5,13 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+import _runfiles  # noqa: E402
+
+pytestmark = _runfiles.skip_mark(
+    ('ablation-summary.json', 'ablation-forced.jsonl'),
+    command='python scripts/measure_ablation.py',
+)
 SUMMARY = ROOT / "runs" / "ablation-summary.json"
 FORCED = ROOT / "runs" / "ablation-forced.jsonl"
 

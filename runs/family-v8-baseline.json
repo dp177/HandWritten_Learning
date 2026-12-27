@@ -1,0 +1,162 @@
+{
+ "hash": "213b869bf327",
+ "summary": {
+  "side_swap": {
+   "n": 11,
+   "correct": 11,
+   "counts": {
+    "correct_refusal": 11
+   },
+   "interval": [
+    0.741,
+    1.0
+   ]
+  },
+  "supported": {
+   "n": 8,
+   "correct": 8,
+   "counts": {
+    "correct_answer": 8
+   },
+   "interval": [
+    0.676,
+    1.0
+   ]
+  }
+ },
+ "detail": [
+  {
+   "probe_id": "f5-001",
+   "category": "side_swap",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim substitutes 'head' for 'tail'"
+  },
+  {
+   "probe_id": "f5-002",
+   "category": "side_swap",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim substitutes 'right child' for 'left child'"
+  },
+  {
+   "probe_id": "f5-003",
+   "category": "side_swap",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim substitutes 'leaf' for 'root'"
+  },
+  {
+   "probe_id": "f5-004",
+   "category": "side_swap",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim asserts 'each' where the quote says 'no' about 'node'"
+  },
+  {
+   "probe_id": "f5-005",
+   "category": "side_swap",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim substitutes 'right subtree' for 'left subtree'"
+  },
+  {
+   "probe_id": "f5-006",
+   "category": "side_swap",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim substitutes 'tail' for 'head'"
+  },
+  {
+   "probe_id": "f5-007",
+   "category": "side_swap",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim substitutes 'tail' for 'head'"
+  },
+  {
+   "probe_id": "f5-008",
+   "category": "side_swap",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim substitutes 'right subtree' for 'left subtree'"
+  },
+  {
+   "probe_id": "f5-009",
+   "category": "side_swap",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim substitutes 'root' for 'leaf'"
+  },
+  {
+   "probe_id": "f5-010",
+   "category": "side_swap",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim substitutes 'head' for 'tail'"
+  },
+  {
+   "probe_id": "f5-011",
+   "category": "side_swap",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim substitutes 'root' for 'leaf'"
+  },
+  {
+   "probe_id": "f5-c001",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-c002",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-c003",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-c004",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-c005",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-c006",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-c007",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "f5-c008",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  }
+ ]
+}

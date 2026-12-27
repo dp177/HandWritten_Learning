@@ -2867,3 +2867,32 @@ own counts is exactly the failure a generated results page is for.
 
 **Standing.** `RESULTS.md` is the single page a reader or a successor should trust; README keeps the
 per-change table, LOOP-STATE keeps the working state, and both must agree with it.
+
+## D107. RESULTS.md read as a stranger: two rows that were not evidence, and the run files a clone cannot see (2026-12-27, round 77)
+
+**Ran.** Cloned the repo clean, installed from `requirements.txt` into a fresh virtualenv, then read
+`RESULTS.md` as a stranger and checked every number against the file it says it comes from.
+
+**Four things tripped a stranger, worst first.**
+
+1. **The fresh-set row printed `len(rows)` twice.** Once as "19 rows written", once as "19 verified". The
+   verified count was never computed, so the page would have said 19/19 whatever the checker decided. The row
+   now reads the stored outcome column.
+2. **`runs/` is gitignored, and the generator silently degraded.** On a clean clone `make_results.py` wrote a
+   page with no checker row, no families, an empty ablation and "no rows" for the refusal decision, and exited
+   0. It now names every missing input on the page and exits 2.
+3. **The ablation table printed `-`** for the two answerable cells the summary file does not carry, which reads
+   as a zero. It now prints *not stored* and points at D102, which reports those two counts from the same run.
+4. **The suite was red on a clean clone:** 13 failed, 190 passed, and every failure was a missing run file
+   rather than a defect in the code. The tests now skip with the command that produces the file, and
+   `tests/test_published_evidence_reproduces.py` recomputes the committed run files on every run.
+
+**The re-run.** The 1.5B model turned out to be reachable from a fresh sandbox: a prebuilt CPU wheel for
+llama.cpp plus the Q4_K_M GGUF, generation greedy (temperature 0.0, seed 0). `scripts/measure_writer_fresh.py`
+re-executed all 19 fresh rows from scratch: **kept 19/19 = 1.000 (0.83 to 1.00)**, the same number D105
+reported, now read from a stored outcome column that is in the repo.
+
+**Also corrected.** README said "97 tests" and SCORECARD "140 passed"; the suite collects 213.
+
+**What is still not in the repo.** The 80-row refusal run, the tuned 40-row outcomes and the ablation. The page
+labels them missing and cites their logs; reproducing them is the next round, at about 12 seconds a generation.

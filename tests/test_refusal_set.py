@@ -5,6 +5,13 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+import _runfiles  # noqa: E402
+
+pytestmark = _runfiles.skip_mark(
+    ('refusal-summary.json',),
+    command='python scripts/measure_refusal.py',
+)
 SET = ROOT / "fixtures" / "probes" / "refusal_set.json"
 SUMMARY = ROOT / "runs" / "refusal-summary.json"
 

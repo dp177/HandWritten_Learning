@@ -4,17 +4,50 @@ Every figure here is read from a file a run wrote: `runs/*.json` for summaries, 
 records, `fixtures/probes/*.json` for the set hashes. The page exists because this project has produced
 sixty-plus measurements across two days and the honest caveat for each one is easy to lose between them.
 
-Nothing is recomputed here. If a run file is missing, its row says so rather than borrowing a number from a
-log.
+Two rules this file learned the hard way, both from a number that looked like evidence and was not:
+
+* a count that is not read from the file is not a measurement. The first version printed the fresh set's row
+  count twice, once as "written" and once as "verified", so the page would have said 19 verified whatever the
+  checker decided (round 77);
+* a row whose input is missing is printed as missing, never silently skipped and never filled with a dash that
+  reads like a zero. Every input the page needs is listed in `INPUTS`, a missing one is named on the page and
+  in the exit code, and nothing borrows a number from a log.
 """
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RUNS = ROOT / "runs"
+# Overridable so a test can run the generator without rewriting the committed page.
+_argv = sys.argv[1:]
+RUNS = Path(_argv[_argv.index("--runs") + 1]) if "--runs" in _argv else ROOT / "runs"
+OUT_PAGE = Path(_argv[_argv.index("--out") + 1]) if "--out" in _argv else ROOT / "RESULTS.md"
 FIX = ROOT / "fixtures" / "probes"
+
+# Every run file this page reads, what it backs, whether a clone has it, the command that produces it and the
+# log of the run that produced the copy this page was generated from. `runs/` is gitignored because the model
+# runs need a local model file; the deterministic ones are committed so a clone can check them.
+INPUTS: list[dict[str, str]] = [
+    {"file": "refusal-decisions.jsonl", "backs": "writer row, sufficiency decision",
+     "command": "python scripts/measure_refusal.py", "log": "eval/refusal-row-2026-12-27.log"},
+    {"file": "refusal-outcomes-v2-summary.json", "backs": "writer row, the model name",
+     "command": "python scripts/measure_outcomes_v2.py", "log": "eval/refusal-outcomes-v2-2026-12-27.log"},
+    {"file": "writer-fresh.jsonl", "backs": "writer row, fresh answerable set",
+     "command": "python scripts/measure_writer_fresh.py", "log": "eval/writer-fresh-2026-12-27.log"},
+    {"file": "refusal-outcomes-v2.jsonl", "backs": "writer row, tuned answerable set",
+     "command": "python scripts/measure_outcomes_v2.py", "log": "eval/refusal-outcomes-v2-2026-12-27.log"},
+    {"file": "ablation-summary.json", "backs": "the ablation",
+     "command": "python scripts/measure_ablation.py", "log": "eval/ablation-2026-12-27.log"},
+    {"file": "probes-baseline.json", "backs": "the checker, and the model row",
+     "command": "python scripts/measure_probes.py", "log": "eval/probe-set-baseline-2026-12-27.log"},
+    *[{"file": f"family-v{n}-baseline.json", "backs": f"held-out family v{n}",
+       "command": f"python scripts/measure_family_v{n}.py", "log": f"eval/family-v{n}-baseline-2026-12-27.log"}
+      for n in range(2, 10)],
+]
+# Committed, so a clone can regenerate and check them. The rest need the local model that wrote them.
+IN_REPO = {"probes-baseline.json", "writer-fresh.jsonl"} | {f"family-v{n}-baseline.json" for n in range(2, 10)}
 
 
 def _json(path: Path):
@@ -29,7 +62,7 @@ def _jsonl(path: Path) -> list[dict]:
 
 def _hash(name: str) -> str:
     payload = _json(FIX / name)
-    return payload.get("hash", "unknown") if payload else "missing"
+    return payload.get("hash", "unknown")[:12] if payload else "missing"
 
 
 def _wilson(successes: int, total: int) -> tuple[float, float]:
@@ -51,58 +84,129 @@ def _pct(part: int, total: int) -> str:
     return f"{part}/{total} = {part / total:.3f}" if total else "no rows"
 
 
-def main() -> None:
+def _interval(part: int, total: int) -> str:
+    lo, hi = _wilson(part, total)
+    return f"interval {lo:.2f} to {hi:.2f}"
+
+
+def _missing() -> list[dict[str, str]]:
+    return [row for row in INPUTS if not (RUNS / row["file"]).exists()]
+
+
+def _provenance_lines() -> list[str]:
+    lines = ["## Where each number comes from", "",
+             "`runs/` is gitignored: most of these files are the output of a run that needed a local model file,",
+             "which is not in the repo. The rows below say which files a clone has, so a reader can tell a number",
+             "they can regenerate from one they can only check against the log of the run that produced it.", "",
+             "| Run file | Backs | In the repo | Produces it |", "| --- | --- | --- | --- |"]
+    for row in INPUTS:
+        present = "yes" if row["file"] in IN_REPO else "no"
+        lines.append(f"| `runs/{row['file']}` | {row['backs']} | {present} | `{row['command']}` |")
+    lines += ["",
+              "A row whose file is not in the repo is labelled **recorded** below and names its log. A row labelled",
+              "**repo** is one a clone can recompute; `tests/test_published_evidence_reproduces.py` recomputes the",
+              "committed ones on every test run and fails if they have drifted from the shipped code.", ""]
+    return lines
+
+
+def main() -> int:
+    missing = _missing()
     lines = ["# Results", "",
              "Every number below is read from a file a run wrote. Generated by `scripts/make_results.py`;",
              "regenerate it rather than editing it.", ""]
+    if missing:
+        names = ", ".join(f"`runs/{row['file']}`" for row in missing)
+        lines += [f"**{len(missing)} of {len(INPUTS)} run files are not present here** ({names}). The rows they",
+                  "back are marked *missing* rather than skipped, so this page never looks more complete than the",
+                  "files behind it. See *Where each number comes from* for the command that produces each one.", ""]
+
+    lines += _provenance_lines()
 
     lines += ["## The writer row", ""]
     summary = _json(RUNS / "refusal-outcomes-v2-summary.json")
     refusal = _jsonl(RUNS / "refusal-decisions.jsonl")
-    refused = sum(1 for row in refusal if row["decision"] == "INSUFFICIENT")
-    accepted = sum(1 for row in refusal if row["decision"] == "SUPPORTED")
-    lines += [f"- sufficiency decision on the frozen refusal set (hash `{_hash('refusal_set.json')}`): "
-              f"refused {refused}/{len(refusal) or 0}, accepted {accepted}/{len(refusal) or 0}", ]
+    if refusal:
+        refused = sum(1 for row in refusal if row["decision"] == "INSUFFICIENT")
+        accepted = sum(1 for row in refusal if row["decision"] == "SUPPORTED")
+        lines.append(f"- sufficiency decision on the frozen refusal set (hash `{_hash('refusal_set.json')}`), "
+                     f"{len(refusal)} rows: refused {refused}, accepted {accepted}. The set is 40 rows the notes "
+                     "do not answer and 40 they do, so the two halves are the measurement, not the 80-row total")
+    else:
+        lines.append("- sufficiency decision on the frozen refusal set: *missing* (`runs/refusal-decisions.jsonl`)")
     if summary:
         lines.append(f"- model: {summary['model']} - a floor, not the 7B target")
+    else:
+        lines.append("- model: *missing* (`runs/refusal-outcomes-v2-summary.json`)")
+
     fresh = _jsonl(RUNS / "writer-fresh.jsonl")
     if fresh:
-        lines.append(f"- answerable half, fresh set (hash `{_hash('writer_fresh.json')}`): "
-                     f"{len(fresh)} rows written, {len(fresh)} verified after the sentence guards (D105)")
+        stored_kept = sum(1 for row in fresh if row.get("outcome") == "kept")
+        label = "repo" if "writer-fresh.jsonl" in IN_REPO else "recorded"
+        lines.append(f"- answerable half, fresh set (hash `{_hash('writer_fresh.json')}`), **{label}**: kept "
+                     f"{_pct(stored_kept, len(fresh))}, {_interval(stored_kept, len(fresh))}, read from the stored "
+                     "outcome column. That column was written by the checker as it stands after both sentence "
+                     "guards; D104 records the run before them (two correct lines refused for where a sentence "
+                     "ended) and D105 the replay that fixed it")
+    else:
+        lines.append("- answerable half, fresh set: *missing* (`runs/writer-fresh.jsonl`); D104 and D105 record "
+                     "what the run found, log `eval/writer-fresh-2026-12-27.log`")
+
     v2 = _jsonl(RUNS / "refusal-outcomes-v2.jsonl")
     if v2:
         kept = sum(1 for row in v2 if row["outcome"] == "kept")
-        lines.append(f"- answerable half, tuned 40 rows: kept {_pct(kept, len(v2))} before the sentence guards")
-    lines += ["", "Caveats: the answerable half on the fresh set is 19 rows and the set has been used twice;",
-              "both sentence guards were written after seeing its failures, so it is transformation-aware,",
-              "not blind (D105). The unanswerable half has one frozen set only.", ""]
+        lines.append(f"- answerable half, tuned 40 rows, **recorded**: kept {_pct(kept, len(v2))}, "
+                     f"{_interval(kept, len(v2))}, before the sentence guards")
+    else:
+        lines.append("- answerable half, tuned 40 rows: *missing* (`runs/refusal-outcomes-v2.jsonl`)")
+    lines += ["", "Caveats: the fresh set is 19 rows and has been used twice; both sentence guards were written",
+              "after seeing its failures, so its number is transformation-aware, not blind (D105). The",
+              "unanswerable half has one frozen set only.", ""]
 
     lines += ["## The ablation", ""]
     ablation = _json(RUNS / "ablation-summary.json")
     if ablation:
         ans, unans = ablation["answerable_half"], ablation["unanswerable_half"]
+
+        def cell(half: dict, key: str) -> str:
+            """A count the summary does not carry is printed as not stored, not as a dash that reads like zero."""
+            return f"{half[key]}/{half['n']}" if key in half else "not stored"
+
         lines += ["| Configuration | Answerable kept | Unsupported kept |", "| --- | --- | --- |",
-                  f"| writer alone | {ans['A_writer_alone_kept']}/{ans['n']} | {unans['A_writer_alone_kept']}/{unans['n']} |",
-                  f"| writer + checker | {ans['B_writer_plus_checker_kept']}/{ans['n']} | {unans['B_writer_plus_checker_kept']}/{unans['n']} |",
-                  f"| writer + refusal | - | {unans['C_refusal_kept']}/{unans['n']} |",
-                  f"| writer + refusal + checker | - | {unans['D_refusal_plus_checker_kept']}/{unans['n']} |", ""]
-        lines += [f"Refusal carries the row; the checker's false rejection is {ans['false_rejection_rate']:.0%} of the "
-                  "answerable half, an upper bound that includes five harness losses (D103).", ""]
+                  f"| writer alone | {cell(ans, 'A_writer_alone_kept')} | {cell(unans, 'A_writer_alone_kept')} |",
+                  f"| writer + checker | {cell(ans, 'B_writer_plus_checker_kept')} | {cell(unans, 'B_writer_plus_checker_kept')} |",
+                  f"| writer + refusal | {cell(ans, 'C_refusal_kept')} | {cell(unans, 'C_refusal_kept')} |",
+                  f"| writer + refusal + checker | {cell(ans, 'D_refusal_plus_checker_kept')} | {cell(unans, 'D_refusal_plus_checker_kept')} |",
+                  ""]
+        if "C_refusal_kept" not in ans or "D_refusal_plus_checker_kept" not in ans:
+            lines += ["Two answerable-kept cells read *not stored*: the summary file this page reads carries no",
+                      "answerable half for the refusal configurations. D102 reports those two counts from the same",
+                      "run; they are not printed here because no file this page reads carries them.", ""]
+        lines += [f"Refusal carries the row; the checker's false rejection is {ans['false_rejection_rate']:.0%} of "
+                  "the answerable half, an upper bound that includes five harness losses (D103).", ""]
+    else:
+        lines += ["*missing*: `runs/ablation-summary.json` is not present, so this table is not printed. The run's",
+                  "log is `eval/ablation-2026-12-27.log` and the decision is D102.", ""]
 
     lines += ["## The checker", ""]
     baseline = _json(RUNS / "probes-baseline.json")
     if baseline:
         overall = baseline["overall"]
-        lo, hi = _wilson(overall["correct"], overall["n"])
-        lines.append(f"- tuned probe set (hash `{_hash('probes_v1.json')}`): {_pct(overall['correct'], overall['n'])}, "
-                     f"interval {lo:.2f} to {hi:.2f}")
+        lines.append(f"- tuned probe set (hash `{_hash('probes_v1.json')}`), **repo**: "
+                     f"{_pct(overall['correct'], overall['n'])}, {_interval(overall['correct'], overall['n'])}")
         for category, stats in sorted(baseline["summary"].items()):
             lines.append(f"  - {category}: {_pct(stats['correct'], stats['n'])}")
+        lines.append("  - the set is 146 probes; `missing_evidence` is 40 of them and the shipped writer is "
+                     "extractive, so it cannot refuse and fails that category by construction (D99)")
+    else:
+        lines.append("- tuned probe set: *missing* (`runs/probes-baseline.json`)")
     model_row = baseline.get("model_row") if baseline else None
     if model_row:
-        lines.append(f"- the same probes answered by {model_row['model']}: {_pct(model_row['correct'], model_row['n'])} - "
-                     "a small model is not a candidate checker (D85)")
+        lines.append(f"- the same probes answered by {model_row['model']}, **recorded**: "
+                     f"{_pct(model_row['correct'], model_row['n'])} - over the {model_row['n']} probes that need "
+                     "no writer, which is why the denominator is 106 and not 146; a small model is not a "
+                     "candidate checker (D85)")
     lines.append("")
+
     lines += ["### Held-out families", "",
               "| Family | Set | Correct | Note |", "| --- | --- | --- | --- |"]
     notes = {
@@ -118,21 +222,30 @@ def main() -> None:
     for key, note in notes.items():
         payload = _json(RUNS / f"family-{key}-baseline.json")
         if not payload:
+            lines.append(f"| {key} | - | *missing* | `runs/family-{key}-baseline.json` is not present |")
             continue
         total = sum(stats["n"] for stats in payload["summary"].values())
         correct = sum(stats["correct"] for stats in payload["summary"].values())
-        lines.append(f"| {key} | {payload['hash']} | {_pct(correct, total)} | {note} |")
+        lines.append(f"| {key} | {payload['hash'][:12]} | {_pct(correct, total)} | {note} |")
     lines += ["", "The families were each generated before the rule that fixes them, so each one measures",
               "transformation-aware generalisation. None is a blind test (D98).", ""]
 
     lines += ["## What is not measured", "",
               "- the 7B writer on a GPU: no endpoint, no model file and no key reachable from this sandbox",
               "- a blind semantic test set: needs a person or a source outside this process (D98 round 3)",
-              "- the checker on a family generated without reading the checker: none exists yet", ""]
+              "- the checker on a family generated without reading the checker: none exists yet",
+              "- the writer rows above on a clone: their run files need the local model that wrote them, so a",
+              "  reader without it can check those rows only against the log of the run, not by re-running it", ""]
 
-    (ROOT / "RESULTS.md").write_text("\n".join(lines) + "\n")
-    print(f"wrote RESULTS.md with {len(lines)} lines")
+    OUT_PAGE.write_text("\n".join(lines) + "\n")
+    print(f"wrote {OUT_PAGE} with {len(lines)} lines")
+    if missing:
+        print(f"{len(missing)} run file(s) missing, so their rows are printed as missing:")
+        for row in missing:
+            print(f"  runs/{row['file']}  <- {row['command']}   (log: {row['log']})")
+        return 2
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

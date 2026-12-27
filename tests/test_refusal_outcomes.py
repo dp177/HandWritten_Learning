@@ -6,6 +6,13 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+import _runfiles  # noqa: E402
+
+pytestmark = _runfiles.skip_mark(
+    ('refusal-outcomes.jsonl', 'refusal-outcomes-summary.json'),
+    command='python scripts/measure_outcomes.py',
+)
 OUTCOMES = ROOT / "runs" / "refusal-outcomes.jsonl"
 SUMMARY = ROOT / "runs" / "refusal-outcomes-summary.json"
 

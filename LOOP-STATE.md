@@ -22,6 +22,24 @@ that reason alone.
 
 ## Latest round
 
+Round 77, 2026-12-27: `RESULTS.md` read as a stranger would read it (D107). Four defects, all in the page
+rather than in the pipeline: the fresh-set row printed its row count as its verified count; the generator
+degraded silently when a run file was absent (and exited 0); the ablation printed `-` where the summary has no
+key; and the suite was red on a clean clone (13 failed) because thirteen tests read run files that `runs/`
+keeps out of the repo. All four fixed. The 1.5B model is reachable from a fresh sandbox (prebuilt CPU wheel +
+Q4_K_M GGUF), so the fresh answerable set was re-executed from scratch: 19/19 = 1.000 (0.83-1.00), matching
+D105, and `runs/writer-fresh.jsonl` plus the deterministic probe and family run files are now committed.
+Suite: 200 passed, 13 skipped on a clean clone; the skips name the command that produces each missing file.
+README/SCORECARD test counts corrected (97 and 140 were both stale).
+
+Standing: writer fresh answerable half 19/19 (reproduced, file in repo); tuned 30/40, unanswerable 40/40
+refused, ablation A 40/40 B 1/40 C 0/40 D 0/40, checker 106/146 with 40/40 supported, families v2-v8 perfect
+and v9 8/34 frozen. Those writer and ablation rows are recorded, not repo-backed: their run files are missing.
+
+Next: reproduce the 80-row refusal run, the tuned 40-row outcomes and the ablation with the same model (about
+160 generations, ~12s each, resumable), then regenerate RESULTS.md so every row on it is repo-backed.
+
+
 Round 76, 2026-12-27: `RESULTS.md` is generated from the run files by `scripts/make_results.py` (D106). The
 first run found a stored bug: the tuned set's interval read [0.193, 0.68] for 106/146 because the model-row
 printing reassigned `lo`/`hi`; it now stores [0.649, 0.792] and a test pins it. RESULTS.md is the page to
