@@ -1,0 +1,202 @@
+{
+ "corpora": [
+  "fixtures/blind/corpus_paraphrase.txt",
+  "fixtures/blind/corpus.txt"
+ ],
+ "definition": "meaning-preserving rewrites that change sentence structure (passive to active, two sentences merged, because turned into so, definition restated) from the two committed external corpora; every row expected supported, so the number is a false-refusal rate",
+ "family": "paraphrase_heavy",
+ "hash": "ffe523e6aebf",
+ "per_kind": 8,
+ "probes": [
+  {
+   "category": "paraphrase_definition",
+   "claim": "An example is defined as computing the factorial of an integer n, which is the product of all integers from 0 to n.",
+   "corpus_index": 258,
+   "expected": "supported",
+   "probe_id": "h001_definition",
+   "quote": "An example is computing the factorial of an integer n, which is the product of all integers from 0 to n.",
+   "transformation": "definition"
+  },
+  {
+   "category": "paraphrase_definition",
+   "claim": "Each instruction is defined as a word that points to a function or an instruction sequence, possibly followed by a parameter.",
+   "corpus_index": 154,
+   "expected": "supported",
+   "probe_id": "h002_definition",
+   "quote": "Each instruction is a word that points to a function or an instruction sequence, possibly followed by a parameter.",
+   "transformation": "definition"
+  },
+  {
+   "category": "paraphrase_definition",
+   "claim": "A complete binary tree refers to a binary tree in which every level, except possibly the last, is completely filled, and all nodes in the last level are as far left as possible.",
+   "corpus_index": 21,
+   "expected": "supported",
+   "probe_id": "h003_definition",
+   "quote": "A complete binary tree is a binary tree in which every level, except possibly the last, is completely filled, and all nodes in the last level are as far left as possible.",
+   "transformation": "definition"
+  },
+  {
+   "category": "paraphrase_definition",
+   "claim": "Anticipatory paging is defined as especially helpful when the backing store has a long latency to read the first chunk and much shorter times to sequentially read the next few chunks, such as disk storage and DRAM.",
+   "corpus_index": 66,
+   "expected": "supported",
+   "probe_id": "h004_definition",
+   "quote": "Anticipatory paging is especially helpful when the backing store has a long latency to read the first chunk and much shorter times to sequentially read the next few chunks, such as disk storage and DRAM.",
+   "transformation": "definition"
+  },
+  {
+   "category": "paraphrase_definition",
+   "claim": "A sorting algorithm is defined as stable if whenever there are two records R and S with the same key, and R appears before S in the original list, then R will always appear before S in the sorted list.",
+   "corpus_index": 173,
+   "expected": "supported",
+   "probe_id": "h005_definition",
+   "quote": "A sorting algorithm is stable if whenever there are two records R and S with the same key, and R appears before S in the original list, then R will always appear before S in the sorted list.",
+   "transformation": "definition"
+  },
+  {
+   "category": "paraphrase_definition",
+   "claim": "Garbage is defined as identified by having a reference count of zero.",
+   "corpus_index": 115,
+   "expected": "supported",
+   "probe_id": "h006_definition",
+   "quote": "Garbage is identified by having a reference count of zero.",
+   "transformation": "definition"
+  },
+  {
+   "category": "paraphrase_definition",
+   "claim": "When the top plate refers to removed from the stack, the one below it is elevated to become the new top plate.",
+   "corpus_index": 278,
+   "expected": "supported",
+   "probe_id": "h007_definition",
+   "quote": "When the top plate is removed from the stack, the one below it is elevated to become the new top plate.",
+   "transformation": "definition"
+  },
+  {
+   "category": "paraphrase_definition",
+   "claim": "There is defined as also a tradeoff between high-performance technologies such as SRAM and cheaper, easily mass-produced commodities such as DRAM, flash, or hard disks.",
+   "corpus_index": 31,
+   "expected": "supported",
+   "probe_id": "h008_definition",
+   "quote": "There is also a tradeoff between high-performance technologies such as SRAM and cheaper, easily mass-produced commodities such as DRAM, flash, or hard disks.",
+   "transformation": "definition"
+  },
+  {
+   "category": "paraphrase_merge",
+   "claim": "A hash table uses a hash function to compute an index, also called a hash code, into an array of buckets or slots, from which the desired value can be found, and during lookup, the key is hashed and the resulting hash indicates where the corresponding value is stored.",
+   "corpus_index": 601,
+   "expected": "supported",
+   "probe_id": "h009_merge",
+   "quote": "A hash table uses a hash function to compute an index, also called a hash code, into an array of buckets or slots, from which the desired value can be found. During lookup, the key is hashed and the resulting hash indicates where the corresponding value is stored.",
+   "transformation": "merge"
+  },
+  {
+   "category": "paraphrase_merge",
+   "claim": "During lookup, the key is hashed and the resulting hash indicates where the corresponding value is stored, and a map implemented by a hash table is called a hash map.",
+   "corpus_index": 602,
+   "expected": "supported",
+   "probe_id": "h010_merge",
+   "quote": "During lookup, the key is hashed and the resulting hash indicates where the corresponding value is stored. A map implemented by a hash table is called a hash map.",
+   "transformation": "merge"
+  },
+  {
+   "category": "paraphrase_merge",
+   "claim": "A map implemented by a hash table is called a hash map, and most hash table designs employ an imperfect hash function.",
+   "corpus_index": 603,
+   "expected": "supported",
+   "probe_id": "h011_merge",
+   "quote": "A map implemented by a hash table is called a hash map. Most hash table designs employ an imperfect hash function.",
+   "transformation": "merge"
+  },
+  {
+   "category": "paraphrase_merge",
+   "claim": "Most hash table designs employ an imperfect hash function, and hash collisions, where the hash function generates the same index for more than one key, therefore typically must be accommodated in some way.",
+   "corpus_index": 604,
+   "expected": "supported",
+   "probe_id": "h012_merge",
+   "quote": "Most hash table designs employ an imperfect hash function. Hash collisions, where the hash function generates the same index for more than one key, therefore typically must be accommodated in some way.",
+   "transformation": "merge"
+  },
+  {
+   "category": "paraphrase_merge",
+   "claim": "Hash collisions, where the hash function generates the same index for more than one key, therefore typically must be accommodated in some way, and common strategies to handle hash collisions include separate chaining, which stores multiple elements in the same slot using linked lists, and open addressing, which searches for the next available slot according to a probing sequence.",
+   "corpus_index": 605,
+   "expected": "supported",
+   "probe_id": "h013_merge",
+   "quote": "Hash collisions, where the hash function generates the same index for more than one key, therefore typically must be accommodated in some way. Common strategies to handle hash collisions include separate chaining, which stores multiple elements in the same slot using linked lists, and open addressing, which searches for the next available slot according to a probing sequence.",
+   "transformation": "merge"
+  },
+  {
+   "category": "paraphrase_merge",
+   "claim": "Common strategies to handle hash collisions include separate chaining, which stores multiple elements in the same slot using linked lists, and open addressing, which searches for the next available slot according to a probing sequence, and in a well-dimensioned hash table, the average time complexity for each lookup is independent of the number of elements stored in the table.",
+   "corpus_index": 606,
+   "expected": "supported",
+   "probe_id": "h014_merge",
+   "quote": "Common strategies to handle hash collisions include separate chaining, which stores multiple elements in the same slot using linked lists, and open addressing, which searches for the next available slot according to a probing sequence. In a well-dimensioned hash table, the average time complexity for each lookup is independent of the number of elements stored in the table.",
+   "transformation": "merge"
+  },
+  {
+   "category": "paraphrase_merge",
+   "claim": "In a well-dimensioned hash table, the average time complexity for each lookup is independent of the number of elements stored in the table, and many hash table designs also allow arbitrary insertions and deletions of key\u2013value pairs, at amortized constant average cost per operation.",
+   "corpus_index": 607,
+   "expected": "supported",
+   "probe_id": "h015_merge",
+   "quote": "In a well-dimensioned hash table, the average time complexity for each lookup is independent of the number of elements stored in the table. Many hash table designs also allow arbitrary insertions and deletions of key\u2013value pairs, at amortized constant average cost per operation.",
+   "transformation": "merge"
+  },
+  {
+   "category": "paraphrase_merge",
+   "claim": "Many hash table designs also allow arbitrary insertions and deletions of key\u2013value pairs, at amortized constant average cost per operation, and hashing is an example of a space\u2013time tradeoff.",
+   "corpus_index": 608,
+   "expected": "supported",
+   "probe_id": "h016_merge",
+   "quote": "Many hash table designs also allow arbitrary insertions and deletions of key\u2013value pairs, at amortized constant average cost per operation. Hashing is an example of a space\u2013time tradeoff.",
+   "transformation": "merge"
+  },
+  {
+   "category": "paraphrase_consequence",
+   "claim": "They prevent infinite regress, so base cases are essential.",
+   "corpus_index": 817,
+   "expected": "supported",
+   "probe_id": "h017_consequence",
+   "quote": "Base cases are essential because they prevent infinite regress.",
+   "transformation": "consequence"
+  },
+  {
+   "category": "paraphrase_consequence",
+   "claim": "Digital devices only understand ones and zeros and the circuit patterns in the underlying machine architecture, so primitive binary languages evolved.",
+   "corpus_index": 212,
+   "expected": "supported",
+   "probe_id": "h018_consequence",
+   "quote": "Primitive binary languages evolved because digital devices only understand ones and zeros and the circuit patterns in the underlying machine architecture.",
+   "transformation": "consequence"
+  },
+  {
+   "category": "paraphrase_consequence",
+   "claim": "Typical computer applications access data with a high degree of locality of reference, so nevertheless, caches are effective in many areas of computing.",
+   "corpus_index": 103,
+   "expected": "supported",
+   "probe_id": "h019_consequence",
+   "quote": "Nevertheless, caches are effective in many areas of computing because typical computer applications access data with a high degree of locality of reference.",
+   "transformation": "consequence"
+  },
+  {
+   "category": "paraphrase_consequence",
+   "claim": "The interpreter executes multiple machine-code instructions for the equivalent functionality in the native code, so interpreting is slower.",
+   "corpus_index": 415,
+   "expected": "supported",
+   "probe_id": "h020_consequence",
+   "quote": "Interpreting is slower because the interpreter executes multiple machine-code instructions for the equivalent functionality in the native code.",
+   "transformation": "consequence"
+  },
+  {
+   "category": "paraphrase_consequence",
+   "claim": "The mapping of identifiers to storage locations must be done repeatedly at run-time rather than at compile time, so in particular, access to variables is slower in an interpreter.",
+   "corpus_index": 416,
+   "expected": "supported",
+   "probe_id": "h021_consequence",
+   "quote": "In particular, access to variables is slower in an interpreter because the mapping of identifiers to storage locations must be done repeatedly at run-time rather than at compile time.",
+   "transformation": "consequence"
+  }
+ ],
+ "seed": 20261229
+}
