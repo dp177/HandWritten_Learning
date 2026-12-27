@@ -2517,3 +2517,26 @@ the same kind of rule: refuse when the crop is wider than a token can be.
 It is wired into the eval, with a fresh table built per scored set from the other three,
 so no page set is scored against templates from its own pages. The fitted pages stay at
 61/65 because they carry no token metadata; that is stated rather than papered over.
+
+## Round 44: what the recogniser cannot be talked out of
+
+The prose cost from round 43 looked fixable by refusing crops that are too wide or too
+busy to be a token. It is not. On the 55 lines the recogniser speaks on, the correct and
+wrong answers have the same median aspect ratio (0.54 against 0.59) and the same median
+glyph count (1 against 1). A token in one hand is as wide and as busy as a short word in
+another, which is the wall the width rules hit in round 34, met again from the other side.
+
+The second attempt gated the recogniser behind the width test, on the reasoning that
+bullets are the class the rules get right. That gives 76/102 against 78/102 ungated: it
+removes the wrong overrides and also the fifth set's two real gains, which come from
+bullets whose crop is a written token the width test cannot see.
+
+So nothing shipped, and the trade stays as published: numbered and example 1/20 to 7/20,
+bullets 37/37, prose 11/11 to 8/11, overall 73/102 to 78/102.
+
+The useful residue is a boundary statement. The recogniser cannot be made safe with
+evidence from inside the crop, because at this resolution a token and a word are the same
+evidence. The next signal has to come from outside it, and the pipeline already measures
+one: a real marker's body starts at the column every other line starts at, while a prose
+line's first word pushes its body one word further right. That is measurable with
+`text_start`, which the line already carries.

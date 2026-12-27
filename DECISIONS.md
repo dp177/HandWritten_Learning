@@ -1996,3 +1996,22 @@ now typed as that token's class. The trade is positive by five lines.
 **Next.** Make the recogniser refuse when the crop is wider than a token can be. That is
 the same first-word problem as D61, seen from the other side, and it is now measurable in
 the confusion matrix.
+
+## D71. The recogniser's prose cost cannot be removed by refusing wide crops (2026-12-27, round 44)
+
+**Context.** D70's recogniser costs three prose lines: a prose line whose first word
+resembles a token takes that token's type.
+
+**Measured.** Two refusal signals on the 55 lines the recogniser speaks on: the crop's
+aspect ratio (medians 0.54 correct against 0.59 wrong) and its ink column-runs (1 against
+1). Neither separates. Gating the recogniser behind the width test, so it never overrides
+a bullet, gives 76/102 against 78/102 ungated, because it removes the fifth set's two real
+gains as well as the wrong overrides. Log: `eval/recogniser-refusal-2026-12-27.log`.
+
+**Choice.** Ship nothing. Every published number stays as round 43 published it.
+
+**What the round adds.** A boundary: at this resolution a token and a short word are the
+same evidence, so the recogniser cannot be made safe by rejecting crops that look like
+words. The next signal has to come from outside the crop, and the pipeline already has
+one: a real marker's body starts at the page's text column, while a prose line's first
+word pushes its body one word further right.

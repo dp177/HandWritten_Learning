@@ -6,6 +6,16 @@ summary; fix this file.
 
 ## Latest round
 
+Round 44, 2026-12-27: tried to remove the recogniser's three-line prose cost by refusing
+crops too wide or too busy to be a token. Neither signal separates (median aspect 0.54
+correct against 0.59 wrong; median glyph runs 1 against 1), and gating the recogniser
+behind the width test gives 76/102 against 78/102. Nothing shipped; all numbers stand as
+round 43 published them. D71. Log: `eval/recogniser-refusal-2026-12-27.log`. Next: use the
+page's text column, which a real marker's body sits on and a prose line's first word does
+not.
+
+## Latest round
+
 Round 43, 2026-12-27: replaced the marker-token descriptor with a shape descriptor (aspect
 ratio, density, projection profiles inside the ink's bounding box) and wired it into the
 eval, building a fresh table per scored set from the other three. Second renderer 27/33 to

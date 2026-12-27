@@ -1,0 +1,44 @@
+# Round 44: the recogniser's prose cost cannot be removed by refusing wide crops
+
+Command: `python scripts/measure_recogniser_crosshand.py` and
+`python -m notes_after_midterms eval`.
+
+Round 43's recogniser cost three prose lines (11/11 down to 8/11) because a prose line
+whose first word resembles a token gets that token's type. The obvious fix is to refuse a
+crop that is too wide or too busy to be a token. Two candidate signals were measured on
+the 55 lines the recogniser speaks on, across the four independent sets:
+
+| Signal | Correct answers (median) | Wrong answers (median) |
+| --- | --- | --- |
+| aspect ratio of the crop | 0.54 | 0.59 |
+| ink column-runs (glyph count) | 1 | 1 |
+
+Neither separates. A token drawn in one hand is as wide and as busy as a short word drawn
+in another, which is the same wall the width rules hit in round 34.
+
+The second attempt was to gate the recogniser behind the geometry: let it speak only where
+the width test does not already say "bullet", on the reasoning that bullets are the one
+class the rules get right (37/37). Measured:
+
+| Page set | Rules only | Recogniser, ungated (shipped) | Recogniser, gated |
+| --- | --- | --- | --- |
+| second renderer | 27/33 | 29/33 | 29/33 |
+| third renderer | 13/20 | 14/20 | 14/20 |
+| fourth renderer | 18/26 | 18/26 | 18/26 |
+| fifth renderer | 15/23 | 17/23 | 15/23 |
+| all four | 73/102 | 78/102 | 76/102 |
+
+The gate removes wrong overrides on bullets, but it also removes the fifth set's two real
+gains, which come from bullets whose crop is a written token the width test cannot see.
+Net: gated 76, ungated 78. The gate is not shipped.
+
+So the prose cost stands at three lines and the trade stays as round 43 published it:
+numbered and example 1/20 to 7/20, bullets 37/37, prose 11/11 to 8/11, overall 73/102 to
+78/102. Every published number is unchanged from round 43; nothing was shipped this
+round.
+
+What this round adds is a boundary: the recogniser cannot be made safe by rejecting crops
+that look too much like words, because at this resolution a token and a word are the same
+evidence. Making it safe needs a second signal, and the one the pipeline already has is
+the page's own text column: a real marker's body starts at the column every other line
+starts at, while a prose line's first word pushes its body one word further right.
