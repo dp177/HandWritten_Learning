@@ -22,6 +22,18 @@ that reason alone.
 
 ## Latest round
 
+Round 72, 2026-12-27: the ablation (D102). Same 80 frozen rows, 40 forced generations on the unanswerable
+half. A writer alone 40/40 unsupported kept; B writer+checker 1/40; C writer+refusal 0/40; D both 0/40.
+Answerable kept: A 40, B 30, C 40, D 30. Refusal removes everything at no cost; the checker catches 39/40
+but withholds 25% of answerable rows against a 2pp tolerance. The one false accept invents a structure the
+notes never mention and passes because the quote shares its vocabulary. Log: `eval/ablation-2026-12-27.log`.
+
+Next: refusal is the primary safeguard; no more rule work until a writer exists whose false-rejection cost
+is measured and acceptable. The remaining lever is the model (7B), or a subject-coverage check that waits
+behind that measurement.
+
+## Latest round
+
 Round 71, 2026-12-27: harness fixed and the row re-measured (D101). Writer emits `LINE:`/`QUOTE:`, parser
 takes one line, model's own quote used when verbatim in the evidence: kept 15/40 -> 30/40, withheld 25 ->
 10 (target 36/40), model unchanged. 10 remaining failures are the model's (5 contradicted, 5 insufficient);

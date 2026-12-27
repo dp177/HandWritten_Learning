@@ -3227,3 +3227,23 @@ time in this run a rejected change cost nothing.
 
 The lesson I want to keep: when a number is bad, the first question is whether the harness is measuring
 the thing. Here half of it was not.
+
+## Round 72: the ablation, and which safeguard is actually doing the work
+
+Four configurations on the same frozen rows, with forty forced generations so the writer could not simply
+decline its way out of the comparison.
+
+Refusal carries the row. It removed all forty unsupported lines and cost nothing on the answerable half:
+configuration C keeps 40 good rows and 0 bad ones. The checker catches 39 of 40 forced unsupported lines,
+which is real, but it withholds 10 of 40 answerable rows, and the review's tolerance was two percentage
+points. Twenty-five per cent is twelve times that.
+
+So the rules are redundancy, not the primary safeguard, and at this model quality they are expensive
+redundancy. I am not retiring them, because 39 of 40 caught is not nothing and a better writer will produce
+different failures, but no more rule work until there is a writer whose false-rejection cost is measured
+and acceptable.
+
+The one line that got through both safeguards is the most instructive row in the set. It invented a
+structure the notes never mention, and the checker accepted it because the quote shared the vocabulary of
+the second half of the sentence. No rule asks whether the line's subject is in the evidence. Refusal
+prevents that case already, which is exactly why the ablation was worth more than another rule.

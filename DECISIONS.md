@@ -2750,3 +2750,33 @@ two times in three is beyond it). The row needs a model that copies and formats 
 
 **Next.** No more harness changes without a measured reason. The remaining levers are the model, or the
 review's ablation (writer alone, writer plus refusal, writer plus checker, both) on the same frozen rows.
+
+## D102. The ablation: refusal carries the row, the checker is a 25% tax for redundancy (2026-12-27, round 72)
+
+**Ran.** The review's four configurations on the same 80 frozen rows, with 40 forced generations on the
+unanswerable half (a writer not allowed to decline) so A and B could be scored.
+
+| Configuration | Answerable kept (of 40) | Unsupported kept (of 40) |
+| --- | --- | --- |
+| A writer alone | 40 | 40 |
+| B writer + checker | 30 | 1 |
+| C writer + refusal | 40 | 0 |
+| D writer + refusal + checker | 30 | 0 |
+
+Log: `eval/ablation-2026-12-27.log`; summary `runs/ablation-summary.json`.
+
+**Findings.** Refusal removes all 40 unsupported lines and costs nothing on this set. The checker catches
+39 of 40 forced unsupported lines (0.975), which is real redundancy, but it withholds 10 of 40 answerable
+rows (25% false rejection) against the review's tolerance of at most 2 percentage points.
+
+**Decision.** Refusal is the primary safeguard; the checker is redundancy against a writer that will not
+decline, and at this model quality its cost is twelve times the tolerance. The rules are not retired: 39 of
+40 caught is not nothing and a better writer may produce failures refusal misses. But no further rule work
+until a writer exists whose false-rejection cost is measured and acceptable.
+
+**The one false accept, p129.** A line inventing a disjoint sparse table, accepted because the quote shares
+the vocabulary of the sentence's second half. The checker never asks whether the line's subject appears in
+the evidence; refusal already prevents this case, which is why the ablation matters more than another rule.
+
+**Next.** Report the ablation; the remaining lever is the model (7B) or a subject-coverage check, and the
+latter is a rule, so it waits for a writer that does not already refuse correctly.

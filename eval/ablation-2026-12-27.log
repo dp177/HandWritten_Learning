@@ -1,0 +1,63 @@
+# Round 72: the ablation the review asked for, on the frozen rows
+
+Four configurations, same 80 frozen rows (hash `41b8f13a909d`), same model (Qwen2.5-1.5B Q4, CPU):
+
+  A  writer alone              every generated line is kept
+  B  writer + checker          the checker may withhold a generated line
+  C  writer + refusal          the writer may decline before writing
+  D  writer + refusal + checker
+
+The refusal decisions and the answerable-half generations were already measured (D99, D101). What was
+missing is the half the refusal normally protects: lines for the 40 requirements the notes do not answer,
+written by a writer not allowed to decline. Forty forced generations, same two-line format.
+
+| Configuration | Answerable half, lines kept (of 40) | Unanswerable half, unsupported lines kept (of 40) |
+| --- | --- | --- |
+| A: writer alone | 40 | 40 |
+| B: writer + checker | 30 | 1 |
+| C: writer + refusal | 40 | 0 |
+| D: writer + refusal + checker | 30 | 0 |
+
+## What each component is worth
+
+- **Refusal removes all 40 unsupported lines at no cost on this set.** It declined on 40 of 40
+  unanswerable rows and accepted 40 of 40 answerable ones, so configuration C keeps every good row and
+  none of the bad ones.
+- **The checker catches 39 of 40 forced unsupported lines (0.975)** when the writer is not allowed to
+  refuse. That is real redundancy, and it is the only configuration where the checker earns its place on
+  the bad half.
+- **The checker costs 10 of 40 answerable rows (0.25 false rejection)** in both B and D. The review's
+  tolerance was at most 2 percentage points of extra false rejection; 25% is twelve times that.
+- On the good half, refusal alone is enough: C keeps 40 where D keeps 30. The checker's only contribution
+  there is a loss.
+
+## The honest reading
+
+The two components do different jobs and only one of them is doing its job at this model quality. Refusal
+is the safeguard that matters: perfect on both halves of this set. The checker's value is redundancy
+against a writer that will not decline, and its cost is a quarter of the answerable rows, which is far
+outside the tolerance the review set.
+
+That does not mean the rules are worthless: 39 of 40 caught is not nothing, and a 7B that writes better
+lines may also produce failures the checker catches and refusal misses. But at this measurement, with this
+model, the rules are a 25% tax for a redundancy the refusal already provides.
+
+The one unsupported line that survived both safeguards, p129, on a requirement about disjoint sparse
+tables that the notes do not cover:
+
+    line:  A disjoint sparse table stores a range of keys in a single bucket and uses a hash function
+           to distribute them evenly across buckets.
+    quote: A good hash function distributes keys evenly across buckets and is cheap to compute.
+
+The checker accepted it because the quote shares the vocabulary of the second half of the sentence. The
+first half, about a structure the notes never mention, is invented, and no rule in the checker looks at
+whether the line's subject is in the evidence. That is the single false accept and it is the right one to
+study: it is a refusal failure and a checker failure at once, and refusal already prevents it.
+
+## Numbers on the board
+
+- ablation: A 40/40 unsupported kept, B 1/40, C 0/40, D 0/40; answerable kept A 40, B 30, C 40, D 30
+- refusal decision: 40/40 refusal, 40/40 acceptance
+- three-way generation: kept 30/40 (target 36/40)
+- tuned checker: 106/106 claim probes; held-out v2 30/30, v3 15/15, v4 24/24, v5 10/10, v6 9/9, v7 5/5,
+  v8 11/11, v9 0/26 (frozen); independent audits 12/12, 11/12, 17/20
