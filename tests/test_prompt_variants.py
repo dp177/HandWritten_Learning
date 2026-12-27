@@ -110,12 +110,13 @@ def test_the_base_section_prompt_spends_one_call_and_has_no_restatement():
 
 class StyleStub:
     bullet_len_band = [5, 8]
+    bullet_len_median = 7.0
 
 
 def test_the_section_prompt_takes_its_word_ceiling_from_the_style_profile():
     writer = OllamaWriter(client=DummyClient(), prompt_variant="base")
     writer.write(_plan(), [], [_outcome()], StyleStub(), None)
-    assert "at most 8 words" in writer.last_prompt
+    assert "at most 7 words" in writer.last_prompt
     assert "at most 22 words" not in writer.last_prompt
 
 

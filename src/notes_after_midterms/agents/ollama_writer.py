@@ -187,14 +187,16 @@ class OllamaWriter(ExtractiveWriter):
         evidence, by_label = _evidence_block([s for s in spans if not HEADING_SPAN.match(s.text.strip())])
         heading = next((s.heading_path[0] for s in spans if s.heading_path), plan.section_id)
 
-        # The word ceiling comes from the earlier notes' own bullet band, not a constant:
-        # the notes sit at a median of seven words with a band of five to eight, and the
-        # old 22-word allowance let the writer produce lines twice as long as the notes it
-        # continues. The one-line probe keeps its fixed wording so its recorded numbers
-        # stay comparable.
+        # The word ceiling comes from the earlier notes' own bullet median, not a constant:
+        # the notes sit at a median of seven words with a band of five to eight, and the old
+        # 22-word allowance let the writer produce lines twice as long as the notes it
+        # continues. Seven was ranked against eight and twenty-two in one session: the two
+        # short ceilings were indistinguishable and both beat twenty-two on first-pass
+        # support and on the writer's own line length, so the notes' median ships. The
+        # one-line probe keeps its fixed wording so its recorded numbers stay comparable.
         word_ceiling = 22
-        if style is not None and getattr(style, "bullet_len_band", None):
-            word_ceiling = max(6, int(style.bullet_len_band[1]))
+        if style is not None and getattr(style, "bullet_len_median", 0):
+            word_ceiling = max(6, int(round(style.bullet_len_median)))
         if self.word_ceiling is not None:
             word_ceiling = self.word_ceiling
 
