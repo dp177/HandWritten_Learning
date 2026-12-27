@@ -22,6 +22,23 @@ that reason alone.
 
 ## Latest round
 
+Round 80, 2026-12-27: the 7B hole priced in hardware, and the first blind family measured (D110). The machine is
+1 vCPU and 2.04 GB of RAM; the 7B Q4_K_M is 4.68 GB, so the 1.12 GB 1.5B is the largest model that fits and the
+floor is hardware, not a choice. `fixtures/environment.json` carries the sizes and the commands, and RESULTS.md
+prints them instead of "no endpoint". The blind family (four Wikipedia articles, fixed schedule, seed 20261227,
+generator and set committed as a75c3d0 before any measurement) scores **33/40 = 0.825 (0.68-0.91)**: control
+20/20, number 4/4, negation 4/4, condition 3/4, antonym 1/4, entity 1/4. The failure is the closed-vocabulary
+limit the review predicted, now measured.
+
+Standing: checker 106/146 tuned; families v2-v8 perfect, v9 8/34 frozen, blind1 33/40; refusal 40/40 both ways;
+fresh 19/19; tuned 31/40; pre-fix 15/40; ablation A 40/40|40/40, B 31/40|3/40, C 40/40|0/40, D 31/40|0/40.
+Suite 216 passed, no skips.
+
+Next: the antonym/entity vocabulary limit has a number, so the decision is explicit: keep it as a measured
+limitation (the review froze new vocabulary) or replace the two list-driven rules with an entailment check. The
+second goes to the reviewer before any code.
+
+
 Round 79, 2026-12-27: the ablation table is computed from the stored runs instead of restated from D102 (D109),
 the pre-fix 40-row run reproduced exactly (kept 15/40, withheld 25/40, refused 40/40), and the two parser
 variants were re-parsed from stored replies. Every run file RESULTS.md reads is now in the repo, `make_results.py`

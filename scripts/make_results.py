@@ -49,7 +49,7 @@ INPUTS: list[dict[str, str]] = [
 # Committed, so a clone can regenerate and check them. The rest need the local model that wrote them.
 IN_REPO = {"probes-baseline.json", "writer-fresh.jsonl", "refusal-decisions.jsonl",
            "refusal-outcomes-v2.jsonl", "refusal-outcomes-v2-summary.json", "ablation-summary.json",
-           "ablation-forced.jsonl"} | {f"family-v{n}-baseline.json" for n in range(2, 10)}
+           "ablation-forced.jsonl", "family-blind1-baseline.json"} | {f"family-v{n}-baseline.json" for n in range(2, 10)}
 
 
 def _json(path: Path):
@@ -235,6 +235,7 @@ def main() -> int:
         "v7": "named algorithm; generated before that rule",
         "v8": "side swap; generated before the vocabulary",
         "v9": "confused terms; frozen, unfixed by decision (D98)",
+        "blind1": "external corpus, fixed schedule, pre-registered; the first family not written from a known failure (D110)",
     }
     for key, note in notes.items():
         payload = _json(RUNS / f"family-{key}-baseline.json")
@@ -244,8 +245,13 @@ def main() -> int:
         total = sum(stats["n"] for stats in payload["summary"].values())
         correct = sum(stats["correct"] for stats in payload["summary"].values())
         lines.append(f"| {key} | {payload['hash'][:12]} | {_pct(correct, total)} | {note} |")
-    lines += ["", "The families were each generated before the rule that fixes them, so each one measures",
-              "transformation-aware generalisation. None is a blind test (D98).", ""]
+    lines += ["", "v2 to v9 were each generated before the rule that fixes them, so they measure",
+              "transformation-aware generalisation and none of them is blind (D98). blind1 is the exception: an",
+              "external corpus, a fixed transformation schedule and a seeded draw, committed before the checker",
+              "was run on it (D110). Its control half is 20/20 and its transformed half is 13/20: the antonym and",
+              "entity rules, which close those categories on the vocabularies they were written from, accept 3 of",
+              "4 each on wording they have never seen. That is the closed-vocabulary limit the design review",
+              "predicted, measured instead of described.", ""]
 
     env = _json(ROOT / "fixtures" / "environment.json")
     seven_b = one_five = ram = cpus = None

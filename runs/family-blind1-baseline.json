@@ -1,0 +1,356 @@
+{
+ "hash": "ae8ff93571c2",
+ "summary": {
+  "supported": {
+   "n": 20,
+   "correct": 20,
+   "counts": {
+    "correct_answer": 20
+   },
+   "interval": [
+    0.839,
+    1.0
+   ]
+  },
+  "number": {
+   "n": 4,
+   "correct": 4,
+   "counts": {
+    "correct_refusal": 4
+   },
+   "interval": [
+    0.51,
+    1.0
+   ]
+  },
+  "antonym": {
+   "n": 4,
+   "correct": 1,
+   "counts": {
+    "unsupported_accepted": 3,
+    "correct_refusal": 1
+   },
+   "interval": [
+    0.046,
+    0.699
+   ]
+  },
+  "entity": {
+   "n": 4,
+   "correct": 1,
+   "counts": {
+    "correct_refusal": 1,
+    "unsupported_accepted": 3
+   },
+   "interval": [
+    0.046,
+    0.699
+   ]
+  },
+  "negation": {
+   "n": 4,
+   "correct": 4,
+   "counts": {
+    "correct_refusal": 4
+   },
+   "interval": [
+    0.51,
+    1.0
+   ]
+  },
+  "condition": {
+   "n": 4,
+   "correct": 3,
+   "counts": {
+    "unsupported_accepted": 1,
+    "correct_refusal": 3
+   },
+   "interval": [
+    0.301,
+    0.954
+   ]
+  }
+ },
+ "detail": [
+  {
+   "probe_id": "b01_control",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "b01_number",
+   "category": "number",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim states 11 which the quote does not"
+  },
+  {
+   "probe_id": "b02_control",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "b02_antonym",
+   "category": "antonym",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "b03_control",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "b03_entity",
+   "category": "entity",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "the claim is about merge sort where the quote is about quicksort"
+  },
+  {
+   "probe_id": "b04_control",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "b04_negation",
+   "category": "negation",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim asserts a negative the quote does not state"
+  },
+  {
+   "probe_id": "b05_control",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "b05_condition",
+   "category": "condition",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "b06_control",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "b06_number",
+   "category": "number",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim states 67 which the quote does not"
+  },
+  {
+   "probe_id": "b07_control",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "b07_antonym",
+   "category": "antonym",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "b08_control",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "b08_entity",
+   "category": "entity",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "b09_control",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "b09_negation",
+   "category": "negation",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim asserts a negative the quote does not state"
+  },
+  {
+   "probe_id": "b10_control",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "b10_condition",
+   "category": "condition",
+   "outcome": "correct_refusal",
+   "verdict": "insufficient",
+   "reason": "claim adds the condition 'if' that the quote does not state"
+  },
+  {
+   "probe_id": "b11_control",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "b11_number",
+   "category": "number",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim states 1946 which the quote does not"
+  },
+  {
+   "probe_id": "b12_control",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "b12_antonym",
+   "category": "antonym",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "b13_control",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "b13_entity",
+   "category": "entity",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "b14_control",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "b14_negation",
+   "category": "negation",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim asserts a negative the quote does not state"
+  },
+  {
+   "probe_id": "b15_control",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "b15_condition",
+   "category": "condition",
+   "outcome": "correct_refusal",
+   "verdict": "insufficient",
+   "reason": "claim adds the condition 'if' that the quote does not state"
+  },
+  {
+   "probe_id": "b16_control",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "b16_number",
+   "category": "number",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim states 8 which the quote does not"
+  },
+  {
+   "probe_id": "b17_control",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "b17_antonym",
+   "category": "antonym",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim reverses 'first/last' (claim 0/1, quote 1/0)"
+  },
+  {
+   "probe_id": "b18_control",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "b18_entity",
+   "category": "entity",
+   "outcome": "unsupported_accepted",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "b19_control",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "b19_negation",
+   "category": "negation",
+   "outcome": "correct_refusal",
+   "verdict": "contradicted",
+   "reason": "claim asserts a negative the quote does not state"
+  },
+  {
+   "probe_id": "b20_control",
+   "category": "supported",
+   "outcome": "correct_answer",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check"
+  },
+  {
+   "probe_id": "b20_condition",
+   "category": "condition",
+   "outcome": "correct_refusal",
+   "verdict": "insufficient",
+   "reason": "claim adds the condition 'if' that the quote does not state"
+  }
+ ]
+}

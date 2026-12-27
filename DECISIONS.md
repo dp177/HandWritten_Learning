@@ -2965,3 +2965,47 @@ no longer on that parser being worse, and the test that guarded the old claim no
 
 **State.** Every run file RESULTS.md reads is in the repo, the generator exits 0 on a clean clone, and the
 suite is 213 passed with no skips: every stored number is now checked by a test that runs on a clone.
+
+## D110. The 7B hole priced in hardware, and the first blind family measured (2026-12-27, round 80)
+
+**The 7B, priced.** "Needs a GPU" was never the real constraint. The measurement machine is one vCPU with
+2.04 GB of RAM (`nproc`, `grep MemTotal /proc/meminfo`), the Qwen2.5-1.5B Q4_K_M file is 1.12 GB and the 7B
+Q4_K_M is 4.68 GB across two shards. The 1.5B is therefore the largest model that fits, and the floor is a
+hardware limit rather than a choice of quality. `scripts/measure_writer_fresh.py` already takes the model path
+as its first argument, so an 8 GB machine closes this row with no code change. Both files and the commands that
+report their sizes are in `fixtures/environment.json`, and RESULTS.md prints them instead of "no endpoint".
+
+**The blind family.** Nine families were each written after a failure was known, which is why D98 calls them
+transformation-aware. `scripts/make_blind_family.py` builds a tenth that is not: a corpus of four Wikipedia
+articles (Recursion, Stack, Hash table, Quicksort; CC BY-SA, extracts committed in `fixtures/blind/corpus.txt`),
+a fixed schedule of five transformations, and a seeded draw (seed 20261227). The generator, the corpus and the
+resulting 40-probe set were committed as `a75c3d0` **before** the checker was run on it, and the script does not
+import `src/`.
+
+**Result: 33/40 = 0.825 (0.68 to 0.91).**
+
+| Half | Correct |
+| --- | --- |
+| control (the sentence verbatim) | 20/20 |
+| number changed | 4/4 |
+| negation inserted | 4/4 |
+| condition added | 3/4 |
+| antonym flipped | 1/4 |
+| entity swapped | 1/4 |
+
+**What it says.** On wording nobody selected, the checker makes no false refusals at all (20/20) and catches
+every number change and every negation. It fails on exactly the two categories whose rules are driven by the
+curated vocabularies: the antonym rule fires on the pairs it was written with and not on `empty/full` or
+`maximum/minimum` appearing in Wikipedia prose, and the entity rule does the same. That is the closed-vocabulary
+limit the design review predicted, now measured on a set the rules were never fitted to, rather than argued from
+the review's text.
+
+**What it does not say.** The five transformation *categories* are still the five this project already knows;
+a failure mode nobody has thought of cannot appear here. Twenty pairs is small, four probes per category is
+smaller, and the corpus is encyclopedic prose rather than a computer-science textbook. This is the third
+category of test the review asked for, at the smallest size that could be honest, not a claim that the checker
+generalises.
+
+**Next.** The vocabulary limit now has a number, so the choice is explicit: keep it as a measured limitation
+(the review froze new vocabulary), or replace the two list-driven rules with an entailment check that does not
+need a list. The second is a design change and goes to the reviewer before any code.

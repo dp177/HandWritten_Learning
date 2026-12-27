@@ -76,9 +76,15 @@ Refusal carries the row; the checker's false rejection is 22% of the answerable 
 | v7 | afa539398ddf | 13/13 = 1.000 | named algorithm; generated before that rule |
 | v8 | 213b869bf327 | 19/19 = 1.000 | side swap; generated before the vocabulary |
 | v9 | 5a6f7e7a8603 | 8/34 = 0.235 | confused terms; frozen, unfixed by decision (D98) |
+| blind1 | ae8ff93571c2 | 33/40 = 0.825 | external corpus, fixed schedule, pre-registered; the first family not written from a known failure (D110) |
 
-The families were each generated before the rule that fixes them, so each one measures
-transformation-aware generalisation. None is a blind test (D98).
+v2 to v9 were each generated before the rule that fixes them, so they measure
+transformation-aware generalisation and none of them is blind (D98). blind1 is the exception: an
+external corpus, a fixed transformation schedule and a seeded draw, committed before the checker
+was run on it (D110). Its control half is 20/20 and its transformed half is 13/20: the antonym and
+entity rules, which close those categories on the vocabularies they were written from, accept 3 of
+4 each on wording they have never seen. That is the closed-vocabulary limit the design review
+predicted, measured instead of described.
 
 ## What is not measured
 
