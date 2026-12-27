@@ -47,7 +47,9 @@ INPUTS: list[dict[str, str]] = [
       for n in range(2, 10)],
 ]
 # Committed, so a clone can regenerate and check them. The rest need the local model that wrote them.
-IN_REPO = {"probes-baseline.json", "writer-fresh.jsonl", "refusal-decisions.jsonl"} | {f"family-v{n}-baseline.json" for n in range(2, 10)}
+IN_REPO = {"probes-baseline.json", "writer-fresh.jsonl", "refusal-decisions.jsonl",
+           "refusal-outcomes-v2.jsonl", "refusal-outcomes-v2-summary.json", "ablation-summary.json",
+           "ablation-forced.jsonl"} | {f"family-v{n}-baseline.json" for n in range(2, 10)}
 
 
 def _json(path: Path):
@@ -156,8 +158,10 @@ def main() -> int:
     v2 = _jsonl(RUNS / "refusal-outcomes-v2.jsonl")
     if v2:
         kept = sum(1 for row in v2 if row["outcome"] == "kept")
-        lines.append(f"- answerable half, tuned 40 rows, **recorded**: kept {_pct(kept, len(v2))}, "
-                     f"{_interval(kept, len(v2))}, before the sentence guards")
+        label = "repo" if "refusal-outcomes-v2.jsonl" in IN_REPO else "recorded"
+        lines.append(f"- answerable half, tuned 40 rows, **{label}**: kept {_pct(kept, len(v2))}, "
+                     f"{_interval(kept, len(v2))}, re-run with the checker as it stands after both sentence "
+                     "guards; D101 recorded 30/40 before them")
     else:
         lines.append("- answerable half, tuned 40 rows: *missing* (`runs/refusal-outcomes-v2.jsonl`)")
     lines += ["", "Caveats: the fresh set is 19 rows and has been used twice; both sentence guards were written",
@@ -166,7 +170,7 @@ def main() -> int:
 
     lines += ["## The ablation", ""]
     ablation = _json(RUNS / "ablation-summary.json")
-    if ablation:
+    if ablation and "answerable_half" in ablation:
         ans, unans = ablation["answerable_half"], ablation["unanswerable_half"]
 
         def cell(half: dict, key: str) -> str:
@@ -185,6 +189,17 @@ def main() -> int:
                       "run; they are not printed here because no file this page reads carries them.", ""]
         lines += [f"Refusal carries the row; the checker's false rejection is {ans['false_rejection_rate']:.0%} of "
                   "the answerable half, an upper bound that includes five harness losses (D103).", ""]
+    elif ablation:
+        # The forced-generation run stores what it measured and nothing else. A table built from absent keys
+        # would be a table of guesses, so the file's own fields are printed instead (round 78).
+        lines += [f"- forced lines on the {ablation.get('forced_rows')} unanswerable rows, **repo**: the checker "
+                  f"withheld {ablation.get('checker_withheld')}/{ablation.get('forced_rows')}, model "
+                  f"{ablation.get('model')}",
+                  "",
+                  "The four-configuration table (writer alone, plus checker, plus refusal, both) is not in this",
+                  "run file: the forced-generation script stores only the checker's withhold count. D102 records",
+                  "the four rows from the original run, and this page does not reprint them because no file it",
+                  "reads carries them.", ""]
     else:
         lines += ["*missing*: `runs/ablation-summary.json` is not present, so this table is not printed. The run's",
                   "log is `eval/ablation-2026-12-27.log` and the decision is D102.", ""]

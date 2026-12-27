@@ -1,0 +1,9 @@
+{
+ "model": "Qwen2.5-1.5B-Instruct Q4_K_M (CPU, llama.cpp)",
+ "counts": {
+  "kept": 31,
+  "withheld": 9,
+  "model_quote": 14,
+  "heuristic_quote": 26
+ }
+}

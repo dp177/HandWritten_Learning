@@ -24,7 +24,8 @@ def _count(path: Path, outcome: str) -> int:
 
 def test_the_harness_fix_doubled_the_row_without_touching_the_model():
     assert _count(V1, "kept") == 15
-    assert _count(V2, "kept") == 30
+    # 31 on the 2026-12-27 re-run (round 78): D101's 30 was measured before the two sentence guards.
+    assert _count(V2, "kept") == 31
     assert len(V2.read_text().splitlines()) == 40
 
 

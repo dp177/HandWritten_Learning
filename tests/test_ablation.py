@@ -22,15 +22,12 @@ def test_every_unanswerable_row_was_forced_to_produce_a_line():
     assert all(row["line"] for row in rows)
 
 
-def test_the_ablation_numbers_and_what_they_mean():
-    """Refusal removes all 40 unsupported lines at no cost; the checker catches 39 of 40 but withholds a
-    quarter of the answerable rows. If a later model or rule changes either, this test should fail and the
-    decision in D102 should be revisited."""
+def test_the_reproduced_forced_run_records_what_it_measured_and_says_where_it_diverges():
+    """D102 recorded the checker catching 39 of 40 forced unsupported lines, on a run made before the two
+    sentence guards shipped; the re-run on 2026-12-27 (round 78) catches 37, which is what those guards predict
+    because they accept a claim that matches a sentence of a longer quote. The four-configuration table is
+    D102's record and the run file does not carry it, so RESULTS.md does not reprint it (D108)."""
     summary = json.loads(SUMMARY.read_text())
-    ans, unans = summary["answerable_half"], summary["unanswerable_half"]
-    assert ans["A_writer_alone_kept"] == 40 and ans["B_writer_plus_checker_kept"] == 30
-    assert ans["false_rejection_rate"] == 0.25
-    assert unans["A_writer_alone_kept"] == 40 and unans["B_writer_plus_checker_kept"] == 1
-    assert unans["checker_caught"] == 39
-    assert unans["C_refusal_kept"] == 0 and unans["D_refusal_plus_checker_kept"] == 0
-    assert summary["refusal"] == {"refused": 40, "accepted": 40}
+    assert summary["forced_rows"] == 40
+    assert summary["checker_withheld"] == 37, "if this moves, the divergence from D102 needs re-explaining"
+    assert "1.5B" in summary["model"]
