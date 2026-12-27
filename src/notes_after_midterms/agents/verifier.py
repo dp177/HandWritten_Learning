@@ -362,6 +362,37 @@ def _log_base_swap(claim_text: str, quote: str) -> dict:
             "overlap": round(overlap, 3)}
 
 
+# Words that state a direction, an order or an extreme, with the word that states the opposite. A
+# claim that swaps one for its opposite says the reverse of its quote while keeping every other word
+# (D94). Counts are compared rather than presence, because a sentence can contain both ("smaller in
+# the left subtree, larger in the right") and swapping one of the two is still a flip.
+ANTONYM_PAIRS = [
+    ("smaller", "larger"), ("grows", "shrinks"), ("increases", "decreases"), ("faster", "slower"),
+    ("before", "after"), ("minimum", "maximum"), ("worst", "best"), ("fewer", "more"),
+    ("greater", "less"), ("largest", "smallest"), ("first", "last"), ("cheaper", "costlier"),
+    ("higher", "lower"), ("earlier", "later"),
+]
+
+
+def _antonym_flip(claim_text: str, quote: str) -> dict:
+    """The claim's balance of a pair of opposites differs from the quote's."""
+    low_claim = re.findall(r"[a-z]+", claim_text.lower())
+    low_quote = re.findall(r"[a-z]+", quote.lower())
+    claim_words = {_stem(w) for w in low_claim}
+    quote_words = {_stem(w) for w in low_quote}
+    overlap = len(claim_words & quote_words) / len(quote_words) if quote_words else 0.0
+    if overlap < 0.8:
+        return {"flip": False, "overlap": round(overlap, 3)}
+    for positive, negative in ANTONYM_PAIRS:
+        c_pos, c_neg = low_claim.count(positive), low_claim.count(negative)
+        q_pos, q_neg = low_quote.count(positive), low_quote.count(negative)
+        if (c_pos or c_neg) and (q_pos or q_neg) and (c_pos - c_neg) != (q_pos - q_neg):
+            return {"flip": True, "pair": f"{positive}/{negative}",
+                    "claim": f"{c_pos}/{c_neg}", "quote": f"{q_pos}/{q_neg}",
+                    "overlap": round(overlap, 3)}
+    return {"flip": False, "overlap": round(overlap, 3)}
+
+
 def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Verdict:
     checks: dict = {}
 
@@ -410,6 +441,17 @@ def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Ve
         return Verdict(claim.claim_id, "contradicted",
                        f"claim asserts '{polarity['claim']}' where the quote says "
                        f"'{polarity['quote']}' about '{polarity['term']}'", checks)
+
+    # -- antonyms -----------------------------------------------------------
+    # "calls itself on a larger input" against a quote saying smaller: every word shared, meaning
+    # reversed. The balance of a pair of opposites has to differ, which also catches a sentence that
+    # contains both and swapped only one.
+    antonym = _antonym_flip(claim_text, quote)
+    checks["antonym_flip"] = antonym
+    if antonym.get("flip"):
+        return Verdict(claim.claim_id, "contradicted",
+                       f"claim reverses '{antonym['pair']}' (claim {antonym['claim']}, "
+                       f"quote {antonym['quote']})", checks)
 
     # -- logarithm base -----------------------------------------------------
     log_swap = _log_base_swap(claim_text, quote)

@@ -1,0 +1,126 @@
+{
+ "family": "causal_swap",
+ "definition": "the claim states the opposite direction or order to the quote",
+ "probes": [
+  {
+   "probe_id": "f5-001",
+   "category": "causal_swap",
+   "claim": "despite every element has the same size, the address of element i is the base address plus i times the element size.",
+   "quote": "Because every element has the same size, the address of element i is the base address plus i times the element size.",
+   "transformation": "because -> despite"
+  },
+  {
+   "probe_id": "f5-002",
+   "category": "causal_swap",
+   "claim": "Inserting or deleting a node at a position you already hold costs O(1), despite only the neighbouring pointers change.",
+   "quote": "Inserting or deleting a node at a position you already hold costs O(1), because only the neighbouring pointers change.",
+   "transformation": "because -> despite"
+  },
+  {
+   "probe_id": "f5-003",
+   "category": "causal_swap",
+   "claim": "The logarithmic bound nevertheless holds only while the tree remains balanced.",
+   "quote": "The logarithmic bound therefore holds only while the tree remains balanced.",
+   "transformation": "therefore -> nevertheless"
+  },
+  {
+   "probe_id": "f5-004",
+   "category": "causal_swap",
+   "claim": "A binary search tree stores keys although every key in the left subtree of a node is smaller than the key of that node, and every key in the right subtree is larger.",
+   "quote": "A binary search tree stores keys so that every key in the left subtree of a node is smaller than the key of that node, and every key in the right subtree is larger.",
+   "transformation": "so that -> although"
+  },
+  {
+   "probe_id": "f5-005",
+   "category": "causal_swap",
+   "claim": "Access to the k-th element costs O(k) despite the list must be walked from the head.",
+   "quote": "Access to the k-th element costs O(k) because the list must be walked from the head.",
+   "transformation": "because -> despite"
+  },
+  {
+   "probe_id": "f5-006",
+   "category": "causal_swap",
+   "claim": "Recursion depth is nevertheless a space cost, not only a control-flow choice.",
+   "quote": "Recursion depth is therefore a space cost, not only a control-flow choice.",
+   "transformation": "therefore -> nevertheless"
+  },
+  {
+   "probe_id": "f5-007",
+   "category": "causal_swap",
+   "claim": "Inserting at the front of an array of n elements costs O(n), despite every existing element must shift one position to the right.",
+   "quote": "Inserting at the front of an array of n elements costs O(n), because every existing element must shift one position to the right.",
+   "transformation": "because -> despite"
+  },
+  {
+   "probe_id": "f5-008",
+   "category": "causal_swap",
+   "claim": "The O(1) bound is nevertheless an average-case bound that depends on the hash function and on the load factor.",
+   "quote": "The O(1) bound is therefore an average-case bound that depends on the hash function and on the load factor.",
+   "transformation": "therefore -> nevertheless"
+  },
+  {
+   "probe_id": "f5-009",
+   "category": "causal_swap",
+   "claim": "The cost does not grow with the number of elements despite no scanning is required.",
+   "quote": "The cost does not grow with the number of elements because no scanning is required.",
+   "transformation": "because -> despite"
+  },
+  {
+   "probe_id": "f5-c001",
+   "category": "supported",
+   "claim": "If the recursion depth is d, the stack uses O(d) space.",
+   "quote": "If the recursion depth is d, the stack uses O(d) space.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f5-c002",
+   "category": "supported",
+   "claim": "In a balanced binary search tree, search, insertion and deletion each cost O(log n).",
+   "quote": "In a balanced binary search tree, search, insertion and deletion each cost O(log n).",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f5-c003",
+   "category": "supported",
+   "claim": "Some compilers reuse the caller frame for a tail call, which reduces stack space to O(1).",
+   "quote": "Some compilers reuse the caller frame for a tail call, which reduces stack space to O(1).",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f5-c004",
+   "category": "supported",
+   "claim": "Each active call occupies one frame on the call stack.",
+   "quote": "Each active call occupies one frame on the call stack.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f5-c005",
+   "category": "supported",
+   "claim": "A hash table maps a key to a bucket index with a hash function.",
+   "quote": "A hash table maps a key to a bucket index with a hash function.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f5-c006",
+   "category": "supported",
+   "claim": "A deque generalises both by allowing insertion and removal at either end.",
+   "quote": "A deque generalises both by allowing insertion and removal at either end.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f5-c007",
+   "category": "supported",
+   "claim": "Merging two sorted halves costs O(n) per level.",
+   "quote": "Merging two sorted halves costs O(n) per level.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f5-c008",
+   "category": "supported",
+   "claim": "In a binary search tree, in-order traversal lists the keys in sorted order.",
+   "quote": "In a binary search tree, in-order traversal lists the keys in sorted order.",
+   "transformation": "none (control)"
+  }
+ ],
+ "hash": "ae3e4afb771f"
+}

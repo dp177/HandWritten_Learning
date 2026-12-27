@@ -3094,3 +3094,21 @@ shrinks is the kind of error a student cannot afford to carry into an exam.
 
 Generating the next family before writing the next rule is now the routine, and this round is the
 clearest argument for it: the gap arrived as a number before any code existed to close it.
+
+## Round 65: opposites by balance, and a family that scored zero
+
+The antonym rule compares the balance of each pair of opposites rather than their presence, which
+catches the case that matters: a quote that says "smaller in the left subtree and larger in the right",
+where the claim swapped only the first word. Presence would have seen both words in both texts and
+passed it.
+
+`family_v5` 4/10 to 10/10, every other set unchanged.
+
+`family_v6`, generated before the rule, scored 0/9: every causal swap is accepted. That is the worst
+number any family has produced, and it arrived as a measurement rather than a worry. A claim saying
+"because" where the quote says "despite" reverses the claim with the same words in the same order, and
+nothing in the verifier looks at connectives at all.
+
+Two rounds in a row now the held-out family has been worth more than the rule. The rule fixes the
+family it was written for and the next family says where the checker is actually weak. If I had only
+measured what I fixed, the checker would look finished at 106/106.

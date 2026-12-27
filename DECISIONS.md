@@ -2547,3 +2547,27 @@ the next gap without any tuning in between, which is the point of generating fam
 checker accepts 6 of 10 claims that state the opposite direction to their quote.
 
 **Next.** An antonym-flip rule, judged on `family_v5`, with a sixth family generated first.
+
+## D94. Reversed opposites are caught by comparing balances, and causal swaps are the next gap (2026-12-27, round 65)
+
+**Context.** Six of ten `family_v5` probes were accepted: the claim shares every word with the quote
+except one, which is replaced by its opposite.
+
+**Rule.** For each curated pair of opposites, compare the balance (count of the first minus count of the
+second) between claim and quote. A difference is a contradiction. Balance rather than presence is what
+catches a quote containing both words where the claim swapped one: "smaller in the left subtree ...
+larger in the right" became "larger ... and larger", balance 0 to -2.
+
+**Held-out discipline.** `family_v6` (causal swap: because becomes despite; 9 probes, 8 controls) was
+generated before the rule.
+
+**Result.** `family_v5` 4/10 to 10/10; `family_v6` 0/9 unchanged; v2 30/30, v3 15/15, v4 24/24,
+`probes_v1` 106/106 with supported 40/40; extractive 17/17 with nothing withheld; bad-citation 25/25
+with control 10/10; audits unchanged. Log: `eval/antonym-flip-2026-12-27.log`.
+
+**Next gap, measured before any rule exists.** The checker accepts every causal swap: 0/9 on
+`family_v6`, the worst number any family has produced. A claim that says "because" where the quote says
+"despite" reverses the claim with the same words in the same order, and nothing looks at connectives.
+
+**Limit.** The pairs are curated, so an opposite outside the list is invisible, in the same way the
+entity set is closed.

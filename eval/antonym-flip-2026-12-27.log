@@ -1,0 +1,45 @@
+# Round 65: reversed opposites, and the causal swap the next round inherits
+
+Six of the ten `family_v5` probes were accepted, all of the same shape: every word shared with the
+quote and one word replaced by its opposite.
+
+    quote: A recursive procedure calls itself on a smaller input.
+    claim: A recursive procedure calls itself on a larger input.
+
+The rule compares the balance of each pair of opposites between claim and quote, not their presence.
+Presence would miss the harder case, where the quote contains both words and the claim swapped only
+one: "every key in the left subtree is smaller ... and every key in the right subtree is larger" became
+"larger ... and larger". The balance went from 0 to -2, which is the signal.
+
+`family_v6` was generated first, with its transformation fixed in a script: the claim gives a different
+reason than the quote ("because" becomes "despite", "since" becomes "despite", "so that" becomes
+"although"). 9 probes, 8 controls.
+
+| Set | n | Before | After |
+| --- | --- | --- | --- |
+| `family_v5` antonym_flip | 10 | 4 (0.400) | 10 (1.000) |
+| `family_v5` control | 8 | 8 | 8 |
+| `family_v6` causal_swap (held out) | 9 | 0 (0.000) | 0 (0.000) |
+| `family_v6` control | 8 | 8 | 8 |
+| `family_v2` / `family_v3` / `family_v4` | 30 / 15 / 24 | all correct | all correct |
+| `probes_v1` claim probes | 106 | 106 | 106 |
+| `probes_v1` supported | 40 | 40 | 40 |
+
+Nothing else moved: extractive 17/17 with nothing withheld, naive 14/17 then 17/17, bad-citation
+probe 25/25, control 10/10, checker audits 12/12, 11/12, 17/20.
+
+## The held-out family again names the next gap
+
+`family_v6` scores 0/9: the checker accepts every causal swap. That is the worst number any family has
+produced, and it arrived before any rule existed for it, which is the whole point of generating the
+family first. "The array is reallocated because it is full" against a quote that says "despite it being
+full" is a reversed claim with the same words in the same order, and nothing in the verifier looks at
+connectives.
+
+## Standing numbers after this round
+
+- tuned set: 106/106 claim probes, 40/40 supported
+- held-out families: v2 30/30, v3 15/15, v4 24/24, v5 10/10, v6 0/9
+- independent audits: 12/12, 11/12, 17/20
+- writer: extractive 17/17 with nothing withheld, naive 14/17 then 17/17
+- missing_evidence: 0/40, unchanged, needs a writer that can refuse

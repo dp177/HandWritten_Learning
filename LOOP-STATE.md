@@ -22,6 +22,17 @@ that reason alone.
 
 ## Latest round
 
+Round 65, 2026-12-27: antonym-flip rule by balance comparison (D94). `family_v5` 4/10 -> 10/10;
+`family_v6` (causal swap, generated before the rule) 0/9 unchanged; v2 30/30, v3 15/15, v4 24/24,
+tuned 106/106; extractive 17/17 with nothing withheld; bad-citation 25/25 with control 10/10; audits
+unchanged. Log: `eval/antonym-flip-2026-12-27.log`.
+
+Standing numbers: tuned 106/106; held-out v2 30/30, v3 15/15, v4 24/24, v5 10/10, v6 0/9; audits 17/20.
+Next: causal-connective rule judged on `family_v6`, with a seventh family generated first. The 40
+missing_evidence probes still need a writer that can refuse.
+
+## Latest round
+
 Round 64, 2026-12-27: logarithm-base rule (D93). `family_v4` 22/24 -> 24/24; `family_v5` (antonym flip,
 generated before the rule) 4/10 unchanged; `family_v2` 30/30, `family_v3` 15/15, tuned set 106/106;
 extractive 17/17 with nothing withheld; bad-citation 25/25 with control 10/10; audits unchanged. Log:
