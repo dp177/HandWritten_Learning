@@ -2926,3 +2926,26 @@ that the real fixture is byte-identical afterwards.
 The general lesson, again: a test that writes into the repository is a test that can delete a
 measurement. Six fixture bugs in this project so far, and every one of them made the code look better
 or made a number disappear.
+
+## Round 58: six negation probes were never negation probes
+
+The checker was 6/12 on negation. Reading the six failures showed the claim has no negator at all:
+the generator had replaced the quote's "no" with "some" or "always". So the claim asserts the
+existence the quote denies, and the negation check, which asks whether the claim asserts a negative
+the quote does not, cannot see it. That is a fixture insight, not a code insight, and it took reading
+four individual cases to get it.
+
+The rule is small: a negator in the quote plus a content word it denies, a positive quantifier in the
+claim near that same term, contradiction. Negation 6/12 to 12/12, claim probes 88/106 to 94/106, no
+losses anywhere else.
+
+The instructive part is the two rejections before it. The first version gained six and lost one: a
+claim identical to its own quote, containing both "every" and "without", got rejected. The probe set
+showed +6 and said nothing about the loss; the supported set caught it. The second version fixed that
+by comparing the claim's quantifier to the quote's negator position, which is nonsense across two
+sentences, and it kept the loss while accidentally catching one dropped-condition probe. The version
+that shipped compares within the claim, gives up the accidental catch, and keeps the six.
+
+That is now the sixth rule in this project where the probe set alone would have approved something
+worse. The probe set measures what it contains; the supported set and the controls measure what a
+rule breaks.

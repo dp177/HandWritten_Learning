@@ -2358,3 +2358,25 @@ does not stand in for it.
 
 **What would reopen it.** A 7B-class model on a GPU scoring above 88/106 on this probe set, or above
 the rules on the two categories where the small model collapses (entity swaps, dropped conditions).
+
+## D86. A quantifier flip is a contradiction, and the rule is fenced to keep the supported set intact (2026-12-27, round 58)
+
+**Context.** Negation probes were 6/12. Reading them showed the claim carries no negator: the quote's
+"no" became "some" or "always" in the claim, which asserts the existence the quote denies.
+
+**Rule.** Quote negates a term (negator plus a content word within three words); claim carries a
+positive quantifier (some, always, all, every, any, each, both) within six words of that same term in
+the claim; verdict contradicted. Two guards, each from a failure: a claim identical to its quote never
+flips, and the quantifier must sit near the term in the claim rather than near the quote's negator.
+
+**Result.** Negation 6/12 to 12/12, claim probes 88/106 to 94/106 (0.830 to 0.887), all probes
+88/146 to 94/146 (0.603 to 0.644). Supported 40/40, bad-citation control 10/10, wrong-citation probe
+25/25 and the three audits 12/12, 11/12, 17/20 all unchanged. Log:
+`eval/quantifier-polarity-2026-12-27.log`.
+
+**Rejected version.** Without the self-quote guard the rule gained 6 and lost 1 on the supported set;
+the probe set showed only the gain. The supported set is the control that caught it, which is why
+every rule in this project is now measured against it before adoption.
+
+**What would reopen it.** A supported or control case that the rule rejects, or a negation probe it
+still accepts.

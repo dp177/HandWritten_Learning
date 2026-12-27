@@ -138,6 +138,43 @@ def _nearest_term(text: str) -> str | None:
     return terms[-1] if terms else None
 
 
+# A claim that says "some" or "all" of something the quote says "no" or "not" about has flipped
+# the quantifier, which reverses the meaning without adding a negation word.
+POSITIVE_QUANTIFIERS = {"some", "always", "all", "every", "any", "each", "both", "always"}
+
+
+def _quantifier_polarity(claim_text: str, quote: str) -> dict:
+    """Where the claim's positive quantifier lands on a word the quote negates."""
+    claim_words = re.findall(r"[a-z']+", claim_text.lower())
+    quote_words = re.findall(r"[a-z']+", quote.lower())
+    claim_pos = {w for w in claim_words} & POSITIVE_QUANTIFIERS
+    if not claim_pos:
+        return {"flip": False}
+    # A claim that repeats its quote word for word cannot be a flip, whatever words it carries.
+    # This was the one regression the first version of the rule caused: a self-quote containing
+    # both "every" and "without" was rejected.
+    if claim_words == quote_words:
+        return {"flip": False}
+    for index, word in enumerate(quote_words):
+        if word not in NEGATORS:
+            continue
+        # The word the negator denies, within the next three words.
+        denied = [w for w in quote_words[index + 1 : index + 4] if len(w) > 3 and w not in NEGATORS]
+        for term in denied:
+            stem = _stem(term)
+            # The quantifier has to be about this term, not merely present in the sentence: a
+            # claim whose "some" sits five words from the denied term is saying something else.
+            near = any(
+                _stem(w) == stem
+                and any(q in POSITIVE_QUANTIFIERS and abs(qpos - position) <= 6
+                        for qpos, q in enumerate(claim_words))
+                for position, w in enumerate(claim_words)
+            )
+            if near:
+                return {"flip": True, "claim": sorted(claim_pos)[0], "quote": word, "term": term}
+    return {"flip": False}
+
+
 def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Verdict:
     checks: dict = {}
 
@@ -172,6 +209,20 @@ def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Ve
     low_quote = f" {quote.lower()} "
     low_claim = f" {claim_text.lower()} "
     claim_universal = any(u in low_claim for u in UNIVERSALS)
+
+    # -- quantifier polarity ----------------------------------------------
+    # The mirror of the negation check above, for the case the probe set kept catching: the
+    # quote denies a property ("no scanning is required", "need not be contiguous") and the
+    # claim asserts some of it ("some scanning is required", "need always be contiguous").
+    # Neither side carries a claim-side negator, so the check above cannot see it. It is
+    # restricted to the claim's own quantifier meeting the word the quote negates, because a
+    # loose version of this rejected correct lines in an earlier round.
+    polarity = _quantifier_polarity(claim_text, quote)
+    checks["quantifier_polarity"] = polarity
+    if polarity.get("flip"):
+        return Verdict(claim.claim_id, "contradicted",
+                       f"claim asserts '{polarity['claim']}' where the quote says "
+                       f"'{polarity['quote']}' about '{polarity['term']}'", checks)
 
     # -- direct contradictions --------------------------------------------
     for a_forms, b_forms in CONTRADICTIONS:

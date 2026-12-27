@@ -1,0 +1,40 @@
+# Round 58: the quantifier flip, the checker's biggest single gap
+
+The probe set had 6 of 12 negation probes accepted wrongly. Reading them showed they are not
+negation probes at all: the claim carries no negator. The generator had turned the quote's "no"
+into "some" or "always", so the claim asserts the existence the quote denies, and the negation
+check, which looks for a negator the claim asserts and the quote does not, cannot see it.
+
+    quote: The cost does not grow with the number of elements because no scanning is required.
+    claim: The cost does not grow with the number of elements because some scanning is required.
+
+The rule: if the quote negates a term (a negator followed within three words by a content word) and
+the claim carries a positive quantifier (some, always, all, every, any, each, both) within six words
+of that same term in the claim, the claim is contradicted. Both guards exist because of failures
+seen in this round: a claim that repeats its quote word for word cannot be a flip, and a quantifier
+several words from the denied term is talking about something else.
+
+| Probe category | n | Before | After |
+| --- | --- | --- | --- |
+| supported | 40 | 40 | 40 |
+| dropped_condition | 16 | 10 | 10 |
+| inverted_ratio | 8 | 7 | 7 |
+| wrong_entity | 30 | 25 | 25 |
+| negation | 12 | 6 | 12 |
+| all claim probes | 106 | 88 (0.830) | 94 (0.887) |
+| all probes | 146 | 88 (0.603) | 94 (0.644) |
+
+Net +6 with no losses anywhere: the supported set stays 40/40, the bad-citation control stays 10/10,
+the wrong-citation probe stays 25/25, and the three checker audits stay 12/12, 11/12 and 17/20.
+
+Two rejected versions, recorded because both were caught by a control and not by the probe set:
+
+1. Without the self-quote guard, the rule rejected a claim identical to its own quote that contains
+   both "every" and "without": supported 40/40 became 39/40 for a gain of 6. The probe set alone
+   would have shown +6; the supported set is what caught it.
+2. Comparing the claim's quantifier to the quote's negator position (rather than to the term in the
+   claim) also cost that same case, and additionally caught a dropped_condition probe by luck.
+   Tightening it to compare within the claim gave up that accidental catch and kept the honest six.
+
+That trade is the point of the round: 12/12 on negation with the supported set intact is a real
+gain; 13/12-style luck on a second category is not worth a rule that fails on a self-quote.

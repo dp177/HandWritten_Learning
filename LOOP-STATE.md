@@ -6,6 +6,15 @@ summary; fix this file.
 
 ## Latest round
 
+Round 58, 2026-12-27: quantifier-flip rule in `verifier.py` (D86). Negation probes 6/12 -> 12/12,
+claim probes 88/106 -> 94/106 (0.887), all probes 88/146 -> 94/146 (0.644); supported 40/40, control
+10/10, wrong-citation 25/25, audits 12/12, 11/12, 17/20 unchanged. Two versions rejected first: one
+lost a self-quote on the supported set, one compared across sentences. Log:
+`eval/quantifier-polarity-2026-12-27.log`. Next candidates: wrong_entity 25/30 and dropped_condition
+10/16 are the remaining soft spots; the 7B model row is still unmeasured.
+
+## Latest round
+
 Round 57, 2026-12-27: filled the model row locally. llama-cpp-python CPU wheel + Qwen2.5-1.5B-
 Instruct Q4_K_M; `scripts/model_row_local.py` is resumable and writes the importer's format. 106
 claim probes, 132 s. Model 53/106 = 0.500 (0.41-0.59) against the rules' 88/106 = 0.830; 0/30 entity
