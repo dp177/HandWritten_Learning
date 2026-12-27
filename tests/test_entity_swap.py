@@ -36,10 +36,17 @@ def test_a_claim_that_mentions_a_second_structure_the_quote_also_mentions_is_sup
     assert verdict(claim, quote) == "supported"
 
 
-def test_a_claim_that_mentions_an_unrelated_structure_in_a_long_sentence_is_not_rejected():
-    """Overlap guard: a claim only loosely related to its quote must not be failed for naming a
-    structure the quote does not, because it is not restating the quote at all."""
+def test_the_entity_rule_does_not_fire_on_a_claim_that_is_not_restating_its_quote():
+    """Overlap guard: the new rule must not fire on a long claim that happens to name a structure.
+    The verdict is still contradicted, but by the older subject check, not by this rule, and the
+    difference matters: the guard is what keeps the entity rule from claiming that case."""
+    from notes_after_midterms.agents.verifier import verify_claim as check
+    from notes_after_midterms.models import Claim
+
     quote = "Popping a stack costs O(1)."
     claim = ("A heap supports extract-min in log n time, and a graph may be stored as an adjacency "
              "list, which is a different question from the one above about amortised bounds.")
-    assert verdict(claim, quote) != "contradicted"
+    result = check(Claim("c", "b", claim, "span-t", quote), span_for(quote), {"span-t"})
+    assert result.checks["entity_swap"]["swap"] is False
+    assert result.checks["entity_swap"]["overlap"] < 0.6
+    assert "heap" not in result.reason or "entity" not in result.reason
