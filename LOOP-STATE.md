@@ -22,6 +22,20 @@ that reason alone.
 
 ## Latest round
 
+Round 79, 2026-12-27: the ablation table is computed from the stored runs instead of restated from D102 (D109),
+the pre-fix 40-row run reproduced exactly (kept 15/40, withheld 25/40, refused 40/40), and the two parser
+variants were re-parsed from stored replies. Every run file RESULTS.md reads is now in the repo, `make_results.py`
+exits 0 on a clean clone, and the suite is 213 passed with **no skips**: every stored number is checked by a test
+that runs on a clone.
+
+Standing: ablation A 40/40 / 40/40, B 31/40 / 3/40, C 40/40 / 0/40, D 31/40 / 0/40 (false rejection 22.5%);
+refusal 40/40 both ways; fresh 19/19; tuned 31/40; pre-fix 15/40; parsers 31/31/30; checker 106/146 with 40/40
+supported; families v2-v8 perfect, v9 8/34 frozen.
+
+Next: the biggest hole in "What is not measured". The blind test set needs a source outside this process; the
+7B needs a GPU. Price both honestly, then take whichever can be closed here.
+
+
 Round 78, 2026-12-27: the writer runs reproduced from scratch on a fresh sandbox (D108). Fresh answerable set
 19/19 (0.83-1.00) and refusal 40/40 both ways (0.91-1.00) reproduced exactly; two numbers moved, both where the
 sentence guards predict: the tuned answerable half is 31/40 = 0.775 (0.62-0.88) against D101's pre-guard 30/40,

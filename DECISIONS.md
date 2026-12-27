@@ -2933,3 +2933,35 @@ assert the reproduced values and fail if they move again without an explanation.
 tuned outcomes, the forced ablation, the checker, and all nine families. `make_results.py` exits 0 on a clean
 clone. Suite: 205 passed, 8 skipped; the 8 need run files that are still only in the original sandbox
 (`refusal-outcomes-v2b/v2c`, `refusal-outcomes.jsonl` and its summary, `parser-variants`).
+
+## D109. The four configurations are computed, not restated, and the last run files are reproduced (2026-12-27, round 79)
+
+**Change.** `measure_ablation.py` now writes the four-configuration table by reading the three stored runs
+(`refusal-outcomes-v2.jsonl`, `ablation-forced.jsonl`, `refusal-decisions.jsonl`) instead of the page carrying
+D102's prose. No new generation is involved: A is the writer producing a line for every row, B applies the
+checker, C is the refusal run, D both. A bug in the first version of this: the unanswerable half's refusal
+column was set to the count of refusals (40) rather than to the lines it kept (0), which would have printed a
+refusal configuration keeping all 40 unsupported lines. Caught by reading the table before it was committed.
+
+| Configuration | Answerable kept | Unsupported kept |
+| --- | --- | --- |
+| writer alone | 40/40 | 40/40 |
+| writer + checker | 31/40 | 3/40 |
+| writer + refusal | 40/40 | 0/40 |
+| writer + refusal + checker | 31/40 | 0/40 |
+
+The checker's false rejection is 9/40 = 22.5% of the answerable half, against 25% in D102; the forced-line
+catch is 37/40 against D102's 39/40. Both moves are the two sentence guards, and the conclusion is unchanged:
+refusal carries the row, the checker is a tax for redundancy at this writer quality.
+
+**Reproduced.** The pre-fix 40-row outcome run (D100): kept 15/40, withheld 25/40, refused 40/40 on the
+missing-evidence half, identical to the recorded run. Its summary and rows are now in the repo.
+
+**The parser rejection changed its ground.** D101 rejected the alternative parser on 27/40 against the shipped
+30/40. On the same stored replies, re-parsed with the checker as it now stands, the three parsers read 31/31/30
+(D103's marker-aware variant was 24/40 and is now 30/40). The rejected parser is no longer worse; it ties. So
+the rejection stands on D103's argument (three defensible parsers within a row of each other cannot choose) and
+no longer on that parser being worse, and the test that guarded the old claim now guards the new one.
+
+**State.** Every run file RESULTS.md reads is in the repo, the generator exits 0 on a clean clone, and the
+suite is 213 passed with no skips: every stored number is now checked by a test that runs on a clone.
