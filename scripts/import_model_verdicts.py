@@ -31,9 +31,12 @@ def wilson(successes: int, total: int) -> tuple[float, float]:
 
 def main(argv: list[str]) -> None:
     if len(argv) < 2:
-        raise SystemExit("usage: import_model_verdicts.py <verdicts.jsonl> [model name]")
+        raise SystemExit("usage: import_model_verdicts.py <verdicts.jsonl> [model name] [out path]")
     source = Path(argv[1])
     model = argv[2] if len(argv) > 2 else "unnamed"
+    # A test or a dry run must be able to score without touching the committed fixture: a
+    # round-trip test that overwrote it once deleted a real measurement.
+    out = Path(argv[3]) if len(argv) > 3 else OUT
     payload = json.loads(PROBES.read_text())
     probes = {p["probe_id"]: p for p in payload["probes"] if p["category"] != "missing_evidence"}
 
@@ -62,11 +65,13 @@ def main(argv: list[str]) -> None:
     total = sum(v["n"] for v in per_category.values())
     correct = sum(v["correct"] for v in per_category.values())
     lo, hi = wilson(correct, total)
-    OUT.write_text(json.dumps({"model": model, "probe_hash": payload["hash"], "verdicts": verdicts,
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({"model": model, "probe_hash": payload["hash"], "verdicts": verdicts,
                                "per_category": per_category, "correct": correct, "n": total,
                                "interval": [round(lo, 3), round(hi, 3)],
                                "rejected_rows": bad, "missing": missing}, indent=1) + "\n")
     print(f"imported {len(verdicts)} verdicts for {model}; rejected {len(bad)} rows, missing {len(missing)}")
+    print(f"wrote {out}")
     for category, counts in per_category.items():
         print(f"  {category:18}{counts['n']:>4}  correct {counts['correct']:>3}")
     print(f"all {correct}/{total} = {correct/total:.3f} (interval {lo:.2f} to {hi:.2f})" if total else "no verdicts")

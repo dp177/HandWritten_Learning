@@ -11,7 +11,8 @@ Instruct Q4_K_M; `scripts/model_row_local.py` is resumable and writes the import
 claim probes, 132 s. Model 53/106 = 0.500 (0.41-0.59) against the rules' 88/106 = 0.830; 0/30 entity
 swaps, 0/16 dropped conditions, 8/8 inverted ratios vs the rules' 7/8. Not adopted as a checker (D85).
 Row printed by `scripts/measure_probes.py` under its own heading. Log:
-`eval/model-row-local-2026-12-27.log`. Next: the 7B on a GPU is still unmeasured; everything else in
+`eval/model-row-local-2026-12-27.log`. Also fixed a test that wrote a fake verdict fixture and deleted
+it, which destroyed the real row (importer now takes an out path; the test scores into tmp_path). Next: the 7B on a GPU is still unmeasured; everything else in
 the queue is unblocked, so pick the largest remaining weakness (negation 6/12 and dropped_condition
 10/16 are the rules' own soft spots) with a positive control and one unseen transformation family.
 

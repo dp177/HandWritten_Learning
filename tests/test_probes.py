@@ -74,11 +74,16 @@ def test_the_model_row_round_trips_from_export_to_import(tmp_path):
         verdict = "CONTRADICTED" if probe["probe_id"] == _json.loads(rows[0])["probe_id"] else "SUPPORTED"
         payload.append(_json.dumps({"probe_id": probe["probe_id"], "verdict": verdict}))
     answers.write_text("\n".join(payload) + "\n")
-    result = subprocess.run([sys.executable, str(importer), str(answers), "self-check"],
+    real = ROOT / "fixtures" / "probes" / "model_verdicts.json"
+    before = real.read_bytes() if real.exists() else None
+    scratch = tmp_path / "model_verdicts.json"
+    result = subprocess.run([sys.executable, str(importer), str(answers), "self-check", str(scratch)],
                             check=True, capture_output=True, text=True)
     assert "imported 106 verdicts" in result.stdout
     # answering SUPPORTED to everything is right on the 40 supported probes and wrong elsewhere
     assert "all 39/106" in result.stdout, result.stdout
-    written = ROOT / "fixtures" / "probes" / "model_verdicts.json"
-    assert written.exists()
-    written.unlink()  # the fixture only exists when a real model has answered
+    # Score into a scratch path: this test once wrote a fake fixture and deleted it, which
+    # removed a real measurement and would have failed a later test on a fresh clone.
+    assert scratch.exists()
+    assert (real.read_bytes() if real.exists() else None) == before, \
+        "a round-trip test must not touch the committed model-verdict fixture"

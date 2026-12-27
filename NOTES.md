@@ -2913,3 +2913,16 @@ the thing that would settle the question.
 
 The row is now printed by `scripts/measure_probes.py` under its own heading, never merged with the
 pipeline's number. Two checkers that fail differently must not share a rate.
+
+### The fixture-eating test
+
+Worth recording because it was live for two commits. `tests/test_probes.py`'s round-trip test wrote
+a fake verdict file to `fixtures/probes/model_verdicts.json`, asserted on it, then deleted it, on the
+assumption that no real model had ever answered. Once a real row existed, that test destroyed it: the
+suite passed while the committed fixture vanished, and the next test to read it failed on a fresh
+clone. The importer now takes an output path and the test scores into `tmp_path`, with an assertion
+that the real fixture is byte-identical afterwards.
+
+The general lesson, again: a test that writes into the repository is a test that can delete a
+measurement. Six fixture bugs in this project so far, and every one of them made the code look better
+or made a number disappear.
