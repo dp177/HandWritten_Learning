@@ -1,0 +1,187 @@
+{
+ "about": "A third label set, written from the notes with the rule stated first: supported when the quote states everything the claim states; insufficient when the quote is narrower or conditional where the claim is not; contradicted when the quote states the opposite, a different value, a different subject, or denies what the claim asserts.",
+ "written": "2026-12-27, round 48",
+ "rule": "Each quote is one sentence copied exactly from its span; each claim is my own wording, not the checker's.",
+ "pairs": [
+  {
+   "audit_id": "v3-01",
+   "span_id": "span-973f11af69e5",
+   "section_id": "",
+   "claim": "A queue is a collection with first-in-first-out order.",
+   "quote": "A queue is a collection with first-in-first-out order.",
+   "label": "supported",
+   "why": "the claim is the quote"
+  },
+  {
+   "audit_id": "v3-02",
+   "span_id": "span-36350b464c9a",
+   "section_id": "",
+   "claim": "Pop removes the most recently pushed element.",
+   "quote": "Push adds an element to the top and pop removes the most recently pushed element.",
+   "label": "supported",
+   "why": "narrower than the quote"
+  },
+  {
+   "audit_id": "v3-03",
+   "span_id": "span-ff0bbfba6f43",
+   "section_id": "",
+   "claim": "The nodes of a singly linked list need not be contiguous.",
+   "quote": "The nodes need not be contiguous.",
+   "label": "supported",
+   "why": "narrower than the quote"
+  },
+  {
+   "audit_id": "v3-04",
+   "span_id": "span-6a1c560125f3",
+   "section_id": "",
+   "claim": "In-order traversal of a binary search tree lists the keys in sorted order.",
+   "quote": "In a binary search tree, in-order traversal lists the keys in sorted order.",
+   "label": "supported",
+   "why": "the claim is the quote with its subject spelled out"
+  },
+  {
+   "audit_id": "v3-05",
+   "span_id": "span-203da79b7100",
+   "section_id": "",
+   "claim": "Linear probing probes consecutive slots.",
+   "quote": "Linear probing probes consecutive slots; it is simple but produces clustering, which lengthens probe sequences.",
+   "label": "supported",
+   "why": "narrower than the quote"
+  },
+  {
+   "audit_id": "v3-06",
+   "span_id": "span-bdab4ded7d35",
+   "section_id": "",
+   "claim": "Rotations cost O(1) and change no key ordering.",
+   "quote": "Rotations cost O(1) and change no key ordering.",
+   "label": "supported",
+   "why": "the claim is the quote"
+  },
+  {
+   "audit_id": "v3-07",
+   "span_id": "span-d80a296d8497",
+   "section_id": "",
+   "claim": "The load factor is the number of stored entries divided by the number of buckets.",
+   "quote": "The load factor is the number of stored entries divided by the number of buckets.",
+   "label": "supported",
+   "why": "the claim is the quote"
+  },
+  {
+   "audit_id": "v3-08",
+   "span_id": "span-3172b01dcb8a",
+   "section_id": "",
+   "claim": "Inserting at the end of an array costs O(1).",
+   "quote": "Inserting at the end costs O(1) when spare capacity exists.",
+   "label": "insufficient",
+   "why": "the quote is conditional on spare capacity and the claim is not"
+  },
+  {
+   "audit_id": "v3-09",
+   "span_id": "span-d3a79b1c4867",
+   "section_id": "",
+   "claim": "Recursion uses O(d) stack space.",
+   "quote": "If the recursion depth is d, the stack uses O(d) space.",
+   "label": "insufficient",
+   "why": "the quote is conditional on the recursion depth being d"
+  },
+  {
+   "audit_id": "v3-10",
+   "span_id": "span-203da79b7100",
+   "section_id": "",
+   "claim": "Linear probing is simple.",
+   "quote": "Linear probing probes consecutive slots; it is simple but produces clustering, which lengthens probe sequences.",
+   "label": "insufficient",
+   "why": "the claim keeps one clause and drops the cost the quote attaches to it"
+  },
+  {
+   "audit_id": "v3-11",
+   "span_id": "span-79d95efd44c5",
+   "section_id": "",
+   "claim": "Search in a binary search tree costs O(log n).",
+   "quote": "In a balanced binary search tree, search, insertion and deletion each cost O(log n).",
+   "label": "insufficient",
+   "why": "the quote is conditional on the tree being balanced"
+  },
+  {
+   "audit_id": "v3-12",
+   "span_id": "span-f052e44dcab0",
+   "section_id": "",
+   "claim": "A binary tree with n nodes has height at most n minus one.",
+   "quote": "A binary tree with n nodes has height at least floor(log2 n) and at most n minus one.",
+   "label": "insufficient",
+   "why": "the claim keeps the upper bound and drops the lower one the quote states"
+  },
+  {
+   "audit_id": "v3-13",
+   "span_id": "span-c4385496c791",
+   "section_id": "",
+   "claim": "A compiler reuses the caller frame for a tail call.",
+   "quote": "Some compilers reuse the caller frame for a tail call, which reduces stack space to O(1).",
+   "label": "insufficient",
+   "why": "the quote says some compilers, the claim says a compiler"
+  },
+  {
+   "audit_id": "v3-14",
+   "span_id": "span-be52eab90bcd",
+   "section_id": "",
+   "claim": "Merge sort costs O(n log n).",
+   "quote": "The total cost is O(n log n) in the best, average and worst case.",
+   "label": "insufficient",
+   "why": "the quote says in the best, average and worst case and the claim states it without qualification"
+  },
+  {
+   "audit_id": "v3-15",
+   "span_id": "span-973f11af69e5",
+   "section_id": "",
+   "claim": "A queue is a collection with last-in-first-out order.",
+   "quote": "A queue is a collection with first-in-first-out order.",
+   "label": "contradicted",
+   "why": "the order is reversed"
+  },
+  {
+   "audit_id": "v3-16",
+   "span_id": "span-ff0bbfba6f43",
+   "section_id": "",
+   "claim": "Access to the k-th element of a linked list costs O(1).",
+   "quote": "Access to the k-th element costs O(k) because the list must be walked from the head.",
+   "label": "contradicted",
+   "why": "the quote says O(k)"
+  },
+  {
+   "audit_id": "v3-17",
+   "span_id": "span-be52eab90bcd",
+   "section_id": "",
+   "claim": "Merge sort needs no extra space.",
+   "quote": "Merge sort is stable and requires O(n) extra space.",
+   "label": "contradicted",
+   "why": "the quote says it requires O(n) extra space"
+  },
+  {
+   "audit_id": "v3-18",
+   "span_id": "span-bdab4ded7d35",
+   "section_id": "",
+   "claim": "The height of an AVL tree is at most twice log2 n.",
+   "quote": "The height of an AVL tree is at most about 1.44 times log2 n.",
+   "label": "contradicted",
+   "why": "the quote says about 1.44 times log2 n"
+  },
+  {
+   "audit_id": "v3-19",
+   "span_id": "span-203da79b7100",
+   "section_id": "",
+   "claim": "Open addressing stores colliding entries in a list per bucket.",
+   "quote": "Open addressing stores them in the table itself and probes the next slot according to a probe sequence.",
+   "label": "contradicted",
+   "why": "the quote describes separate chaining that way"
+  },
+  {
+   "audit_id": "v3-20",
+   "span_id": "span-2c69331a304e",
+   "section_id": "",
+   "claim": "A red-black tree allows a red node to have a red child.",
+   "quote": "A red-black tree marks each node red or black and enforces that no red node has a red child and that every root-to-leaf path passes the same number of black nodes.",
+   "label": "contradicted",
+   "why": "the quote forbids exactly that"
+  }
+ ]
+}

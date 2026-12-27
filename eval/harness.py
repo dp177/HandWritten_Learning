@@ -628,6 +628,31 @@ def eval_faithfulness(settings: Settings, store: Store) -> dict:
         else:
             disagreements2.append({"audit_id": item["audit_id"], "human": item["label"],
                                    "checker": verdict.verdict, "reason": verdict.reason})
+    # A third set, larger, written the same way, so the per-label rates are rates.
+    third = load_json(settings.fixtures / "heldout" / "checker_audit_v3.json")["pairs"]
+    agree3 = 0
+    by_label3: dict[str, list[int]] = {}
+    disagreements3 = []
+    for item in third:
+        span_id = "span-v3"
+        span = PageSpan(span_id, "doc-v3", 0, 1, None, item["section_id"], ["v3"], 0,
+                        len(item["quote"]), item["quote"], 10)
+        verdict = verify_claim(Claim("c3", "b", item["claim"], span_id, item["quote"]), span, {span_id})
+        tally = by_label3.setdefault(item["label"], [0, 0])
+        tally[1] += 1
+        if verdict.verdict == item["label"]:
+            agree3 += 1
+            tally[0] += 1
+        else:
+            disagreements3.append({"audit_id": item["audit_id"], "human": item["label"],
+                                   "checker": verdict.verdict, "reason": verdict.reason})
+    out["checker_vs_third_audit"] = {
+        "agreement": rate(agree3, len(third)),
+        "by_label": {k: rate(v[0], v[1]) for k, v in by_label3.items()},
+        "disagreements": disagreements3,
+        "caveat": "Same author as the other audits, written from the notes. Twenty pairs make the per-label rates rates rather than anecdotes.",
+    }
+
     out["checker_vs_second_audit"] = {
         "agreement": rate(agree2, len(second)),
         "by_label": {k: rate(v[0], v[1]) for k, v in by_label.items()},
@@ -955,6 +980,10 @@ def summary_text(report: dict) -> str:
     if control:
         lines.append(f"- bad-citation control: {control['accepted']}/{control['cases']} correct citations accepted")
     lines += [
+        f"- evidence checker vs a third label set: {f['checker_vs_third_audit']['agreement']['n']}"
+        f"/{f['checker_vs_third_audit']['agreement']['d']} "
+        f"({f['checker_vs_third_audit']['agreement']['value']}); by label "
+        + ", ".join(f"{k} {v['n']}/{v['d']}" for k, v in f["checker_vs_third_audit"]["by_label"].items()),
         f"- evidence checker vs a second label set: {f['checker_vs_second_audit']['agreement']['n']}"
         f"/{f['checker_vs_second_audit']['agreement']['d']} "
         f"({f['checker_vs_second_audit']['agreement']['value']}); by label "

@@ -2616,3 +2616,30 @@ The number worth carrying: the checker's agreement fell from 1.0 to 0.833 the mo
 labels stopped being written by the same reading that wrote the checker. That is the size of
 the bias a same-session audit hides, and it is why the README now carries both numbers next
 to each other.
+
+## Round 48: the checker, measured on 32 pairs
+
+Round 47's label set had three contradictions, which is not a rate. This round wrote twenty
+more pairs, same discipline: quotes copied exactly from the notes, claims in my own words,
+labels decided before any verdict was looked at.
+
+First run: 14/20. Supported 7/7, insufficient 4/7, contradicted 3/6. The six misses read
+like a list of things a checker without semantics cannot do: a claim that keeps one clause
+and drops the cost, a claim that keeps an upper bound and drops a lower one, a claim that
+turns "some compilers" into "a compiler", a claim that says "twice" where the quote says
+1.44, a claim that names a data structure the quote never mentions, and a claim that states
+a positive where the quote states a prohibition.
+
+One was fixable without a model, and it is a nice one: the number extraction ignored
+multiplier words, so "twice log2 n" carried no number at all. Reading "twice", "three times"
+and "double" as the numbers they mean took the set to 15/20, and it also makes "twice log2 n"
+and "2 log2 n" compare equal, which is right.
+
+Across both sets, 32 pairs: supported 13/13, insufficient 7/10, contradicted 5/9. That is
+the honest shape of the checker. It is trustworthy when a claim restates its quote, fair when
+a claim drops a condition, and close to a coin flip when a contradiction is expressed in
+different words.
+
+The five contradictions it still accepts all need the same thing: knowing what a sentence
+means rather than which words it shares. That is the first place in this project where a
+model would earn its cost, and the 32 labelled pairs now exist to judge whether it does.

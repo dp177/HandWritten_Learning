@@ -63,8 +63,21 @@ def _norm_complexity(text: str) -> set[str]:
     return out
 
 
+MULTIPLIER_WORDS = {"once": "1", "twice": "2", "thrice": "3", "double": "2", "triple": "3",
+                    "two times": "2", "three times": "3", "four times": "4"}
+
+
 def _numbers(text: str) -> set[str]:
-    stripped = COMPLEXITY.sub(" ", text)
+    """Numbers a line states, with multiplier words read as the numbers they mean.
+
+    "twice log2 n" and "2 log2 n" are the same quantity written two ways, so a claim
+    using one and a quote using the other has to compare equal. Without this, a claim
+    that doubled a bound the quote stated numerically looked unsupported, and a claim
+    that said "twice" where the quote said 1.44 read as supported (round 48, v3-18).
+    """
+    stripped = COMPLEXITY.sub(" ", text.lower())
+    for word, digit in MULTIPLIER_WORDS.items():
+        stripped = re.sub(rf"\b{re.escape(word)}\b", digit, stripped)
     return set(NUMBER.findall(stripped))
 
 

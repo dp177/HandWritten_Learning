@@ -6,6 +6,16 @@ summary; fix this file.
 
 ## Latest round
 
+Round 48, 2026-12-27: grew the checker's label sets to 32 pairs written from the notes.
+The third set read 14/20 before any fix and 15/20 after reading multiplier words as numbers
+("twice log2 n" carried none, so it could not disagree with a quote's 1.44). Across both
+sets: supported 13/13, insufficient 7/10, contradicted 5/9, all 25/32 = 0.781. Everything
+else unchanged; tests 143. D75. Log: `eval/third-checker-audit-2026-12-27.log`. Next: a
+model-backed contradiction check measured on these same 32 pairs, which is the first place a
+model would earn its cost.
+
+## Latest round
+
 Round 47, 2026-12-27: checked the naive writer's three repairs (all correct catches) and
 then wrote a second, less-dependent label set for the evidence checker: 12 pairs labelled
 from the notes with the rule stated first. It read 8/12 before any fix, with contradicted

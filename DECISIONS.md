@@ -2083,3 +2083,25 @@ than another regex.
 **Caveat, stated in the file itself.** The second label set was written by the same agent a
 round later, from the notes rather than from the checker. It is closer to independent than
 the first audit and still not a second person.
+
+## D75. On 32 pairs written from the notes, the checker is 25/32 and weakest on contradictions in different words (2026-12-27, round 48)
+
+**Context.** D74's second label set had twelve pairs, so its 1/3 on contradictions was an
+anecdote. A third set of twenty pairs was written the same way.
+
+**Measured.** Third set 14/20 before any fix: supported 7/7, insufficient 4/7, contradicted
+3/6. One miss was fixable without a model: number extraction ignored multiplier words, so
+"twice log2 n" carried no number and could not disagree with a quote's 1.44. Reading
+multiplier words as numbers took it to 15/20 and contradicted to 4/6; the second set is
+unchanged at 10/12. Log: `eval/third-checker-audit-2026-12-27.log`.
+
+**Together, 32 pairs:** supported 13/13, insufficient 7/10, contradicted 5/9, all 25/32 =
+0.781.
+
+**Choice.** Stop adding rules. The five accepted contradictions share a shape that needs
+semantic knowledge: a positive claim against a prohibition in the quote, or a scheme named
+that the quote never mentions.
+
+**Next.** A model-backed contradiction check, measured on these same 32 pairs. That is the
+first place in this project where a model would earn its cost, and the label sets already
+exist to judge it.
