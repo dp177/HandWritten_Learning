@@ -22,6 +22,21 @@ that reason alone.
 
 ## Latest round
 
+Round 92, 2026-12-28: the prompt-shape comparison ran on ten rows and is confounded (D120). Shipped prose
+first-pass prompt 1/10 kept against the harness's 7/10 on the same rows, but the two arms are verified
+differently: the harness lets the model choose its quote, the shipped line was checked against the row's own
+source sentence because the script did not resolve the `[E<n>]` citation. Nothing ships; the next measurement
+resolves the citation so the arms are symmetric.
+
+Standing: repair prompt shipped (D119, 12 of 16 written lines); writer tuned 31/40 single pass, fresh2 13/20;
+shipped repair frozen 40/40 with 4 copies, fresh 20/20 with 0; refusal 40/40 both ways; ablation A 40/40|40/40,
+B 31/40|3/40, C 40/40|0/40, D 31/40|0/40; checker 106/146; families v2-v8 closed, v9 8/34, blind1 33/40,
+paraphrase1 23/24, paraphrase_heavy 21/21. Suite 226 passed.
+
+Next: re-run the comparison with the citation resolved on both arms, then decide the first-pass prompt on a
+symmetric number.
+
+
 Round 89, 2026-12-28: the shipped repair prompt measured on the sixteen withheld rows (D117). Result: **0 of 16
 repaired by the model, 16 of 16 by the quote fallback, 0 withheld.** So the shipped path keeps every row (40/40
 and 20/20) but keeps all sixteen as verbatim copies of the evidence sentence, while the two harness prompts

@@ -3281,3 +3281,28 @@ copies** (was 16) and **fresh 20/20 kept, 0 copies** (was 7), against the single
 and **13/20 with seven withheld**. The kept count is unchanged because the quote fallback always rescues the row;
 what changed is how many of those kept rows are written rather than copied, which is the number that was actually
 wrong.
+
+## D120. The prompt-shape comparison is confounded and ships nothing (2026-12-28, round 92)
+
+**Asked.** Round 90 showed this model follows an explicit output skeleton where it ignored prose, which is why the
+repair prompt changed. The obvious next question is whether the first-pass prompt has the same problem.
+
+**Ran.** `scripts/measure_prompt_shape.py`: the shipped one-line prompt (prose rules, bullet ending in `[E<n>]`)
+on the first ten rows of `answerable_fresh2`, in file order, compared with the harness prompt's result on the same
+ten rows.
+
+**Result: shipped prompt 1/10 kept, harness prompt 7/10 kept.**
+
+**Why that number cannot be used.** The two sides are not verified the same way. The harness path lets the model
+choose its quote and verifies the line against that quote; the shipped path's line was verified here against the
+row's own source sentence, because the script did not resolve the `[E<n>]` citation the model wrote. So part of the
+seven-to-one gap is the citation plumbing, not the prompt. A comparison whose two arms are scored by different
+rules cannot decide a prompt change, and this one does not.
+
+**Decision.** Nothing ships on this. The next measurement resolves the shipped line's `[E<n>]` citation to the
+evidence line it names and verifies against that, which makes the two arms symmetric; only then is the number
+comparable. Recorded rather than discarded, because the 1/10 is a real signal that the shipped first-pass prompt
+may be weak, and because the confound is the kind that would have made a shipped change look justified.
+
+**Cost note.** One row is about 60 seconds of generation plus a 30-second model load on this machine, so a
+twenty-row two-arm comparison is roughly forty minutes: it needs two rounds, or a machine with more than one vCPU.
