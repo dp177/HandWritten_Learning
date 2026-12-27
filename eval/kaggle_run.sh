@@ -40,7 +40,10 @@ ollama list
 
 cd "$REPO" || exit 1
 export PYTHONPATH=src:.
-# One run, base variant. The writer task reports both columns in this run: the
-# local model on the base section prompt, and the same model with the restate step
-# the one-line probe preferred. Retrieval is skipped because no prompt touches it.
-python3 -m eval.refusal_probe --model qwen2.5:7b-instruct --prompt-variant base --skip-retrieval
+# Three word ceilings, writer task only (the probe rows do not depend on the ceiling,
+# and running them three times would triple the session for no new information).
+for ceiling in 8 7 22; do
+  echo "== word ceiling $ceiling"
+  python3 -m eval.refusal_probe --model qwen2.5:7b-instruct --skip-retrieval --skip-probes \
+    --word-ceiling "$ceiling" --out "runs/ceiling-$ceiling"
+done

@@ -116,10 +116,12 @@ class OllamaEmbedder(Embedder):
     name = "bge-m3"
     dim = 1024
 
-    def __init__(self, client: OllamaClient | None = None, prompt_variant: str = "base") -> None:
+    def __init__(self, client: OllamaClient | None = None, prompt_variant: str = "base",
+                 word_ceiling: int | None = None) -> None:
         if prompt_variant not in PROMPT_VARIANTS:
             raise ValueError(f"unknown prompt variant {prompt_variant!r}; known: {', '.join(PROMPT_VARIANTS)}")
         self.prompt_variant = prompt_variant
+        self.word_ceiling = word_ceiling
         self.client = client or OllamaClient()
 
     def encode(self, texts: list[str]) -> np.ndarray:
@@ -165,10 +167,12 @@ class OllamaWriter(ExtractiveWriter):
 
     name = "ollama"
 
-    def __init__(self, client: OllamaClient | None = None, prompt_variant: str = "base") -> None:
+    def __init__(self, client: OllamaClient | None = None, prompt_variant: str = "base",
+                 word_ceiling: int | None = None) -> None:
         if prompt_variant not in PROMPT_VARIANTS:
             raise ValueError(f"unknown prompt variant {prompt_variant!r}; known: {', '.join(PROMPT_VARIANTS)}")
         self.prompt_variant = prompt_variant
+        self.word_ceiling = word_ceiling
         self.client = client or OllamaClient()
         self.refusals: list[dict] = []
         self.uncited: list[str] = []
@@ -191,6 +195,8 @@ class OllamaWriter(ExtractiveWriter):
         word_ceiling = 22
         if style is not None and getattr(style, "bullet_len_band", None):
             word_ceiling = max(6, int(style.bullet_len_band[1]))
+        if self.word_ceiling is not None:
+            word_ceiling = self.word_ceiling
 
         restatement = None
         if self.prompt_variant == "restate":

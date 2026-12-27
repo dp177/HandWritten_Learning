@@ -322,8 +322,14 @@ def part_b(settings, store: Store, writer: OW.OllamaWriter, sections: list[str],
                     settings.repair_attempt = previous_mode
                 total = result["claims"]
                 failures = len(result["withheld"]) + len(result["repaired"])
-                words = sorted(len(c.text.split()) for b in result.get("blocks", []) for c in b.claims)
+                kept_claims = [c for b in result.get("blocks", []) for c in b.claims]
+                words = sorted(len(c.text.split()) for c in kept_claims)
+                # A copied line is the evidence sentence, so counting it would measure the
+                # quotes rather than the writer's own prose. Both numbers are reported.
+                written = sorted(len(c.text.split()) for c in kept_claims
+                                 if " ".join(c.text.split()).lower() != " ".join(c.quote.split()).lower())
                 median_words = words[len(words) // 2] if words else 0
+                median_written = written[len(written) // 2] if written else 0
                 row[name] = {
                     "lines": result["lines"],
                     "claims_checked": total,
@@ -334,6 +340,8 @@ def part_b(settings, store: Store, writer: OW.OllamaWriter, sections: list[str],
                     "repaired_by_model": result.get("repaired_by_model", 0),
                     "bullet_words_median": median_words,
                     "bullet_words_max": words[-1] if words else 0,
+                    "written_words_median": median_written,
+                    "written_words_max": written[-1] if written else 0,
                     "copied": result.get("copied", 0),
                     "repair_mode": mode,
                     "refusals": len(active.refusals) if name != "extractive" else 0,
@@ -355,6 +363,8 @@ def part_b(settings, store: Store, writer: OW.OllamaWriter, sections: list[str],
                   "copied": sum(r[name]["copied"] for r in rows),
                   "bullet_words_median": (sorted(r[name]["bullet_words_median"] for r in rows)[len(rows) // 2]
                                           if rows else 0),
+                  "written_words_median": (sorted(r[name]["written_words_median"] for r in rows)[len(rows) // 2]
+                                           if rows else 0),
                   "repair_mode": rows[0][name]["repair_mode"] if rows else None,
                   "refusals": sum(r[name]["refusals"] for r in rows),
                   "uncited": sum(r[name]["uncited"] for r in rows)} for name in names}
@@ -388,6 +398,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", default=None)
     parser.add_argument("--prompt-variant", default="base", choices=list(OW.PROMPT_VARIANTS),
                         help="which one-line prompt the local writer gets; one thing changes per variant")
+    parser.add_argument("--word-ceiling", type=int, default=None,
+                        help="override the style profile's bullet word ceiling, for ranking ceilings")
+    parser.add_argument("--skip-probes", action="store_true",
+                        help="skip the refusal probe and its control groups; run only the writer task")
     parser.add_argument("--dry-run", action="store_true",
                         help="build the probes and control groups, print their denominators, call no model")
     args = parser.parse_args(argv)
@@ -412,12 +426,15 @@ def main(argv: list[str] | None = None) -> int:
     index, embedder_name = O.load_index(store, settings)
     allowlist = store.span_ids()
 
-    writer = OW.OllamaWriter(client, prompt_variant=args.prompt_variant)
+    writer = OW.OllamaWriter(client, prompt_variant=args.prompt_variant, word_ceiling=args.word_ceiling)
     extra_columns = {}
     if args.prompt_variant == "base":
-        extra_columns["ollama_model_repair"] = (OW.OllamaWriter(client, prompt_variant="base"), "model")
-        extra_columns["ollama_append_repair"] = (OW.OllamaWriter(client, prompt_variant="base"), "append")
-        extra_columns["ollama_append_twice"] = (OW.OllamaWriter(client, prompt_variant="base"), "append2")
+        extra_columns["ollama_model_repair"] = (
+            OW.OllamaWriter(client, prompt_variant="base", word_ceiling=args.word_ceiling), "model")
+        extra_columns["ollama_append_repair"] = (
+            OW.OllamaWriter(client, prompt_variant="base", word_ceiling=args.word_ceiling), "append")
+        extra_columns["ollama_append_twice"] = (
+            OW.OllamaWriter(client, prompt_variant="base", word_ceiling=args.word_ceiling), "append2")
     report = {
         "generated_at": now(),
         "model": args.model,
@@ -426,8 +443,10 @@ def main(argv: list[str] | None = None) -> int:
         "ollama_version": _ollama_version(client),
         "host": {"gpu": _gpu(), "python": platform.python_version(), "platform": platform.platform()},
         "ingest": {"embedder": ingest.get("embedder"), "note_pages": len(ingest.get("note_pages", []))},
-        "part_a_refusal_probe": part_a(store, settings, writer, allowlist),
-        "part_a_control": part_a_control(store, settings, writer, allowlist),
+        "part_a_refusal_probe": ({"probes": 0, "skipped": True} if args.skip_probes
+                                 else part_a(store, settings, writer, allowlist)),
+        "part_a_control": ({"groups": [], "skipped": True} if args.skip_probes
+                           else part_a_control(store, settings, writer, allowlist)),
         "part_b_writer": part_b(settings, store, writer, [s for s in args.sections.split(",") if s],
                                 extra_columns),
         "prompts": {
