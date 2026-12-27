@@ -313,6 +313,30 @@ def _bound_flip(claim_text: str, quote: str) -> dict:
     return {"flip": False}
 
 
+# Markers that restrict when a statement holds. A claim carrying one that its quote does not have is
+# narrower than its evidence: the quote does not say the fact holds under that condition (D90).
+CONDITION_MARKERS = {"when", "if", "unless", "provided", "assuming", "only when", "but only",
+                     "as long as", "given that", "except", "whereas", "only if"}
+
+
+def _added_condition(claim_text: str, quote: str) -> dict:
+    """A condition marker the claim carries and the quote does not, with the rest restated."""
+    low_claim = claim_text.lower()
+    low_quote = quote.lower()
+    added = [m for m in CONDITION_MARKERS if m in low_claim and m not in low_quote]
+    if not added:
+        return {"added": False}
+    claim_words = {_stem(w) for w in re.findall(r"[a-z]+", low_claim)}
+    quote_words = {_stem(w) for w in re.findall(r"[a-z]+", low_quote)}
+    union = claim_words | quote_words
+    overlap = len(claim_words & quote_words) / len(union) if union else 0.0
+    # Without the overlap guard this fires on any two texts that share a word, which would reject
+    # most of what a writer produces.
+    if overlap < 0.6:
+        return {"added": False, "overlap": round(overlap, 3)}
+    return {"added": True, "marker": sorted(added)[0], "overlap": round(overlap, 3)}
+
+
 def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Verdict:
     checks: dict = {}
 
@@ -565,6 +589,15 @@ def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Ve
         return Verdict(claim.claim_id, "insufficient",
                        f"claim drops '{dropped['removed']}' from the quote, including "
                        f"'{dropped['qualifier']}'", checks)
+
+    # -- a condition the quote does not have --------------------------------
+    # Runs last: a prohibition or a stated condition is a more specific finding than "this claim says
+    # more than the quote did".
+    added = _added_condition(claim_text, quote)
+    checks["added_condition"] = added
+    if added.get("added"):
+        return Verdict(claim.claim_id, "insufficient",
+                       f"claim adds the condition '{added['marker']}' that the quote does not state", checks)
 
     # -- coverage ----------------------------------------------------------
     claim_words = {_stem(w) for w in _words(claim_text)}

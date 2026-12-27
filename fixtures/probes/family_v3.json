@@ -1,0 +1,168 @@
+{
+ "family": "condition_swapped",
+ "definition": "the claim states the fact under a different condition than the quote",
+ "probes": [
+  {
+   "probe_id": "f3-001",
+   "category": "condition_swapped",
+   "claim": "unless the recursion depth is d, the stack uses O(d) space.",
+   "quote": "If the recursion depth is d, the stack uses O(d) space.",
+   "transformation": "if -> unless"
+  },
+  {
+   "probe_id": "f3-002",
+   "category": "condition_swapped",
+   "claim": "In the worst case, unless the tree degenerates into a chain of height n minus one, search costs O(n).",
+   "quote": "In the worst case, when the tree degenerates into a chain of height n minus one, search costs O(n).",
+   "transformation": "when -> unless"
+  },
+  {
+   "probe_id": "f3-003",
+   "category": "condition_swapped",
+   "claim": "unless the load factor exceeds a threshold, typically 0.75, the table is resized and all entries are rehashed, which costs O(n) for that single operation.",
+   "quote": "When the load factor exceeds a threshold, typically 0.75, the table is resized and all entries are rehashed, which costs O(n) for that single operation.",
+   "transformation": "when -> unless"
+  },
+  {
+   "probe_id": "f3-004",
+   "category": "condition_swapped",
+   "claim": "A tree is height balanced unless, at every node, the heights of the two subtrees differ by at most one.",
+   "quote": "A tree is height balanced when, at every node, the heights of the two subtrees differ by at most one.",
+   "transformation": "when -> unless"
+  },
+  {
+   "probe_id": "f3-005",
+   "category": "condition_swapped",
+   "claim": "unless the array is full, the array is reallocated and copied, which costs O(n) for that single insertion.",
+   "quote": "When the array is full, the array is reallocated and copied, which costs O(n) for that single insertion.",
+   "transformation": "when -> unless"
+  },
+  {
+   "probe_id": "f3-006",
+   "category": "condition_swapped",
+   "claim": "Inserting at the end costs O(1) unless spare capacity exists.",
+   "quote": "Inserting at the end costs O(1) when spare capacity exists.",
+   "transformation": "when -> unless"
+  },
+  {
+   "probe_id": "f3-007",
+   "category": "condition_swapped",
+   "claim": "The upper bound is reached unless every node has only one child, which is a degenerate chain.",
+   "quote": "The upper bound is reached when every node has only one child, which is a degenerate chain.",
+   "transformation": "when -> unless"
+  },
+  {
+   "probe_id": "f3-008",
+   "category": "condition_swapped",
+   "claim": "In the worst case, unless all keys collide, lookup in a hash table costs O(n).",
+   "quote": "In the worst case, when all keys collide, lookup in a hash table costs O(n).",
+   "transformation": "when -> unless"
+  },
+  {
+   "probe_id": "f3-009",
+   "category": "condition_swapped",
+   "claim": "A collision occurs unless two distinct keys map to the same bucket index.",
+   "quote": "A collision occurs when two distinct keys map to the same bucket index.",
+   "transformation": "when -> unless"
+  },
+  {
+   "probe_id": "f3-010",
+   "category": "condition_swapped",
+   "claim": "merge_sort(A): unless length(A) <= 1 return A.",
+   "quote": "merge_sort(A): if length(A) <= 1 return A.",
+   "transformation": "if -> unless"
+  },
+  {
+   "probe_id": "f3-011",
+   "category": "condition_swapped",
+   "claim": "Both cost O(1) unless the queue is implemented as a circular buffer or with head and tail pointers.",
+   "quote": "Both cost O(1) when the queue is implemented as a circular buffer or with head and tail pointers.",
+   "transformation": "when -> unless"
+  },
+  {
+   "probe_id": "f3-012",
+   "category": "condition_swapped",
+   "claim": "unless the input is halved at each level and combining costs O(n), the total cost is O(n log n).",
+   "quote": "When the input is halved at each level and combining costs O(n), the total cost is O(n log n).",
+   "transformation": "when -> unless"
+  },
+  {
+   "probe_id": "f3-013",
+   "category": "condition_swapped",
+   "claim": "A call is tail recursive unless it is the last operation of the procedure.",
+   "quote": "A call is tail recursive when it is the last operation of the procedure.",
+   "transformation": "when -> unless"
+  },
+  {
+   "probe_id": "f3-014",
+   "category": "condition_swapped",
+   "claim": "This makes deletion in O(1) possible unless only the node itself is known, at the cost of one extra pointer per element.",
+   "quote": "This makes deletion in O(1) possible when only the node itself is known, at the cost of one extra pointer per element.",
+   "transformation": "when -> unless"
+  },
+  {
+   "probe_id": "f3-015",
+   "category": "condition_swapped",
+   "claim": "Both operations cost O(1) unless the stack is implemented over a dynamic array or a linked list.",
+   "quote": "Both operations cost O(1) when the stack is implemented over a dynamic array or a linked list.",
+   "transformation": "when -> unless"
+  },
+  {
+   "probe_id": "f3-c001",
+   "category": "supported",
+   "claim": "Because every element has the same size, the address of element i is the base address plus i times the element size.",
+   "quote": "Because every element has the same size, the address of element i is the base address plus i times the element size.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f3-c002",
+   "category": "supported",
+   "claim": "In a balanced binary search tree, search, insertion and deletion each cost O(log n).",
+   "quote": "In a balanced binary search tree, search, insertion and deletion each cost O(log n).",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f3-c003",
+   "category": "supported",
+   "claim": "Some compilers reuse the caller frame for a tail call, which reduces stack space to O(1).",
+   "quote": "Some compilers reuse the caller frame for a tail call, which reduces stack space to O(1).",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f3-c004",
+   "category": "supported",
+   "claim": "Each active call occupies one frame on the call stack.",
+   "quote": "Each active call occupies one frame on the call stack.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f3-c005",
+   "category": "supported",
+   "claim": "A hash table maps a key to a bucket index with a hash function.",
+   "quote": "A hash table maps a key to a bucket index with a hash function.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f3-c006",
+   "category": "supported",
+   "claim": "A deque generalises both by allowing insertion and removal at either end.",
+   "quote": "A deque generalises both by allowing insertion and removal at either end.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f3-c007",
+   "category": "supported",
+   "claim": "Merging two sorted halves costs O(n) per level.",
+   "quote": "Merging two sorted halves costs O(n) per level.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f3-c008",
+   "category": "supported",
+   "claim": "In a binary search tree, in-order traversal lists the keys in sorted order.",
+   "quote": "In a binary search tree, in-order traversal lists the keys in sorted order.",
+   "transformation": "none (control)"
+  }
+ ],
+ "hash": "a2a549614e31"
+}

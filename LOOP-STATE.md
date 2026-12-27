@@ -6,6 +6,17 @@ summary; fix this file.
 
 ## Latest round
 
+Round 62, 2026-12-27: added-condition rule (D91). `family_v2` 13/30 -> 26/30; `family_v3` (generated
+before the rule, held out) 12/15 -> 15/15; controls 10/10 and 8/8; tuned set 106/106; extractive 17/17
+with nothing withheld; bad-citation 25/25 with control 10/10; audits 12/12, 11/12, 17/20 all unchanged.
+Log: `eval/added-condition-rule-2026-12-27.log`.
+
+Next: read the four remaining `family_v2` failures (conditions the marker list misses). Generate the
+next family before writing the next rule. The 40 missing_evidence probes remain the writer's row and
+need the generative writer / 7B.
+
+## Latest round
+
 Round 61, 2026-12-27: two things. The bound-direction rule finished the tuned set (D89: claim probes
 106/106, all probes 106/146 = 0.726, every control unchanged). Then a held-out family the checker was
 never written against (D90): `family_v2`, 30 added-condition probes plus 10 controls, 13/30 = 0.433

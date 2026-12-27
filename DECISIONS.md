@@ -2479,3 +2479,27 @@ than added) held back so the next measurement is again untuned.
 
 **Standing consequence.** Every future checker claim is reported against both sets. A single number
 from a set rules were written from will not be quoted again on its own.
+
+## D91. A condition the quote does not state makes a claim insufficient, and the held-out family is the evidence (2026-12-27, round 62)
+
+**Context.** D90 measured the checker at 13/30 on `family_v2` while it scored 106/106 on the set its
+rules came from.
+
+**Rule.** A condition marker the claim carries and the quote does not (when, if, unless, provided,
+assuming, only when, but only, as long as, given that, except, whereas, only if), with at least 0.6
+stemmed-word overlap between the two texts, is INSUFFICIENT. Runs last, after every more specific
+finding.
+
+**Held-out discipline.** `family_v3` (condition swapped, 15 probes, 8 controls) was generated from the
+source text before the rule was written, with the transformation fixed in the script.
+
+**Result.** `family_v2` 13/30 to 26/30; `family_v3` 12/15 to 15/15; both controls intact; tuned set
+still 106/106; extractive 17/17 with nothing withheld; bad-citation 25/25 with control 10/10; audits
+12/12, 11/12, 17/20 unchanged. Log: `eval/added-condition-rule-2026-12-27.log`.
+
+**Why it counts.** A rule scoring well on the family it was written against proves nothing; `family_v3`
+was never used to shape it and moved from 12/15 to 15/15. That is the first rule in this project with
+evidence of generalising. The sample is small (15 probes), and the claim is limited to condition swaps.
+
+**Next.** Read the four remaining `family_v2` failures; the 40 missing_evidence probes remain the
+writer's row. Every future rule gets a family generated before it is written.

@@ -1,0 +1,43 @@
+# Round 62: the rule that fixes the held-out family, judged on a family held back
+
+Round 61 measured the checker at 13/30 on `family_v2` (claims that add a condition the quote never
+mentions) while it scored 106/106 on the set its rules were written from (D90). This round adds the
+rule that failure called for, and the rule is judged on a third family generated before it existed.
+
+The rule: if the claim carries a condition marker (when, if, unless, provided, assuming, only when,
+but only, as long as, given that, except, whereas, only if) that the quote does not contain, and the
+two texts otherwise overlap by at least 0.6 stemmed-word Jaccard, the claim is INSUFFICIENT. The claim
+restricts a fact the quote stated without restriction, so the quote does not support it. The overlap
+guard is what stops it firing on any two texts that share a word.
+
+`family_v3` was generated first, from the source text, with the transformation fixed before the rule
+was written: the claim states the fact under a different condition than the quote ("when" becomes
+"unless", "unless" becomes "when", "if" becomes "unless"). It has 15 probes and 8 untouched controls.
+
+| Set | n | Before | After |
+| --- | --- | --- | --- |
+| `family_v2` added_condition (written against) | 30 | 13 (0.433) | 26 (0.867) |
+| `family_v2` control | 10 | 10 | 10 |
+| `family_v3` condition_swapped (held out) | 15 | 12 (0.800) | 15 (1.000) |
+| `family_v3` control | 8 | 8 | 8 |
+| `probes_v1` claim probes (tuned) | 106 | 106 | 106 |
+| `probes_v1` supported | 40 | 40 | 40 |
+
+Nothing else moved: extractive 17/17 with nothing withheld, naive 14/17 then 17/17, bad-citation
+probe 25/25, control 10/10, checker audits 12/12, 11/12, 17/20.
+
+## Why the held-out number is the one that counts
+
+A rule written against `family_v2` and scoring 26/30 there says little: that family is now tuned too.
+The evidence that the rule is real is `family_v3`, which was generated before the rule existed and was
+never used to shape it: 12/15 before, 15/15 after. That is the first time in this project a rule has
+been measured on a family it was not written against and moved it to the top.
+
+It is also a small sample: 15 probes, interval 0.80 to 1.00 at 15/15. It says the rule generalises to
+condition swaps, not that the checker is solved.
+
+## What is still open
+
+The four remaining `family_v2` failures are conditions attached in ways the marker list misses, and I
+have not read them. The 40 missing_evidence probes are still 0/40 and belong to the writer. Both are
+next, and the next family (to judge the next rule) should be generated before that rule is written.

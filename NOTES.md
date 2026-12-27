@@ -3043,3 +3043,23 @@ transformations and did not produce a checker that notices a claim is narrower t
 I would rather have found this now than after another five rules. It also changes how the checker gets
 reported from here: every claim about it goes against both sets, and a number from a set the rules were
 written from never gets quoted alone again.
+
+## Round 62: a rule that survives a family it never saw
+
+The rule is small: if the claim carries a condition marker the quote does not have, and the two texts
+otherwise overlap by 0.6, the claim is insufficient, because the quote stated the fact without that
+restriction. It runs last, after every more specific finding.
+
+On the family it was written against, 13/30 to 26/30. On the third family, generated before the rule
+existed and never used to shape it, 12/15 to 15/15. Controls 10/10 and 8/8. The tuned set stays
+106/106, the extractive writer stays 17/17 with nothing withheld, and the audits do not move.
+
+That held-out number is the first real evidence in this project that a rule generalises. Every earlier
+rule was measured on the set it came from, and round 61 showed what that is worth: 106/106 and 13/30
+for the same checker on the same day. Fifteen probes is a small sample and condition swaps are one
+transformation; it is not a claim that the checker is solved. It is a claim that this rule is not just
+fitting, and it is the first one I can make.
+
+The discipline that produced it is cheap: generate the next family first, fix its transformation in a
+script, then write the rule. If the rule only moves the family it was written against, the honest
+answer is that it did not generalise, and that is now a measurement rather than an opinion.
