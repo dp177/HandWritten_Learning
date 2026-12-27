@@ -22,6 +22,19 @@ that reason alone.
 
 ## Latest round
 
+Round 98, 2026-12-28: the README verified from a fresh clone of GitHub into /tmp/verify, fresh venv, every command
+in the two tables run in order. Everything reproduced exactly: probes 106/146, blind1 33/40, paraphrase1 23/24,
+paraphrase_heavy 21/21, families v2-v8 all perfect, suite 231 passed, `make_results.py` regenerating an identical
+RESULTS.md, and the three pre-registration commits present. One real mismatch found and fixed:
+`measure_ablation.py` imported `llama_cpp` above the work, so a clone without the model failed even though the
+table is computed from stored rows; the import is now inside the generation branch, and the README marks which
+commands need the model file.
+
+Standing: unchanged (see round 97); suite 231 passed.
+
+Next: the loop's own remaining question, or whatever main redirects to.
+
+
 Round 97, 2026-12-28: the legibility pass, per main's instruction that a reviewer gives the repo five minutes. The
 README now opens with the problem in two sentences, the pipeline in one paragraph, and the three things that must be
 visible above the fold: a kept line passed deterministic checks and is not claimed semantically correct; the writer

@@ -43,8 +43,9 @@ def first_sentence(text: str) -> str:
 
 
 def main(argv: list[str]) -> None:
-    from llama_cpp import Llama
-
+    # Imported only when there is generation to do: with the forced rows already stored this script computes the
+    # four configurations from the run files, so a clone without llama-cpp-python can still reproduce the table
+    # (round 98 found that it could not, because the import sat above the work).
     model_path = argv[1] if len(argv) > 1 else "/tmp/models/qwen1.5b.gguf"
     label = argv[2] if len(argv) > 2 else "Qwen2.5-1.5B-Instruct Q4_K_M (CPU, llama.cpp)"
     limit = int(argv[3]) if len(argv) > 3 else 0
@@ -62,6 +63,8 @@ def main(argv: list[str]) -> None:
         todo = todo[:limit]
 
     if todo:
+        from llama_cpp import Llama
+
         llm = Llama(model_path=model_path, n_ctx=2048, n_threads=8, verbose=False, seed=0)
         started = time.time()
         with OUT.open("a") as handle:
