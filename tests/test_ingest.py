@@ -118,6 +118,10 @@ def test_classify_reads_a_marker_by_width_and_a_formula_by_its_letters():
                     "check: is AVL height 1.44 log n", 6.0) == "example"
     # a formula carries letters and is still a formula
     assert classify(line(), "T(n) = 2T(n/2) + Theta(n)", 6.0) == "symbol"
+    # two operators make a formula even when letters outnumber them, which the
+    # share-of-non-letters test misses on short formulas with function names
+    assert classify(line(), "T(n) = 3n + 2 log n", 6.0) == "symbol"
+    assert classify(line(), "load factor = entries / buckets", 6.0) == "symbol"
     assert classify(line(), "amortised cost per enqueue stays constant", 6.0) == "prose"
     # size still wins when the line is clearly larger than the body
     assert classify(line(stroke_height=10.0), "2.3 Recursion", 6.0) == "heading"

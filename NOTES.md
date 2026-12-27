@@ -2341,3 +2341,29 @@ The second is the honest limit. The signal is per page. A page that uses "e.g." 
 and a bullet nowhere will read both examples as bullets, and two of the fifth set's
 remaining failures are exactly that. Recognising the margin token, rather than
 inferring it, is still the fix that would close this class.
+
+## Round 37: the failures, counted, and one of them fixed
+
+The plan was to build a marker alphabet by template-matching margin ink. Before
+building it I counted what was actually failing across the four independent sets, 28
+lines: four formulas typed as prose, bullet or numbered; six examples typed bullet or
+prose; two numbered lines typed bullet; three bullets typed numbered or prose; four
+lines labelled `uncertain`; two size-band disagreements; seven others. The marker
+shape was not the biggest remaining problem, so the alphabet was dropped.
+
+Two things came out of the count. First, a fix: the existing formula test is the share
+of non-letter characters, and short formulas with function names fail it (`T(n) = 3n +
+2 log n` is 0.46). A line with two or more operators is a formula. That moved the
+fitted set 60/65 to 61/65 and the fifth set 13/23 to 15/23, with no set losing a line.
+
+Second, a measurement defect in my own reporting: one line per independent set is
+labelled `uncertain`, and `classify` has no such output, so those four lines are
+guaranteed failures. Every layout number I have published has counted them. The
+README now carries both readings, as labelled (0.938, 0.818, 0.650, 0.808, 0.652) and
+over decidable lines only (0.844, 0.684, 0.840, 0.682 on the four independent sets).
+
+And one thing I could not fix: the same text is labelled two ways. `load factor =
+entries / buckets` is a symbol on the fifth set and a bullet on the third. One such
+conflict exists, so it is not a big ceiling, but it means the symbol class cannot be
+made clean by rule: two of the lines a stronger formula rule would re-type are
+labelled bullets elsewhere.

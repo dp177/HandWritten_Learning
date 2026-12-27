@@ -1,0 +1,51 @@
+# Round 37: two operators make a formula
+
+Command: `python -m notes_after_midterms eval` after the change below.
+
+The marker-alphabet idea this round was going to test (template-match the margin
+ink across a page to build a small token alphabet) was dropped before it was built:
+round 36 already does the useful half of it, and the failures that are left are not
+marker-shape failures. The failure taxonomy over the four independent sets, 28
+failures as the code stood at the start of the round:
+
+| Class | Count | Example |
+| --- | --- | --- |
+| a formula typed prose, bullet or numbered | 4 | `T(n) = 3n + 2 log n` |
+| an example typed bullet or prose | 6 | `e.g. twelve keys in eight buckets` |
+| a numbered line typed bullet | 2 | `(a) linear probing clusters` |
+| a bullet typed numbered or prose | 3 | `a deleted slot needs a tombstone` |
+| a line labelled `uncertain` | 4 | `is the merge in place?` |
+| a size-band disagreement | 2 | `bellman ford` as heading, label subheading |
+| other | 7 | |
+
+The `uncertain` class cannot be won by construction: `classify` has no such output,
+so every line an annotator could not type counts as a failure. One per set.
+
+The formula class was the largest one with a clean fix available. The existing test
+is the share of non-letters, which misses short formulas carrying function names:
+`T(n) = 3n + 2 log n` is 0.46 non-letters. The rule added: a line with two or more
+operators (`=`, `<`, `>`, `+`, `-`, `*`, `/`, `^`) is a symbol.
+
+| Page set | Before | After |
+| --- | --- | --- |
+| fitted pages | 60/65 = 0.923 | 61/65 = 0.938 |
+| second renderer | 27/33 = 0.818 | 27/33 = 0.818 |
+| third renderer | 13/20 = 0.650 | 13/20 = 0.650 |
+| fourth renderer | 21/26 = 0.808 | 21/26 = 0.808 |
+| fifth renderer | 13/23 = 0.565 | 15/23 = 0.652 |
+| all five | 134/167 = 0.802 | 137/167 = 0.820 |
+
+No set lost a line.
+
+What this round also found, and could not fix: the same text is labelled two ways in
+two sets. `load factor = entries / buckets` is a `symbol` on the fifth set and a
+`bullet` on the third. One such conflict exists across the five sets, so the ceiling
+it puts on these numbers is small, but it means the symbol class cannot be cleaned up
+by rule alone: two of the lines the operator rule would re-type are labelled bullets
+in the third set.
+
+Honest framing of the denominators: one line per independent set is labelled
+`uncertain`, and the classifier can never produce that label, so it is a guaranteed
+failure. Counting only lines with a decidable label, the same run reads 27/32 =
+0.844, 13/19 = 0.684, 21/25 = 0.840 and 15/22 = 0.682. Both numbers are published;
+the headline stays as labelled.

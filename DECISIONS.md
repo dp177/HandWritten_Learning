@@ -1823,3 +1823,28 @@ treat the fifth-set number as post-hoc, not as a clean hold-out.
 **What it does not solve.** Written markers on pages where the same marker shape
 repeats: two "e.g." examples on one page would both be read as bullets. Recognising the
 marker token itself is still the real fix.
+
+## D64. Two operators make a formula, and the decidable-only denominators are published (2026-12-27, round 37)
+
+**Context.** The planned marker-alphabet step was dropped after the failure taxonomy:
+28 failures over the four independent sets, of which the largest clean class was
+formulas typed as prose, bullet or numbered (4), and the largest class overall was
+lines labelled `uncertain` (4), which `classify` cannot produce.
+
+**Choice.** A line carrying two or more operators (`=`, `<`, `>`, `+`, `-`, `*`, `/`,
+`^`) is a symbol, in addition to the existing share-of-non-letters test. Measured:
+fitted 60/65 to 61/65, second 27/33 unchanged, third 13/20 unchanged, fourth 21/26
+unchanged, fifth 13/23 to 15/23. No set lost a line. Log:
+`eval/formula-operators-2026-12-27.log`.
+
+**Also published.** A second set of denominators that excludes the one `uncertain`
+line per independent set, because a label the classifier cannot emit is a guaranteed
+failure and inflates every layout number. Both readings now appear in the README.
+
+**Known limit, measured.** The same text is labelled two ways across sets:
+`load factor = entries / buckets` is a symbol on the fifth set and a bullet on the
+third. One conflict exists, so the ceiling is small, but the symbol class cannot be
+cleaned up by rule alone.
+
+**What would reopen it.** A real notebook page, where the writer's own conventions
+settle which of those two labels is right.

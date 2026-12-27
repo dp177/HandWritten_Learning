@@ -470,7 +470,7 @@ def classify(line: LineBox, text: str, body_stroke: float, use_components: bool 
     ratio = size / max(0.1, body_stroke)
     # A formula is a formula at any size: brackets and capitals make its glyph
     # heights tall, so the size bands would read it as a heading.
-    if text and _math_share(text) >= 0.5:
+    if text and (_math_share(text) >= 0.5 or _operator_count(text) >= 2):
         return "symbol"
     if ratio >= 1.50:
         return "heading"
@@ -533,6 +533,11 @@ def mark_repeated_markers(lines: list[LineBox], min_count: int = 2, tolerance: i
             line.marker_repeated = True
             flagged += 1
     return flagged
+
+
+def _operator_count(text: str) -> int:
+    """How many arithmetic or comparison operators a line carries."""
+    return sum(1 for ch in text if ch in "=<>+-*/^")
 
 
 def _shape(line: LineBox):

@@ -6,6 +6,17 @@ summary; fix this file.
 
 ## Latest round
 
+Round 37, 2026-12-27: counted the 28 remaining block-typing failures across the four
+independent sets, then fixed the largest clean class. A line with two or more operators
+is now a symbol. Fitted 60/65 to 61/65, second 27/33, third 13/20, fourth 21/26, fifth
+13/23 to 15/23, no set losing a line. The README now publishes decidable-only
+denominators as well, because one line per set is labelled `uncertain`, a label
+`classify` cannot produce. D64. Log: `eval/formula-operators-2026-12-27.log`. Next
+largest classes: six example lines typed bullet or prose, three bullets typed numbered
+or prose.
+
+## Latest round
+
 Round 36, 2026-12-27: the bullet test now requires the page to repeat the marker's ink
 shape (4x4 grid, tolerance 5 of 16 cells, minimum class of 2). Fitted 60/65 unchanged,
 second 25/33 to 27/33, third 13/20 and fourth 21/26 unchanged, fifth 10/23 to 13/23.
