@@ -2800,3 +2800,27 @@ harness losses, and it is labelled that way wherever it is quoted.
 
 **Next.** A fresh answerable set generated the same way and never used to choose a parser, if the writer row
 is still where the work is. That is the probe-family discipline applied to the writer's harness.
+
+## D104. A fresh answerable set scores 16/19, and one false rejection was a rule bug (2026-12-27, round 74)
+
+**Ran.** A new answerable set built from the eight families' untouched control sentences, which no writer,
+parser or prompt decision has touched: `fixtures/probes/writer_fresh.json`, hash `d4557e9ac22b`, 19 rows,
+each answerable by construction (its source span is in the evidence). Run once with the shipped harness.
+
+**Result.** kept 16/19 = 0.842 (0.62 to 0.94), withheld 3. The tuned 40-row set scored 30/40 = 0.750 with the
+same harness, so the tuned set was not inflating the number. Both are below the 36/40 target.
+Log: `eval/writer-fresh-2026-12-27.log`.
+
+**Rule bug found and fixed.** The withheld rows were lines that are exactly the first sentence of a
+two-sentence quote, refused because the dropped-condition rule (D88) treated the missing second sentence as a
+cut and found "if" in it. A claim that matches a sentence of the quote exactly is not a truncation; the rule
+now returns early. 15 to 16 kept, every other set and the eval unchanged.
+
+**Second guard held back.** The same bug exists in the older conditions rule. Its guard takes the fresh set to
+19/19 with every other set unchanged, but the full eval did not finish inside the run window, so it is not
+shipped: written to `patches/2026-12-27-sentence-guards.patch`, pinned by an xfail test. Round 75 applies it,
+runs the eval, and ships or rejects it on that control.
+
+**Why this matters more than the number.** Two rules were refusing correct lines because of where a sentence
+ended. Neither was visible from the tuned set, where quotes are single sentences by construction. A fresh set
+of well-formed quotes found both in one round.

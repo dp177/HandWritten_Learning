@@ -22,6 +22,19 @@ that reason alone.
 
 ## Latest round
 
+Round 74, 2026-12-27: fresh answerable set for the writer harness (D104). `fixtures/probes/writer_fresh.json`
+(hash `d4557e9ac22b`, 19 rows from the families' untouched control sentences, answerable by construction):
+kept 16/19 = 0.842 (0.62-0.94) against the tuned set's 30/40. Found and fixed a rule bug: a line that is
+exactly one sentence of a two-sentence quote was refused as a dropped condition. A second guard for the same
+bug in the conditions rule is written in `patches/2026-12-27-sentence-guards.patch` and pinned by an xfail
+test; it takes the set to 19/19 but the eval could not finish in the window, so it ships only after that
+control passes. Log: `eval/writer-fresh-2026-12-27.log`.
+
+Next: apply the held-back guard, run the full eval (extractive 17/17, control 10/10), ship or reject on that
+number, then report the answerable half at 19/19 or 16/19 accordingly.
+
+## Latest round
+
 Round 73, 2026-12-27: classified the ten withheld rows and stopped tuning the parser (D103). Five are model
 format failures (table of contents, QUOTE with no LINE), five are parser shapes (both markers on one line);
 none is the checker being strict. Marker-aware parser scored 24/40, round-71b 27/40, shipped round-71 30/40:

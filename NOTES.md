@@ -3267,3 +3267,19 @@ against.
 So the parser stays, the ten rows stay recorded as they are, and the ablation's 10/40 false rejection is
 labelled an upper bound that includes five harness losses. What would settle it is a fresh answerable set
 that no parser was chosen on, which is the next round's job.
+
+## Round 74: a fresh set found two rule bugs in one round
+
+The answerable half had been used three times by three parsers, so it could no longer choose between them.
+This round built a set from sentences no harness decision had touched, ran it once, and got 16/19 = 0.842.
+
+The number is close to the tuned set's 0.750, which is reassuring in a dull way: the harness was not
+inflating anything. What the fresh set actually bought was a bug. Every withheld row was a line that is
+exactly the first sentence of a two-sentence quote, refused because a rule read the second sentence as
+something the line had dropped and found "if" inside it.
+
+That is invisible from the tuned set, where every quote is a single sentence by construction. Two rules had
+the same flaw. I fixed one and watched the number move by one row; the second guard lifts it to 19/19 with
+everything else unchanged, and I did not ship it because the full eval would not finish inside the run
+window. It sits in a patch file with an xfail test pointing at it, which is the most honest way to leave
+unfinished work: visible, pinned, and one command from being decided.
