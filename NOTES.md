@@ -3145,3 +3145,29 @@ I said last round that the checker's marginal value is falling while the writer'
 and this round does not change that: another list, another family, another gap. The next round closes
 this one because it is cheap and it is real, and then I will argue for spending time on the writer
 instead.
+
+## Round 68b: the design review says the checker has learned enough
+
+I put the question to his ChatGPT: eight families, eight vocabularies, a new gap every time, against a
+refusal row at 0/40 for the whole run. The answer is to move to the writer and freeze the lists, and
+the reason is sharper than my own framing of it: I have shown that once a category of error is known I
+can build a rule for it, and I have not shown that the checker finds categories nobody named.
+
+It also corrected my method, which I had been pleased with. Generating a family before writing the rule
+is better than writing tests to fit a rule, but it is not held out if I saw the transformation while
+building. What I have been measuring is transformation-specific generalisation. The categories it wants
+reported separately are regression tests, transformation-aware tests, and blind semantic tests generated
+independently, and only the third would say what I have been implying.
+
+And it named the question I should have been asking: not "rules or a writer" but "at a fixed level of
+useful coverage, which architecture minimises unsupported claims". A writer that refuses everything
+scores perfectly on refusal and is worthless; a writer that generates everything has fine coverage and
+cannot be trusted.
+
+The thresholds are concrete enough to act on: refusal at least 38/40, generation at least 36/40 on
+matched answerable controls, rules worth keeping only if they cut unsupported claims by 20% relative for
+at most 2 points of extra false refusal, replicated on two course units.
+
+So the next four rounds are the writer's. The eight vocabularies stay as they are, the 0/26 family stays
+visible and unfixed, and if the 7B cannot be reached from here the row is reported unmeasured rather
+than filled with some other model's number.

@@ -2630,3 +2630,47 @@ audits unchanged. Log: `eval/side-swap-2026-12-27.log`.
 **Pattern.** Eight held-out families, eight vocabularies added, a new gap found every time. The ninth is
 0/26, the largest yet, and it is the evidence going to the design review for the question of whether the
 next rounds should keep adding lists or move to the writer's refusal row (still 0/40).
+
+## D98. The next four rounds go to the writer's refusal row, and the curated vocabularies are frozen (2026-12-27, round 68)
+
+**How the decision was taken.** The user's standing instruction is to take design decisions to his
+ChatGPT as reviewer ("Ask gpt and work tirelessly"), so the question went there: keep adding curated
+vocabularies to the rule checker, or move to the writer's refusal row? Verbatim answer saved at
+`critique/2026-12-27-writer-vs-lists.md`; conversation
+https://chatgpt.com/c/6b3108c2-b560-83e9-a6be-cf6809cf5768.
+
+**Its decision.** Move to the writer's refusal row. Freeze the eight existing vocabularies, keep the
+0/26 family visible as a known limitation, prioritise the missing-evidence refusal path, evaluate the
+actual target writer, and justify any future rule addition with blind testing and ablation.
+
+**Its reason, in its own framing.** "You have demonstrated that once you know a category of error
+exists, you can build a rule to detect it. You have not demonstrated that your checker can reliably
+identify errors belonging to unknown categories." And the question to ask instead is "at a fixed level
+of useful syllabus coverage, which architecture minimizes unsupported claims accepted into the final
+notes", because a writer that refuses everything scores perfectly on refusal and is useless.
+
+**Its acceptance thresholds** (its words: engineering targets, not established benchmarks):
+correct refusal at least 38/40 on the missing-evidence probes; correct generation at least 36/40 on 40
+matched answerable controls; rules must cut unsupported claims by at least 20% relative for at most 2
+percentage points of extra false rejection; replicated across at least two independently evaluated
+course units. "A 20% relative reduction from five errors to four is not persuasive evidence by itself."
+
+**Its methodological correction, which applies to this project's own method.** Pre-generated is not the
+same as held-out: if the transformation or examples were seen while writing the rule, the result shows
+transformation-specific generalisation, not generalisation to unknown semantic errors. It asks for
+three reported categories: regression tests, transformation-aware tests, and blind semantic tests
+generated independently. The 17/20 audit is the closest thing to the third and is too small.
+
+**Applied as follows.**
+1. The refusal path is the deliverable for the next four rounds. `missing_evidence` at 0/40 is the row
+   that gets the work, with matched answerable controls frozen before the writer changes.
+2. No new curated vocabulary unless it passes the ablation thresholds above. The eight stand as they
+   are; the 0/26 confused-term family stays visible and unfixed.
+3. If the target 7B cannot be reached from here, the row is reported unmeasured rather than filled
+   with a different model's number. A 1.5B CPU substitute is already recorded as a floor (D85) and is
+   not a stand-in.
+
+**What would make me stop.** If four rounds of writer work leave the refusal row unmeasurable for lack
+of a model, that is the finding to report, not a reason to substitute another model or to return to
+adding lists. If the writer measures well and the ablation shows the rules add nothing, the rules get
+retired rather than extended.

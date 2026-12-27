@@ -22,6 +22,19 @@ that reason alone.
 
 ## Latest round
 
+Round 68, 2026-12-27: two things. Side pairs joined the substitution vocabulary (D97): `family_v8` 1/11
+-> 11/11, `family_v9` (confused terms, generated before the change) 0/26 unchanged. Then the design
+review answered the writer-versus-lists question (D98, `critique/2026-12-27-writer-vs-lists.md`): move to
+the writer's refusal row, freeze the eight vocabularies, keep 0/26 visible, report refusal/generation/
+blind-test numbers separately. Thresholds: refusal >= 38/40, generation >= 36/40 on matched controls,
+rules worth keeping only for >= 20% relative reduction in unsupported claims at <= 2pp extra false
+rejection, on two course units.
+
+Next four rounds are the writer's refusal path. Missing_evidence 0/40 is the target; if the 7B cannot be
+reached from here, report the row unmeasured rather than substituting another model.
+
+## Latest round
+
 Round 68, 2026-12-27: side pairs joined the substitution vocabulary (D97). `family_v8` 1/11 -> 11/11;
 `family_v9` (confused terms, generated before the change) 0/26 unchanged; v2 30/30, v3 15/15, v4 24/24,
 v5 10/10, v6 9/9, v7 5/5, tuned 106/106; extractive 17/17 with nothing withheld; bad-citation 25/25
