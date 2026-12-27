@@ -147,7 +147,7 @@ are kept because what they measured changed as the sample grew.
 | Lines written on answerable evidence that then pass the verifier | 17 | 4 | 8 written |
 | First-pass supported lines, sections 3.1-3.3 | 17 | 11 | 17 / 19 claims (0.579) |
 | Lines repaired by falling back to the exact quote | 0 | 6 | — |
-| Lines withheld because no repair passed the checks | 0 | 2 | 1 with either repair path, which rescues one line and two copies for about eight model calls |
+| Lines withheld because no repair passed the checks | 0 | 2 | 1 with either repair path; the single-line difference cannot be separated from draft variance, but the copies fall from 6 to 5, which is the reason to ship it |
 | Median words per line the writer wrote itself | 0 (all copies) | 7 | — |
 | Retrieval with bge-m3, single-page recall@6 | 1.00 | 1.00 | 20 prompts |
 

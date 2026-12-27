@@ -34,10 +34,17 @@ Which rows moved, and by how much
 
 Do the repair paths still earn their extra calls?
 -------------------------------------------------
-Yes, narrowly, and only the single-attempt ones. With the shipped repair path the local
-writer keeps 17 of 19 lines and withholds 2; with either repair path it keeps 18 and
-withholds 1, and 2 of the 7 repairs are lines the model wrote rather than copied. That is
-one rescued line and two fewer copies for about eight extra model calls. The second
+Narrowly, and only the single-attempt ones, but less than the first reading of this run
+suggested. With the quote-only path the local writer keeps 17 of 19 lines and withholds 2;
+with either repair path it keeps 18 and withholds 1, and 2 of the 7 repairs are lines the
+model wrote rather than copied.
+
+Of those two differences, only one is solid. The solid one is the copies: 6 without a repair
+path against 5 with one, because two lines the model rewrote no longer have to be the
+evidence sentence. The withheld difference is a single line, and this run cannot separate it
+from the draft variance that moves claim counts between columns, so it is recorded as
+unexplained rather than as a rescue. That is why the recommendation below is to ship the
+repair for the copies it saves, not for a rescue it has not been shown to perform. The second
 attempt adds nothing: identical output to the first, for another eight calls.
 
 Recommendation: keep the append repair and make it the default; leave the second attempt
