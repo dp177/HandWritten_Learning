@@ -322,6 +322,8 @@ def part_b(settings, store: Store, writer: OW.OllamaWriter, sections: list[str],
                     settings.repair_attempt = previous_mode
                 total = result["claims"]
                 failures = len(result["withheld"]) + len(result["repaired"])
+                words = sorted(len(c.text.split()) for b in result.get("blocks", []) for c in b.claims)
+                median_words = words[len(words) // 2] if words else 0
                 row[name] = {
                     "lines": result["lines"],
                     "claims_checked": total,
@@ -330,6 +332,8 @@ def part_b(settings, store: Store, writer: OW.OllamaWriter, sections: list[str],
                     "withheld": len(result["withheld"]),
                     "repaired": len(result["repaired"]),
                     "repaired_by_model": result.get("repaired_by_model", 0),
+                    "bullet_words_median": median_words,
+                    "bullet_words_max": words[-1] if words else 0,
                     "copied": result.get("copied", 0),
                     "repair_mode": mode,
                     "refusals": len(active.refusals) if name != "extractive" else 0,
@@ -349,6 +353,8 @@ def part_b(settings, store: Store, writer: OW.OllamaWriter, sections: list[str],
                   "repaired": sum(r[name]["repaired"] for r in rows),
                   "repaired_by_model": sum(r[name]["repaired_by_model"] for r in rows),
                   "copied": sum(r[name]["copied"] for r in rows),
+                  "bullet_words_median": (sorted(r[name]["bullet_words_median"] for r in rows)[len(rows) // 2]
+                                          if rows else 0),
                   "repair_mode": rows[0][name]["repair_mode"] if rows else None,
                   "refusals": sum(r[name]["refusals"] for r in rows),
                   "uncited": sum(r[name]["uncited"] for r in rows)} for name in names}
