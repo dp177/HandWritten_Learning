@@ -1,27 +1,75 @@
 # Notes After Midterms
 
-My notes for this course stop at mid-terms. The teaching continued from a
-textbook I own. This project reads note pages, works out the shape they are
-written in and how much space each topic got, and then writes the second half from
-the textbook in that shape, with a page reference on every line.
+**The problem, in two sentences.** My lecture notes stop at mid-terms; the course carried on from a textbook I own.
+This project reads the note pages I did write, measures the shape they are in - which topics got two pages and which
+got five lines - and writes the second half from the textbook in that same shape, with a page reference and the
+quoted sentence behind every line.
 
-One thing to be clear about before anything else: the pages it has read so far are
-synthetic pages this repository drew, in the style of handwritten notes. It has
-never seen a page a person wrote. Everything measured below is measured on those
-synthetic pages, and the layout path is the part that will meet real handwriting
-first.
+**The pipeline, in one paragraph.** Uploaded page photographs are split into page spans (layout first, then the text
+that arrives alongside each page, because handwriting is not read yet). The spans are indexed and retrieved per
+section by dense, hybrid or graph search. A writer proposes one line per syllabus requirement, citing the span it
+came from. A deterministic rule engine then verifies each line against that span - quantities, bounds, negation,
+dropped conditions, qualifiers, term coverage - and the line is kept, repaired once with the rejection reason, or
+withheld. The output is a printable PDF: a contents page, one page per section with a page reference on every line,
+and a block naming the outcomes that section does not touch. No model sits in the verification path.
 
-**What it is now, as a tool.** `/upload` takes photographs of note pages, each with
-its text alongside, and returns one printable PDF for the sections you pick: a
-contents page with page numbers, then one page per section with subsection headings
-in order, a page reference on every line, borrowed lines labelled with the section
-they came from, and a block naming the syllabus outcomes that section does not touch.
-Nothing you upload is stored: the pages live only while the request runs, and the PDF
-is the only thing that survives it. It cannot read handwriting yet, so the text has to
-arrive with the page, and the page says so before you press the button.
+**Three things to know before any number below.**
 
-It is a checkpoint, not a finished product. What runs, what is measured and what
-is still missing are all listed below, including the numbers that are bad.
+1. **A kept line passed deterministic checks. It is not claimed to be semantically correct.** Measured on external
+   text the rules were never fitted to: the checker refuses 13 of 20 claims whose relation between words was changed,
+   and accepts 23 of 24 light paraphrases and 21 of 21 structural rewrites. That combination is a vocabulary limit,
+   not a safety guarantee (D110, D112, D113).
+2. **The writer numbers are a 1.5B model on a 2 GB, one-vCPU machine.** A 7B Q4_K_M file is 4.68 GB, so the 7B is a
+   hardware limit here, not a choice of quality; the model path is an argument, so a machine with 8 GB closes that
+   row with no code change (`fixtures/environment.json`, D110).
+3. **The blind and paraphrase families were pre-registered.** The generator, the corpus and the resulting probe set
+   were committed before the checker was ever run on them (`a75c3d0`, `c291fb9`, `b2da1e4`), and the generators do
+   not import `src/` (D110, D112, D113).
+
+### Numbers that hold
+
+| What | Number | Reproduce with |
+| --- | --- | --- |
+| Checker, tuned probe set (146 probes, six categories) | 106/146 = 0.726 (0.65-0.79) | `python scripts/measure_probes.py` |
+| Checker, blind family from four Wikipedia articles | 33/40 = 0.825 (0.68-0.91); controls 20/20 | `python scripts/measure_family_blind1.py` |
+| Checker, light paraphrases from six unseen articles | 23/24 accepted | `python scripts/measure_family_paraphrase1.py` |
+| Checker, structural rewrites (definition restated, sentences merged, because to so) | 21/21 accepted | `python scripts/measure_family_paraphrase_heavy.py` |
+| Held-out families v2-v8, one transformation each | all closed (40/40, 23/23, 32/32, 18/18, 17/17, 13/13, 19/19) | `python scripts/measure_family_v2.py` ... `_v8.py` |
+| Refusal on the frozen set, 40 answerable and 40 not | refused 40/40, accepted 40/40 (0.91-1.00 each) | `python scripts/measure_refusal.py` |
+| Writer, single pass (no repair) | 31/40 tuned, 13/20 fresh | `python scripts/measure_outcomes_v2.py`, `scripts/measure_repair_fresh2.py` |
+| Writer, with the repair the pipeline ships | 40/40 and 20/20 kept, of which 4 and 0 are verbatim copies | `python scripts/measure_shipped_repair.py --chatml` |
+| Ablation: which safeguard keeps unsupported lines out | refusal removes all 40; the checker alone leaves 3 | `python scripts/measure_ablation.py` |
+| Test suite | 231 passed, no skips | `pytest -q` |
+
+### Numbers that do not hold, and are published anyway
+
+| What | Number | Why it is here |
+| --- | --- | --- |
+| Contradictions that change the relation between words | 13 of 20 refused on the blind family; antonym 1/4, entity 1/4 | The rules recognise the vocabulary they were written from. This is the project's main limitation and it is measured, not hidden |
+| The local writer's section task | 0 cited lines from the shipped prompt on 3.1-3.3; 5 from a LINE/QUOTE variant, 2 of them copies | A 1.5B model ignores a prose citation rule. The variant is in the code and is not the default (D123, D124) |
+| Layout on real handwriting | never measured | Every page measured here is synthetic, drawn by this repository. This is the first thing real use will break |
+| The 7B writer | never measured | 4.68 GB model against 2.04 GB of RAM here (`fixtures/environment.json`) |
+| The checker on a family generated without reading the checker | blind1 is the closest thing, and its transformation categories were still chosen by someone who has read the rules | Stated so the "blind" claim is not read as stronger than it is |
+
+Every number above is read from a file in `runs/` by `scripts/make_results.py` and printed on
+[RESULTS.md](RESULTS.md); [SCORECARD.md](SCORECARD.md) carries the older layout, retrieval and emphasis rows with the
+command for each. A number in this file that disagrees with those is a stale number here.
+
+## What it is as a tool, and what it has actually seen
+
+`/upload` takes photographs of note pages, each with its text alongside, and returns one printable PDF for the
+sections you pick: a contents page with page numbers, then one page per section with subsection headings in order, a
+page reference on every line, borrowed lines labelled with the section they came from, and a block naming the
+syllabus outcomes that section does not touch. Nothing you upload is stored: the pages live only while the request
+runs, and the PDF is the only thing that survives it. It cannot read handwriting yet, so the text has to arrive with
+the page, and the page says so before you press the button.
+
+**Every page measured in this repository is synthetic**, drawn by the repository itself in the style of handwritten
+notes. It has never seen a page a person wrote. That is the largest single gap between what is measured here and what
+the tool claims, and it is why the layout numbers below are labelled fitted rather than validated.
+
+It is a checkpoint, not a finished product. What runs, what is measured and what is still missing are listed below,
+including the numbers that are bad.
 
 ## The problem, stated honestly
 
@@ -68,7 +116,7 @@ python -m notes_after_midterms serve      # HTTP service on 127.0.0.1:8000
 # then open http://127.0.0.1:8000/demo  (writes a section and opens it for review)
 
 make reproduce                            # install, tests, eval and all three probes
-python -m pytest -q                       # 213 tests: 203 pass, 10 skip without the model runs
+python -m pytest -q                       # 231 tests, no skips
 
 # The writer on a local model (needs ollama serve and a pulled model):
 python -m eval.refusal_probe --model qwen2.5:7b-instruct
@@ -86,15 +134,15 @@ the embedder falls back and the run report names the encoder it actually used.
 
 Re-checked from a clean clone on 2026-12-26 at head `06a6ea5`: fresh directory,
 fresh virtualenv, install from `requirements.txt` alone, then `pytest -q`, `make
-reproduce` and `make gate`. The suite printed 219 passed with no skips on
-2026-12-27 (`pytest -q`), and every number in the
+reproduce` and `make gate`. The suite printed 231 passed with no skips on
+2026-12-28 (`pytest -q`), and every number in the
 table below is what that run printed: line detection 46/46, 33/33, 20/20, 26/26;
 block typing 0.913, 0.818, 0.600, 0.731; faithfulness 17/17 extractive and 14/17
 deliberately-bad first pass, 17/17 after repair; coverage 6/10 and 7/10 with 24
 requirements and 9/10 outcomes fully covered; emphasis 8/12 exact on the shipped
 page-count rule; the gate keeping 17/20 lines with 3 withheld; retrieval unchanged. Two had
 drifted when the table was first re-checked: the faithfulness denominator is 17
-claims, not 16, and the suite is 219 tests, not 52. Both are corrected here rather
+claims, not 16, and the suite is 231 tests, not 52. Both are corrected here rather
 than dated to the old run, because a table a stranger cannot reproduce is worse
 than no table.
 

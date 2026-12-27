@@ -22,6 +22,20 @@ that reason alone.
 
 ## Latest round
 
+Round 97, 2026-12-28: the legibility pass, per main's instruction that a reviewer gives the repo five minutes. The
+README now opens with the problem in two sentences, the pipeline in one paragraph, and the three things that must be
+visible above the fold: a kept line passed deterministic checks and is not claimed semantically correct; the writer
+row is a 1.5B on a 2 GB one-vCPU box and the 7B is a hardware limit; the blind and paraphrase families were
+pre-registered before the checker saw them. Two tables follow, "numbers that hold" and "numbers that do not hold",
+each row with the command that reproduces it. The synthetic-pages warning and the tool description moved into their
+own short section rather than being lost in the rewrite; the stale 219-test figure is now 231.
+
+Standing: unchanged from round 96 (see below); suite 231 passed.
+
+Next: whatever main redirects to, or the reviewer's remaining question, which is whether any non-list check is worth
+building at all now that the vocabulary limit has three measured faces.
+
+
 Round 96, 2026-12-28: the section comparison is complete (D124). The book's second half is three sections, so
 round 95 already covered all of them: prose arm 0 kept / 17 uncited, skeleton 5 kept / 6 withheld / 4 uncited with
 2 of the 5 kept lines copied. The skeleton does **not** become the default: five lines across three sections is a
