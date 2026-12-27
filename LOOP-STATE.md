@@ -22,6 +22,22 @@ that reason alone.
 
 ## Latest round
 
+Round 81, 2026-12-27: the design question went to the reviewer and came back decided (D111, verbatim in
+`critique/2026-12-27-blind-family-limitation.md`). Keep the two list-driven rules, publish the measured
+limitation, do not build a mechanically derived dictionary (still vocabulary-dependent, and it would contaminate
+the blind corpus) and do not put a model in the verify path. The reviewer's own strongest objection: the verifier
+misses 75% of the tested antonym/entity contradictions, so the project may claim "passed the deterministic
+checks" but not "verified semantically correct". It also caught an error in my question: seven families are
+closed (v2-v8), not eight.
+
+Next, by its instruction: freeze the checker and this benchmark; measure **valid paraphrases from unseen
+sources** (false refusals), which is the missing half of the ledger before any replacement is designed.
+
+Standing: blind1 33/40 (control 20/20, number 4/4, negation 4/4, condition 3/4, antonym 1/4, entity 1/4);
+checker 106/146; families v2-v8 closed, v9 8/34 frozen; refusal 40/40 both ways; fresh 19/19; tuned 31/40;
+pre-fix 15/40; ablation A 40/40|40/40, B 31/40|3/40, C 40/40|0/40, D 31/40|0/40. Suite 216 passed.
+
+
 Round 80, 2026-12-27: the 7B hole priced in hardware, and the first blind family measured (D110). The machine is
 1 vCPU and 2.04 GB of RAM; the 7B Q4_K_M is 4.68 GB, so the 1.12 GB 1.5B is the largest model that fits and the
 floor is hardware, not a choice. `fixtures/environment.json` carries the sizes and the commands, and RESULTS.md

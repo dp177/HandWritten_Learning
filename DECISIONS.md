@@ -3009,3 +3009,31 @@ generalises.
 **Next.** The vocabulary limit now has a number, so the choice is explicit: keep it as a measured limitation
 (the review froze new vocabulary), or replace the two list-driven rules with an entailment check that does not
 need a list. The second is a design change and goes to the reviewer before any code.
+
+## D111. The reviewer's answer on the vocabulary limit: keep the rules, publish the number, and measure paraphrases next (2026-12-27, round 81)
+
+**Asked.** The design question went to the user's ChatGPT as his standing instruction requires, with the blind
+family's numbers and three options: keep the rules and disclose, replace them with a mechanically derived
+polarity dictionary, or put a small local model in the verify path as a second opinion. Answer saved verbatim in
+`critique/2026-12-27-blind-family-limitation.md` (conversation `6b314717-f944-83e8-9196-81cbcaf4208b`).
+
+**Decision: option (a), keep the two list-driven rules and publish the measured limitation.** Its reasons:
+a mechanically derived dictionary is still vocabulary-dependent, so it changes how the list is built without
+removing the limit, and deriving it from the blind corpus would contaminate that corpus; a model in the verify
+path would trade the project's actual advantage (deterministic, inspectable, no model judgement) for a new class
+of semantic error, and belongs at most as a separately reported baseline.
+
+**The strongest argument against it, which the reviewer gave itself:** the verifier knowingly misses 75% of the
+tested antonym and entity contradictions, and for a study-notes tool that means a student can be handed a wrong
+definition marked verified. So the review draws the distinction the page now has to keep: *passed the
+deterministic checks* is not *verified semantically correct*, and the project may claim only the first.
+
+**Its one correction to my question.** I wrote "eight closed held-out families" and listed seven scores. The
+count is seven closed (v2-v8) and one frozen (v9). The question was wrong, not the repo; noted here so the
+error is not carried forward.
+
+**Next, by the review's instruction.** Freeze the checker and this benchmark, and spend the next evaluation round
+on **valid paraphrases from unseen sources** rather than another contradiction family: how much semantic
+variation does the checker accept before it starts refusing supported claims? That is a false-refusal
+measurement on the other side of the ledger, and it is the number the review says must exist before any more
+conservative replacement is designed.
