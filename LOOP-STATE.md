@@ -599,3 +599,27 @@ refuses 12 of 20 answerable requirements, and the prompt variants that helped we
 before the ceiling change, so re-measure the best variant (restate) at the shipped ceiling;
 (2) the repair default change needs a test that the shipped configuration withholds one
 fewer line. Prefer (1): it is the larger number.
+
+## Round 31 (2026-12-27, head 328b6b7)
+
+Base against restate under the shipped ceiling. Record:
+`eval/prompt-variants-at-shipped-ceiling-2026-12-27.log`.
+
+  variant   absent      top six refused   answer-last refused   writer task
+  base      0/20 cited  12/20 (0.60)      13/20 (0.65)          11/19 (0.579)
+  restate   0/20 cited   9/20 (0.45)      10/20 (0.50)           8/15 (0.533)
+
+The restate advantage survives the ceiling change (19 refusals against 25 over 40 answerable
+probes, 11 supported against 7) and the section task still prefers base. Pipeline keeps base;
+the probe's recommended variant is restate at one extra call per probe. The CLI default stays
+base so older logs keep their meaning.
+
+Also shipped: the append repair is now the default (D59), with tests pinning the default and
+the wiring, and the log corrected to say which part of its gain is solid (the copies, 6 to 5)
+and which is a single unexplained line.
+
+Next: the refusal probe refuses 19 of 40 answerable requirements even at its best, which is
+the largest number left. Two candidates: a two-step prompt that asks the model first whether
+the evidence answers the requirement and then to write only if it said yes (a cheap
+self-check), or giving the probe the same requirement restatement plus an explicit "answer if
+any line states the fact, even partly". Try the self-check first and report both groups.

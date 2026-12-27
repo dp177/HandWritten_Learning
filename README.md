@@ -196,7 +196,12 @@ differences pinned by tests so each variant changes only what it claims to.
 Restating the requirement first is the only variant that improves both answerable
 groups at once: 19 refusals instead of 25 over the 40 answerable probes, and 11 of
 its written lines pass the verifier instead of 7, with the absent-evidence group
-still at 0 of 20 cited. It costs a second model call per probe. Putting the evidence
+still at 0 of 20 cited. Re-measured on 2026-12-27 under the shipped
+word ceiling, the same gap holds (19 refusals against 25, 11 supported against 7), so the
+variant is not an artefact of the old ceiling. The pipeline still keeps the base prompt,
+because on the section task restate writes fewer lines and supports fewer of them
+(8 of 15 against 11 of 19); the probe's recommended variant is restate, at one extra model
+call per probe. It costs a second model call per probe. Putting the evidence
 before the refusal rule is a clean negative: the model refuses more, 14 and 17 of 20.
 Twenty probes per group means a two- or three-probe difference is inside noise, so
 the conclusion rests on the direction holding in both groups, not on either alone.

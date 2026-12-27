@@ -54,7 +54,7 @@ export PYTHONPATH=src
 | Local model, answer ranked last in the evidence | refused 13/20, 3 of 7 written lines passed | same, paired group |
 | Prompt variant: answer criteria stated | refused 10/20 and 12/20 over the two answerable groups, 5 and 4 supported | `--prompt-variant answer_criteria`, see `eval/prompt-variants-2026-12-27.log` |
 | Prompt variant: evidence before the refusal rule | refused 14/20 and 17/20, 3 and 1 supported (worse) | `--prompt-variant refusal_last` |
-| Prompt variant: restate the requirement first | refused 9/20 and 10/20, 6 and 5 supported (best on the probe) | `--prompt-variant restate` |
+| Prompt variant: restate the requirement first | refused 9/20 and 10/20, 6 and 5 supported at the shipped ceiling; the section task goes the other way at 8/15 against 11/19 | `--prompt-variant restate`, `eval/prompt-variants-at-shipped-ceiling-2026-12-27.log` |
 | Model repair attempt, free rewrite | 1 of 8 first-pass failures repaired by the model, first pass unchanged at 7/15 | `NOTES_REPAIR_ATTEMPT=model`, `eval/repair-modes-2026-12-27.log` (the earlier 0 of 8 was a measurement bug) |
 | Model repair attempt, append only | 3 of 8 repaired by the model, first pass unchanged at 7/15 | `NOTES_REPAIR_ATTEMPT=append` |
 | Copied share, local writer on 3.1-3.3 | 6 of 13 kept lines are the evidence sentence verbatim; 5 with the append repair | `eval/repair-modes-2026-12-27.log` |

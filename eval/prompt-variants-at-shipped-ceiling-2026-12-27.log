@@ -1,0 +1,40 @@
+Base against restate under the shipped ceiling, 2026-12-27
+==========================================================
+
+Why. The prompt variants were measured before the word ceiling changed to the notes'
+median. This run repeats the two that matter at the shipped ceiling, both full runs in one
+session, fresh clone at 328b6b7, free T4 x2.
+
+Printed by the runs
+-------------------
+  variant   absent evidence   control top six        control answer last     writer task
+  base      cited 0/20        refused 12/20 (0.60)   refused 13/20 (0.65)    11/19 (0.579)
+            refused 20/20     supported 4/20         supported 3/20          6 repaired, 2 withheld,
+                                                                              6 copied, median 7 words
+  restate   cited 0/20        refused  9/20 (0.45)   refused 10/20 (0.50)     8/15 (0.533)
+            refused 20/20     supported 6/20         supported 5/20          5 repaired, 2 withheld,
+                                                                              5 copied, median 9 words
+
+  model calls 102 for base, 126 for restate; model time 98 s against 147 s
+
+What this says
+--------------
+The restate advantage survives the ceiling change and is if anything larger: over the two
+answerable groups it refuses 19 of 40 requirements against base's 25, and it produces 11
+supported lines against 7. Absent evidence stays at 0 of 20 cited in both, so nothing is
+bought by writing bad lines.
+
+The section task still goes the other way, as it did in round 14: restate writes 15 claims
+where base writes 19 and gets 8 through the first pass against 11. So the two paths want
+different prompts, and there is no contradiction: the one-line probe asks for a single
+answer or a refusal, while the section task asks for a fixed number of lines and a refusal
+is not what it needs.
+
+Decision: the pipeline keeps the base prompt; the probe's recommended variant is restate,
+because the probe exists to measure the writer's refusal behaviour at its best rather than
+its worst. The CLI default stays base so that a log which does not name a variant means
+what it meant before; every run here names its variant in the report.
+
+Cost: one extra model call per probe, 126 against 102 calls, 147 s against 98 s of model
+time. Recorded rather than hidden, because a reader comparing totals across logs will see
+it.
