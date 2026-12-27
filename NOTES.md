@@ -2965,3 +2965,40 @@ code is the kind of thing this project keeps finding and having to take back.
 Two rounds in a row now the winning move was reading the individual failing cases first. Negation was
 a quantifier flip; wrong_entity is a one-word structure substitution. Neither was visible from the
 aggregate, and both would have been "fixed" wrongly by a rule written from the category name.
+
+## Round 60: the claim was the quote with the qualifier cut out
+
+All six accepted dropped_condition probes are the same shape: the quote with a clause deleted, and
+the deleted clause is the one carrying the bound. "A binary tree with n nodes has height" against a
+quote that ends "at least floor(log2 n) and at most n minus one".
+
+Deletion keeps word order, which is the whole handle: the claim's words are a subsequence of the
+quote's, so the rule recovers exactly what was cut and asks whether it held a qualifier or a number.
+If it did, the verdict is insufficient rather than contradicted, because the claim is broader than
+its evidence, not opposed to it. That distinction is the difference between "your notes say the
+opposite" and "your notes did not say that much", and the second is what a student needs to see.
+
+dropped_condition 10/16 to 16/16, claim probes 99/106 to 105/106, all probes 99/146 to 105/146, and
+nothing else moved. The extractive writer, which copies spans whole and therefore emits only full
+quotes, stays 17/17 with nothing withheld, which is the check that this rule cannot fire on the
+shipped path.
+
+Three rounds, three categories, one pattern: every one of these was a fixture-shaped failure that the
+category name hid. Negation was a quantifier flip, wrong_entity was a one-word structure swap,
+dropped_condition is a deletion whose cut carried the bound. None of the three rules would have been
+written correctly from the category name alone, and each one needed the individual cases read first.
+
+What remains is one inverted_ratio case and the writer's row, which needs the 7B.
+
+### The two guards this rule needed
+
+The first version of the dropped-condition rule broke four existing tests, and both causes are the same
+mistake. First, it ran before the prohibition and conditional checks, so it answered insufficient where
+the correct verdict was contradicted, and it stole a reason string another rule owns; it now runs last,
+before coverage. Second, it rejected "The cost does not grow with the number of elements." against a
+quote that adds "because no scanning is required", which is the opposite of a failure: dropping a
+reason leaves a smaller claim, and a smaller claim is supported. A cut introduced by because, since,
+so, as, which, that or whereby is now ignored.
+
+Both were caught by tests written in earlier rounds. The probe set went up either way, which is the
+eighth time in this project a control caught what the headline number approved.

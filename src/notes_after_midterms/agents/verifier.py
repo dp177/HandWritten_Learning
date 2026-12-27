@@ -217,6 +217,60 @@ def _entity_swap(claim_text: str, quote: str) -> dict:
             "overlap": round(overlap, 3)}
 
 
+# Words that carry a condition or a bound. A claim that drops one of these from its quote says
+# more than the quote does, which is the failure the dropped_condition probes encode: the claim is
+# the quote with a clause cut out, and the cut clause held the qualifier.
+CONDITION_WORDS = {
+    "at least", "at most", "no more than", "not more than", "twice", "every", "each", "some",
+    "only", "if", "when", "unless", "provided", "requires", "required", "must", "may", "can",
+    "exactly", "always", "never", "all", "any", "within", "up to", "minus",
+}
+
+
+def _dropped_condition(claim_text: str, quote: str) -> dict:
+    """The claim is a truncation of the quote and the truncated part carried a qualifier.
+
+    Deletion keeps word order, so a claim whose words are a subsequence of the quote's is a cut
+    quote rather than a paraphrase. What was cut is recovered and checked for a condition word or a
+    number: losing "at most twice log2 of n plus one" from a sentence about height turns a bound
+    into an unsupported assertion.
+    """
+    claim_words = re.findall(r"[a-z0-9]+", claim_text.lower())
+    quote_words = re.findall(r"[a-z0-9]+", quote.lower())
+    if not claim_words or len(claim_words) >= len(quote_words):
+        return {"truncation": False}
+    positions: list[int] = []
+    cursor = 0
+    for word in claim_words:
+        while cursor < len(quote_words) and quote_words[cursor] != word:
+            cursor += 1
+        if cursor == len(quote_words):
+            return {"truncation": False}
+        positions.append(cursor)
+        cursor += 1
+    removed: list[str] = []
+    previous = -1
+    for position in positions:
+        removed.extend(quote_words[previous + 1 : position])
+        previous = position
+    removed.extend(quote_words[previous + 1 :])
+    if not removed:
+        return {"truncation": False}
+    removed_text = " ".join(removed)
+    # A cut that is an explanatory clause narrows the claim instead of broadening it: "The cost does
+    # not grow with n" is fully supported by a quote that adds "because no scanning is required".
+    # Dropping the reason leaves a smaller claim, which is what the earlier test that caught this
+    # version of the rule was pinning.
+    if removed[0] in {"because", "since", "so", "as", "which", "that", "whereby"}:
+        return {"truncation": False, "removed": removed_text[:80]}
+    qualifier = [w for w in CONDITION_WORDS if w in removed_text]
+    digits = [w for w in removed if w.isdigit()]
+    if qualifier or digits:
+        return {"truncation": True, "removed": removed_text[:80],
+                "qualifier": (qualifier or digits)[0]}
+    return {"truncation": False, "removed": removed_text[:80]}
+
+
 def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Verdict:
     checks: dict = {}
 
@@ -449,6 +503,15 @@ def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Ve
             and any(h in low_quote_pad for h in QUOTE_HEDGES):
         return Verdict(claim.claim_id, "contradicted",
                        "the claim states a universal where the quote hedges", checks)
+
+    # -- dropped condition ---------------------------------------------------
+    # A claim that is its quote with the qualifier cut out asserts more than the quote states.
+    dropped = _dropped_condition(claim_text, quote)
+    checks["dropped_condition"] = dropped
+    if dropped.get("truncation"):
+        return Verdict(claim.claim_id, "insufficient",
+                       f"claim drops '{dropped['removed']}' from the quote, including "
+                       f"'{dropped['qualifier']}'", checks)
 
     # -- coverage ----------------------------------------------------------
     claim_words = {_stem(w) for w in _words(claim_text)}

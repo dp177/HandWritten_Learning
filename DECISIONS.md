@@ -2400,3 +2400,32 @@ it is invisible, and the probe set contains no such case. The 30/30 is about thi
 
 **What would reopen it.** A supported or control case the rule rejects, or an entity-swap probe
 outside the set.
+
+## D88. A truncated quote that drops its qualifier is insufficient evidence (2026-12-27, round 60)
+
+**Context.** dropped_condition was 10/16. All six failures are the quote with a clause cut out, and
+the cut clause carried the bound ("at least floor(log2 n)", "at most twice log2 of n plus one").
+
+**Rule.** If the claim's words form a subsequence of the quote's (deletion preserves order) and the
+recovered cut contains a condition word or a number, the verdict is INSUFFICIENT: the claim asserts
+more than the quote states. Not CONTRADICTED, because the claim is broader than its evidence rather
+than opposed to it.
+
+**Result.** dropped_condition 10/16 to 16/16; claim probes 99/106 to 105/106 (0.991); all probes
+99/146 to 105/146 (0.719). Supported 40/40, extractive 17/17 with nothing withheld, naive 14/17 then
+17/17, bad-citation 25/25 with control 10/10, audits unchanged. Log:
+`eval/dropped-condition-2026-12-27.log`.
+
+**Positive control.** The extractive writer copies spans whole, so every line it emits is a full
+quote; if this rule fired on the shipped writer, the 17/17 would break. It does not.
+
+**What is left on the claim probes.** One inverted_ratio case out of eight. The 40 missing_evidence
+probes are the writer's row: the extractive writer cannot refuse, and refusal rate is what the 7B
+model row is for.
+
+**Two guards, added after the first version broke four existing tests.** (a) The check now runs last,
+before the coverage check, so a more specific rule (prohibition, condition) speaks first; before, it
+answered INSUFFICIENT where CONTRADICTED was correct. (b) A cut introduced by because, since, so, as,
+which, that or whereby is ignored, because dropping a reason narrows a claim rather than broadening
+it: "The cost does not grow with n" is fully supported by a quote that adds "because no scanning is
+required". Both were caught by tests from earlier rounds; the probe set rose either way.

@@ -1,0 +1,49 @@
+# Round 60: the dropped condition, the last soft spot on the probe set
+
+Six of the 16 dropped_condition probes were accepted. All six are the quote with a clause cut out,
+and the cut clause is the one carrying the qualifier:
+
+    quote: A binary tree with n nodes has height at least floor(log2 n) and at most n minus one.
+    claim: A binary tree with n nodes has height
+    quote: Its height is at most twice log2 of n plus one, so search stays O(log n).
+    claim: Its height is so search stays O(log n).
+
+Deletion keeps word order, so the claim's words are a subsequence of the quote's. The rule finds that
+subsequence, recovers what was cut, and checks the cut for a condition word (at least, at most, twice,
+every, each, only, if, when, requires, within, minus, ...) or a number. If the cut carried one, the
+claim asserts more than the quote states, and the verdict is INSUFFICIENT rather than CONTRADICTED:
+the claim is broader than its evidence, not opposed to it.
+
+| Probe category | n | Round 59 | Round 60 |
+| --- | --- | --- | --- |
+| supported | 40 | 40 | 40 |
+| dropped_condition | 16 | 10 | 16 |
+| inverted_ratio | 8 | 7 | 7 |
+| wrong_entity | 30 | 30 | 30 |
+| negation | 12 | 12 | 12 |
+| all claim probes | 106 | 99 (0.934) | 105 (0.991) |
+| all probes | 146 | 99 (0.678) | 105 (0.719) |
+
+Nothing else moved: extractive 17/17 (0 withheld), naive 14/17 first pass then 17/17 after repair,
+bad-citation probe 25/25, control 10/10, checker audits 12/12, 11/12, 17/20.
+
+Two guards were added after the first version broke four existing tests, and both failures are worth
+recording because they are the same mistake in different clothes:
+
+1. Placed before the prohibition and conditional checks, the rule answered INSUFFICIENT where the
+   correct verdict was CONTRADICTED, and it shadowed the "the quote is conditional on ..." reason that
+   another rule owns. It now runs last, before the coverage check, so a more specific rule speaks first.
+2. It rejected "The cost does not grow with the number of elements." against a quote that adds
+   "because no scanning is required". Dropping a reason narrows a claim instead of broadening it, so a
+   cut introduced by because, since, so, as, which, that or whereby is now ignored.
+
+Both were caught by tests written in earlier rounds, not by the probe set: the probe set went up either
+way. That is now the seventh and eighth time a control caught something the headline number approved.
+
+The positive control that matters here is the extractive writer: it copies spans whole, so every one
+of its 17 lines is a full quote and must never be read as a truncation. It stays 17/17 with nothing
+withheld, which is the check that this rule cannot fire on the shipped writer.
+
+What is left on the claim probes is one inverted_ratio case out of eight, and the 40 missing_evidence
+probes, which are the writer's row and not the checker's: the extractive writer cannot refuse, and the
+refusal rate is what the 7B model row is for.

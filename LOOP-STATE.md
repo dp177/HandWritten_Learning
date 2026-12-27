@@ -6,6 +6,15 @@ summary; fix this file.
 
 ## Latest round
 
+Round 60, 2026-12-27: dropped-condition rule (D88): a claim whose words are a subsequence of its
+quote's, with the cut carrying a qualifier or number, is INSUFFICIENT. dropped_condition 10/16 ->
+16/16; claim probes 105/106 = 0.991; all probes 105/146 = 0.719. Supported 40/40, extractive 17/17
+with nothing withheld, control 10/10, audits unchanged. Log: `eval/dropped-condition-2026-12-27.log`.
+Remaining: one inverted_ratio case out of eight; the 40 missing_evidence probes are the writer's row
+and need the 7B; the entity set is a closed list of twelve and wants extending.
+
+## Latest round
+
 Round 59, 2026-12-27: entity-swap rule (D87), closed set of twelve structures plus a 0.6 overlap
 guard. wrong_entity 25/30 -> 30/30; claim probes 99/106 = 0.934; all probes 99/146 = 0.678. Supported
 40/40, control 10/10, audits 12/12, 11/12, 17/20, faithfulness all unchanged. Log:
