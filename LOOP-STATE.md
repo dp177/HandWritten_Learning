@@ -22,6 +22,20 @@ that reason alone.
 
 ## Latest round
 
+Round 76, 2026-12-27: `RESULTS.md` is generated from the run files by `scripts/make_results.py` (D106). The
+first run found a stored bug: the tuned set's interval read [0.193, 0.68] for 106/146 because the model-row
+printing reassigned `lo`/`hi`; it now stores [0.649, 0.792] and a test pins it. RESULTS.md is the page to
+trust; README holds the per-change table and LOOP-STATE the working state, and both should agree with it.
+
+Standing: writer answerable half 19/19 (fresh, used twice) and 30/40 (tuned); unanswerable half 40/40 refused;
+ablation A 40/40, B 1/40, C 0/40, D 0/40; checker tuned 106/146 with 40/40 supported; families v2-v8 perfect,
+v9 8/34 frozen.
+
+Next: reconcile README and LOOP-STATE against RESULTS.md, then a third fresh answerable set (blind) or the 7B
+if a GPU becomes reachable.
+
+## Latest round
+
 Round 75, 2026-12-27: the held-back sentence guard passed every control and shipped (D105). Fresh answerable
 set 16/19 -> 19/19 (interval 0.83-1.00); tuned 106/146, families v2 40/40, v5 18/18, v9 8/34 unchanged;
 extractive 17/17 with nothing withheld, naive 14/17 then 17/17, bad-citation 25/25 with control 10/10, audits

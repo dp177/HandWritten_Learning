@@ -85,6 +85,9 @@ def main() -> None:
     total = len(probes)
     correct = sum(v["correct"] for v in summary.values())
     lo, hi = wilson(correct, total)
+    # Kept under its own names: the model-row block below reassigns lo/hi for every category it prints, and
+    # the stored interval for the whole set was silently taking the model's last category instead (round 76).
+    pipeline_interval = [round(lo, 3), round(hi, 3)]
     print(f"{'all':18}{total:>4}{correct:>9}{total - correct:>7}  {lo:.2f} to {hi:.2f}")
     # The model row, when a model has answered the same probes. It is a fixture from a
     # separate run, so it is printed under its own heading and never folded into the
@@ -111,7 +114,7 @@ def main() -> None:
     OUT.write_text(json.dumps({"hash": payload["hash"], "summary": summary,
                                "model_row": model_payload,
                                "overall": {"n": total, "correct": correct,
-                                           "interval": [round(lo, 3), round(hi, 3)]},
+                                           "interval": pipeline_interval},
                                "detail": detail}, indent=1) + "\n")
 
 

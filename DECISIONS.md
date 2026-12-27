@@ -2847,3 +2847,23 @@ so the set is now tuned as well. The claim is limited to: 16/19 to 19/19 on a se
 other control intact. A third fresh set is what would confirm it, and the review's own standard (report
 regression, transformation-aware and blind tests separately) says this number belongs in the second category,
 not the third.
+
+## D106. RESULTS.md is generated from the run files, and generating it found a stored interval that belonged to the wrong row (2026-12-27, round 76)
+
+**Change.** `scripts/make_results.py` reads `runs/*.json`, `runs/*.jsonl` and the fixture hashes and emits
+`RESULTS.md`: the writer row, the ablation, the checker's tuned set and held-out families, and a section on
+what is not measured. Nothing in it is typed by hand, and intervals are recomputed from the counts rather than
+read from a file.
+
+**Bug found by the first run of it.** The tuned probe set's stored `overall.interval` read `[0.193, 0.68]` for
+106/146. `scripts/measure_probes.py` printed the model row after computing that interval and reassigned
+`lo`/`hi` for every model category it printed, so the pipeline's interval was written from the model's last
+category (negation, 5/12). Fixed: the pipeline interval is captured under its own name, the file now stores
+`[0.649, 0.792]`, and a test pins it.
+
+**Why this mattered.** The wrong interval had been sitting in the artefact since round 57 and was copied into
+no message only because I quoted the printed line rather than the file. A number in a file that contradicts its
+own counts is exactly the failure a generated results page is for.
+
+**Standing.** `RESULTS.md` is the single page a reader or a successor should trust; README keeps the
+per-change table, LOOP-STATE keeps the working state, and both must agree with it.

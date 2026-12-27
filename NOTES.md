@@ -3301,3 +3301,19 @@ first time in this run that work on the writer's side changed the checker.
 The number itself needs the caveat it has in D105: nineteen rows, interval 0.83 to 1.00, and the set has now
 been used twice, so it is transformation-aware rather than blind by the review's own taxonomy. A third fresh
 set is what would confirm it.
+
+## Round 76: one page, and the wrong interval it found
+
+Sixty-plus measurements across two days, and the caveat for each one is easy to lose between files. So
+`scripts/make_results.py` now reads the stored run files and emits `RESULTS.md`: the writer row, the ablation,
+the checker's tuned set and held-out families, and a section listing what is not measured. Nothing in it is
+typed by hand.
+
+The first run of it caught a real bug. The tuned probe set's stored interval read [0.193, 0.68] for 106/146,
+which is arithmetically impossible. `measure_probes.py` printed the model row after computing that interval
+and reassigned `lo`/`hi` for every model category, so the pipeline's interval was written from the model's last
+category, negation, 5 of 12. It had been wrong since round 57.
+
+That is the best argument for the page I can make: the number was in the repo, in a file, contradicting its
+own counts, and no amount of care in the messages I wrote would have caught it, because I was quoting the
+printed line rather than the file.

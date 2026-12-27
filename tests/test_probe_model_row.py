@@ -31,3 +31,16 @@ def test_the_rule_beats_the_model_on_entity_swaps_and_the_model_beats_it_on_one_
     assert model["inverted_ratio"]["correct"] >= rule["inverted_ratio"]["correct"]
     assert "model row:" in out.stdout and "not the pipeline" in out.stdout
     assert baseline["model_row"]["n"] == 106
+
+
+def test_the_stored_interval_belongs_to_the_whole_set_not_the_model_row():
+    """Round 76: printing the model row reassigned the lo/hi used for the stored interval, so the file
+    carried the model's last category (negation, 5/12) as the pipeline's 95% interval for 106/146."""
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    baseline = json.loads((root / "runs" / "probes-baseline.json").read_text())
+    lo, hi = baseline["overall"]["interval"]
+    correct, total = baseline["overall"]["correct"], baseline["overall"]["n"]
+    assert 0.60 < lo < 0.70 and 0.74 < hi < 0.84, (lo, hi, correct, total)
