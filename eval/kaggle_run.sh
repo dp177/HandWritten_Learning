@@ -40,10 +40,6 @@ ollama list
 
 cd "$REPO" || exit 1
 export PYTHONPATH=src:.
-# Three word ceilings, writer task only (the probe rows do not depend on the ceiling,
-# and running them three times would triple the session for no new information).
-for ceiling in 8 7 22; do
-  echo "== word ceiling $ceiling"
-  python3 -m eval.refusal_probe --model qwen2.5:7b-instruct --skip-retrieval --skip-probes \
-    --word-ceiling "$ceiling" --out "runs/ceiling-$ceiling"
-done
+# One full run at the shipped ceiling (the notes' bullet median, taken from the style
+# profile), so every local-model number in the README comes from the same run.
+python3 -m eval.refusal_probe --model qwen2.5:7b-instruct --skip-retrieval
