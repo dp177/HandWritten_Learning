@@ -3208,3 +3208,22 @@ parser accepts whatever comes back instead of taking the first sentence and disc
 That is the difference between a number that says "the writer is bad" and one that says "the writer is
 unmeasured and my harness is blunt". The second is closer to the truth at 1.5B, and fixing the harness is
 next before blaming the model.
+
+## Round 71: half the gap was mine
+
+Same 40 rows, same checker, same model, better harness: the writer cites its own sentence and the parser
+takes one line. Kept goes from 15/40 to 30/40. That is the single largest movement this run has produced,
+and none of it came from a rule or a model change.
+
+The remaining 10 failures are the model's: 5 contradicted, 5 insufficient. And a number that explains
+them: only 14 of 40 replies carried a quote that appears verbatim in the evidence, so 26 fell back to the
+heuristic. A 1.5B model cannot reliably copy one sentence out of a page, and the target row needs a model
+that can.
+
+I also tried a second parser change that looked obviously right, letting a bare quotation count as the
+line. On the stored replies it scored 27/40, three worse than the parser it was meant to fix, so it was
+rejected. Storing every reply made that a two-minute experiment instead of a re-run, and it is the first
+time in this run a rejected change cost nothing.
+
+The lesson I want to keep: when a number is bad, the first question is whether the harness is measuring
+the thing. Here half of it was not.

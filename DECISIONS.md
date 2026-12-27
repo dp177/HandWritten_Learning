@@ -2728,3 +2728,25 @@ too strict: every well-formed output was kept.
 
 **Next.** Writer emits its own quote and one line; parser takes the first sentence; then re-measure the
 same frozen rows so the two numbers are comparable.
+
+## D101. The harness was half the gap: kept 15/40 to 30/40 with the model unchanged, and a second parser change rejected (2026-12-27, round 71)
+
+**Change.** The writer is asked for `LINE:` and `QUOTE:` in one reply; the parser takes the first real
+sentence and drops a preamble; the model's own quote is used when it appears verbatim in the evidence,
+with the word-overlap heuristic as fallback. Rows, checker, set (`41b8f13a909d`) and model unchanged.
+
+**Result.** kept 15/40 to 30/40, withheld 25 to 10, against a target of 36/40. Of the 10 withheld: 5
+contradicted, 5 insufficient. Only 14 of 40 replies carried a quote that appears verbatim in the evidence;
+the other 26 fell back to the heuristic. Log: `eval/refusal-outcomes-v2-2026-12-27.log`.
+
+**Rejected change.** A second parser rule (a reply that quotes instead of writing a line has still produced
+a usable line, so keep the quotation) scored 27/40 on the same stored replies, three worse than the parser
+it was meant to improve. Rejected on its number; `scripts/reparse_outcomes.py` keeps the experiment free and
+repeatable from stored replies.
+
+**What it means.** The harness accounted for half the gap and the rest is the model: a 1.5B on CPU now sits
+six rows from a target written for a 7B, and every remaining failure is the model's (a verbatim citation
+two times in three is beyond it). The row needs a model that copies and formats reliably, which is the 7B.
+
+**Next.** No more harness changes without a measured reason. The remaining levers are the model, or the
+review's ablation (writer alone, writer plus refusal, writer plus checker, both) on the same frozen rows.

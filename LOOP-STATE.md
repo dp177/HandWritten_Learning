@@ -22,6 +22,18 @@ that reason alone.
 
 ## Latest round
 
+Round 71, 2026-12-27: harness fixed and the row re-measured (D101). Writer emits `LINE:`/`QUOTE:`, parser
+takes one line, model's own quote used when verbatim in the evidence: kept 15/40 -> 30/40, withheld 25 ->
+10 (target 36/40), model unchanged. 10 remaining failures are the model's (5 contradicted, 5 insufficient);
+only 14 of 40 citations were verbatim, 26 heuristic fallbacks. A second parser change scored 27/40 and was
+rejected (`scripts/reparse_outcomes.py` replays stored replies for free). Log:
+`eval/refusal-outcomes-v2-2026-12-27.log`.
+
+Next: no more harness changes without a measured reason. Either the review's ablation (writer alone, writer
++ refusal, writer + checker, both) on the same frozen rows, or a statement that the row needs the 7B.
+
+## Latest round
+
 Round 70, 2026-12-27: three-way outcomes on the frozen refusal set (D100). Unanswerable half refused
 40/40; answerable half kept 15/40, withheld 25/40 (target 36/40), Qwen2.5-1.5B Q4 CPU. Cause from the
 rows: 37 of 40 outputs are multi-sentence despite the instruction and 17 carry a preamble; all 3

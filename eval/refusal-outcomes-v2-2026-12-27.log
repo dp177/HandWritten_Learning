@@ -1,0 +1,38 @@
+# Round 71: the harness was half the gap, and a second parser change was rejected
+
+Round 70 measured 15/40 kept on the answerable half with a harness that assigned each line's quote by
+word overlap and accepted whatever text came back. This round fixes the harness before blaming the model:
+the writer is asked for `LINE:` and `QUOTE:` in one reply, the parser takes the first real sentence, and
+the model's own quote is used when it appears verbatim in the evidence.
+
+Same 40 rows, same checker, same set (hash `41b8f13a909d`), same model.
+
+| Harness | Kept | Withheld | Notes |
+| --- | --- | --- | --- |
+| round 70: heuristic quote, no format instruction | 15 | 25 | 37 of 40 outputs multi-sentence |
+| round 71: writer cites its own sentence, first-sentence parser | 30 | 10 | target 36 |
+| round 71b: same replies, parser also treats a bare quotation as the line | 27 | 13 | rejected |
+
+The harness was half the gap: 15 to 30 on identical rows, with no change to the model or the checker. The
+remaining 10 withheld are the model's own: 5 contradicted, 5 insufficient.
+
+Only 14 of the 40 replies contained a quote that appears verbatim in the evidence. The other 26 fell back
+to the heuristic, which is itself a finding: a 1.5B model asked to copy one sentence verbatim fails to do
+it two times in three.
+
+## The rejected change
+
+The second parser change looked obviously right: a model that answers with a quotation instead of a line
+has still produced a usable line, so the quote should be kept as a quote-copy. Applied to the same stored
+replies it scored 27/40, three worse than the parser it was meant to improve. The stored replies make the
+experiment free and honest, and it was rejected on its number rather than on its plausibility.
+
+## Where the row stands
+
+- refusal decision: 40/40 refusal, 40/40 acceptance (unchanged)
+- three-way generation: kept 30/40, withheld 10/40, target 36/40
+- of the 10 withheld: 5 contradicted, 5 insufficient; 26 of 40 quotes were heuristic fallbacks
+
+A 1.5B model on CPU is now within six rows of a target written for a 7B, and every remaining failure is a
+model failure rather than a harness one. That is the state to report before the next round tries anything
+else: the row needs a model that can copy a sentence and hold a format, which is what the 7B is for.
