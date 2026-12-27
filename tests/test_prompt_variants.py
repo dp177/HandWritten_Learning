@@ -106,3 +106,20 @@ def test_the_base_section_prompt_spends_one_call_and_has_no_restatement():
     writer.write(_plan(), [], [_outcome()], None, None)
     assert DummyClient.calls == 1
     assert "restated" not in writer.last_prompt
+
+
+class StyleStub:
+    bullet_len_band = [5, 8]
+
+
+def test_the_section_prompt_takes_its_word_ceiling_from_the_style_profile():
+    writer = OllamaWriter(client=DummyClient(), prompt_variant="base")
+    writer.write(_plan(), [], [_outcome()], StyleStub(), None)
+    assert "at most 8 words" in writer.last_prompt
+    assert "at most 22 words" not in writer.last_prompt
+
+
+def test_without_a_profile_the_ceiling_stays_at_the_old_value():
+    writer = OllamaWriter(client=DummyClient(), prompt_variant="base")
+    writer.write(_plan(), [], [_outcome()], None, None)
+    assert "at most 22 words" in writer.last_prompt

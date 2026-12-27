@@ -514,3 +514,22 @@ subheading level when the section has more than one requirement group, and re-ru
 probe. Then attack bullet length with an explicit word ceiling in the writer prompt
 (the notes' band is 5-8, the current instruction says "at most 22 words"). Report both
 numbers and keep the losing variant.
+
+## Round 27 (2026-12-27, head after the ceiling change)
+
+Bullet length: the section prompt's ceiling now comes from the style profile
+(`bullet_len_band[1]` = 8) instead of a flat 22. The extractive writer is unchanged by
+design, because shortening a cited sentence drops words the verifier checks; its median
+stays 13.5-14.5 words. The local-model side is unmeasured until a GPU run.
+
+Heading depth: not a writer defect. The writer is as deep as its evidence: over 3.1-3.3,
+twenty spans have a two-element heading path and three have one, so three levels would
+mean inventing a heading. The earlier notes reach three because four of sixteen of their
+heading blocks are nested at indent 1. Recorded in README as a fixture property.
+
+Suite 130 tests. Style probe still 5/12 because no shipped writer changed.
+
+Next: measure the local-model bullet change on Kaggle, since it is the one part of this
+round that has a prompt change and no number. Run eval/kaggle_run.sh and report the
+local writer's bullet median and the style probe's item scores for the model column, plus
+whether first-pass support moved now that lines are capped at 8 words.

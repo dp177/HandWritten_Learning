@@ -183,6 +183,15 @@ class OllamaWriter(ExtractiveWriter):
         evidence, by_label = _evidence_block([s for s in spans if not HEADING_SPAN.match(s.text.strip())])
         heading = next((s.heading_path[0] for s in spans if s.heading_path), plan.section_id)
 
+        # The word ceiling comes from the earlier notes' own bullet band, not a constant:
+        # the notes sit at a median of seven words with a band of five to eight, and the
+        # old 22-word allowance let the writer produce lines twice as long as the notes it
+        # continues. The one-line probe keeps its fixed wording so its recorded numbers
+        # stay comparable.
+        word_ceiling = 22
+        if style is not None and getattr(style, "bullet_len_band", None):
+            word_ceiling = max(6, int(style.bullet_len_band[1]))
+
         restatement = None
         if self.prompt_variant == "restate":
             restatement = self.client.chat(
@@ -196,7 +205,7 @@ class OllamaWriter(ExtractiveWriter):
             f"Requirements this section must answer:\n{wanted}\n\n"
             + (f"That list, restated: {restatement}\n\n" if restatement else "")
             + f"Write {hi} bullet lines. Rules:\n"
-            f"1. One factual statement per line, at most 22 words, ending with the evidence line "
+            f"1. One factual statement per line, at most {word_ceiling} words, ending with the evidence line "
             f"it came from written as [E<n>].\n"
             f"2. Keep every condition, quantity, bound and qualifier the evidence states "
             f"(\"when spare capacity exists\", \"in a balanced tree\", \"worst case\"). Dropping one "
