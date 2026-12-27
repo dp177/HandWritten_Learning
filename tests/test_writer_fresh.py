@@ -4,8 +4,6 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import pytest
-
 from notes_after_midterms.agents.verifier import verify_claim
 from notes_after_midterms.models import Claim, PageSpan
 
@@ -26,8 +24,6 @@ def test_the_fresh_set_is_frozen_and_answerable_by_construction():
         assert row["requirement"] in row["evidence"], row["probe_id"]
 
 
-@pytest.mark.xfail(reason="the second sentence guard is written but held back for verification; "
-                          "see patches/2026-12-27-sentence-guards.patch and D104", strict=True)
 def test_a_claim_that_is_one_sentence_of_a_longer_quote_is_not_a_dropped_condition():
     """The bug the fresh set found: the second sentence's 'if' was read as a qualifier cut out of the
     first sentence, so a correct line was refused."""
@@ -49,6 +45,6 @@ def test_the_fresh_number_is_recorded_with_its_interval():
         span = span_for(row["quote"])
         verdict = verify_claim(Claim("c", "b", row["line"], "span-fresh", row["quote"]), span, {"span-fresh"})
         kept += verdict.verdict == "supported"
-    # 16 with the dropped-condition guard; the second guard in
-    # `patches/2026-12-27-sentence-guards.patch` lifts it to 19 and is verified next round.
-    assert kept == 16
+    # All nineteen once both sentence guards are in: every withheld row was a correct line refused for
+    # where its sentence ended (D104, D105).
+    assert kept == 19

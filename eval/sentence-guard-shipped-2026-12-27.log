@@ -1,0 +1,47 @@
+# Round 75: the second sentence guard, verified and shipped
+
+Round 74 held back a guard because the full eval would not finish inside the run window. This round ran it.
+
+**The guard.** The conditions rule refused a claim when the quote was conditional and the claim was not,
+naming the condition the claim "dropped". For a claim that is exactly one sentence of a two-sentence quote,
+that is wrong: the condition belongs to the other sentence. The rule now skips when the claim matches a
+sentence of the quote exactly, the same guard the dropped-condition rule got in round 74.
+
+**The control that decided it.** Full eval with the guard in place:
+
+| Control | Result |
+| --- | --- |
+| extractive writer | 17/17 supported, 0 repaired, 0 withheld |
+| naive writer | 14/17 first pass, 17/17 after repair |
+| bad-citation probe | 25/25 caught and withheld |
+| bad-citation control | 10/10 correct citations accepted |
+| evidence checker vs a third label set | 17/20 (0.85) |
+| evidence checker vs a second label set | 11/12 (0.917) |
+| evidence checker vs hand labels | 12/12 |
+
+Every one unchanged from before the guard. The suite is 202 passing with no xfail left.
+
+**Every set, before and after:**
+
+| Set | Before | After |
+| --- | --- | --- |
+| fresh answerable set (writer) | 16/19 | 19/19 |
+| tuned probe set | 106/146 | 106/146 |
+| family v2 / v5 / v9 | 40/40 / 18/18 / 8/34 | 40/40 / 18/18 / 8/34 |
+
+## What 19/19 means, and what it does not
+
+It means that every line the writer produced on a set of nineteen answerable requirements now survives
+verification, where four were being refused for where a sentence ended. Both refusals were bugs in rules
+written months apart in this project's timeline, both invisible on a tuned set whose quotes are single
+sentences by construction.
+
+It does not mean the answerable half is solved. Nineteen rows is a small sample (interval 0.83 to 1.00 at
+19/19), the set is small because only nineteen control sentences were found verbatim inside a single ingested
+span, and both guards were written after seeing this set's failures, so the number is now tuned as well. The
+honest statement is that the writer row improved from 16/19 to 19/19 on a set that has now been used twice,
+and that a third fresh set is what would confirm it.
+
+The other thing worth recording: this is the first round in the whole run where the work came from the
+writer's side and changed the checker, because the writer's rows exposed a checker bug the checker's own sets
+could not. That is the argument for measuring the whole path rather than each part on its own probes.

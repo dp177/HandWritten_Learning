@@ -617,7 +617,13 @@ def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Ve
     implementation_only = any(t in low_quote for t in IMPLEMENTATION_TERMS)
     checks["conditions"] = {"quote_conditional": quote_has_condition, "claim_conditional": claim_has_condition,
                             "claim_universal": claim_universal, "condition_is_implementation_choice": implementation_only}
-    if quote_has_condition and not claim_has_condition and not implementation_only:
+    # A claim that is exactly one sentence of a longer quote has not dropped a condition: the condition
+    # lives in another sentence, which the claim never set out to state (D104).
+    claim_is_a_quote_sentence = any(
+        re.findall(r"[a-z0-9]+", sentence.lower()) == re.findall(r"[a-z0-9]+", claim_text.lower())
+        for sentence in re.split(r"(?<=[.!?])\s+", quote)
+    )
+    if quote_has_condition and not claim_has_condition and not implementation_only and not claim_is_a_quote_sentence:
         # Name the condition: a reason that says only "drops the condition" cannot be
         # acted on by a reader or handed to a repair attempt.
         dropped = sorted({c.strip() for c in CONDITIONS if c in low_quote})

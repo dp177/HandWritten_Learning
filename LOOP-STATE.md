@@ -22,6 +22,19 @@ that reason alone.
 
 ## Latest round
 
+Round 75, 2026-12-27: the held-back sentence guard passed every control and shipped (D105). Fresh answerable
+set 16/19 -> 19/19 (interval 0.83-1.00); tuned 106/146, families v2 40/40, v5 18/18, v9 8/34 unchanged;
+extractive 17/17 with nothing withheld, naive 14/17 then 17/17, bad-citation 25/25 with control 10/10, audits
+17/20, 11/12, 12/12; suite 202 passing, no xfail. Log: `eval/sentence-guard-shipped-2026-12-27.log`.
+
+Standing: writer answerable half 19/19 (fresh, used twice), 30/40 (tuned); unanswerable half 40/40 refused;
+ablation A 40/40, B 1/40, C 0/40, D 0/40; checker tuned 106/146 with 40/40 supported.
+
+Next: a third fresh answerable set to confirm 19/19 blind, or the 7B if a GPU becomes reachable. Everything
+else in the review's four rounds is now measured.
+
+## Latest round
+
 Round 74, 2026-12-27: fresh answerable set for the writer harness (D104). `fixtures/probes/writer_fresh.json`
 (hash `d4557e9ac22b`, 19 rows from the families' untouched control sentences, answerable by construction):
 kept 16/19 = 0.842 (0.62-0.94) against the tuned set's 30/40. Found and fixed a rule bug: a line that is

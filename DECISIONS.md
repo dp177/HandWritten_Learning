@@ -2824,3 +2824,26 @@ runs the eval, and ships or rejects it on that control.
 **Why this matters more than the number.** Two rules were refusing correct lines because of where a sentence
 ended. Neither was visible from the tuned set, where quotes are single sentences by construction. A fresh set
 of well-formed quotes found both in one round.
+
+## D105. The second sentence guard passes every control and ships; the answerable half reads 19/19 (2026-12-27, round 75)
+
+**Applied.** The conditions rule now skips when the claim matches a sentence of the quote exactly, so a
+condition belonging to another sentence is not read as one the claim dropped.
+
+**Controls, all unchanged:** extractive 17/17 with nothing withheld, naive 14/17 then 17/17, bad-citation
+probe 25/25 with control 10/10, checker audits 17/20, 11/12, 12/12, tuned probe set 106/146, families v2
+40/40, v5 18/18, v9 8/34. Suite 202 passing, no xfail left. Log:
+`eval/sentence-guard-shipped-2026-12-27.log`.
+
+**Result on the writer row.** fresh answerable set 16/19 to 19/19 (interval 0.83 to 1.00).
+
+**How much this is worth.** Two rules written months apart in this project both refused a correct line for
+where its sentence ended, and neither was visible on a set whose quotes are single sentences by
+construction. That is a real find and the first time the writer's rows exposed a checker bug.
+
+**What it is not.** Nineteen rows is a small sample; the set is small because only nineteen control sentences
+were found verbatim inside one ingested span; and both guards were written after seeing this set's failures,
+so the set is now tuned as well. The claim is limited to: 16/19 to 19/19 on a set now used twice, with every
+other control intact. A third fresh set is what would confirm it, and the review's own standard (report
+regression, transformation-aware and blind tests separately) says this number belongs in the second category,
+not the third.

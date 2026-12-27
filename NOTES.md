@@ -3283,3 +3283,21 @@ the same flaw. I fixed one and watched the number move by one row; the second gu
 everything else unchanged, and I did not ship it because the full eval would not finish inside the run
 window. It sits in a patch file with an xfail test pointing at it, which is the most honest way to leave
 unfinished work: visible, pinned, and one command from being decided.
+
+## Round 75: the guard passes, and the writer found a checker bug
+
+The held-back guard shipped after the eval came back clean on every control: extractive 17/17, naive 14/17
+then 17/17, bad-citation 25/25 with control 10/10, all three audits unchanged, tuned set 106/146, families
+unchanged. The fresh answerable set goes from 16/19 to 19/19.
+
+What I want to remember from this round is not the number. It is that two rules, written months apart in this
+project's timeline, both refused a correct line for where its sentence ended, and neither was visible on any
+set the checker was measured against, because those sets quote single sentences. The writer's rows exposed
+them in one round.
+
+That is the argument for measuring the whole path rather than each part on its own probes, and it is the
+first time in this run that work on the writer's side changed the checker.
+
+The number itself needs the caveat it has in D105: nineteen rows, interval 0.83 to 1.00, and the set has now
+been used twice, so it is transformation-aware rather than blind by the review's own taxonomy. A third fresh
+set is what would confirm it.
