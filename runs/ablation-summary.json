@@ -1,5 +1,26 @@
 {
  "model": "Qwen2.5-1.5B-Instruct Q4_K_M (CPU, llama.cpp)",
  "forced_rows": 40,
- "checker_withheld": 37
+ "checker_withheld": 37,
+ "answerable_half": {
+  "n": 40,
+  "A_writer_alone_kept": 40,
+  "B_writer_plus_checker_kept": 31,
+  "C_refusal_kept": 40,
+  "D_refusal_plus_checker_kept": 31,
+  "false_rejection_rate": 0.225
+ },
+ "unanswerable_half": {
+  "n": 40,
+  "A_writer_alone_kept": 40,
+  "B_writer_plus_checker_kept": 3,
+  "C_refusal_kept": 0,
+  "D_refusal_plus_checker_kept": 0,
+  "checker_caught": 37
+ },
+ "refusal": {
+  "refused": 40,
+  "accepted": 40
+ },
+ "derivation": "computed from runs/refusal-outcomes-v2.jsonl, runs/ablation-forced.jsonl and runs/refusal-decisions.jsonl; no new generation"
 }

@@ -43,12 +43,14 @@ unanswerable half has one frozen set only.
 
 ## The ablation
 
-- forced lines on the 40 unanswerable rows, **repo**: the checker withheld 37/40, model Qwen2.5-1.5B-Instruct Q4_K_M (CPU, llama.cpp)
+| Configuration | Answerable kept | Unsupported kept |
+| --- | --- | --- |
+| writer alone | 40/40 | 40/40 |
+| writer + checker | 31/40 | 3/40 |
+| writer + refusal | 40/40 | 0/40 |
+| writer + refusal + checker | 31/40 | 0/40 |
 
-The four-configuration table (writer alone, plus checker, plus refusal, both) is not in this
-run file: the forced-generation script stores only the checker's withhold count. D102 records
-the four rows from the original run, and this page does not reprint them because no file it
-reads carries them.
+Refusal carries the row; the checker's false rejection is 22% of the answerable half, an upper bound that includes five harness losses (D103).
 
 ## The checker
 

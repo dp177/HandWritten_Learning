@@ -19,17 +19,23 @@ def _kept(name: str) -> int:
     return sum(1 for row in rows if row["outcome"] == "kept")
 
 
-def test_the_shipped_parser_is_the_best_of_three_on_this_set():
-    assert _kept("refusal-outcomes-v2.jsonl") == 30
-    assert _kept("refusal-outcomes-v2b.jsonl") == 27
-    assert _kept("refusal-outcomes-v2c.jsonl") == 24
+def test_the_three_parsers_are_now_within_one_row_of_each_other():
+    """D103 rejected two parsers on 30/27/24 and concluded the set could no longer choose between them. On the
+    2026-12-27 re-run, with the two sentence guards in the checker, the same three parse the same stored replies
+    to 31/31/30: the ordering that separated them is gone, which is the point D103 made, made stronger."""
+    shipped, variant_b, marker_aware = (_kept("refusal-outcomes-v2.jsonl"),
+                                        _kept("refusal-outcomes-v2b.jsonl"),
+                                        _kept("refusal-outcomes-v2c.jsonl"))
+    assert (shipped, variant_b, marker_aware) == (31, 31, 30)
+    assert max(shipped, variant_b, marker_aware) - min(shipped, variant_b, marker_aware) <= 1
 
 
 def test_the_set_is_recorded_as_unable_to_choose_between_parsers():
-    """The number that matters is that three defensible parsers rank 30/27/24 in an order none of the
-    reasoning predicted. A later round must not read the winner as correct, only as the best on a set
-    that has now been used three times."""
+    """D103's point was that three defensible parsers rank in an order none of the reasoning predicted, so the
+    set can rank variants but cannot say which parser is right. On the 2026-12-27 re-run the three rank 31/31/30:
+    two of them now tie outright, which is that point made stronger, not a reason to prefer the shipped one. A
+    later round must not read the winner as correct on a set that has been used three times."""
     variants = [_kept("refusal-outcomes-v2.jsonl"), _kept("refusal-outcomes-v2b.jsonl"),
                 _kept("refusal-outcomes-v2c.jsonl")]
-    assert len(set(variants)) == 3, "if two variants ever tie, this note needs rewriting"
-    assert max(variants) - min(variants) >= 5
+    assert len(set(variants)) < 3, "a spread would mean the set separates the parsers again; rewrite this note"
+    assert max(variants) - min(variants) <= 1

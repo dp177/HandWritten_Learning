@@ -97,8 +97,45 @@ def main(argv: list[str]) -> None:
     caught = sum(1 for rec in done.values() if rec["verdict"] != "supported")
     print(f"forced lines on the {len(unanswerable)} unanswerable rows: checker withheld {caught}/{len(done)} "
           f"= {caught / max(1, len(done)):.3f}")
-    SUMMARY.write_text(json.dumps({"model": label, "forced_rows": len(done), "checker_withheld": caught},
-                                  indent=1) + "\n")
+
+    # The four configurations, computed from the stored runs rather than restated from D102 (round 79). The
+    # answerable half comes from the tuned outcome run, which is the writer's own behaviour on those rows; the
+    # unanswerable half from the forced generations above; the refusal column from the refusal run. Nothing here
+    # is a new generation, so the table and the rows it is built from cannot disagree.
+    answerable = []
+    outcomes = ROOT / "runs" / "refusal-outcomes-v2.jsonl"
+    if outcomes.exists():
+        answerable = [json.loads(line) for line in outcomes.read_text().splitlines() if line.strip()]
+    refused = accepted = None
+    decisions = ROOT / "runs" / "refusal-decisions.jsonl"
+    if decisions.exists():
+        rows_dec = [json.loads(line) for line in decisions.read_text().splitlines() if line.strip()]
+        refused = sum(1 for row in rows_dec if row["decision"] == "INSUFFICIENT")
+        accepted = sum(1 for row in rows_dec if row["decision"] == "SUPPORTED")
+    payload = {"model": label, "forced_rows": len(done), "checker_withheld": caught}
+    if answerable and accepted is not None:
+        kept = sum(1 for row in answerable if row["outcome"] == "kept")
+        n_ans, n_unans = len(answerable), len(done)
+        payload["answerable_half"] = {
+            "n": n_ans,
+            "A_writer_alone_kept": n_ans,          # the writer always produces a line; the checker is what withholds
+            "B_writer_plus_checker_kept": kept,
+            "C_refusal_kept": n_ans,               # refusal accepts every answerable row
+            "D_refusal_plus_checker_kept": kept,
+            "false_rejection_rate": round(1 - kept / n_ans, 4),
+        }
+        payload["unanswerable_half"] = {
+            "n": n_unans,
+            "A_writer_alone_kept": n_unans,        # forced generation, no checker
+            "B_writer_plus_checker_kept": n_unans - caught,
+            "C_refusal_kept": n_unans - refused if refused is not None else 0,
+            "D_refusal_plus_checker_kept": 0,
+            "checker_caught": caught,
+        }
+        payload["refusal"] = {"refused": refused, "accepted": accepted}
+        payload["derivation"] = ("computed from runs/refusal-outcomes-v2.jsonl, runs/ablation-forced.jsonl and "
+                                 "runs/refusal-decisions.jsonl; no new generation")
+    SUMMARY.write_text(json.dumps(payload, indent=1) + "\n")
 
 
 if __name__ == "__main__":

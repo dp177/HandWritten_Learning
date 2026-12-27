@@ -22,12 +22,17 @@ def test_every_unanswerable_row_was_forced_to_produce_a_line():
     assert all(row["line"] for row in rows)
 
 
-def test_the_reproduced_forced_run_records_what_it_measured_and_says_where_it_diverges():
-    """D102 recorded the checker catching 39 of 40 forced unsupported lines, on a run made before the two
-    sentence guards shipped; the re-run on 2026-12-27 (round 78) catches 37, which is what those guards predict
-    because they accept a claim that matches a sentence of a longer quote. The four-configuration table is
-    D102's record and the run file does not carry it, so RESULTS.md does not reprint it (D108)."""
+def test_the_four_configurations_are_computed_from_the_stored_runs():
+    """Round 79: the table is derived from the stored outcome, forced and refusal runs, so it cannot disagree
+    with the rows it is built from. The numbers moved with the two sentence guards: the checker now withholds
+    31/40 answerable rows instead of 30, and accepts 3/40 forced unsupported lines instead of 1."""
     summary = json.loads(SUMMARY.read_text())
-    assert summary["forced_rows"] == 40
-    assert summary["checker_withheld"] == 37, "if this moves, the divergence from D102 needs re-explaining"
-    assert "1.5B" in summary["model"]
+    ans, unans = summary["answerable_half"], summary["unanswerable_half"]
+    assert (ans["n"], unans["n"]) == (40, 40)
+    assert ans["A_writer_alone_kept"] == 40 and ans["B_writer_plus_checker_kept"] == 31
+    assert ans["C_refusal_kept"] == 40 and ans["D_refusal_plus_checker_kept"] == 31
+    assert unans["A_writer_alone_kept"] == 40 and unans["B_writer_plus_checker_kept"] == 3
+    assert unans["C_refusal_kept"] == 0 and unans["D_refusal_plus_checker_kept"] == 0
+    assert unans["checker_caught"] == 37
+    assert summary["refusal"] == {"refused": 40, "accepted": 40}
+    assert "no new generation" in summary["derivation"]
