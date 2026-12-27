@@ -2614,3 +2614,19 @@ withheld; bad-citation 25/25 with control 10/10; audits unchanged. Log:
 
 **Next gap.** Ten of eleven side swaps are accepted: the structure rule catches a whole structure being
 replaced and misses the two sides of one being exchanged.
+
+## D97. The two sides of one structure join the substitution vocabulary; the ninth family is 0/26 (2026-12-27, round 68)
+
+**Change.** Side pairs (left/right subtree, left/right child, head/tail, parent/child, root/leaf) join
+`ALGORITHM_GROUPS`, so the existing count-based substitution rule covers them.
+
+**Held-out discipline.** `family_v9` (confused terms: height/depth, key/value, node/edge, subtree/path;
+26 probes, 8 controls) generated before the change.
+
+**Result.** `family_v8` 1/11 to 11/11; `family_v9` 0/26 unchanged; v7 5/5, v6 9/9; `probes_v1` 106/106
+with supported 40/40; extractive 17/17 with nothing withheld; bad-citation 25/25 with control 10/10;
+audits unchanged. Log: `eval/side-swap-2026-12-27.log`.
+
+**Pattern.** Eight held-out families, eight vocabularies added, a new gap found every time. The ninth is
+0/26, the largest yet, and it is the evidence going to the design review for the question of whether the
+next rounds should keep adding lists or move to the writer's refusal row (still 0/40).

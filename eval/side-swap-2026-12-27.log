@@ -1,0 +1,44 @@
+# Round 68: the two sides of one structure, and the ninth family's gap
+
+`family_v8` was 1/11: ten of eleven side swaps accepted. "Every key in the left subtree is smaller"
+with the sides exchanged says something the quote does not, and the structure rule had nothing to say
+about the two halves of one structure.
+
+The fix is a vocabulary addition, not new machinery: the side pairs join the mutually exclusive groups
+the algorithm rule already counts (left/right subtree, left/right child, head/tail, parent/child,
+root/leaf), so a member whose count rises while another's falls is a substitution.
+
+`family_v9` was generated first, with its transformation fixed in a script: the claim names a commonly
+confused term in place of the quote's (height becomes depth, key becomes value, node becomes edge,
+subtree becomes path). 26 probes, 8 controls.
+
+| Set | n | Before | After |
+| --- | --- | --- | --- |
+| `family_v8` side_swap | 11 | 1 (0.091) | 11 (1.000) |
+| `family_v8` control | 8 | 8 | 8 |
+| `family_v9` term_confused (held out) | 26 | 0 (0.000) | 0 (0.000) |
+| `family_v9` control | 8 | 8 | 8 |
+| `family_v7` named_swap | 5 | 5 | 5 |
+| `family_v6` causal_swap | 9 | 9 | 9 |
+| `probes_v1` claim probes | 106 | 106 | 106 |
+| `probes_v1` supported | 40 | 40 | 40 |
+
+Nothing else moved: extractive 17/17 with nothing withheld, naive 14/17 then 17/17, bad-citation
+probe 25/25, control 10/10, checker audits 12/12, 11/12, 17/20.
+
+## The ninth family: 0 of 26
+
+Confusing height with depth, a key with a value, a node with an edge: the checker accepts all
+twenty-six. Every one is a term swap outside every vocabulary it carries, and the pattern is now
+unmistakable: eight families, eight vocabularies added, a new gap found every time.
+
+This is the number that goes to the design review alongside the question of where the next four rounds
+should go.
+
+## Standing numbers after this round
+
+- tuned set: 106/106 claim probes, 40/40 supported
+- held-out families: v2 30/30, v3 15/15, v4 24/24, v5 10/10, v6 9/9, v7 5/5, v8 11/11, v9 0/26
+- independent audits: 12/12, 11/12, 17/20
+- writer: extractive 17/17 with nothing withheld, naive 14/17 then 17/17
+- missing_evidence: 0/40, unchanged, needs a writer that can refuse

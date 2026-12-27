@@ -22,6 +22,17 @@ that reason alone.
 
 ## Latest round
 
+Round 68, 2026-12-27: side pairs joined the substitution vocabulary (D97). `family_v8` 1/11 -> 11/11;
+`family_v9` (confused terms, generated before the change) 0/26 unchanged; v2 30/30, v3 15/15, v4 24/24,
+v5 10/10, v6 9/9, v7 5/5, tuned 106/106; extractive 17/17 with nothing withheld; bad-citation 25/25
+with control 10/10; audits unchanged. Log: `eval/side-swap-2026-12-27.log`.
+
+Open question with the design review (per main's instruction): keep adding vocabularies or move to the
+writer's refusal row (missing_evidence 0/40). Critique to be saved under `critique/`, decision recorded,
+then applied.
+
+## Latest round
+
 Round 67, 2026-12-27: algorithm-substitution rule by counting group members (D96). `family_v7` 0/5 ->
 5/5; `family_v8` (side swap, generated before the rule) 1/11 unchanged; v2 30/30, v3 15/15, v4 24/24,
 v5 10/10, v6 9/9, tuned 106/106; extractive 17/17 with nothing withheld; bad-citation 25/25 with

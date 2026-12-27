@@ -428,6 +428,13 @@ ALGORITHM_GROUPS = [
     ("mergesort", "quicksort"),
     ("insertion sort", "selection sort"),
     ("binary search", "linear search"),
+    # The two sides of one structure are the same kind of substitution (D97): "every key in the left
+    # subtree is smaller" with the sides exchanged says something the quote does not.
+    ("left subtree", "right subtree"),
+    ("left child", "right child"),
+    ("head", "tail"),
+    ("parent", "child"),
+    ("root", "leaf"),
 ]
 
 

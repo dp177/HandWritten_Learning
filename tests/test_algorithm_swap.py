@@ -33,3 +33,14 @@ def test_a_claim_that_names_only_one_of_the_quotes_two_is_not_a_substitution():
     quote = "Pre-order visits the node first and post-order visits it last."
     claim = "Post-order visits the node last."
     assert check(claim, quote).checks.get("algorithm_swap", {"swap": False})["swap"] is False
+
+
+def test_a_swapped_side_of_one_structure_is_a_substitution():
+    """D97: the two sides of one structure are the same kind of substitution as two algorithms."""
+    quote = ("A binary search tree stores keys so that every key in the left subtree of a node is "
+             "smaller than the key of that node.")
+    claim = ("A binary search tree stores keys so that every key in the right subtree of a node is "
+             "smaller than the key of that node.")
+    result = check(claim, quote)
+    assert result.checks["algorithm_swap"]["swap"] is True
+    assert result.verdict != "supported"
