@@ -1771,3 +1771,30 @@ line for nothing. It also made any numbered line with a digit in it an example. 
 
 **What would reopen it.** A page set whose markers include a multi-word written label
 ("for example", "see also"): the three-letter test would reject those.
+
+## D62. The fifth renderer is the clean layout number, and size-before-marker is not shipped (2026-12-27, round 35)
+
+**Context.** Every earlier page set has been responded to, so none of them can say
+whether the layout code generalises. A fifth generator was written with conventions
+none of the four used: monospace hand, plain paper with one vertical margin rule,
+`o`, `(a)` and `e.g.` markers, a 40 px indent unit, a 900 x 1250 page.
+
+**Measurement.** Line detection 23/23 (precision 1.00, recall 1.00). Block typing
+10/23 = 0.435, against 0.923 fitted, 0.758, 0.650 and 0.808 on the older sets.
+Eleven of the thirteen failures are a non-bullet line typed as a bullet.
+
+**Choice.** Keep the shipped order. Checking size before the marker is what the
+classify docstring already says should happen, and it fixes four lines on the fifth
+set, but it costs five on the four older sets (119/144 to 114/144), because a body
+line carrying digits or brackets is taller than the body and gets typed as a
+subheading before its marker is considered. The log is
+`eval/fifth-renderer-2026-12-27.log`.
+
+**What the next fix has to do.** The geometric rule cannot separate a letter-shaped
+bullet from the first glyph of a written marker, because they are the same ink. Any
+fix has to use the recognised text of the marker, which the pipeline does not
+currently produce: the block text is the fixture's own string, with the marker
+already removed.
+
+**What would reopen it.** A marker recogniser that returns the margin token, which
+would make the bullet/example/numbered decision a lookup instead of a width test.

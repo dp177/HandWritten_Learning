@@ -6,6 +6,15 @@ summary; fix this file.
 
 ## Latest round
 
+Round 35, 2026-12-27: a fifth renderer (`scripts/make_fifth_pages.py`, 3 pages, 23
+lines) gives the first clean layout number in three rounds: line detection 23/23,
+block typing 10/23 = 0.435. The fix it suggested, size before marker, was measured
+and rejected (114/144 against 119/144 on the four older sets). D62. Log:
+`eval/fifth-renderer-2026-12-27.log`. Next: the marker token has to be recognised
+rather than inferred from ink width.
+
+
+
 Round 34, 2026-12-27: a plain word at the margin is no longer read as a written
 marker (D61). Block typing is 60/65 fitted, 25/33 second renderer, 13/20 third,
 21/26 fourth. The unseen-renderer number moved 19/26 to 21/26 and the fitted number

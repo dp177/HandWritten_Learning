@@ -1,0 +1,107 @@
+{
+  "page_id": "v02",
+  "section_hint": null,
+  "synthetic": true,
+  "generator": "scripts/make_fifth_pages.py",
+  "paper": "plain with a vertical margin rule",
+  "marker": "o, (a), e.g.",
+  "lines": [
+    {
+      "block_type": "heading",
+      "indent_level": 0,
+      "text": "5.2 Open addressing",
+      "bbox": [
+        96,
+        135,
+        439,
+        164
+      ],
+      "line_height": 29
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "probing walks the table until it finds a free slot",
+      "bbox": [
+        96,
+        194,
+        691,
+        212
+      ],
+      "line_height": 18
+    },
+    {
+      "block_type": "numbered",
+      "indent_level": 0,
+      "text": "linear probing clusters once the table is half full",
+      "bbox": [
+        95,
+        226,
+        724,
+        244
+      ],
+      "line_height": 18
+    },
+    {
+      "block_type": "numbered",
+      "indent_level": 0,
+      "text": "double hashing breaks the cluster at the cost of a second hash",
+      "bbox": [
+        95,
+        258,
+        850,
+        276
+      ],
+      "line_height": 18
+    },
+    {
+      "block_type": "subheading",
+      "indent_level": 0,
+      "text": "deletion",
+      "bbox": [
+        94,
+        291,
+        210,
+        309
+      ],
+      "line_height": 18
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "a deleted slot needs a tombstone or the probe chain breaks",
+      "bbox": [
+        95,
+        323,
+        781,
+        341
+      ],
+      "line_height": 18
+    },
+    {
+      "block_type": "uncertain",
+      "indent_level": 0,
+      "text": "does the exam want tombstones or rehashing?",
+      "bbox": [
+        95,
+        355,
+        587,
+        373
+      ],
+      "line_height": 18
+    },
+    {
+      "block_type": "prose",
+      "indent_level": 0,
+      "text": "rehashing sidesteps tombstones by rebuilding the table",
+      "bbox": [
+        95,
+        387,
+        713,
+        405
+      ],
+      "line_height": 18
+    }
+  ],
+  "sha256": "1ea181a2cbc8a0aecaf480f0b97e24802773df09a4b925b32c099d911e01f5ca"
+}

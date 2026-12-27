@@ -96,6 +96,7 @@ def eval_extraction(settings: Settings, store: Store) -> dict:
         "heldout_layout": eval_heldout_layout(settings),
         "third_layout": eval_heldout_layout(settings, "third/pages"),
         "fourth_layout": eval_heldout_layout(settings, "fourth/pages"),
+        "fifth_layout": eval_heldout_layout(settings, "fifth/pages"),
         # The component rule is measured on every set, including the one nothing
         # was tuned against, before it is allowed to change the shipped decision.
         "component_rule": {
@@ -713,6 +714,13 @@ def summary_text(report: dict) -> str:
         f"over {e['fourth_layout']['pages']} pages. The line-detection number here is post-fix (a page "
         f"number used to be reported as a line), so the block-type agreement is the only layout number "
         f"no fix was ever tuned against.",
+        f"- fifth renderer, measured once before any fix: line detection precision "
+        f"{e['fifth_layout']['line_detection']['precision']}, recall {e['fifth_layout']['line_detection']['recall']} "
+        f"(tp {e['fifth_layout']['line_detection']['tp']}, fp {e['fifth_layout']['line_detection']['fp']}, "
+        f"fn {e['fifth_layout']['line_detection']['fn']}), block-type agreement "
+        f"{e['fifth_layout']['block_type_agreement']['value']} "
+        f"({e['fifth_layout']['block_type_agreement']['n']}/{e['fifth_layout']['block_type_agreement']['d']}) "
+        f"over {e['fifth_layout']['pages']} pages",
         f"- connected-component marker rule, measured and not adopted: second renderer "
         f"{e['component_rule']['second']['n']}/{e['component_rule']['second']['d']} against 27/33, "
         f"third {e['component_rule']['third']['n']}/{e['component_rule']['third']['d']} against 12/20, "

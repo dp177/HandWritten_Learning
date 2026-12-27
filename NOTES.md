@@ -2284,3 +2284,31 @@ response to this set, so the fourth set is now as contaminated as the second. Th
 remaining five failures there are two bullet lines labelled numbered, one line the
 math test does not catch ("rooms = max overlap"), and "bellman ford" read as a
 heading where the label says subheading. A fifth renderer is the next clean test.
+
+## Round 35: a fifth renderer, and a fix measured and refused
+
+Four page sets, all contaminated: the first was fitted to, the second took two
+rounds of fixes, the third named the marker defect, the fourth named the first-word
+defect. None of them can say whether the layout code generalises any more, so this
+round drew a fifth: monospace hand, plain paper with one vertical margin rule,
+`o`, `(a)` and `e.g.` markers, 40 px indent, 900 x 1250 page, three pages, 23 lines.
+
+The clean number: line detection 23/23, block typing 10/23 = 0.435. Against 0.923
+fitted and 0.758, 0.650, 0.808 on the older sets. That is not a threshold being a
+few pixels out. Eleven of the thirteen failures are a non-bullet line typed as a
+bullet, because on a monospace page a written marker's first glyph is narrower than
+the 14 px single-glyph cut: "(a)" measures 4 px at its "(" and "e.g." 10 px at its
+"e", and so does a heading's "5".
+
+The obvious fix is to check size before the marker, which is the order the classify
+docstring has claimed since the rule was written. Measured across all five sets it
+loses: fitted 60/65 to 57/65, second 25/33 to 24/33, third 13/20 to 12/20, fourth
+21/26 unchanged, fifth 10/23 to 14/23. Five lines lost on the older sets for four
+gained on the new one. Not shipped, and recorded here rather than deleted, because
+it is the fix the next person will reach for.
+
+What the round proves: the geometric marker rule has one structural weakness and it
+is not a threshold. A letter-shaped bullet ("o") and the first glyph of a written
+marker are the same ink, and a page that uses both cannot be won by reordering the
+tests. The next fix needs information the ink does not carry: the margin token
+itself, recognised rather than discarded.

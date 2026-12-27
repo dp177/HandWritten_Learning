@@ -1,0 +1,95 @@
+{
+  "page_id": "v03",
+  "section_hint": null,
+  "synthetic": true,
+  "generator": "scripts/make_fifth_pages.py",
+  "paper": "plain with a vertical margin rule",
+  "marker": "o, (a), e.g.",
+  "lines": [
+    {
+      "block_type": "heading",
+      "indent_level": 0,
+      "text": "5.3 Amortised analysis",
+      "bbox": [
+        94,
+        135,
+        491,
+        164
+      ],
+      "line_height": 29
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "the accounting method charges each operation up front",
+      "bbox": [
+        96,
+        194,
+        725,
+        212
+      ],
+      "line_height": 18
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "the potential method stores the credit in the structure",
+      "bbox": [
+        94,
+        226,
+        746,
+        244
+      ],
+      "line_height": 18
+    },
+    {
+      "block_type": "symbol",
+      "indent_level": 0,
+      "text": "T(n) = 3n + 2 log n",
+      "bbox": [
+        96,
+        258,
+        313,
+        276
+      ],
+      "line_height": 18
+    },
+    {
+      "block_type": "prose",
+      "indent_level": 0,
+      "text": "the bound holds for any sequence, not only for the worst one",
+      "bbox": [
+        96,
+        290,
+        782,
+        308
+      ],
+      "line_height": 18
+    },
+    {
+      "block_type": "example",
+      "indent_level": 0,
+      "text": "e.g. a growable array doubles at 1, 2, 4, 8 slots",
+      "bbox": [
+        95,
+        322,
+        713,
+        340
+      ],
+      "line_height": 18
+    },
+    {
+      "block_type": "numbered",
+      "indent_level": 0,
+      "text": "sum the copy costs and divide by the number of inserts",
+      "bbox": [
+        94,
+        354,
+        757,
+        372
+      ],
+      "line_height": 18
+    }
+  ],
+  "sha256": "e815ba9ef0b8b1dc4dac4c7baf08d21b47ce2854630d9e7a1560c9abcd913c6b"
+}

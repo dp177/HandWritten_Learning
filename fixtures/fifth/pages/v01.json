@@ -1,0 +1,107 @@
+{
+  "page_id": "v01",
+  "section_hint": null,
+  "synthetic": true,
+  "generator": "scripts/make_fifth_pages.py",
+  "paper": "plain with a vertical margin rule",
+  "marker": "o, (a), e.g.",
+  "lines": [
+    {
+      "block_type": "heading",
+      "indent_level": 0,
+      "text": "5.1 Hashing",
+      "bbox": [
+        96,
+        135,
+        295,
+        164
+      ],
+      "line_height": 29
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "hash function maps a key to a bucket index",
+      "bbox": [
+        96,
+        194,
+        599,
+        212
+      ],
+      "line_height": 18
+    },
+    {
+      "block_type": "bullet",
+      "indent_level": 0,
+      "text": "collisions are resolved by chaining or by open addressing",
+      "bbox": [
+        94,
+        226,
+        769,
+        244
+      ],
+      "line_height": 18
+    },
+    {
+      "block_type": "subheading",
+      "indent_level": 0,
+      "text": "load factor",
+      "bbox": [
+        95,
+        259,
+        254,
+        277
+      ],
+      "line_height": 18
+    },
+    {
+      "block_type": "symbol",
+      "indent_level": 0,
+      "text": "load factor = entries / buckets",
+      "bbox": [
+        95,
+        291,
+        450,
+        307
+      ],
+      "line_height": 16
+    },
+    {
+      "block_type": "numbered",
+      "indent_level": 0,
+      "text": "resizing at 0.75 costs one amortised copy per insert",
+      "bbox": [
+        95,
+        321,
+        736,
+        339
+      ],
+      "line_height": 18
+    },
+    {
+      "block_type": "prose",
+      "indent_level": 0,
+      "text": "the cost is paid once and spread over the inserts before it",
+      "bbox": [
+        95,
+        353,
+        770,
+        371
+      ],
+      "line_height": 18
+    },
+    {
+      "block_type": "example",
+      "indent_level": 0,
+      "text": "e.g. twelve keys in eight buckets leave four collisions",
+      "bbox": [
+        96,
+        385,
+        782,
+        403
+      ],
+      "line_height": 18
+    }
+  ],
+  "sha256": "3ae6c1ea7336a326ec02e05254136140ded051fe214aae512eba25bd9827439d"
+}

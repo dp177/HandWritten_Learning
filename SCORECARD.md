@@ -21,6 +21,7 @@ export PYTHONPATH=src
 | Block-type agreement, second renderer | 0.758 (25/33) | same |
 | Block-type agreement, third renderer | 0.650 (13/20) | same |
 | Block-type agreement, fourth renderer | 0.808 (21/26) | same |
+| Block-type agreement, fifth renderer, clean | 0.435 (10/23) | same |
 | Faithfulness, extractive | 17/17 supported first pass | same |
 | Faithfulness, deliberately bad writer | 14/17, 3 repaired, 0 withheld | same |
 | Bad-citation probe | 2/2 withheld | same |

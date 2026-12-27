@@ -1,0 +1,29 @@
+{
+  "synthetic": true,
+  "provenance": "Drawn by scripts/make_fifth_pages.py. A fifth renderer, measured once and reported as it comes out; nothing is tuned against it. No real notebook page is used.",
+  "renderer": "scripts/make_fifth_pages.py",
+  "differs_from_fixtures": [
+    "a monospace hand instead of a sans, italic serif or serif typewriter",
+    "plain paper with one vertical margin rule and no horizontal rules",
+    "o, (a) and e.g. markers, none of which appear in the other four sets",
+    "40 px indent unit, the widest of the five sets",
+    "900 x 1250 page with a header line"
+  ],
+  "pages": [
+    {
+      "page_id": "v01",
+      "png": "v01.png",
+      "lines": 8
+    },
+    {
+      "page_id": "v02",
+      "png": "v02.png",
+      "lines": 8
+    },
+    {
+      "page_id": "v03",
+      "png": "v03.png",
+      "lines": 7
+    }
+  ]
+}

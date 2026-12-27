@@ -1,0 +1,51 @@
+# Round 35: a fifth renderer, measured once, and the fix it suggested, rejected
+
+Command: `python scripts/make_fifth_pages.py` then `python -m notes_after_midterms eval`.
+
+The fifth set is drawn by `scripts/make_fifth_pages.py`: a monospace hand, plain
+paper with one vertical margin rule, markers "o ", "(a) " and "e.g. ", a 40 px
+indent unit, a 900 x 1250 page. None of those conventions appears in the four
+earlier sets. Nothing was tuned against it before this measurement.
+
+First measurement, as it came out:
+
+| Page set | Block typing |
+| --- | --- |
+| fitted pages | 60/65 = 0.923 |
+| second renderer | 25/33 = 0.758 |
+| third renderer | 13/20 = 0.650 |
+| fourth renderer | 21/26 = 0.808 |
+| **fifth renderer, clean** | **10/23 = 0.435** |
+
+Line detection on the fifth set: precision 1.00, recall 1.00 (23/23 lines), so
+the 0.435 is a block-typing failure, not a segmentation failure.
+
+Where the 13 failures come from: eleven are "bullet" for a line that is not a
+bullet. On this page a written marker's first glyph is narrow, because the hand is
+monospace and the markers start with "(" or "e", and the bullet test reads any
+marker narrower than 14 px as a single glyph. Three of the eleven are headings
+("5.1 Hashing"), where the "5" is the narrow ink.
+
+The fix this suggested: check size before the marker, which is the order the
+classify docstring already claims. Measured, it costs more than it buys:
+
+| Page set | Shipped | Size before marker |
+| --- | --- | --- |
+| fitted pages | 60/65 | 57/65 |
+| second renderer | 25/33 | 24/33 |
+| third renderer | 13/20 | 12/20 |
+| fourth renderer | 21/26 | 21/26 |
+| fifth renderer | 10/23 | 14/23 |
+| the four older sets | 119/144 | 114/144 |
+
+Net: five lines lost on the four older sets for four gained on the new one. The
+reorder is not shipped. The reason it loses is visible in the same table: a body
+line carrying digits or brackets is taller than the body, so size-first types it as
+a subheading before its marker is ever considered.
+
+What this round proves: the fifth renderer's 0.435 is a real generalisation number,
+not a threshold that is slightly off. The geometric marker rule has one structural
+weakness, that a letter-shaped bullet and the first glyph of a written marker are
+the same ink, and on a page that uses both it cannot win by reordering its tests.
+The next fix has to bring information the ink does not carry: the recognised text
+of the marker itself, which the pipeline does not currently produce.
