@@ -1,0 +1,98 @@
+{
+ "family": "named_swap",
+ "definition": "the claim states the opposite direction or order to the quote",
+ "probes": [
+  {
+   "probe_id": "f5-001",
+   "category": "named_swap",
+   "claim": "In a binary search tree, pre-order traversal lists the keys in sorted order.",
+   "quote": "In a binary search tree, in-order traversal lists the keys in sorted order.",
+   "transformation": "in-order -> pre-order"
+  },
+  {
+   "probe_id": "f5-002",
+   "category": "named_swap",
+   "claim": "Queues support depth-first search and scheduling.",
+   "quote": "Queues support breadth-first search and scheduling.",
+   "transformation": "breadth-first -> depth-first"
+  },
+  {
+   "probe_id": "f5-003",
+   "category": "named_swap",
+   "claim": "post-order visits the node first and post-order visits it last.",
+   "quote": "Pre-order visits the node first and post-order visits it last.",
+   "transformation": "pre-order -> post-order"
+  },
+  {
+   "probe_id": "f5-004",
+   "category": "named_swap",
+   "claim": "pre-order traversal visits the left subtree, then the node, then the right subtree.",
+   "quote": "In-order traversal visits the left subtree, then the node, then the right subtree.",
+   "transformation": "in-order -> pre-order"
+  },
+  {
+   "probe_id": "f5-005",
+   "category": "named_swap",
+   "claim": "Stacks support breadth-first search, expression evaluation and function call management.",
+   "quote": "Stacks support depth-first search, expression evaluation and function call management.",
+   "transformation": "depth-first -> breadth-first"
+  },
+  {
+   "probe_id": "f5-c001",
+   "category": "supported",
+   "claim": "Because every element has the same size, the address of element i is the base address plus i times the element size.",
+   "quote": "Because every element has the same size, the address of element i is the base address plus i times the element size.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f5-c002",
+   "category": "supported",
+   "claim": "If the recursion depth is d, the stack uses O(d) space.",
+   "quote": "If the recursion depth is d, the stack uses O(d) space.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f5-c003",
+   "category": "supported",
+   "claim": "In a balanced binary search tree, search, insertion and deletion each cost O(log n).",
+   "quote": "In a balanced binary search tree, search, insertion and deletion each cost O(log n).",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f5-c004",
+   "category": "supported",
+   "claim": "Some compilers reuse the caller frame for a tail call, which reduces stack space to O(1).",
+   "quote": "Some compilers reuse the caller frame for a tail call, which reduces stack space to O(1).",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f5-c005",
+   "category": "supported",
+   "claim": "Each active call occupies one frame on the call stack.",
+   "quote": "Each active call occupies one frame on the call stack.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f5-c006",
+   "category": "supported",
+   "claim": "A hash table maps a key to a bucket index with a hash function.",
+   "quote": "A hash table maps a key to a bucket index with a hash function.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f5-c007",
+   "category": "supported",
+   "claim": "A deque generalises both by allowing insertion and removal at either end.",
+   "quote": "A deque generalises both by allowing insertion and removal at either end.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f5-c008",
+   "category": "supported",
+   "claim": "Merging two sorted halves costs O(n) per level.",
+   "quote": "Merging two sorted halves costs O(n) per level.",
+   "transformation": "none (control)"
+  }
+ ],
+ "hash": "afa539398ddf"
+}

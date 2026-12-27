@@ -3112,3 +3112,20 @@ nothing in the verifier looks at connectives at all.
 Two rounds in a row now the held-out family has been worth more than the rule. The rule fixes the
 family it was written for and the next family says where the checker is actually weak. If I had only
 measured what I fixed, the checker would look finished at 106/106.
+
+## Round 66: connectives, and a pattern in what the checker cannot see
+
+The causal swap was the largest hole measured so far, 0/9, and one rule closes it: compare causal and
+contrastive connectives between claim and quote, and a claim that swaps them is contradicted. `family_v6`
+goes to 9/9, everything else holds.
+
+`family_v7`, generated before the rule, is 0/5: a claim naming mergesort where the quote names quicksort
+is accepted. That is the same shape of blind spot as the structure swaps in round 59 and the opposite
+pairs in round 65. The checker catches what is in a curated list and misses what is not, and each round
+adds one more list.
+
+Worth naming plainly, because it is the limit of this whole line of work: a rule-based checker on a
+closed vocabulary will keep being extendable one category at a time, and the number of categories is
+the size of the syllabus. That is fine for a project whose notes are about one unit of one course, and
+it is exactly why the writer's refusal behaviour matters more than another checker rule: a model that
+declines when it is unsure covers the categories nobody wrote a list for.

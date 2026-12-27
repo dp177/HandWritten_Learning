@@ -2571,3 +2571,25 @@ with control 10/10; audits unchanged. Log: `eval/antonym-flip-2026-12-27.log`.
 
 **Limit.** The pairs are curated, so an opposite outside the list is invisible, in the same way the
 entity set is closed.
+
+## D95. A swapped causal connective is a contradiction; named algorithms are the next gap (2026-12-27, round 66)
+
+**Context.** `family_v6` scored 0/9: every causal swap accepted, because nothing in the verifier looked
+at connectives.
+
+**Rule.** Causal versus contrastive connectives compared between claim and quote (because/despite,
+because/although, since/despite, so that/although, therefore/nevertheless), with recall 0.8 against the
+quote. If the quote uses one and the claim the other, contradicted.
+
+**Held-out discipline.** `family_v7` (named algorithm or traversal swapped: mergesort to quicksort,
+pre-order to post-order, depth-first to breadth-first; 5 probes, 8 controls) was generated first.
+
+**Result.** `family_v6` 0/9 to 9/9; `family_v7` 0/5 unchanged; `family_v5` 10/10; v2 30/30, v3 15/15,
+v4 24/24; `probes_v1` 106/106 with supported 40/40; extractive 17/17 with nothing withheld;
+bad-citation 25/25 with control 10/10; audits unchanged. Log: `eval/connective-flip-2026-12-27.log`.
+
+**Next gap.** Named algorithms and traversals are a closed vocabulary the entity rule does not cover
+(`ENTITY_TERMS` holds structures, not algorithms), so every named swap is accepted: 0/5.
+
+**Limit.** Both vocabularies are curated lists; a swap outside them is invisible, which is now the
+recurring shape of the checker's blind spots and should be stated wherever the numbers are.

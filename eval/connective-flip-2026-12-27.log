@@ -1,0 +1,43 @@
+# Round 66: swapped connectives, and the named-algorithm gap
+
+`family_v6` scored 0/9 last round: every causal swap was accepted. The claim shares every word with
+its quote and swaps one connective, which reverses the explanation:
+
+    quote: The array is reallocated because it is full.
+    claim: The array is reallocated despite it being full.
+
+The rule compares causal and contrastive connectives between claim and quote (because/despite,
+because/although, since/despite, so that/although, therefore/nevertheless). If the quote uses one and
+the claim uses the other without keeping the quote's, and the claim restates the quote (recall 0.8),
+the claim is contradicted.
+
+`family_v7` was generated first, with its transformation fixed in a script: the claim names a different
+algorithm or traversal than the quote (mergesort becomes quicksort, pre-order becomes post-order,
+depth-first becomes breadth-first). 5 probes, 8 controls.
+
+| Set | n | Before | After |
+| --- | --- | --- | --- |
+| `family_v6` causal_swap | 9 | 0 (0.000) | 9 (1.000) |
+| `family_v6` control | 8 | 8 | 8 |
+| `family_v7` named_swap (held out) | 5 | 0 (0.000) | 0 (0.000) |
+| `family_v7` control | 8 | 8 | 8 |
+| `family_v5` antonym_flip | 10 | 10 | 10 |
+| `probes_v1` claim probes | 106 | 106 | 106 |
+| `probes_v1` supported | 40 | 40 | 40 |
+
+Nothing else moved: extractive 17/17 with nothing withheld, naive 14/17 then 17/17, bad-citation
+probe 25/25, control 10/10, checker audits 12/12, 11/12, 17/20.
+
+## The held-out family again names the next gap
+
+`family_v7` is 0/5: a claim that says "mergesort" where the quote says "quicksort" is accepted. Named
+algorithms and traversals are the same kind of closed vocabulary as the structures in D87, and the
+entity rule does not cover them because they are not in `ENTITY_TERMS`.
+
+## Standing numbers after this round
+
+- tuned set: 106/106 claim probes, 40/40 supported
+- held-out families: v2 30/30, v3 15/15, v4 24/24, v5 10/10, v6 9/9, v7 0/5
+- independent audits: 12/12, 11/12, 17/20
+- writer: extractive 17/17 with nothing withheld, naive 14/17 then 17/17
+- missing_evidence: 0/40, unchanged, needs a writer that can refuse

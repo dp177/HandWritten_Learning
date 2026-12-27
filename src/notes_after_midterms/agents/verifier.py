@@ -393,6 +393,30 @@ def _antonym_flip(claim_text: str, quote: str) -> dict:
     return {"flip": False, "overlap": round(overlap, 3)}
 
 
+# Connectives that give opposite accounts of the same two clauses: one says the second clause happens
+# because of the first, the other says it happens in spite of it (D95). A claim that swaps one for the
+# other reverses the explanation while keeping every word.
+CONNECTIVE_PAIRS = [("because", "despite"), ("because", "although"), ("since", "despite"),
+                    ("so that", "although"), ("therefore", "nevertheless")]
+
+
+def _connective_flip(claim_text: str, quote: str) -> dict:
+    """The claim uses a connective that reverses the quote's account of cause."""
+    low_claim = claim_text.lower()
+    low_quote = quote.lower()
+    claim_words = {_stem(w) for w in re.findall(r"[a-z]+", low_claim)}
+    quote_words = {_stem(w) for w in re.findall(r"[a-z]+", low_quote)}
+    overlap = len(claim_words & quote_words) / len(quote_words) if quote_words else 0.0
+    if overlap < 0.8:
+        return {"flip": False, "overlap": round(overlap, 3)}
+    for causal, contrastive in CONNECTIVE_PAIRS:
+        if causal in low_quote and contrastive in low_claim and causal not in low_claim:
+            return {"flip": True, "quote": causal, "claim": contrastive, "overlap": round(overlap, 3)}
+        if contrastive in low_quote and causal in low_claim and contrastive not in low_claim:
+            return {"flip": True, "quote": contrastive, "claim": causal, "overlap": round(overlap, 3)}
+    return {"flip": False, "overlap": round(overlap, 3)}
+
+
 def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Verdict:
     checks: dict = {}
 
@@ -441,6 +465,14 @@ def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Ve
         return Verdict(claim.claim_id, "contradicted",
                        f"claim asserts '{polarity['claim']}' where the quote says "
                        f"'{polarity['quote']}' about '{polarity['term']}'", checks)
+
+    # -- causal connective ---------------------------------------------------
+    connective = _connective_flip(claim_text, quote)
+    checks["connective_flip"] = connective
+    if connective.get("flip"):
+        return Verdict(claim.claim_id, "contradicted",
+                       f"claim says '{connective['claim']}' where the quote says "
+                       f"'{connective['quote']}'", checks)
 
     # -- antonyms -----------------------------------------------------------
     # "calls itself on a larger input" against a quote saying smaller: every word shared, meaning

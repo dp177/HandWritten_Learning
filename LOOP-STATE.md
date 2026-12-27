@@ -22,6 +22,18 @@ that reason alone.
 
 ## Latest round
 
+Round 66, 2026-12-27: causal-connective rule (D95). `family_v6` 0/9 -> 9/9; `family_v7` (named swap,
+generated before the rule) 0/5 unchanged; v2 30/30, v3 15/15, v4 24/24, v5 10/10, tuned 106/106;
+extractive 17/17 with nothing withheld; bad-citation 25/25 with control 10/10; audits unchanged. Log:
+`eval/connective-flip-2026-12-27.log`.
+
+Standing numbers: tuned 106/106; held-out v2 30/30, v3 15/15, v4 24/24, v5 10/10, v6 9/9, v7 0/5;
+audits 17/20. Next: named-algorithm rule judged on `family_v7` (the entity vocabulary needs an
+algorithm list), with an eighth family generated first. The 40 missing_evidence probes still need a
+writer that can refuse, and that is the row that matters more than another curated list.
+
+## Latest round
+
 Round 65, 2026-12-27: antonym-flip rule by balance comparison (D94). `family_v5` 4/10 -> 10/10;
 `family_v6` (causal swap, generated before the rule) 0/9 unchanged; v2 30/30, v3 15/15, v4 24/24,
 tuned 106/106; extractive 17/17 with nothing withheld; bad-citation 25/25 with control 10/10; audits
