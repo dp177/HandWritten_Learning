@@ -2503,3 +2503,26 @@ evidence of generalising. The sample is small (15 probes), and the claim is limi
 
 **Next.** Read the four remaining `family_v2` failures; the 40 missing_evidence probes remain the
 writer's row. Every future rule gets a family generated before it is written.
+
+## D92. The added-condition guard measures recall against the quote, not Jaccard of the pair (2026-12-27, round 63)
+
+**Context.** Four `family_v2` cases carried the marker and were still accepted: each attached a long
+condition to a short quote, and Jaccard overlap of the pair fell below the 0.6 threshold even though
+the claim restated the quote completely.
+
+**Change.** The guard now measures |claim ∩ quote| / |quote| (stemmed) with a 0.8 threshold: how much
+of the quote the claim restates. That is the question the guard was always asking.
+
+**Held-out discipline.** `family_v4` (number changed: O(1) to O(n), log2 to log3, twice to three
+times; 24 probes, 8 controls) was generated before the change.
+
+**Result.** `family_v2` 26/30 to 30/30; `family_v3` 15/15 unchanged; `family_v4` 22/24 unchanged;
+`probes_v1` 106/106 with supported 40/40; extractive 17/17 with nothing withheld; bad-citation 25/25
+with control 10/10; audits 12/12, 11/12, 17/20. Log: `eval/overlap-guard-2026-12-27.log`.
+
+**Reading of the held-out result.** No regression, not a gain: a guard fix inside an existing rule
+should not move an unrelated family, and the control half is what would have caught a loosening that
+began refusing correct claims.
+
+**Next.** The two remaining `family_v4` failures (a changed quantity accepted). Generate a fifth family
+before writing any rule for them.

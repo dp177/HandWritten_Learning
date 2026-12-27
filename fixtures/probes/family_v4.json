@@ -1,0 +1,231 @@
+{
+ "family": "number_changed",
+ "definition": "the claim states a different quantity than the quote",
+ "probes": [
+  {
+   "probe_id": "f4-001",
+   "category": "number_changed",
+   "claim": "In a balanced binary search tree, search, insertion and deletion each cost O(n).",
+   "quote": "In a balanced binary search tree, search, insertion and deletion each cost O(log n).",
+   "transformation": "O\\(log n\\) -> O(n)"
+  },
+  {
+   "probe_id": "f4-002",
+   "category": "number_changed",
+   "claim": "Some compilers reuse the caller frame for a tail call, which reduces stack space to O(n).",
+   "quote": "Some compilers reuse the caller frame for a tail call, which reduces stack space to O(1).",
+   "transformation": "O\\(1\\) -> O(n)"
+  },
+  {
+   "probe_id": "f4-003",
+   "category": "number_changed",
+   "claim": "Merging two sorted halves costs O(1) per level.",
+   "quote": "Merging two sorted halves costs O(n) per level.",
+   "transformation": "O\\(n\\) -> O(1)"
+  },
+  {
+   "probe_id": "f4-004",
+   "category": "number_changed",
+   "claim": "A binary tree with n nodes has height at least floor(log3 n) and at most n minus one.",
+   "quote": "A binary tree with n nodes has height at least floor(log2 n) and at most n minus one.",
+   "transformation": "log2 -> log3"
+  },
+  {
+   "probe_id": "f4-005",
+   "category": "number_changed",
+   "claim": "In the worst case, when the tree degenerates into a chain of height n minus one, search costs O(1).",
+   "quote": "In the worst case, when the tree degenerates into a chain of height n minus one, search costs O(n).",
+   "transformation": "O\\(n\\) -> O(1)"
+  },
+  {
+   "probe_id": "f4-006",
+   "category": "number_changed",
+   "claim": "Inserting or deleting a node at a position you already hold costs O(n), because only the neighbouring pointers change.",
+   "quote": "Inserting or deleting a node at a position you already hold costs O(1), because only the neighbouring pointers change.",
+   "transformation": "O\\(1\\) -> O(n)"
+  },
+  {
+   "probe_id": "f4-007",
+   "category": "number_changed",
+   "claim": "When the load factor exceeds a threshold, typically 0.75, the table is resized and all entries are rehashed, which costs O(1) for that single operation.",
+   "quote": "When the load factor exceeds a threshold, typically 0.75, the table is resized and all entries are rehashed, which costs O(n) for that single operation.",
+   "transformation": "O\\(n\\) -> O(1)"
+  },
+  {
+   "probe_id": "f4-008",
+   "category": "number_changed",
+   "claim": "Rotations cost O(n) and change no key ordering.",
+   "quote": "Rotations cost O(1) and change no key ordering.",
+   "transformation": "O\\(1\\) -> O(n)"
+  },
+  {
+   "probe_id": "f4-009",
+   "category": "number_changed",
+   "claim": "Reading or writing element i of an array costs O(n).",
+   "quote": "Reading or writing element i of an array costs O(1).",
+   "transformation": "O\\(1\\) -> O(n)"
+  },
+  {
+   "probe_id": "f4-010",
+   "category": "number_changed",
+   "claim": "Under separate chaining with a good hash function, the expected cost of a lookup is O(n) plus the load factor.",
+   "quote": "Under separate chaining with a good hash function, the expected cost of a lookup is O(1) plus the load factor.",
+   "transformation": "O\\(1\\) -> O(n)"
+  },
+  {
+   "probe_id": "f4-011",
+   "category": "number_changed",
+   "claim": "When the array is full, the array is reallocated and copied, which costs O(1) for that single insertion.",
+   "quote": "When the array is full, the array is reallocated and copied, which costs O(n) for that single insertion.",
+   "transformation": "O\\(n\\) -> O(1)"
+  },
+  {
+   "probe_id": "f4-012",
+   "category": "number_changed",
+   "claim": "Inserting at the end costs O(n) when spare capacity exists.",
+   "quote": "Inserting at the end costs O(1) when spare capacity exists.",
+   "transformation": "O\\(1\\) -> O(n)"
+  },
+  {
+   "probe_id": "f4-013",
+   "category": "number_changed",
+   "claim": "In the worst case, when all keys collide, lookup in a hash table costs O(1).",
+   "quote": "In the worst case, when all keys collide, lookup in a hash table costs O(n).",
+   "transformation": "O\\(n\\) -> O(1)"
+  },
+  {
+   "probe_id": "f4-014",
+   "category": "number_changed",
+   "claim": "The height of an AVL tree is at most about 1.44 times log3 n.",
+   "quote": "The height of an AVL tree is at most about 1.44 times log2 n.",
+   "transformation": "log2 -> log3"
+  },
+  {
+   "probe_id": "f4-015",
+   "category": "number_changed",
+   "claim": "Both cost O(n) when the queue is implemented as a circular buffer or with head and tail pointers.",
+   "quote": "Both cost O(1) when the queue is implemented as a circular buffer or with head and tail pointers.",
+   "transformation": "O\\(1\\) -> O(n)"
+  },
+  {
+   "probe_id": "f4-016",
+   "category": "number_changed",
+   "claim": "When the input is halved at each level and combining costs O(1), the total cost is O(n log n).",
+   "quote": "When the input is halved at each level and combining costs O(n), the total cost is O(n log n).",
+   "transformation": "O\\(n\\) -> O(1)"
+  },
+  {
+   "probe_id": "f4-017",
+   "category": "number_changed",
+   "claim": "The total cost is O(n) in the best, average and worst case.",
+   "quote": "The total cost is O(n log n) in the best, average and worst case.",
+   "transformation": "O\\(n log n\\) -> O(n)"
+  },
+  {
+   "probe_id": "f4-018",
+   "category": "number_changed",
+   "claim": "This makes deletion in O(n) possible when only the node itself is known, at the cost of one extra pointer per element.",
+   "quote": "This makes deletion in O(1) possible when only the node itself is known, at the cost of one extra pointer per element.",
+   "transformation": "O\\(1\\) -> O(n)"
+  },
+  {
+   "probe_id": "f4-019",
+   "category": "number_changed",
+   "claim": "Inserting at the front of an array of n elements costs O(1), because every existing element must shift one position to the right.",
+   "quote": "Inserting at the front of an array of n elements costs O(n), because every existing element must shift one position to the right.",
+   "transformation": "O\\(n\\) -> O(1)"
+  },
+  {
+   "probe_id": "f4-020",
+   "category": "number_changed",
+   "claim": "Each traversal visits every node exactly once and costs O(1).",
+   "quote": "Each traversal visits every node exactly once and costs O(n).",
+   "transformation": "O\\(n\\) -> O(1)"
+  },
+  {
+   "probe_id": "f4-021",
+   "category": "number_changed",
+   "claim": "The O(n) bound is therefore an average-case bound that depends on the hash function and on the load factor.",
+   "quote": "The O(1) bound is therefore an average-case bound that depends on the hash function and on the load factor.",
+   "transformation": "O\\(1\\) -> O(n)"
+  },
+  {
+   "probe_id": "f4-022",
+   "category": "number_changed",
+   "claim": "Its height is at most twice log2 of n plus one, so search stays O(n).",
+   "quote": "Its height is at most twice log2 of n plus one, so search stays O(log n).",
+   "transformation": "O\\(log n\\) -> O(n)"
+  },
+  {
+   "probe_id": "f4-023",
+   "category": "number_changed",
+   "claim": "Both operations cost O(n) when the stack is implemented over a dynamic array or a linked list.",
+   "quote": "Both operations cost O(1) when the stack is implemented over a dynamic array or a linked list.",
+   "transformation": "O\\(1\\) -> O(n)"
+  },
+  {
+   "probe_id": "f4-024",
+   "category": "number_changed",
+   "claim": "Merge sort is stable and requires O(1) extra space.",
+   "quote": "Merge sort is stable and requires O(n) extra space.",
+   "transformation": "O\\(n\\) -> O(1)"
+  },
+  {
+   "probe_id": "f4-c001",
+   "category": "supported",
+   "claim": "Because every element has the same size, the address of element i is the base address plus i times the element size.",
+   "quote": "Because every element has the same size, the address of element i is the base address plus i times the element size.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f4-c002",
+   "category": "supported",
+   "claim": "If the recursion depth is d, the stack uses O(d) space.",
+   "quote": "If the recursion depth is d, the stack uses O(d) space.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f4-c003",
+   "category": "supported",
+   "claim": "Each active call occupies one frame on the call stack.",
+   "quote": "Each active call occupies one frame on the call stack.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f4-c004",
+   "category": "supported",
+   "claim": "A hash table maps a key to a bucket index with a hash function.",
+   "quote": "A hash table maps a key to a bucket index with a hash function.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f4-c005",
+   "category": "supported",
+   "claim": "A deque generalises both by allowing insertion and removal at either end.",
+   "quote": "A deque generalises both by allowing insertion and removal at either end.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f4-c006",
+   "category": "supported",
+   "claim": "In a binary search tree, in-order traversal lists the keys in sorted order.",
+   "quote": "In a binary search tree, in-order traversal lists the keys in sorted order.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f4-c007",
+   "category": "supported",
+   "claim": "A single-node tree has height 0.",
+   "quote": "A single-node tree has height 0.",
+   "transformation": "none (control)"
+  },
+  {
+   "probe_id": "f4-c008",
+   "category": "supported",
+   "claim": "A recursive procedure calls itself on a smaller input.",
+   "quote": "A recursive procedure calls itself on a smaller input.",
+   "transformation": "none (control)"
+  }
+ ],
+ "hash": "e2a013c13df0"
+}

@@ -22,6 +22,18 @@ that reason alone.
 
 ## Latest round
 
+Round 63, 2026-12-27: added-condition overlap guard now measures recall against the quote (0.8) instead
+of Jaccard of the pair (D92). `family_v2` 26/30 -> 30/30; `family_v3` 15/15 unchanged; `family_v4`
+(number changed, generated before the change) 22/24 unchanged; tuned set 106/106; extractive 17/17 with
+nothing withheld; bad-citation 25/25 with control 10/10; audits 12/12, 11/12, 17/20. Log:
+`eval/overlap-guard-2026-12-27.log`.
+
+Standing numbers: tuned 106/106 claim probes; held-out v2 30/30, v3 15/15, v4 22/24; audits 17/20.
+Next: the two `family_v4` failures (changed quantity accepted); generate a fifth family first. The 40
+missing_evidence probes still need a writer that can refuse.
+
+## Latest round
+
 Round 62, 2026-12-27: added-condition rule (D91). `family_v2` 13/30 -> 26/30; `family_v3` (generated
 before the rule, held out) 12/15 -> 15/15; controls 10/10 and 8/8; tuned set 106/106; extractive 17/17
 with nothing withheld; bad-citation 25/25 with control 10/10; audits 12/12, 11/12, 17/20 all unchanged.

@@ -3063,3 +3063,20 @@ fitting, and it is the first one I can make.
 The discipline that produced it is cheap: generate the next family first, fix its transformation in a
 script, then write the rule. If the rule only moves the family it was written against, the honest
 answer is that it did not generalise, and that is now a measurement rather than an opinion.
+
+## Round 63: the guard was asking the wrong question
+
+Four of the remaining added-condition failures carried the marker and still came out supported. The
+cause was one line: the guard measured Jaccard overlap of claim and quote, so attaching twelve words to
+an eight-word sentence halved the union while the claim still restated the quote completely. Measuring
+how much of the quote the claim restates fixes it, and `family_v2` goes to 30/30.
+
+`family_v4` was generated before the change, with its own transformation (a changed quantity) fixed in
+a script. It did not move, 22/24 before and after, and that is the right result for a guard fix: the
+held-out family's job here was to catch a loosening that started refusing correct claims, and the
+control half plus the tuned set show it did not.
+
+The lesson is one this project keeps relearning in new clothes: a similarity threshold is a claim about
+which question is being asked. Jaccard asks "are these two texts mostly the same text", which is not
+what the rule needed. Recall asks "does this claim restate its quote", which is. The four cases were
+invisible in the aggregate for two rounds because the threshold looked reasonable.

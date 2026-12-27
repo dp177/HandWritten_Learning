@@ -1,0 +1,50 @@
+# Round 63: the guard that hid four real cases, and the family that judged the fix
+
+The four remaining `family_v2` failures all attach a long condition to a short quote:
+
+    quote: A leaf is a node with no children.
+    claim: A leaf is a node with no children, but only when the input is already sorted.
+
+The rule from D91 already had the marker ("but only") and should have fired. It did not, because the
+guard measured Jaccard overlap of the pair: adding twelve words to an eight-word sentence roughly
+halves the union even though the claim restates the quote completely. The guard now measures how much
+of the quote the claim restates (|claim ∩ quote| / |quote|, threshold 0.8), which is the question the
+guard was always trying to ask.
+
+`family_v4` was generated first, from the source text, with its transformation fixed before the change:
+the claim states a different quantity than the quote (O(1) becomes O(n), log2 becomes log3, twice
+becomes three times). It has 24 probes and 8 untouched controls, and it is a transformation no rule
+here was written against.
+
+| Set | n | Before | After |
+| --- | --- | --- | --- |
+| `family_v2` added_condition | 30 | 26 (0.867) | 30 (1.000) |
+| `family_v2` control | 10 | 10 | 10 |
+| `family_v3` condition_swapped | 15 | 15 | 15 |
+| `family_v3` control | 8 | 8 | 8 |
+| `family_v4` number_changed (held out) | 24 | 22 (0.917) | 22 (0.917) |
+| `family_v4` control | 8 | 8 | 8 |
+| `probes_v1` claim probes | 106 | 106 | 106 |
+| `probes_v1` supported | 40 | 40 | 40 |
+
+Nothing else moved: extractive 17/17 with nothing withheld, naive 14/17 then 17/17, bad-citation
+probe 25/25, control 10/10, checker audits 12/12, 11/12, 17/20.
+
+## What the held-out family did and did not show
+
+It showed no regression: a guard loosened for one family left the quantity family exactly where it
+was, 22/24. That is a weaker result than round 62's, and it is the honest one: the change was a guard
+fix inside an existing rule, not a new rule, so `family_v4` was never expected to move. Its value is
+that it would have caught a loosening that started refusing correct claims, and the control half
+(8/8) plus the tuned set (106/106) show it did not.
+
+The two remaining `family_v4` failures are accepted claims with a changed quantity. They are next, and
+a fifth family should be generated before any rule for them.
+
+## Where the numbers stand
+
+- tuned set: 106/106 claim probes, 40/40 supported
+- held-out families: v2 30/30, v3 15/15, v4 22/24
+- independent audits: 12/12, 11/12, 17/20
+- writer: extractive 17/17 with nothing withheld, naive 14/17 then 17/17
+- missing_evidence: 0/40, unchanged, and it needs a writer that can refuse

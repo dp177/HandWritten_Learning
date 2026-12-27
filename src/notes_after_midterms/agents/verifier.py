@@ -328,11 +328,13 @@ def _added_condition(claim_text: str, quote: str) -> dict:
         return {"added": False}
     claim_words = {_stem(w) for w in re.findall(r"[a-z]+", low_claim)}
     quote_words = {_stem(w) for w in re.findall(r"[a-z]+", low_quote)}
-    union = claim_words | quote_words
-    overlap = len(claim_words & quote_words) / len(union) if union else 0.0
-    # Without the overlap guard this fires on any two texts that share a word, which would reject
-    # most of what a writer produces.
-    if overlap < 0.6:
+    # How much of the quote the claim restates, not how much of the pair they share. Jaccard was
+    # wrong for short quotes: adding a twelve-word condition to an eight-word sentence halves the
+    # union even though the claim restates the quote completely, so four real cases slipped through.
+    overlap = len(claim_words & quote_words) / len(quote_words) if quote_words else 0.0
+    # Without a guard this fires on any two texts that share a word, which would reject most of what
+    # a writer produces.
+    if overlap < 0.8:
         return {"added": False, "overlap": round(overlap, 3)}
     return {"added": True, "marker": sorted(added)[0], "overlap": round(overlap, 3)}
 

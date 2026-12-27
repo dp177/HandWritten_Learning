@@ -43,3 +43,15 @@ def test_a_condition_in_a_text_that_does_not_restate_the_quote_is_not_an_additio
              "which is a different question entirely.")
     result = check(claim, quote)
     assert result.checks.get("added_condition", {"added": False})["added"] is False
+
+
+def test_a_long_condition_on_a_short_quote_is_still_an_addition():
+    """The guard fix (D92): overlap is how much of the quote the claim restates, not the Jaccard of
+    the pair. With Jaccard, adding twelve words to an eight-word sentence halved the union and four
+    real cases were accepted."""
+    quote = "A leaf is a node with no children."
+    claim = "A leaf is a node with no children, but only when the input is already sorted."
+    result = check(claim, quote)
+    assert result.checks.get("added_condition", {}).get("added") is True
+    assert result.checks["added_condition"]["overlap"] >= 0.8
+    assert result.verdict != "supported"
