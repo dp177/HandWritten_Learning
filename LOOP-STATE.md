@@ -553,3 +553,27 @@ copies rather than the writer's prose.
 Next: fix the metric to median over non-copy lines, then re-run with three ceilings (8,
 the band median 7, and the old 22) in one run and rank them on first-pass support and the
 non-copy word median. Report the ranking and keep all three rows.
+
+## Round 29 (2026-12-27, head a100d6c)
+
+Three word ceilings in one session, writer task only. Record:
+`eval/word-ceiling-ranked-2026-12-27.log`.
+
+  ceiling  claims  first pass  repaired  withheld  copied  written median
+  7        19      11 (0.579)  6         2         6       7     <- ships
+  8        20      11 (0.550)  6         3         6       7
+  22       15       7 (0.467)  6         2         6       13
+
+Short ceilings win on both counts: support rises from 0.467 to 0.55-0.58 and the writer's
+own lines fall from 13 words to 7, the notes' median. 7 and 8 are not separable, so the
+band's centre (7) ships. Round 28's "slightly worse" is corrected: that was one run with
+16 claims against 20 here, and the draft variance was big enough to flip the sign.
+
+Metric fixed: written-word median (0 for the extractive writer, 7 for the local one) beside
+the over-all-lines median (12-41), so copies can never be mistaken for prose again.
+
+Next: the local-model writer is now better than the README has been claiming, so re-run
+the full probe (refusal rows included) at the shipped 7-word ceiling and refresh every
+local-model number in README and SCORECARD from one run, so no row is left from a
+different ceiling. Then check whether the repair columns still help at this ceiling, since
+first pass improved and there may be less left to repair.

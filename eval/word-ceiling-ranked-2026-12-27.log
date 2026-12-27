@@ -1,0 +1,41 @@
+Three word ceilings, ranked, 2026-12-27
+=======================================
+
+Why. Round 28 measured one ceiling (8) in one run and concluded it was slightly worse
+than 22. That conclusion was wrong, and this run shows why: three ceilings measured in one
+session, writer task only, fresh clone at a100d6c, free T4 x2.
+
+Printed by the runs
+-------------------
+  ceiling  column   claims  first pass  repaired  withheld  copied  written median words
+  8        ollama   20      11 (0.550)  6         3         6       7
+  7        ollama   19      11 (0.579)  6         2         6       7
+  22       ollama   15       7 (0.467)  6         2         6       13
+
+  ceiling  extractive baseline  17 claims, 17 first pass, 17 copied, written median 0
+  model calls 42, 42 and 41; model time 72 s, 72 s and 78 s
+
+What this says
+--------------
+The short ceilings are better on both counts. First-pass support rises from 7/15 (0.467)
+at 22 words to 11/19-11/20 (0.55-0.58) at 7 and 8 words, and the median length of the
+writer's own lines falls from 13 words to 7, which is exactly the earlier notes' median.
+So capping the writer at the notes' band does not cost faithfulness; it helps, presumably
+because a short line has fewer opportunities to drop a condition.
+
+Ceiling 7 against ceiling 8 is not separable: one line apart (11/19 against 11/20), same
+written median, same repairs. The band is 5-8 with a median of 7, so 7 is the value the
+notes actually sit at, and that is the one to ship: it is the band's own centre rather
+than its edge, and nothing in these numbers argues against it.
+
+Round 28's conclusion is corrected here. It read "slightly worse" from a single run in
+which the base column produced 16 claims; this run's ceiling-8 column produced 20. That is
+the draft variance flagged then, and it was large enough to flip the sign of a one-run
+comparison. Three ceilings in one session is the minimum honest design for this question.
+
+The metric fixed this round does its job: the written-word median is 0 for the extractive
+writer, because every one of its lines is a copy, and 7 to 13 for the local writer. The
+over-all-lines median (12 to 41) is kept beside it so the two can never be confused again.
+
+What is not settled: whether 7 or 8 is better on a larger sample, and whether the gain
+survives on real notebook pages, which is still the open ask.

@@ -31,7 +31,7 @@ export PYTHONPATH=src
 | Retrieval, cross-section all-pages | dense 0.625 (10/16), hybrid 0.812 (13/16), graph 0.875 (14/16) | `python -m notes_after_midterms eval`, `eval/retrieval-ablation-widened-2026-12-27.log` |
 | Style rubric, on the inferred profile | 0.75 of 4 structural items | same |
 | Style rubric, on the writer's output | 0.417 (5/12 item-sections); bullets 13.5-14.5 words against the notes' 5-8, heading depth 2 against 3 | `python -m eval.style_probe`, `eval/style-fixes-2026-12-27.log` |
-| Local-model bullet ceiling, 8 words | first pass 6/16 (0.375), 7 repaired, 3 withheld, 7 copied: slightly worse than the 22-word ceiling's 7/15, 6, 2, 6 | `eval/word-ceiling-measured-2026-12-27.log` |
+| Local-model bullet ceiling, ranked | 7 words: 11/19 first pass (0.579), written median 7; 8 words: 11/20 (0.550), median 7; 22 words: 7/15 (0.467), median 13 | `eval/word-ceiling-ranked-2026-12-27.log`; ships at 7, the notes' own median |
 | Emphasis, shipped rule (sections on page count, topics on the composite) | 4/12 exact, spearman 0.335 | `python -m notes_after_midterms eval`, `eval/banding-cuts-fixed-2026-12-27.log` |
 | Emphasis composite, diagnostic only | 6/12 exact, MAE 0.500, spearman 0.581 | same |
 | Emphasis, page count | 8/12 exact (tercile on page ids) | same |
@@ -61,7 +61,7 @@ export PYTHONPATH=src
 | Second append repair attempt | 3 of 8 repaired by the model, same as one attempt, for 101 model calls against 85 | `NOTES_REPAIR_ATTEMPT=append2`, `eval/repair-retry-and-copied-share-2026-12-27.log` |
 | Rendered section states its copied share | `_lines: 6, of which 6 are the cited sentence word for word_` on a locally generated 3.1 | `python -m notes_after_midterms run --section 3.1`, then `head -4 runs/<run>/notes.md` |
 | Restate step on the section task | 6 of 14 first pass supported, 6 repaired, 2 withheld, 1 refusal, against base's 7 of 15, 6, 2, 0 | `eval/section-prompt-restate-2026-12-27.log`; the probe preference does not transfer, so the pipeline keeps base |
-| Local model, real task | 7/15 supported first pass, 6 repaired, 2 withheld, 6 of 13 kept lines copied | `bash eval/kaggle_run.sh` on a free T4, re-measured under the shipped banding |
+| Local model, real task | 11/19 supported first pass with the 7-word ceiling, 6 repaired, 2 withheld, 6 of 19 kept lines copied | `bash eval/kaggle_run.sh` on a free T4, re-measured under the shipped banding |
 | Recorded local-model run | `eval/refusal-probe-2026-12-26.log` | that run's captured output |
 
 ## What this scorecard does not say

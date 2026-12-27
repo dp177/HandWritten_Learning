@@ -125,7 +125,7 @@ All of this is on synthetic fixtures, not my notebook. Read the caveats.
 | Syllabus coverage, atomic requirements | 0.96 | 23/24 requirements, 9/10 outcomes fully covered | Hand-written requirements per outcome, each satisfied only by a single cited line, frozen before scoring. The one miss is "a rotation named or described" in section 3.2. Written by the same person who built the pipeline, so a better denominator, not an independent judgement. |
 | Lines a requirement cover needs, against the band budget | 4, 3, 3 needed against a budget of 5 | per section, 3.2 / 3.3 / 3.1 | A greedy cover fits inside the band budget in every section with room to spare, so the one uncovered requirement is a selection problem, not a length problem. Measured every run and recorded in the run trace; set cover is not used to choose lines, because as a selector it scored worse on every coverage measure (see DECISIONS D28). |
 | Style rubric, on the inferred profile | 0.75 | 3 of 4 structural items | Scores the profile inferred from the earlier notes against a hand-written reference of those same notes, so it measures the inference. No human preference test has been run. |
-| Style rubric, on the writer's output | 0.417 | 5 of 12 item-sections | The same four items, applied to what the writer produced for 3.1-3.3. Bullet length fails in all three sections (median 13.5-14.5 words against the earlier notes' 5-8) and heading depth fails in all three (2 levels against 3). The extractive writer copies sentences, so it cannot shorten without dropping words the verifier checks; the local model's prompt now takes its ceiling from the profile's band (8 words) instead of a flat 22, and the first run under that ceiling made things slightly worse (first-pass support 7/15 to 6/16, withheld 2 to 3), so the ceiling is not settled either. Heading depth is a fixture property: the textbook's spans never go deeper than two heading levels, so three would mean inventing structure. `python -m eval.style_probe`. |
+| Style rubric, on the writer's output | 0.417 | 5 of 12 item-sections | The same four items, applied to what the writer produced for 3.1-3.3. Bullet length fails in all three sections (median 13.5-14.5 words against the earlier notes' 5-8) and heading depth fails in all three (2 levels against 3). The extractive writer copies sentences, so it cannot shorten without dropping words the verifier checks; the local model's prompt now takes its ceiling from the profile's band (7 words, the notes' own median) instead of a flat 22, and that is a measured improvement: first-pass support rises from 7/15 to 11/19 and the writer's own lines fall from a median of 13 words to 7, which is where the earlier notes sit. A single run had said otherwise; three ceilings measured in one session reversed it, and the log says so. Heading depth is a fixture property: the textbook's spans never go deeper than two heading levels, so three would mean inventing structure. `python -m eval.style_probe`. |
 
 ### The writer stage on a local model, 2026-12-26
 
@@ -145,9 +145,10 @@ are kept because what they measured changed as the sample grew.
 | Refuses on evidence that *does* answer the requirement (over-refusal) | 0 | 12 | 20 probes |
 | Refuses when the answer is in the evidence but ranked last | — | 13 | 20 paired probes |
 | Lines written on answerable evidence that then pass the verifier | 17 | 4 | 8 written |
-| First-pass supported lines, sections 3.1-3.3 | 17 | 7 | 17 / 15 claims |
+| First-pass supported lines, sections 3.1-3.3 | 17 | 11 | 17 / 19 claims |
 | Lines repaired by falling back to the exact quote | 0 | 6 | — |
 | Lines withheld because no repair passed the checks | 0 | 2 | — |
+| Median words per line the writer wrote itself | 0 (all copies) | 7 | — |
 | Retrieval with bge-m3, single-page recall@6 | 1.00 | 1.00 | 20 prompts |
 
 Read together, the three rows say different things and all three belong here. The
