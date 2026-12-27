@@ -96,8 +96,18 @@ def test_classify_reads_a_marker_by_width_and_a_formula_by_its_letters():
     # a single-glyph marker on a body line is a bullet, whatever its height
     assert classify(line(has_marker=True, marker_width=8, marker_extent=11.0), "queue keeps a tail", 6.0) == "bullet"
     # a written token marker is numbered or an example
-    assert classify(line(has_marker=True, marker_width=19, marker_extent=20.0), "wrap the tail index", 6.0) == "numbered"
-    assert classify(line(has_marker=True, marker_width=26, marker_extent=20.0), "split and merge", 6.0) == "example"
+    assert classify(line(has_marker=True, marker_width=19, marker_extent=20.0), "1) wrap the tail index", 6.0) == "numbered"
+    assert classify(line(has_marker=True, marker_width=26, marker_extent=20.0), "eg split and merge", 6.0) == "example"
+    # a plain word at the margin is not a written marker: on the fourth page set
+    # the first word of a prose line is wide enough to pass the width cut, and
+    # reading it as an "eg" marker turned prose into an example on four lines.
+    assert classify(line(has_marker=True, marker_width=33, marker_extent=16.0),
+                    "the lower bound is a counting argument", 6.0) == "prose"
+    assert classify(line(has_marker=True, marker_width=16, marker_extent=14.0),
+                    "is the exam asking for the proof", 6.0) == "numbered"
+    # a word with a colon is a written label, so it stays a marker
+    assert classify(line(has_marker=True, marker_width=30, marker_extent=17.0),
+                    "check: is AVL height 1.44 log n", 6.0) == "example"
     # a formula carries letters and is still a formula
     assert classify(line(), "T(n) = 2T(n/2) + Theta(n)", 6.0) == "symbol"
     assert classify(line(), "amortised cost per enqueue stays constant", 6.0) == "prose"

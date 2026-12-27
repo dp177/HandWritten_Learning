@@ -15,12 +15,12 @@ export PYTHONPATH=src
 
 | What | Value | Command |
 | --- | --- | --- |
-| Tests | 97 passed | `pytest -q` |
+| Tests | 135 passed | `pytest -q` |
 | Line detection | precision 1.00, recall 1.00, 46 lines, 6 pages | `python -m notes_after_midterms eval` |
 | Block-type agreement, fitted pages | 0.913 (42/46) | same |
-| Block-type agreement, second renderer | 0.818 (27/33) | same |
-| Block-type agreement, third renderer | 0.600 (12/20) | same |
-| Block-type agreement, fourth renderer | 0.731 (19/26) | same |
+| Block-type agreement, second renderer | 0.758 (25/33) | same |
+| Block-type agreement, third renderer | 0.650 (13/20) | same |
+| Block-type agreement, fourth renderer | 0.808 (21/26) | same |
 | Faithfulness, extractive | 17/17 supported first pass | same |
 | Faithfulness, deliberately bad writer | 14/17, 3 repaired, 0 withheld | same |
 | Bad-citation probe | 2/2 withheld | same |

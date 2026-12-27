@@ -458,7 +458,7 @@ def classify(line: LineBox, text: str, body_stroke: float, use_components: bool 
         return "heading"
     if ratio >= 1.15:
         return "subheading"
-    if line.has_marker:
+    if line.has_marker and not _first_token_is_word(text):
         return "example" if line.marker_width >= 20 else "numbered"
     return "prose"
 
@@ -482,6 +482,33 @@ def _math_share(text: str) -> float:
         return 0.0
     letters = sum(1 for ch in packed if ch.isalpha())
     return 1.0 - letters / len(packed)
+
+
+MARKER_TOKENS = frozenset({"eg", "ie", "ex", "nb"})
+
+
+def _first_token_is_word(text: str) -> bool:
+    """True when the ink taken for a written marker is really the first word.
+
+    The margin ink of a bullet is a glyph that never appears in the recognised
+    text, so this test is only ever asked about a tall marker, which is a
+    written token. A plain word of three or more letters is body text: the gap
+    after it is the ordinary word space, not the gap that follows a marker. The
+    width cut cannot tell them apart, because a word is measured in the same
+    pixels as a marker.
+    """
+    stripped = text.strip()
+    if not stripped:
+        return False
+    token = stripped.split(" ", 1)[0]
+    if token.endswith(":"):
+        # A word with a colon after it is a written label ("check:", "note:"),
+        # which is a marker; the colon is the writer saying so.
+        return False
+    core = token.strip(".,;:!?)]")
+    if not core.isalpha():
+        return False
+    return len(core) >= 3 and core.lower() not in MARKER_TOKENS
 
 
 def body_reference(lines: list[LineBox]) -> float:

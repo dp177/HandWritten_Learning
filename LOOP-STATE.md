@@ -4,6 +4,14 @@ For whoever picks this up next. Updated at the end of every round. If this file
 disagrees with DECISIONS.md or NOTES.md, those are the record and this is the
 summary; fix this file.
 
+## Latest round
+
+Round 34, 2026-12-27: a plain word at the margin is no longer read as a written
+marker (D61). Block typing is 60/65 fitted, 25/33 second renderer, 13/20 third,
+21/26 fourth. The unseen-renderer number moved 19/26 to 21/26 and the fitted number
+held. Tests 135. Log: `eval/first-word-marker-2026-12-27.log`. Next clean test is a
+fifth renderer; the fourth set is now contaminated by this fix.
+
 ## Where the loop is
 
 Round 11 (seventh family, empty-store guard), 2026-12-26. Round 10 added make reproduce. Round 8 was the emphasis ladder. Round 7 enforced the gate. Round 6 was the gate simulation. Round 5 was the answerability measurement. Round 4 was the hold-out; round 3

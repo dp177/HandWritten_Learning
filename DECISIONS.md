@@ -1747,3 +1747,27 @@ the product, and the product's shipped writer is the extractive one.
 **What would reopen it.** A larger model on the same probes (the probe is model-agnostic and
 costs about a hundred calls), or real notebook pages, where the requirements will be messier
 than the syllabus's and the refusal rate may stop being the interesting number.
+
+## D61. A plain word at the margin is not a written marker (2026-12-27, round 34)
+
+**Context.** The fourth page set, drawn by a renderer nothing had been tuned against,
+scored 19/26 on block typing. Seven failures. Four of them were prose lines typed as
+examples and two were prose lines typed as numbered or bullet, all because the marker
+detector takes the first inter-word gap on a line and `marker_width >= 20` then reads
+that gap as a written example marker. The width cut cannot separate the two cases: a
+word is measured in the same pixels as a marker.
+
+**Choice.** Reject the marker when the recognised text's first token is a plain word of
+three or more letters that is not eg, ie, ex or nb. A token ending in a colon stays a
+marker, because "check:" is how this writer labels a line. The rule costs the second
+renderer two lines (0.818 to 0.758) and buys three on the two clean sets, two of them
+on the fourth renderer (0.731 to 0.808) and one on the third (0.600 to 0.650). The
+fitted set is unchanged at 0.923. The log is `eval/first-word-marker-2026-12-27.log`.
+
+**Rejected in the same round.** An "example when the text carries a number, a call or an
+operator" rule scored the same 21/26 on the fourth set, but it turned a fitted-page line
+("check: is AVL height 1.44 log n") from prose into an example, so it traded a clean-set
+line for nothing. It also made any numbered line with a digit in it an example. Dropped.
+
+**What would reopen it.** A page set whose markers include a multi-word written label
+("for example", "see also"): the three-letter test would reject those.

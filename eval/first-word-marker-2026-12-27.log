@@ -1,0 +1,38 @@
+# Round 34: a plain word at the margin is not a written marker
+
+Command (from the repo root, after `python -m notes_after_midterms eval`):
+
+    python - <<'PY'
+    # for every labelled line on the four page sets, print classify() against the label
+    PY
+
+Before this round the classifier took the first inter-word gap on a line as the
+boundary of a written marker. On the fourth page set, a line that begins with a
+word wide enough to pass `marker_width >= 20` was therefore typed as an example.
+Four of that set's seven failures were prose lines read as examples, and two more
+were prose lines read as numbered or bullet.
+
+The rule added: if the ink taken for a marker is followed by a plain word of three
+or more letters that is not one of eg, ie, ex, nb, and does not end in a colon, the
+ink is the first word of the line and not a marker. A colon keeps it a marker,
+because "check:" is a written label.
+
+| Page set | Before | After |
+| --- | --- | --- |
+| fitted pages (6 pages) | 60/65 = 0.923 | 60/65 = 0.923 |
+| second renderer | 27/33 = 0.818 | 25/33 = 0.758 |
+| third renderer | 12/20 = 0.600 | 13/20 = 0.650 |
+| fourth renderer, never tuned against | 19/26 = 0.731 | 21/26 = 0.808 |
+| all four | 118/144 = 0.819 | 119/144 = 0.826 |
+| the two unseen renderers only | 31/46 = 0.674 | 34/46 = 0.739 |
+
+Line detection is unchanged at 65/65, 33/33, 20/20, 26/26.
+
+What the cost is: two lines on the second renderer. Both are numbered lines whose
+first word ("wrap", "grow") now stops being a marker, so they fall to prose. That
+set has been used for two rounds of fixes and its markers are known to differ, so
+the loss is on the contaminated set and the gain is on the two clean ones.
+
+What it does not fix: the fourth set's remaining five failures are two bullet
+lines labelled numbered, one "rooms = max overlap" line the math test does not
+catch, and "bellman ford" read as a heading where the label says subheading.

@@ -2246,3 +2246,41 @@ README says, so it would be a second correction for one defect. What I am deferr
 the composite emphasis score. The critique is right that 6/12 loses to a page count, but the
 labels are twelve and the baseline wins by two, so removal is a claim of its own and deserves
 the paired comparison it asks for rather than a deletion on the strength of one table.
+
+## Round 34: the first word of a line is not a marker
+
+The fourth page set's 19/26 block typing broke down into seven failures, and six of
+them were the same defect: the marker detector takes the first inter-word gap on a
+line, so a prose line starting with a word wide enough to pass `marker_width >= 20`
+is typed as an example. "the lower bound is a counting argument" was read as an
+example because "the" is 33 pixels wide. A human never makes that mistake, because
+a marker is a token and a word is a word.
+
+The fix is one test on the recognised text: if the ink read as a marker is followed
+by a plain word of three or more letters (and not eg, ie, ex, nb), the ink is the
+line's first word. A trailing colon keeps the marker, because "check:" is a written
+label on the fitted pages and the rule without that exception cost one line there.
+
+Three measurements, because the trade was not obvious:
+
+| Variant | fitted | second | third | fourth |
+| --- | --- | --- | --- | --- |
+| shipped before | 60/65 | 27/33 | 12/20 | 19/26 |
+| word test only (shipped) | 60/65 | 25/33 | 13/20 | 21/26 |
+| word test plus a content rule for examples | 59/65 | 26/33 | 13/20 | 21/26 |
+
+The content rule ("a line with a number, call or operator is an example") reached the
+same fourth-set number but cost a fitted line and made every numbered line containing
+a digit an example. It is recorded as rejected rather than deleted, because the next
+round will be tempted by it again.
+
+What the round proves: the marker rules' failure on unseen renderers is not the
+thresholds being wrong by a few pixels. It is that width alone cannot tell a marker
+from a word, and the fix for that is a token test, not a wider band. The unseen
+number moved 0.731 to 0.808 while the fitted number stayed at 0.923.
+
+What it does not prove: that 0.808 generalises further. The rule was written in
+response to this set, so the fourth set is now as contaminated as the second. The
+remaining five failures there are two bullet lines labelled numbered, one line the
+math test does not catch ("rooms = max overlap"), and "bellman ford" read as a
+heading where the label says subheading. A fifth renderer is the next clean test.
