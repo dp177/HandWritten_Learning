@@ -1798,3 +1798,28 @@ already removed.
 
 **What would reopen it.** A marker recogniser that returns the margin token, which
 would make the bullet/example/numbered decision a lookup instead of a width test.
+
+## D63. A bullet is the marker shape the page repeats (2026-12-27, round 36)
+
+**Context.** The fifth renderer scored 10/23 clean, with eleven non-bullet lines typed
+as bullets. The bullet test is a width test, and on a monospace page a written
+marker's first glyph is 4 to 13 px wide, exactly where a letter-shaped bullet sits.
+The two are the same ink, so no reordering of the geometric tests separates them
+(D62 rejected that attempt).
+
+**Choice.** Reduce each line's marker ink to a 4x4 occupancy grid, group the grids on
+the page with a tolerance of five cells out of sixteen and a minimum class size of two,
+and require the bullet test to fire only when the page repeated the marker's shape. An
+empty signature, which is a page with a single marker, leaves the width test alone.
+Measured: fitted 60/65 unchanged, second 27/33 (was 25), third 13/20 unchanged, fourth
+21/26 unchanged, fifth 13/23 (was 10). No set lost a line. Log:
+`eval/repeated-marker-2026-12-27.log`.
+
+**Fitted parameter, declared.** The tolerance and the minimum count were chosen from a
+sweep over the four independent sets, and the sweep is published in the log. Tolerance
+5 with a minimum of 2 was the only setting that cost no set anything. A reader should
+treat the fifth-set number as post-hoc, not as a clean hold-out.
+
+**What it does not solve.** Written markers on pages where the same marker shape
+repeats: two "e.g." examples on one page would both be read as bullets. Recognising the
+marker token itself is still the real fix.

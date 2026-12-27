@@ -59,6 +59,11 @@ class LineBox:
     # one of them as tall as the line's letters.
     marker_components: int = 0
     marker_tallest: int = 0
+    # The marker's own ink, reduced to a coarse grid, so two markers drawn with the
+    # same glyph compare equal and two different glyphs do not. A bullet repeats
+    # exactly; a written marker does not.
+    marker_signature: tuple = ()
+    marker_repeated: bool = False
     flags: list[str] = field(default_factory=list)
 
     @property
@@ -200,11 +205,14 @@ def segment(image_path: str) -> tuple[list[LineBox], dict]:
         lines.extend(region_lines)
     lines.sort(key=lambda l: (l.top, l.left))
     lines, dropped_edges = drop_page_edge_lines(lines, width)
+    # Page-level signal: which markers repeat, which do not.
+    repeated = mark_repeated_markers(lines)
     return lines, {
         "angle": angle,
         "threshold": int(thresh),
         "lines": len(lines),
         "dropped_page_edges": dropped_edges,
+        "repeated_markers": repeated,
         "width": width,
         "height": height,
         "columns": [{"name": name, "left": x0, "right": x1} for x0, x1, name in regions],
@@ -327,6 +335,7 @@ def _region_lines(mask: np.ndarray, x_offset: int, column: str) -> tuple[list[Li
         has_marker = False
         marker_components = 0
         marker_tallest = 0
+        marker_signature: tuple = ()
         text_start = int(ink_cols[0])
         if gap is not None:
             gap_start, gap_w = gap
@@ -342,6 +351,7 @@ def _region_lines(mask: np.ndarray, x_offset: int, column: str) -> tuple[list[Li
                     shape = marker_shape(seg)
                     marker_components = shape.components
                     marker_tallest = shape.tallest
+                    marker_signature = _ink_signature(seg)
                     text_start = gap_start + gap_w + 1
         # A long thin horizontal run inside the band is an underline, which is how
         # a heading is marked in the notes. It is a convention, so it only fires
@@ -366,6 +376,7 @@ def _region_lines(mask: np.ndarray, x_offset: int, column: str) -> tuple[list[Li
                 "height": bottom - top, "stroke": stroke, "ink": int(band.sum()),
                 "has_marker": has_marker, "marker_width": marker_width, "marker_extent": marker_extent,
                 "marker_components": marker_components, "marker_tallest": marker_tallest,
+                "marker_signature": marker_signature,
                 "text_start": text_start + x_offset, "trailing": trailing, "underline": underline,
                 "glyph_height": glyph_height, "glyph_support": glyph_support,
                 "size_confident": size_confident,
@@ -399,6 +410,7 @@ def _region_lines(mask: np.ndarray, x_offset: int, column: str) -> tuple[list[Li
                 size_confident=r["size_confident"], gap_above=r["gap_above"],
                 underline=r["underline"], trailing_ink=r["trailing"],
                 marker_components=r["marker_components"], marker_tallest=r["marker_tallest"],
+                marker_signature=r["marker_signature"],
                 confidence=max(0.05, round(confidence, 2)), flags=flags,
             )
         )
@@ -443,9 +455,15 @@ def classify(line: LineBox, text: str, body_stroke: float, use_components: bool 
         if ratio >= 1.15:
             return "subheading"
         return "example" if line.marker_width >= 20 else "numbered"
-    if line.has_marker and (
-        line.marker_width <= SYMBOL_MARKER_WIDTH
-        or line.marker_extent <= 0.55 * max(1.0, float(line.height))
+    # A bullet is a glyph the page repeats, so the width test only fires when the
+    # marker's ink shape appears more than once on the page. On a page with a
+    # single bullet there is nothing to repeat against, so the width test still
+    # decides on its own.
+    if (
+        line.has_marker
+        and (line.marker_width <= SYMBOL_MARKER_WIDTH
+             or line.marker_extent <= 0.55 * max(1.0, float(line.height)))
+        and (line.marker_repeated or not line.marker_signature)
     ):
         return "bullet"
     size = line.glyph_height if line.glyph_height > 0 else line.stroke_height
@@ -461,6 +479,60 @@ def classify(line: LineBox, text: str, body_stroke: float, use_components: bool 
     if line.has_marker and not _first_token_is_word(text):
         return "example" if line.marker_width >= 20 else "numbered"
     return "prose"
+
+
+SIGNATURE_GRID = 4
+
+
+def _ink_signature(seg: np.ndarray) -> tuple:
+    """A marker's ink as a coarse occupancy grid.
+
+    Two markers drawn with the same glyph give the same grid; a bullet repeated
+    down a page gives one signature many times, where a written marker gives a
+    different one on every line. The grid is coarse on purpose: it compares
+    shapes, not pixels.
+    """
+    if seg.size == 0:
+        return ()
+    rows, cols = seg.shape
+    if rows < 2 or cols < 2:
+        return (rows, cols, int(seg.sum() > 0))
+    # Resample to the grid rather than slicing it, so a marker whose crop is one
+    # pixel wider than the same glyph on the next line still gives the same grid.
+    row_idx = ((np.arange(SIGNATURE_GRID) + 0.5) * rows / SIGNATURE_GRID).astype(int).clip(0, rows - 1)
+    col_idx = ((np.arange(SIGNATURE_GRID) + 0.5) * cols / SIGNATURE_GRID).astype(int).clip(0, cols - 1)
+    sampled = seg[np.ix_(row_idx, col_idx)] > 0
+    return tuple(int(v) for v in sampled.ravel())
+
+
+def mark_repeated_markers(lines: list[LineBox], min_count: int = 2, tolerance: int = 5) -> int:
+    """Flag markers whose ink shape repeats on the page.
+
+    A bullet is the same glyph on every line it marks, so its signature repeats.
+    A written marker is a word or a number, so it changes from line to line. Two
+    signatures are the same class when at most `tolerance` of the grid's cells
+    differ, because the same glyph is not drawn in exactly the same place twice.
+    The function returns how many lines were flagged, so a caller can tell a page
+    that used the signal from a page that had nothing to compare.
+    """
+    groups: list[list] = []  # [representative signature, member signatures]
+    for line in lines:
+        if not (line.has_marker and line.marker_signature):
+            continue
+        sig = line.marker_signature
+        for group in groups:
+            if sum(a != b for a, b in zip(sig, group[0])) <= tolerance:
+                group[1].append(sig)
+                break
+        else:
+            groups.append([sig, [sig]])
+    repeated = {sig for rep, members in groups if len(members) >= min_count for sig in members}
+    flagged = 0
+    for line in lines:
+        if line.has_marker and line.marker_signature in repeated:
+            line.marker_repeated = True
+            flagged += 1
+    return flagged
 
 
 def _shape(line: LineBox):

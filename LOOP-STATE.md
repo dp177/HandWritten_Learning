@@ -6,6 +6,15 @@ summary; fix this file.
 
 ## Latest round
 
+Round 36, 2026-12-27: the bullet test now requires the page to repeat the marker's ink
+shape (4x4 grid, tolerance 5 of 16 cells, minimum class of 2). Fitted 60/65 unchanged,
+second 25/33 to 27/33, third 13/20 and fourth 21/26 unchanged, fifth 10/23 to 13/23.
+Sum over five sets 129/167 to 134/167. Tolerance was chosen from a published sweep, so
+the fifth number is post-hoc. D63. Log: `eval/repeated-marker-2026-12-27.log`. Next:
+recognise the margin token itself, which is what a repeated "e.g." page still needs.
+
+## Latest round
+
 Round 35, 2026-12-27: a fifth renderer (`scripts/make_fifth_pages.py`, 3 pages, 23
 lines) gives the first clean layout number in three rounds: line detection 23/23,
 block typing 10/23 = 0.435. The fix it suggested, size before marker, was measured

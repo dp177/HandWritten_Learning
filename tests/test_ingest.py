@@ -105,6 +105,14 @@ def test_classify_reads_a_marker_by_width_and_a_formula_by_its_letters():
                     "the lower bound is a counting argument", 6.0) == "prose"
     assert classify(line(has_marker=True, marker_width=16, marker_extent=14.0),
                     "is the exam asking for the proof", 6.0) == "numbered"
+    # a marker whose ink shape the page repeats is a bullet, and one the page
+    # never repeats is a written token even when it is narrow
+    assert classify(line(has_marker=True, marker_width=9, marker_extent=10.0,
+                         glyph_height=6.0, marker_signature=(1, 0, 1), marker_repeated=True),
+                    "probing walks the table", 6.0) == "bullet"
+    assert classify(line(has_marker=True, marker_width=4, marker_extent=17.0,
+                         glyph_height=6.0, marker_signature=(0, 1, 0), marker_repeated=False),
+                    "(a) linear probing clusters", 6.0) == "numbered"
     # a word with a colon is a written label, so it stays a marker
     assert classify(line(has_marker=True, marker_width=30, marker_extent=17.0),
                     "check: is AVL height 1.44 log n", 6.0) == "example"
@@ -113,3 +121,25 @@ def test_classify_reads_a_marker_by_width_and_a_formula_by_its_letters():
     assert classify(line(), "amortised cost per enqueue stays constant", 6.0) == "prose"
     # size still wins when the line is clearly larger than the body
     assert classify(line(stroke_height=10.0), "2.3 Recursion", 6.0) == "heading"
+
+
+def test_repeated_marker_shapes_are_flagged_and_unique_ones_are_not():
+    """A bullet is the same glyph on every line; a written marker is not."""
+    from notes_after_midterms.ingest.ocr.layout import LineBox, mark_repeated_markers
+
+    def line(signature, width=9):
+        return LineBox(top=0, bottom=18, left=0, right=300, height=18, stroke_height=6.0, ink=200,
+                       indent_level=0, has_marker=True, marker_width=width, marker_extent=10.0,
+                       glyph_height=10.2, glyph_support=8, column="main", size_confident=True,
+                       gap_above=0, underline=False, trailing_ink=False, confidence=0.95,
+                       marker_signature=signature)
+
+    bullet = (1, 0, 1, 0) * 4
+    near_bullet = (1, 0, 1, 1) + (1, 0, 1, 0) * 3
+    written = (0, 1, 0, 1) * 4
+    other = (1, 1, 0, 0) * 4
+    lines = [line(bullet), line(near_bullet), line(written, width=4), line(other, width=18)]
+    flagged = mark_repeated_markers(lines)
+    assert flagged == 2  # the two bullet-shaped markers, which differ by one cell
+    assert lines[0].marker_repeated and lines[1].marker_repeated
+    assert not lines[2].marker_repeated and not lines[3].marker_repeated

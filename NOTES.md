@@ -2312,3 +2312,32 @@ is not a threshold. A letter-shaped bullet ("o") and the first glyph of a writte
 marker are the same ink, and a page that uses both cannot be won by reordering the
 tests. The next fix needs information the ink does not carry: the margin token
 itself, recognised rather than discarded.
+
+## Round 36: a bullet is the shape the page repeats
+
+The fifth renderer's 10/23 was eleven non-bullet lines typed as bullets, and the
+reason was structural: on a monospace page a written marker's first glyph is 4 to 13
+pixels wide, which is exactly where a letter-shaped bullet sits. The ink is the same,
+so the geometric tests cannot be reordered into a win (round 35 measured that: five
+lines lost on the older sets for four gained).
+
+What the ink does carry is repetition. A bullet is the same glyph on every line it
+marks; a written marker changes from line to line. So each marker's ink is reduced to
+a 4x4 occupancy grid, the grids on a page are grouped with a tolerance of five cells
+out of sixteen, and the width-based bullet test now only fires when the page repeated
+the marker's shape. A page with one marker has nothing to repeat against, so an empty
+signature leaves the old rule in charge.
+
+Result: fitted 60/65 unchanged, second 25/33 to 27/33, third 13/20 unchanged, fourth
+21/26 unchanged, fifth 10/23 to 13/23. Sum over the five sets 129/167 to 134/167.
+
+Two things worth keeping. The first version used an exact signature match and grouped
+almost nothing: five bullets on one page produced five distinct signatures, because the
+same glyph is never drawn in exactly the same place twice. Coarsening the grid to 4x4
+and allowing five cells to differ is what made the signal usable, and the sweep over
+tolerance and minimum count is published in the log because that choice was fitted.
+
+The second is the honest limit. The signal is per page. A page that uses "e.g." twice
+and a bullet nowhere will read both examples as bullets, and two of the fifth set's
+remaining failures are exactly that. Recognising the margin token, rather than
+inferring it, is still the fix that would close this class.

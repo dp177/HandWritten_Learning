@@ -1,0 +1,60 @@
+# Round 36: a bullet is the glyph the page repeats
+
+Command: `python -m notes_after_midterms eval` after the change below.
+
+The fifth renderer's 10/23 came from eleven non-bullet lines typed as bullets. The
+bullet test is a width test, and on a monospace page a written marker's first glyph
+is narrow: "(a)" is 4 px at the "(", "e.g." 10 px at the "e", a heading's "5" 13 px.
+Width cannot separate those from a letter-shaped bullet, because they are the same
+ink. What can: a bullet is the same glyph on every line it marks, so its ink shape
+repeats down the page, while a written marker changes from line to line.
+
+What was built. Each line's marker ink is reduced to a 4x4 occupancy grid
+(`_ink_signature`), and `mark_repeated_markers` groups those grids on the page: two
+signatures are the same class when at most `tolerance` of the sixteen cells differ.
+The bullet test now also requires that the page repeated the marker's shape. A page
+with a single bullet has nothing to repeat against, so an empty signature leaves the
+width test to decide on its own.
+
+Before and after, one eval run each:
+
+| Page set | Before | After |
+| --- | --- | --- |
+| fitted pages | 60/65 = 0.923 | 60/65 = 0.923 |
+| second renderer | 25/33 = 0.758 | 27/33 = 0.818 |
+| third renderer | 13/20 = 0.650 | 13/20 = 0.650 |
+| fourth renderer | 21/26 = 0.808 | 21/26 = 0.808 |
+| fifth renderer | 10/23 = 0.435 | 13/23 = 0.565 |
+| all five | 129/167 = 0.772 | 134/167 = 0.802 |
+
+Line detection is unchanged everywhere (65/65, 33/33, 20/20, 26/26, 23/23).
+
+The tolerance and the minimum count were chosen from a sweep, not by principle, so
+the sweep is published: rows are tolerance, columns are the minimum count, cells are
+correct lines summed over the four independent sets.
+
+| tolerance | min 2 | min 3 |
+| --- | --- | --- |
+| 2 | 70 | 54 |
+| 3 | 71 | 63 |
+| 4 | 74 | 73 |
+| 5 | 74 | 71 |
+| shipped (5, 2) | 74 | |
+| before this round | 69 | |
+
+Tolerance 5 with a minimum of 2 is the only setting that costs no set anything:
+tolerance 4 gives the second renderer one more line and the fourth one less. The
+first measurement of this idea, with an exact signature match and no tolerance,
+grouped almost nothing: five bullets on one page gave five distinct signatures,
+because the same glyph is not drawn in exactly the same place twice.
+
+What the round proves: the repetition signal carries information width does not, and
+it can be extracted from the page itself without recognising a single character. The
+fifth renderer, measured clean at 0.435, is 0.565 with it, and no older set lost a
+line.
+
+What it does not prove: that 0.565 generalises. The fifth set has now been used to
+choose a tolerance, so it is as contaminated as the rest. The remaining ten failures
+there are written markers typed as bullets on pages where the marker shape repeats
+(the two "e.g." lines on v01 and v03 sit on pages with only one example each, so the
+signal has nothing to compare), plus the symbol lines the math test still misses.
