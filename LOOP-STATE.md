@@ -22,6 +22,20 @@ that reason alone.
 
 ## Latest round
 
+Round 78, 2026-12-27: the writer runs reproduced from scratch on a fresh sandbox (D108). Fresh answerable set
+19/19 (0.83-1.00) and refusal 40/40 both ways (0.91-1.00) reproduced exactly; two numbers moved, both where the
+sentence guards predict: the tuned answerable half is 31/40 = 0.775 (0.62-0.88) against D101's pre-guard 30/40,
+and the checker catches 37/40 forced unsupported lines against D102's 39/40. Nothing that was accepted became
+refused. `RESULTS.md` regenerated with every row read from a file in the repo and exits 0 on a clean clone.
+Suite 205 passed, 8 skipped. Pushed 6e3ac65.
+
+Standing: fresh 19/19, tuned 31/40, refusal 40/40 both ways, forced ablation checker-withheld 37/40, checker
+106/146 with 40/40 supported, families v2-v8 perfect and v9 8/34 frozen.
+
+Next: the four remaining skipped run files (parser variants v2b/v2c, the pre-fix 40-row outcomes and its
+summary), then the biggest hole in "What is not measured": the blind test set or the 7B.
+
+
 Round 77, 2026-12-27: `RESULTS.md` read as a stranger would read it (D107). Four defects, all in the page
 rather than in the pipeline: the fresh-set row printed its row count as its verified count; the generator
 degraded silently when a run file was absent (and exited 0); the ablation printed `-` where the summary has no

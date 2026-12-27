@@ -2901,3 +2901,35 @@ labels them missing and cites their logs; reproducing them is the next round, at
 sandbox: refusal 40/40 = 1.000 (0.91 to 1.00) on the rows the notes do not answer, acceptance 40/40 = 1.000
 (0.91 to 1.00) on the rows they do, against the review's targets of 38/40 and 36/40. Identical to D99.
 `runs/refusal-decisions.jsonl` is committed, so the writer row's first line is now repo-backed.
+
+## D108. The writer runs reproduced on a fresh sandbox, and two numbers moved (2026-12-27, round 78)
+
+**Ran.** The remaining three writer runs, from scratch, on the same 1.5B Q4_K_M model with greedy decoding
+(temperature 0.0, seed 0), in a sandbox that had none of the original run files: the tuned 40-row answerable
+set, the 80-row refusal set (round 77) and the 40 forced generations for the ablation.
+
+**Reproduced exactly.** Fresh answerable set 19/19 = 1.000 (0.83-1.00). Refusal set: refusal 40/40 = 1.000
+(0.91-1.00) on the rows the notes do not answer, acceptance 40/40 = 1.000 (0.91-1.00) on the rows they do.
+Every family and the checker's 106/146 reproduced category for category in round 77.
+
+**Two numbers moved, both in the direction the sentence guards predict.**
+
+| Row | D101/D102 recorded | Re-run | Why |
+| --- | --- | --- | --- |
+| tuned answerable half, kept | 30/40 = 0.750 | **31/40 = 0.775** (0.62-0.88) | D101's run predates the two sentence guards; a guard that accepts a claim matching a sentence of a longer quote can only add kept lines |
+| forced unsupported lines the checker catches | 39/40 | **37/40** | same cause: two forced lines now match a sentence of their quote and are accepted |
+
+Neither is a regression: no line that was accepted became refused, and the refused-half numbers are identical.
+But it means the tuned 30/40 quoted since D101 was a pre-guard figure and RESULTS.md now carries the
+post-guard one, labelled as such.
+
+**What the run files can and cannot carry.** `measure_ablation.py` stores only the model name, the forced-row
+count and the checker's withhold count. The four-configuration table (writer alone 40/40, plus checker 1/40,
+plus refusal 0/40, both 0/40) exists only as D102's record and as the log, so RESULTS.md prints the withheld
+count and says the table is not in the file rather than reprinting numbers from a decision entry. Tests now
+assert the reproduced values and fail if they move again without an explanation.
+
+**State.** Every row on RESULTS.md is now read from a file that is in the repo: refusal decisions, fresh and
+tuned outcomes, the forced ablation, the checker, and all nine families. `make_results.py` exits 0 on a clean
+clone. Suite: 205 passed, 8 skipped; the 8 need run files that are still only in the original sandbox
+(`refusal-outcomes-v2b/v2c`, `refusal-outcomes.jsonl` and its summary, `parser-variants`).
