@@ -1,14 +1,14 @@
 {
  "frozen": {
   "n_withheld": 9,
-  "repaired_by_model": 2,
-  "repaired_by_quote": 7,
+  "repaired_by_model": 5,
+  "repaired_by_quote": 4,
   "still_withheld": 0
  },
  "fresh2": {
   "n_withheld": 7,
-  "repaired_by_model": 0,
-  "repaired_by_quote": 7,
+  "repaired_by_model": 7,
+  "repaired_by_quote": 0,
   "still_withheld": 0
  },
  "model": "--chatml"

@@ -303,9 +303,9 @@ https://www.kaggle.com/code/djp177/handwritten-learning-local-writer-refusal-pro
 Two numbers describe the local writer and neither is honest alone. Single pass, a line the checker refuses is
 withheld: **31/40 kept on the tuned answerable set, 13/20 on the fresh one**. With the repair step the pipeline
 ships, every refused line is re-asked once with the rejection reason and, failing that, replaced by the exact
-evidence sentence: **40/40 and 20/20 kept, of which 16 and 7 are verbatim copies**. A copied line is not a written
-line; the copied share is tracked for exactly that reason, and a reader who sees only the kept count will think the
-product is better than it is (D116, D117, D118).
+evidence sentence: **40/40 and 20/20 kept, of which 4 and 0 are verbatim copies**. A copied line is not a written
+line, so the kept count and the copied share belong in the same sentence; the repaired prompt that produces 12
+written lines out of 16 was chosen on that measurement (D116, D118, D119).
 
 ### What the verifier establishes, and what it does not, 2026-12-27
 

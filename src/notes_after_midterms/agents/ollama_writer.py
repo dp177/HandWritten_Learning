@@ -294,10 +294,16 @@ class OllamaWriter(ExtractiveWriter):
         if span is None:
             return None
         if style == "append":
+            # D118: the old instruction ("change as little as possible, keep the rejected line's words")
+            # produced verbatim copies on every withheld row measured - 0 of 16 genuine rewrites, even through
+            # the model's own chat template. The shape below is the one that produced 11 of 16 rewrites in the
+            # measurement scripts: name the output line explicitly, because a 1.5B model follows a skeleton and
+            # ignores prose instructions.
             instruction = (
-                f"Change as little as possible. Keep the rejected line's words and add only the "
-                f"clause it is missing, named in the reason above, so the line keeps the condition, "
-                f"quantity or bound the evidence states. At most 22 words, ending with [E1].")
+                "Answer with one line in exactly this shape and nothing else:\n"
+                "LINE: the corrected sentence, using only the evidence line above\n"
+                "It must keep every condition, quantity, bound and qualifier the evidence states, in at most "
+                "22 words.")
         else:
             instruction = (
                 f"Rewrite the line so that it keeps every condition, quantity, bound and qualifier "
@@ -312,6 +318,14 @@ class OllamaWriter(ExtractiveWriter):
             f"REFUSE: no evidence in these lines\n"
         )
         reply = self.client.chat(prompt)
+        for raw in reply.splitlines():
+            stripped = raw.strip()
+            if stripped.upper().startswith("REFUSE"):
+                return None
+            if stripped.upper().startswith("LINE:"):
+                candidate = CITE.sub("", stripped.split(":", 1)[1]).strip().rstrip(".").strip()
+                if candidate:
+                    return candidate + "."
         for line in _bullets(reply):
             if line.upper().startswith("REFUSE"):
                 return None

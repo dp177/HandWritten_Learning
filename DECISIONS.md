@@ -3252,3 +3252,32 @@ better: a copied line is not a written line, and this project already tracks the
 supports, in the `LINE:`/`QUOTE:` shape this model follows), keep the quote fallback, and measure it on both sets
 with the full eval before it ships. Not done in this round: a prompt change to the product path needs the eval, and
 the eval needs a run of its own.
+
+## D119. The repair prompt change ships: 12 of 16 rewrites instead of 2, every control unchanged (2026-12-28, round 90)
+
+**Changed.** `OllamaWriter.repair_claim`, style `append`: the instruction now names the output line explicitly
+("Answer with one line in exactly this shape and nothing else: LINE: the corrected sentence ...") instead of
+asking the model to change as little as possible. The reason and the rejected line stay in the prompt, the
+`REFUSE:` escape stays, the quote fallback stays, and `NOTES_REPAIR_ATTEMPT=quote` still restores the old path.
+The parser now takes a `LINE:` prefixed line when there is one.
+
+**Measured on the same sixteen withheld rows, through the model's own chat template:**
+
+| | Old prompt (D118) | New prompt |
+| --- | --- | --- |
+| frozen, repaired by the model | 2/9 (both echoing code text) | **5/9** |
+| frozen, quote fallback | 7 | 4 |
+| fresh, repaired by the model | 0/7 | **7/7** |
+| fresh, quote fallback | 7 | 0 |
+| genuine rewrites | 0 of 16 | **12 of 16** |
+
+**Full eval, every control unchanged:** extractive 17/17 first pass and 0 repaired; naive writer 14/17 with 3
+repaired to 17/17; bad-citation 25/25 with control 10/10; checker audits 17/20, 11/12, 12/12; probes 106/146 with
+missing_evidence 0/40; blind1 33/40; paraphrase1 23/24; paraphrase_heavy 21/21; refusal 40/40 both ways; suite 225
+passing.
+
+**The pair, restated with the new prompt.** The writer row now reads: **frozen 40/40 kept, 4 of them verbatim
+copies** (was 16) and **fresh 20/20 kept, 0 copies** (was 7), against the single-pass **31/40 with nine withheld**
+and **13/20 with seven withheld**. The kept count is unchanged because the quote fallback always rescues the row;
+what changed is how many of those kept rows are written rather than copied, which is the number that was actually
+wrong.

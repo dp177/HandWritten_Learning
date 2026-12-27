@@ -103,7 +103,10 @@ def test_the_append_style_asks_for_the_smallest_change():
                              "verdict": "insufficient"})()
     writer.repair_claim(Claim("c1", "b1", WRONG, "span-t", QUOTE), span, verdict, style="append")
     prompt = client.prompts[0]
-    assert "Change as little as possible" in prompt
+    # D118: the old wording ("change as little as possible, keep the rejected line's words") produced verbatim
+    # copies on all sixteen withheld rows measured, even through the model's chat template. The prompt now names
+    # the output line explicitly, which is the shape the measurement scripts got rewrites from.
+    assert "LINE: the corrected sentence" in prompt
     assert "the quote is conditional on when" in prompt
     assert "Rewrite the line so that it keeps every condition" not in prompt
 

@@ -27,8 +27,17 @@ def test_the_shipped_repair_keeps_every_row_by_falling_back_to_the_quote():
 def test_the_chat_template_does_not_rescue_the_shipped_prompt():
     """D118: with Qwen2.5's ChatML template the shipped prompt still repairs 2 of 16 by the model, and both of
     those are the model echoing code text rather than editing a line. If this moves, D118 has to be rewritten."""
-    summary = json.loads((ROOT / "runs" / "shipped-repair-chatml-summary.json").read_text())
+    summary = json.loads((ROOT / "runs" / "shipped-repair-chatml-oldprompt-summary.json").read_text())
     assert summary["frozen"]["repaired_by_model"] == 2
     assert summary["fresh2"]["repaired_by_model"] == 0
     assert summary["frozen"]["repaired_by_quote"] == 7 and summary["fresh2"]["repaired_by_quote"] == 7
+    assert summary["frozen"]["still_withheld"] == 0 and summary["fresh2"]["still_withheld"] == 0
+
+
+def test_the_new_repair_prompt_produces_written_lines_not_copies():
+    """D119: 5 of 9 and 7 of 7 repaired by the model, 4 quote fallbacks in total, against 2 and 0 with the old
+    prompt. The kept count does not move because the fallback always rescues the row; the copied share does."""
+    summary = json.loads((ROOT / "runs" / "shipped-repair-chatml-summary.json").read_text())
+    assert summary["frozen"]["repaired_by_model"] == 5 and summary["frozen"]["repaired_by_quote"] == 4
+    assert summary["fresh2"]["repaired_by_model"] == 7 and summary["fresh2"]["repaired_by_quote"] == 0
     assert summary["frozen"]["still_withheld"] == 0 and summary["fresh2"]["still_withheld"] == 0
