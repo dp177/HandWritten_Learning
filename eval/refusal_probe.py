@@ -476,24 +476,26 @@ def main(argv: list[str] | None = None) -> int:
         "ollama_version": report["ollama_version"],
         "gpu": report["host"]["gpu"],
         "embedder": report["embedder"],
-        "A_refusal_probe": {
-            "probes": a["probes"],
-            "extractive_cited_when_it_should_refuse": f'{a["extractive_cited_when_it_should_refuse"]}/{a["probes"]}',
-            "extractive_caught_by_checker": a["extractive_caught_by_checker"],
-            "ollama_cited_when_it_should_refuse": f'{a["ollama_cited_when_it_should_refuse"]}/{a["probes"]}',
-            "ollama_refused": a["ollama_refused"],
-            "ollama_cited_and_caught_by_checker": a["ollama_cited_and_caught_by_checker"],
-            "ollama_verdicts": a["ollama_verdicts"],
-            "rows": [f'{r["probe_id"]} {r["target_section"]}<-{r["donor_section"]} '
-                     f'overlap={r["max_word_overlap"]:.2f} extractive_cited={r["extractive"]["cited"]} '
-                     f'ollama_cited={r["ollama"]["cited"]} ollama_verdict={r["ollama"].get("verdict")}'
-                     for r in a["rows"] if r["admissible"]],
-        },
-        "A_control_evidence_that_answers": {
-            "groups": [{k: g[k] for k in ("group", "probes", "refused", "cited", "supported",
-                                          "refused_rate", "supported_rate", "verdicts")}
-                       for g in report["part_a_control"]["groups"]],
-        },
+        **({} if args.skip_probes else {
+            "A_refusal_probe": {
+                "probes": a["probes"],
+                "extractive_cited_when_it_should_refuse": f'{a["extractive_cited_when_it_should_refuse"]}/{a["probes"]}',
+                "extractive_caught_by_checker": a["extractive_caught_by_checker"],
+                "ollama_cited_when_it_should_refuse": f'{a["ollama_cited_when_it_should_refuse"]}/{a["probes"]}',
+                "ollama_refused": a["ollama_refused"],
+                "ollama_cited_and_caught_by_checker": a["ollama_cited_and_caught_by_checker"],
+                "ollama_verdicts": a["ollama_verdicts"],
+                "rows": [f'{r["probe_id"]} {r["target_section"]}<-{r["donor_section"]} '
+                         f'overlap={r["max_word_overlap"]:.2f} extractive_cited={r["extractive"]["cited"]} '
+                         f'ollama_cited={r["ollama"]["cited"]} ollama_verdict={r["ollama"].get("verdict")}'
+                         for r in a["rows"] if r["admissible"]],
+            },
+            "A_control_evidence_that_answers": {
+                "groups": [{k: g[k] for k in ("group", "probes", "refused", "cited", "supported",
+                                              "refused_rate", "supported_rate", "verdicts")}
+                           for g in report["part_a_control"]["groups"]],
+            }
+        }),
         "B_writer_task": {
             "sections": b["sections"],
             "totals": b["totals"],
