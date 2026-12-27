@@ -147,3 +147,16 @@ def test_repeated_marker_shapes_are_flagged_and_unique_ones_are_not():
     assert flagged == 2  # the two bullet-shaped markers, which differ by one cell
     assert lines[0].marker_repeated and lines[1].marker_repeated
     assert not lines[2].marker_repeated and not lines[3].marker_repeated
+
+
+def test_a_marked_line_keeps_its_marker_ink_and_an_unmarked_one_does_not():
+    """The recogniser needs the crop; classify must not depend on it existing."""
+    lines, _meta = segment(str(FIX / "fifth" / "pages" / "v01.png"))
+    marked = [l for l in lines if l.has_marker]
+    assert marked, "the fifth page has marked lines"
+    for line in marked:
+        assert line.marker_crop is not None and line.marker_crop.size > 0
+        assert line.marker_crop.dtype == bool
+    for line in lines:
+        if not line.has_marker:
+            assert line.marker_crop is None

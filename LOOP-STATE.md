@@ -6,6 +6,16 @@ summary; fix this file.
 
 ## Latest round
 
+Round 40, 2026-12-27: measured a marker-token recogniser before wiring it in. 57 marked
+lines over 14 pages from four hands, 12x12 ink grid, one page held out at a time,
+nearest template: token accuracy 47/57 = 0.825 against 37/57 = 0.649 for the shipped
+rules on the same lines. 9 tokens, 12 token-and-hand templates. All ten errors are the
+crop cut short at the first gap (`1)` read as `x`, `e.g.` read as a dot). D67. Log:
+`eval/marker-token-recogniser-2026-12-27.log`. Next: widen the crop to the word space
+after the token, re-measure, then wire it into classify and re-run the full eval.
+
+## Latest round
+
 Round 39, 2026-12-27: counted the remaining layout error by class instead of adding
 another heuristic. Over the 102 lines of the four independent sets: bullet 36/37,
 prose 10/11, heading 8/8, subheading 11/13, symbol 4/6, numbered 0/10, example 1/10,

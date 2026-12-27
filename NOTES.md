@@ -2418,3 +2418,27 @@ next honest step is a marker-token recogniser, either a small template library d
 from the same hands or a character recogniser over the margin crop. That is a
 different kind of work from the last eight rounds, and it needs a labelled set of
 margin tokens to measure against, which does not exist yet.
+
+## Round 40: what a marker-token recogniser would be worth
+
+D66 said the fix for the written-marker classes is a recogniser, not a threshold. This
+round measured one before writing it into the pipeline.
+
+Fifty-seven marked lines over fourteen pages from four hands, each contributing a crop
+of its margin ink labelled with the token its generator drew. Crops resampled to a
+12x12 ink grid, one page held out at a time, nearest template wins: token accuracy
+47/57 = 0.825, and the same 47/57 when the token is mapped to a block type. The shipped
+classifier on exactly those lines is 37/57 = 0.649. The template set is nine tokens and
+twelve token-and-hand combinations, small enough to ship as a table.
+
+That is the first measurement in four rounds that says the written-marker class is
+reachable. It also explains itself: all ten errors are the crop being cut short at the
+first inter-glyph gap. `1)` loses its bracket and is read as `x` three times; `e.g.`
+keeps only its `e` and is read as a dot twice. The recogniser does well despite the
+crop, not because of it, and widening the crop to the word space after the token is the
+next measurement. That defect has been limiting every width-based rule since round 34,
+so fixing it once would pay twice.
+
+Nothing was wired into `classify`. The number published here is a measurement of a
+component, not of the pipeline, and the estimate for the pipeline (0.716 to about 0.814)
+is labelled as an estimate.

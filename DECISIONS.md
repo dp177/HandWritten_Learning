@@ -1901,3 +1901,28 @@ labelled set of margin tokens to measure against.
 **What would reopen the threshold route.** A page whose written markers differ from its
 text by ink alone (a different pen, a boxed marker, a marker in a margin column). The
 second renderer's margin column is the closest thing to that, and it is already 3/3.
+
+## D67. The marker-token recogniser is worth building: 0.825 against 0.649 on the same lines (2026-12-27, round 40)
+
+**Context.** D66 concluded that the remaining layout error is a written marker the code
+cannot see, and that the fix is a recogniser rather than another threshold. Before
+wiring one in, this round measured what it would be worth.
+
+**Measurement.** Every marked line on the four independent page sets gives one margin
+crop labelled with the token its generator drew. Crops are resampled to a 12x12 ink
+grid; each page is held out in turn; each crop takes its nearest template's label.
+Result: token 47/57 = 0.825, block type from token 47/57 = 0.825, against 37/57 =
+0.649 for the shipped classifier on exactly those lines. Templates: 9 tokens, 12
+token-and-hand combinations. Log: `eval/marker-token-recogniser-2026-12-27.log`.
+
+**Choice.** Build it, and do not wire it in yet. The estimate if wired in is 73/102 to
+about 83/102 = 0.814 on the four independent sets, but that is an estimate and the
+next round has to earn it.
+
+**What limits it now.** Every one of the ten errors is the crop cut short at the first
+inter-glyph gap: `1)` loses its bracket, `e.g.` keeps only its `e`. Widening the crop
+to the word space after the token is the next measurement, and it is the same defect
+that has limited the width rules since round 34.
+
+**What would reopen the threshold route.** Nothing so far: four attempts have failed,
+and this one is measured at seventeen points better on the same lines.

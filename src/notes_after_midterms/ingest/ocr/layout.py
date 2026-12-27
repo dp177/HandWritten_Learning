@@ -64,6 +64,9 @@ class LineBox:
     # exactly; a written marker does not.
     marker_signature: tuple = ()
     marker_repeated: bool = False
+    # The marker's own ink, kept as a boolean mask, so a recogniser can compare it
+    # against a template. It is None when the line has no marker.
+    marker_crop: object = None
     flags: list[str] = field(default_factory=list)
 
     @property
@@ -336,6 +339,7 @@ def _region_lines(mask: np.ndarray, x_offset: int, column: str) -> tuple[list[Li
         marker_components = 0
         marker_tallest = 0
         marker_signature: tuple = ()
+        marker_crop = None
         text_start = int(ink_cols[0])
         if gap is not None:
             gap_start, gap_w = gap
@@ -352,6 +356,7 @@ def _region_lines(mask: np.ndarray, x_offset: int, column: str) -> tuple[list[Li
                     marker_components = shape.components
                     marker_tallest = shape.tallest
                     marker_signature = _ink_signature(seg)
+                    marker_crop = seg > 0
                     text_start = gap_start + gap_w + 1
         # A long thin horizontal run inside the band is an underline, which is how
         # a heading is marked in the notes. It is a convention, so it only fires
@@ -376,7 +381,7 @@ def _region_lines(mask: np.ndarray, x_offset: int, column: str) -> tuple[list[Li
                 "height": bottom - top, "stroke": stroke, "ink": int(band.sum()),
                 "has_marker": has_marker, "marker_width": marker_width, "marker_extent": marker_extent,
                 "marker_components": marker_components, "marker_tallest": marker_tallest,
-                "marker_signature": marker_signature,
+                "marker_signature": marker_signature, "marker_crop": marker_crop,
                 "text_start": text_start + x_offset, "trailing": trailing, "underline": underline,
                 "glyph_height": glyph_height, "glyph_support": glyph_support,
                 "size_confident": size_confident,
@@ -410,7 +415,7 @@ def _region_lines(mask: np.ndarray, x_offset: int, column: str) -> tuple[list[Li
                 size_confident=r["size_confident"], gap_above=r["gap_above"],
                 underline=r["underline"], trailing_ink=r["trailing"],
                 marker_components=r["marker_components"], marker_tallest=r["marker_tallest"],
-                marker_signature=r["marker_signature"],
+                marker_signature=r["marker_signature"], marker_crop=r["marker_crop"],
                 confidence=max(0.05, round(confidence, 2)), flags=flags,
             )
         )

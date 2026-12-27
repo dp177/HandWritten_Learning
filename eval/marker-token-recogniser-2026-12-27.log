@@ -1,0 +1,51 @@
+# Round 40: how well a marker-token recogniser would do
+
+Command: `python scripts/measure_marker_tokens.py`.
+
+D66 said the layout code cannot type numbered or example lines because a written
+marker is a short word in the same hand as the text, and the pipeline never reads the
+character string. This round measured the smallest recogniser that could change that,
+before wiring anything into `classify`.
+
+Method. Every marked line on the four independent page sets contributes one crop of
+its margin ink, labelled with the token its generator actually drew. A crop is
+resampled to a 12 x 12 ink-density grid so size does not decide the match. Each page
+is held out in turn, templates are built from the other thirteen pages only, and each
+crop takes the label of its nearest template.
+
+Result: 57 marked lines over 14 pages from four hands.
+
+| Measure | Number |
+| --- | --- |
+| Token accuracy, leave one page out | 47/57 = 0.825 |
+| Block type from the recognised token | 47/57 = 0.825 |
+| The shipped classifier on the same 57 lines | 37/57 = 0.649 |
+| Templates needed | 9 tokens, 12 token-and-hand combinations |
+
+So the recogniser types ten more of these lines than the shipped code does, with a
+template set that fits in a small table. If it were wired in and nothing else changed,
+the 102-line agreement over the four independent sets would go from 73/102 = 0.716 to
+about 83/102 = 0.814. That is an estimate, not a measurement: nothing is wired in.
+
+The failures are worth reading, because they name the next fix. All ten are the crop
+being cut short at the first gap:
+
+| Confusion | Count |
+| --- | --- |
+| `1)` read as `x` | 3 |
+| `(a)` read as `o` | 1 |
+| `(a)` read as `ex)` | 1 |
+| `e.g.` read as `dot` | 1 |
+| `e.g.` read as `o` | 1 |
+| `1)` read as `dot` | 1 |
+| `=>` read as `dot` | 1 |
+| `dot` read as `=>` | 1 |
+
+`1)` loses its bracket because the marker crop ends at the first inter-glyph gap, and
+`e.g.` loses everything after its first `e`. The recogniser is therefore doing well
+despite the crop, not because of it: widening the crop to the word space that follows
+the token is the obvious next measurement, and it is the same defect that has been
+limiting the width-based rules since round 34.
+
+Nothing was wired into `classify`. The test added covers only what the recogniser
+depends on: a marked line keeps its ink crop and an unmarked line has none.
