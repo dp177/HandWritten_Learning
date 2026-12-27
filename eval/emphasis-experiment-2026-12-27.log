@@ -1,0 +1,37 @@
+# Round 55: the depth-band experiment the review asked for, and its verdict
+
+Commands: `python scripts/measure_emphasis.py`. Labels:
+`fixtures/heldout/emphasis_labels_v2.json` (25 new topics, criteria written in the file before any
+label was assigned) beside the original 12 in `emphasis_labels.json`.
+
+The review's conditions, and how each was met:
+
+* explicit criteria for the three bands, written before labelling: deep needs a worked example or
+  a cost claim plus four lines of its own, standard needs a definition plus one claim, brief is a
+  definition or a single line;
+* twenty-five more topics labelled, from the same unit, across all six sections;
+* the twelve original labels are the fitting set, the twenty-five new ones are held out;
+* every rule's cut points are computed on the fitting set and then frozen before scoring;
+* four rules scored on the same held-out set, with the review's metrics.
+
+| Rule | Scored | Exact | Rate | MAE | Spearman |
+| --- | --- | --- | --- | --- | --- |
+| majority class ("standard") | 25 | 14 | 0.560 | 0.44 | 0.00 |
+| page count alone | 25 | 10 | 0.400 | 0.80 | 0.10 |
+| block count alone | 25 | 8 | 0.320 | 0.96 | −0.06 |
+| weighted composite | 25 | 10 | 0.400 | 0.80 | 0.10 |
+
+The composite does not beat the majority class. It is 0.16 behind on exact agreement, worse on
+mean absolute band error, and its Spearman correlation with the labels is 0.10, which is noise.
+
+One limit, stated: features are measured per section from the textbook spans, because this sandbox
+has the textbook and not the photographed pages, so a topic inherits its section's features. That
+is coarser than the product. It does not rescue the composite, because page count and block count
+are also measured at section level and they fail the same way.
+
+What the review said to do with this result, and what this round records: "if the composite cannot
+consistently outperform simple baselines after the next experiment, remove automatic topic-level
+depth prediction and use an explicit user-selected depth instead." It cannot, so that is the
+decision. The behaviour change follows in the next round with the call sites mapped, because the
+composite still runs in the pipeline and a rushed edit there would be worse than a week of
+documented intent.

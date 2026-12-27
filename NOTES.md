@@ -2821,3 +2821,36 @@ now needs one notebook run and no key.
 The pattern across the last few rounds is worth naming: every time a category looked like a
 checker failure, the first job was to check whether the probe was a fair test. Three of the four
 times it was not.
+
+## Round 55: the depth-band experiment, and the answer it gave
+
+The review asked for one experiment before keeping automatic topic-level depth: label more topics,
+evaluate simple baselines beside the composite, hold some topics out, freeze the thresholds, and
+report exact accuracy, mean absolute band error, Spearman and a majority-class baseline.
+
+Done, in that order. Criteria written into the label file before any label was assigned: deep needs
+a worked example or a cost claim plus four lines of its own, standard a definition plus one claim,
+brief a definition or a single line. Twenty-five new topics labelled across all six sections, held
+out; the twelve original labels fitted the cut points; the cut points frozen before scoring.
+
+| Rule | Exact | Rate | MAE | Spearman |
+| --- | --- | --- | --- | --- |
+| majority class | 14/25 | 0.560 | 0.44 | 0.00 |
+| page count | 10/25 | 0.400 | 0.80 | 0.10 |
+| block count | 8/25 | 0.320 | 0.96 | −0.06 |
+| composite | 10/25 | 0.400 | 0.80 | 0.10 |
+
+The composite loses to the majority class by 0.16 and correlates with the labels at 0.10, which is
+noise. Three features, four rules, and the best predictor of how deeply the notes treat a topic is
+the assumption that they treat them all the same.
+
+The review said what to do with that: remove automatic topic-level depth and let the user choose.
+That is now the decision. The code change is deliberately not in this commit, because the
+composite feeds the eval, the store's frozen bands and the renderer, and I would rather map those
+three call sites than make a rushed edit across them at the end of a round.
+
+The deeper lesson is the one the review named first and I did not fully believe until the numbers
+came in: notebook emphasis and required study depth are different variables. A student writes half
+a page about a topic they already know. Measuring how much ink a topic got and calling it depth
+was measuring the wrong thing, and no amount of labelling was going to fix a target that was not
+the quantity being predicted.

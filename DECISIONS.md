@@ -2299,3 +2299,30 @@ the five cells that run it on a free GPU and commit the fixture back. No key nee
 
 **What is left.** The six remaining negation probes and five entity swaps need the meaning of a
 sentence. The model row is the only instrument that closes them, and it is one notebook away.
+
+## D84. Automatic topic-level depth does not beat the majority class, so it becomes a user choice (2026-12-27, round 55)
+
+**Context.** D76 adopted the review's depth-band experiment and its condition: keep automatic
+topic-level depth only if it beats simple baselines on held-out topics.
+
+**Ran.** `scripts/measure_emphasis.py`, with criteria written into
+`fixtures/heldout/emphasis_labels_v2.json` before labelling, 25 new topics held out, cut points
+fitted on the 12 original labels and frozen before scoring.
+
+**Result.** Majority class 0.560 exact, composite 0.400, page count 0.400, block count 0.320; the
+composite's Spearman correlation with the labels is 0.10. It does not beat the baseline. Log:
+`eval/emphasis-experiment-2026-12-27.log`.
+
+**Decision, taken from the review's own wording.** Remove automatic topic-level depth prediction
+and let the user choose the depth. The composite becomes a diagnostic, in the same way the
+composite emphasis score was demoted in D57.
+
+**Why the code change is not in this commit.** The composite still runs in the pipeline, and the
+call sites need mapping before the behaviour changes: `band_for_topic` feeds the eval, the store
+holds bands frozen at ingest, and the renderer reads them. A rushed edit across those three would
+be worse than a documented intent carried one round. The next round does it with the call sites
+listed.
+
+**What would reopen it.** A feature that beats the majority class on these 25 topics. Nothing in
+the current feature set does: extract counts, formula density and page span are all measured and
+all fail.

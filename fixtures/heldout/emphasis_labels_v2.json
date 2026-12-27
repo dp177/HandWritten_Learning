@@ -1,0 +1,183 @@
+{
+ "about": "The second emphasis label set, written for the depth-band experiment the design review asked for.",
+ "written": "2026-12-27, round 55",
+ "criteria": "Band criteria, written before any label was assigned. deep: the notes give the topic a worked example or a cost claim AND at least four lines of its own, or more than one notebook page. standard: a definition plus one supporting claim, or three or more lines without a worked example. brief: a definition or a single line, with nothing worked through. Where a topic sits on a boundary, the worked example decides, because that is what a reader would use to study it.",
+ "synthetic": true,
+ "topics": [
+  {
+   "topic_id": "V01",
+   "section_id": "2.1",
+   "topic": "Array indexing arithmetic",
+   "band": "brief",
+   "basis": "one line: the address arithmetic, no example"
+  },
+  {
+   "topic_id": "V02",
+   "section_id": "2.1",
+   "topic": "Array insertion at the end",
+   "band": "standard",
+   "basis": "three lines including the reallocation case"
+  },
+  {
+   "topic_id": "V03",
+   "section_id": "2.1",
+   "topic": "Array insertion at the front",
+   "band": "standard",
+   "basis": "one cost claim with its reason"
+  },
+  {
+   "topic_id": "V04",
+   "section_id": "2.1",
+   "topic": "Singly linked list traversal",
+   "band": "standard",
+   "basis": "definition plus the O(k) access claim"
+  },
+  {
+   "topic_id": "V05",
+   "section_id": "2.1",
+   "topic": "Doubly linked list deletion",
+   "band": "deep",
+   "basis": "definition, the O(1) claim and the cost it trades"
+  },
+  {
+   "topic_id": "V06",
+   "section_id": "2.2",
+   "topic": "Queue enqueue and dequeue",
+   "band": "standard",
+   "basis": "definition plus the O(1) implementation claim"
+  },
+  {
+   "topic_id": "V07",
+   "section_id": "2.2",
+   "topic": "Circular buffer",
+   "band": "standard",
+   "basis": "the implementation claim and the doubling case"
+  },
+  {
+   "topic_id": "V08",
+   "section_id": "2.2",
+   "topic": "Stack push and pop",
+   "band": "standard",
+   "basis": "definition plus the O(1) claim"
+  },
+  {
+   "topic_id": "V09",
+   "section_id": "2.2",
+   "topic": "Deque operations",
+   "band": "brief",
+   "basis": "one line, insertion and removal at either end"
+  },
+  {
+   "topic_id": "V10",
+   "section_id": "2.3",
+   "topic": "Base case",
+   "band": "standard",
+   "basis": "the definition and the overflow it prevents"
+  },
+  {
+   "topic_id": "V11",
+   "section_id": "2.3",
+   "topic": "Recursion depth as space cost",
+   "band": "standard",
+   "basis": "the frame claim and the O(d) bound"
+  },
+  {
+   "topic_id": "V12",
+   "section_id": "2.3",
+   "topic": "Merge sort cost",
+   "band": "deep",
+   "basis": "the recurrence, the per-level cost and the total"
+  },
+  {
+   "topic_id": "V13",
+   "section_id": "2.3",
+   "topic": "Merge sort stability and space",
+   "band": "standard",
+   "basis": "two properties in one line each"
+  },
+  {
+   "topic_id": "V14",
+   "section_id": "2.3",
+   "topic": "Tail call optimisation",
+   "band": "standard",
+   "basis": "the definition and the caveat that it is not guaranteed"
+  },
+  {
+   "topic_id": "V15",
+   "section_id": "2.3",
+   "topic": "Divide and conquer recurrence",
+   "band": "standard",
+   "basis": "the shape of the recurrence and one solved case"
+  },
+  {
+   "topic_id": "V16",
+   "section_id": "3.1",
+   "topic": "Tree traversals",
+   "band": "deep",
+   "basis": "three orders, the cost claim and the sorted-order result"
+  },
+  {
+   "topic_id": "V17",
+   "section_id": "3.1",
+   "topic": "Tree height bounds",
+   "band": "deep",
+   "basis": "both bounds, the degenerate case and the balance definition"
+  },
+  {
+   "topic_id": "V18",
+   "section_id": "3.1",
+   "topic": "Binary tree definitions",
+   "band": "brief",
+   "basis": "definitions only, no worked case"
+  },
+  {
+   "topic_id": "V19",
+   "section_id": "3.2",
+   "topic": "Binary search tree order",
+   "band": "standard",
+   "basis": "the invariant and the comparison count"
+  },
+  {
+   "topic_id": "V20",
+   "section_id": "3.2",
+   "topic": "AVL rotations",
+   "band": "deep",
+   "basis": "both rotation kinds, the cost and the height bound"
+  },
+  {
+   "topic_id": "V21",
+   "section_id": "3.2",
+   "topic": "Red-black tree invariants",
+   "band": "deep",
+   "basis": "the invariants, the height bound and the rebalance cost"
+  },
+  {
+   "topic_id": "V22",
+   "section_id": "3.2",
+   "topic": "Balanced tree costs",
+   "band": "standard",
+   "basis": "the O(log n) claim and its worst case"
+  },
+  {
+   "topic_id": "V23",
+   "section_id": "3.3",
+   "topic": "Hash function quality",
+   "band": "standard",
+   "basis": "what makes a function good, no example"
+  },
+  {
+   "topic_id": "V24",
+   "section_id": "3.3",
+   "topic": "Collision resolution",
+   "band": "deep",
+   "basis": "two schemes, linear probing's clustering and its cost"
+  },
+  {
+   "topic_id": "V25",
+   "section_id": "3.3",
+   "topic": "Load factor",
+   "band": "deep",
+   "basis": "the definition, the expected cost and the resize case"
+  }
+ ]
+}

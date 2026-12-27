@@ -6,6 +6,15 @@ summary; fix this file.
 
 ## Latest round
 
+Round 55, 2026-12-27: ran the depth-band experiment the review asked for. Criteria written first,
+25 new topics labelled and held out, cut points fitted on the original 12 and frozen. Majority class
+0.560 exact, composite 0.400, page count 0.400, block count 0.320; composite Spearman 0.10. Per the
+review's own condition, automatic topic-level depth is removed and depth becomes a user choice. D84.
+Log: `eval/emphasis-experiment-2026-12-27.log`. Next: make that behaviour change with the three call
+sites mapped (`band_for_topic`, the store's frozen bands, the renderer).
+
+## Latest round
+
 Round 54, 2026-12-27: the last two probe categories were mostly garbled claims, so the generators
 were constrained rather than the checker (ratio probes need a clean "A divided by B"; negation
 probes replace the negator with a positive quantifier). Set is 146 probes, hash `7889e89aaa52`, and
