@@ -3077,3 +3077,37 @@ Dynamic programming) left three usable rows and mangled mathematics, so it was r
 let each sentence take whichever transformation it could, which produced 31 of 40 rows as the leading hedge. Both
 changes were committed before `measure_family_paraphrase1.py` existed, which is the property the pre-registration
 rests on; the discarded corpus and its reason are recorded in the corpus file itself.
+
+## D113. Structural rewrites are accepted too: 21/21 (2026-12-27, round 84)
+
+**Why.** D112 measured light paraphrase only, and said so. The reviewer's point in D111 was that the paraphrase
+question has to be answered before anything more conservative is designed, and a set of single-word edits does
+not answer it.
+
+**Built.** `scripts/make_paraphrase_heavy.py`: three transformations that change sentence structure while keeping
+its meaning, drawn with a quota and a seed from the two corpora already committed, and committed as `b2da1e4`
+before the measure script existed. A definition restated as "is defined as" or "refers to"; two adjacent
+sentences merged with "and"; a because-clause turned into a so-clause.
+
+**Result: 21/21 accepted, false-refusal rate 0% (acceptance 0.85 to 1.00).** definition 8/8, merge 8/8,
+consequence 5/5.
+
+**One transformation was dropped before any measurement.** Passive to active, rewritten by regular expression,
+produced sentences like "The timing for this the write governs policy": broken grammar, not a paraphrase. Testing
+the checker against broken claims would measure the wrong thing, so it was removed and the reason is in the
+script.
+
+**The finding, stated once.** With D110 and D112 this closes the question from both ends:
+
+| Set | What it varies | Result |
+| --- | --- | --- |
+| blind1 | the relation between words (antonym, entity) in unseen wording | 13/20 transformed claims refused |
+| paraphrase1 | one word or a small phrase, meaning kept | 23/24 accepted |
+| paraphrase_heavy | sentence structure, meaning kept | 21/21 accepted |
+
+The checker's failures are not about how far the wording moves. It accepts rewrites of every size that keep the
+words, and misses contradictions that change the relation between them. That is one property, measured three
+ways, and it is the vocabulary limit D110 named rather than a conservatism D112 could have been read as.
+
+**Caveat.** Twenty-one rows, and the merges quote two sentences at once, which is a shape the pipeline rarely
+produces; the consequence rows are five. This is a direction, not a rate.

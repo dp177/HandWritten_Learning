@@ -1,0 +1,241 @@
+{
+ "hash": "ffe523e6aebf",
+ "summary": {
+  "definition": {
+   "n": 8,
+   "accepted": 8,
+   "refused": 0,
+   "counts": {
+    "accepted": 8
+   },
+   "interval": [
+    0.676,
+    1.0
+   ]
+  },
+  "merge": {
+   "n": 8,
+   "accepted": 8,
+   "refused": 0,
+   "counts": {
+    "accepted": 8
+   },
+   "interval": [
+    0.676,
+    1.0
+   ]
+  },
+  "consequence": {
+   "n": 5,
+   "accepted": 5,
+   "refused": 0,
+   "counts": {
+    "accepted": 5
+   },
+   "interval": [
+    0.566,
+    1.0
+   ]
+  }
+ },
+ "overall": {
+  "n": 21,
+  "accepted": 21,
+  "false_refusal_rate": 0.0,
+  "interval": [
+   0.845,
+   1.0
+  ]
+ },
+ "detail": [
+  {
+   "probe_id": "h001_definition",
+   "transformation": "definition",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "An example is defined as computing the factorial of an integer n, which is the product of all integers from 0 to n.",
+   "quote": "An example is computing the factorial of an integer n, which is the product of all integers from 0 to n."
+  },
+  {
+   "probe_id": "h002_definition",
+   "transformation": "definition",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "Each instruction is defined as a word that points to a function or an instruction sequence, possibly followed by a parameter.",
+   "quote": "Each instruction is a word that points to a function or an instruction sequence, possibly followed by a parameter."
+  },
+  {
+   "probe_id": "h003_definition",
+   "transformation": "definition",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "A complete binary tree refers to a binary tree in which every level, except possibly the last, is completely filled, and all nodes in the last level are as far left as possible.",
+   "quote": "A complete binary tree is a binary tree in which every level, except possibly the last, is completely filled, and all nodes in the last level are as far left as possible."
+  },
+  {
+   "probe_id": "h004_definition",
+   "transformation": "definition",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "Anticipatory paging is defined as especially helpful when the backing store has a long latency to read the first chunk and much shorter times to sequentially read the next few chunks, such as disk storage and DRAM.",
+   "quote": "Anticipatory paging is especially helpful when the backing store has a long latency to read the first chunk and much shorter times to sequentially read the next few chunks, such as disk storage and DRAM."
+  },
+  {
+   "probe_id": "h005_definition",
+   "transformation": "definition",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "A sorting algorithm is defined as stable if whenever there are two records R and S with the same key, and R appears before S in the original list, then R will always appear before S in the sorted list.",
+   "quote": "A sorting algorithm is stable if whenever there are two records R and S with the same key, and R appears before S in the original list, then R will always appear before S in the sorted list."
+  },
+  {
+   "probe_id": "h006_definition",
+   "transformation": "definition",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "Garbage is defined as identified by having a reference count of zero.",
+   "quote": "Garbage is identified by having a reference count of zero."
+  },
+  {
+   "probe_id": "h007_definition",
+   "transformation": "definition",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "When the top plate refers to removed from the stack, the one below it is elevated to become the new top plate.",
+   "quote": "When the top plate is removed from the stack, the one below it is elevated to become the new top plate."
+  },
+  {
+   "probe_id": "h008_definition",
+   "transformation": "definition",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "There is defined as also a tradeoff between high-performance technologies such as SRAM and cheaper, easily mass-produced commodities such as DRAM, flash, or hard disks.",
+   "quote": "There is also a tradeoff between high-performance technologies such as SRAM and cheaper, easily mass-produced commodities such as DRAM, flash, or hard disks."
+  },
+  {
+   "probe_id": "h009_merge",
+   "transformation": "merge",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "A hash table uses a hash function to compute an index, also called a hash code, into an array of buckets or slots, from which the desired value can be found, and during lookup, the key is hashed and the resulting hash indicates where the corresponding value is stored.",
+   "quote": "A hash table uses a hash function to compute an index, also called a hash code, into an array of buckets or slots, from which the desired value can be found. During lookup, the key is hashed and the resulting hash indicates where the corresponding value is stored."
+  },
+  {
+   "probe_id": "h010_merge",
+   "transformation": "merge",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "During lookup, the key is hashed and the resulting hash indicates where the corresponding value is stored, and a map implemented by a hash table is called a hash map.",
+   "quote": "During lookup, the key is hashed and the resulting hash indicates where the corresponding value is stored. A map implemented by a hash table is called a hash map."
+  },
+  {
+   "probe_id": "h011_merge",
+   "transformation": "merge",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "A map implemented by a hash table is called a hash map, and most hash table designs employ an imperfect hash function.",
+   "quote": "A map implemented by a hash table is called a hash map. Most hash table designs employ an imperfect hash function."
+  },
+  {
+   "probe_id": "h012_merge",
+   "transformation": "merge",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "Most hash table designs employ an imperfect hash function, and hash collisions, where the hash function generates the same index for more than one key, therefore typically must be accommodated in some way.",
+   "quote": "Most hash table designs employ an imperfect hash function. Hash collisions, where the hash function generates the same index for more than one key, therefore typically must be accommodated in some way."
+  },
+  {
+   "probe_id": "h013_merge",
+   "transformation": "merge",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "Hash collisions, where the hash function generates the same index for more than one key, therefore typically must be accommodated in some way, and common strategies to handle hash collisions include separate chaining, which stores multiple elements in the same slot using linked lists, and open addressing, which searches for the next available slot according to a probing sequence.",
+   "quote": "Hash collisions, where the hash function generates the same index for more than one key, therefore typically must be accommodated in some way. Common strategies to handle hash collisions include separate chaining, which stores multiple elements in the same slot using linked lists, and open addressing, which searches for the next available slot according to a probing sequence."
+  },
+  {
+   "probe_id": "h014_merge",
+   "transformation": "merge",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "Common strategies to handle hash collisions include separate chaining, which stores multiple elements in the same slot using linked lists, and open addressing, which searches for the next available slot according to a probing sequence, and in a well-dimensioned hash table, the average time complexity for each lookup is independent of the number of elements stored in the table.",
+   "quote": "Common strategies to handle hash collisions include separate chaining, which stores multiple elements in the same slot using linked lists, and open addressing, which searches for the next available slot according to a probing sequence. In a well-dimensioned hash table, the average time complexity for each lookup is independent of the number of elements stored in the table."
+  },
+  {
+   "probe_id": "h015_merge",
+   "transformation": "merge",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "In a well-dimensioned hash table, the average time complexity for each lookup is independent of the number of elements stored in the table, and many hash table designs also allow arbitrary insertions and deletions of key\u2013value pairs, at amortized constant average cost per operation.",
+   "quote": "In a well-dimensioned hash table, the average time complexity for each lookup is independent of the number of elements stored in the table. Many hash table designs also allow arbitrary insertions and deletions of key\u2013value pairs, at amortized constant average cost per operation."
+  },
+  {
+   "probe_id": "h016_merge",
+   "transformation": "merge",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "Many hash table designs also allow arbitrary insertions and deletions of key\u2013value pairs, at amortized constant average cost per operation, and hashing is an example of a space\u2013time tradeoff.",
+   "quote": "Many hash table designs also allow arbitrary insertions and deletions of key\u2013value pairs, at amortized constant average cost per operation. Hashing is an example of a space\u2013time tradeoff."
+  },
+  {
+   "probe_id": "h017_consequence",
+   "transformation": "consequence",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "They prevent infinite regress, so base cases are essential.",
+   "quote": "Base cases are essential because they prevent infinite regress."
+  },
+  {
+   "probe_id": "h018_consequence",
+   "transformation": "consequence",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "Digital devices only understand ones and zeros and the circuit patterns in the underlying machine architecture, so primitive binary languages evolved.",
+   "quote": "Primitive binary languages evolved because digital devices only understand ones and zeros and the circuit patterns in the underlying machine architecture."
+  },
+  {
+   "probe_id": "h019_consequence",
+   "transformation": "consequence",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "Typical computer applications access data with a high degree of locality of reference, so nevertheless, caches are effective in many areas of computing.",
+   "quote": "Nevertheless, caches are effective in many areas of computing because typical computer applications access data with a high degree of locality of reference."
+  },
+  {
+   "probe_id": "h020_consequence",
+   "transformation": "consequence",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "The interpreter executes multiple machine-code instructions for the equivalent functionality in the native code, so interpreting is slower.",
+   "quote": "Interpreting is slower because the interpreter executes multiple machine-code instructions for the equivalent functionality in the native code."
+  },
+  {
+   "probe_id": "h021_consequence",
+   "transformation": "consequence",
+   "accepted": true,
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "claim": "The mapping of identifiers to storage locations must be done repeatedly at run-time rather than at compile time, so in particular, access to variables is slower in an interpreter.",
+   "quote": "In particular, access to variables is slower in an interpreter because the mapping of identifiers to storage locations must be done repeatedly at run-time rather than at compile time."
+  }
+ ]
+}

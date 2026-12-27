@@ -22,6 +22,22 @@ that reason alone.
 
 ## Latest round
 
+Round 84, 2026-12-27: structural rewrites measured (D113). `family_paraphrase_heavy` (definition restated,
+two sentences merged, because turned into so; pre-registered as b2da1e4) is accepted **21/21, false refusal 0%
+(0.85-1.00)**. With D110 (13/20 transformed contradictions refused) and D112 (23/24 light paraphrases accepted)
+the checker's property is now measured from three sides: its failures are about whether the relation between
+words changed, not about how far the wording moved. Passive-to-active was dropped before measuring because the
+regex produced broken sentences.
+
+Standing: blind1 33/40; paraphrase1 23/24; paraphrase_heavy 21/21; checker 106/146; v2-v8 closed, v9 8/34;
+refusal 40/40 both ways; fresh 19/19; tuned 31/40; pre-fix 15/40; ablation A 40/40|40/40, B 31/40|3/40,
+C 40/40|0/40, D 31/40|0/40. Suite 222 passed, no skips.
+
+Next: the three-sided finding wants one sentence in the README's verifier section (the asymmetry paragraph now
+says "light paraphrase only", which D113 supersedes), then the depth question the reviewer left open: whether any
+non-list check is worth building at all, given the reviewer already said no.
+
+
 Round 82, 2026-12-27: the false-refusal half measured (D112). A pre-registered paraphrase family (six unseen
 Wikipedia articles, five meaning-preserving transformations, quota per transformation, committed as c291fb9
 before the measure script existed) scores **23/24 accepted, false-refusal 4.2% (0.80-0.99)**: synonym 8/8, hedge

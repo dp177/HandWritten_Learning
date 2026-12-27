@@ -48,7 +48,7 @@ INPUTS: list[dict[str, str]] = [
 ]
 # Committed, so a clone can regenerate and check them. The rest need the local model that wrote them.
 IN_REPO = {"probes-baseline.json", "writer-fresh.jsonl", "refusal-decisions.jsonl",
-           "family-paraphrase1-baseline.json",
+           "family-paraphrase1-baseline.json", "family-paraphrase-heavy-baseline.json",
            "refusal-outcomes-v2.jsonl", "refusal-outcomes-v2-summary.json", "ablation-summary.json",
            "ablation-forced.jsonl", "family-blind1-baseline.json"} | {f"family-v{n}-baseline.json" for n in range(2, 10)}
 
@@ -238,6 +238,7 @@ def main() -> int:
         "v9": "confused terms; frozen, unfixed by decision (D98)",
         "blind1": "external corpus, fixed schedule, pre-registered; the first family not written from a known failure (D110)",
         "paraphrase1": "meaning-preserving paraphrases, every row expected supported, so the number is the false-refusal rate (D112)",
+        "paraphrase-heavy": "structural rewrites (definition restated, sentences merged, because turned into so), every row expected supported (D113)",
     }
     for key, note in notes.items():
         payload = _json(RUNS / f"family-{key}-baseline.json")
@@ -259,7 +260,12 @@ def main() -> int:
               "accepted. 23 of 24 are, a false-refusal rate of 4.2% (acceptance 0.80 to 0.99), with the one refusal",
               "in a reordered clause. That is light paraphrase only (one substituted word, a leading hedge, a",
               "possessive turned into an of-phrase), so it says the checker tolerates light rewording and says",
-              "nothing about heavy rewrites (D112).", ""]
+              "nothing about heavy rewrites (D112).", "",
+              "paraphrase_heavy answers that: 21 structural rewrites (a definition restated, two sentences merged, a",
+              "because-clause turned into a so-clause) are accepted 21/21, a false-refusal rate of 0% (0.85 to",
+              "1.00). So the checker's asymmetry is not about how much the wording moves: it accepts rewrites that",
+              "keep the words and misses contradictions that change the relation between them. That is one finding,",
+              "measured from both ends (D113).", ""]
 
     env = _json(ROOT / "fixtures" / "environment.json")
     seven_b = one_five = ram = cpus = None

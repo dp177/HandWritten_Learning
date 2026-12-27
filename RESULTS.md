@@ -78,6 +78,7 @@ Refusal carries the row; the checker's false rejection is 22% of the answerable 
 | v9 | 5a6f7e7a8603 | 8/34 = 0.235 | confused terms; frozen, unfixed by decision (D98) |
 | blind1 | ae8ff93571c2 | 33/40 = 0.825 | external corpus, fixed schedule, pre-registered; the first family not written from a known failure (D110) |
 | paraphrase1 | 1e1ed7fa5cb1 | 23/24 = 0.958 | meaning-preserving paraphrases, every row expected supported, so the number is the false-refusal rate (D112) |
+| paraphrase-heavy | ffe523e6aebf | 21/21 = 1.000 | structural rewrites (definition restated, sentences merged, because turned into so), every row expected supported (D113) |
 
 v2 to v9 were each generated before the rule that fixes them, so they measure
 transformation-aware generalisation and none of them is blind (D98). blind1 is the exception: an
@@ -92,6 +93,12 @@ accepted. 23 of 24 are, a false-refusal rate of 4.2% (acceptance 0.80 to 0.99), 
 in a reordered clause. That is light paraphrase only (one substituted word, a leading hedge, a
 possessive turned into an of-phrase), so it says the checker tolerates light rewording and says
 nothing about heavy rewrites (D112).
+
+paraphrase_heavy answers that: 21 structural rewrites (a definition restated, two sentences merged, a
+because-clause turned into a so-clause) are accepted 21/21, a false-refusal rate of 0% (0.85 to
+1.00). So the checker's asymmetry is not about how much the wording moves: it accepts rewrites that
+keep the words and misses contradictions that change the relation between them. That is one finding,
+measured from both ends (D113).
 
 ## What is not measured
 
