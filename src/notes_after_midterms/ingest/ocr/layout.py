@@ -73,6 +73,11 @@ class LineBox:
     # The marker's own ink, kept as a boolean mask, so a recogniser can compare it
     # against a template. It is None when the line has no marker.
     marker_crop: object = None
+    # Where the body of the line starts, in page coordinates. A marker's body starts
+    # at the page's text column; a line whose first word was taken for a marker has
+    # its body one word further right.
+    text_start: int = 0
+    body_at_column: bool = False
     flags: list[str] = field(default_factory=list)
 
     @property
@@ -214,14 +219,17 @@ def segment(image_path: str) -> tuple[list[LineBox], dict]:
         lines.extend(region_lines)
     lines.sort(key=lambda l: (l.top, l.left))
     lines, dropped_edges = drop_page_edge_lines(lines, width)
-    # Page-level signal: which markers repeat, which do not.
+    # Page-level signals: which markers repeat, and which lines start their body at
+    # the page's text column.
     repeated = mark_repeated_markers(lines)
+    at_column = mark_body_column(lines)
     return lines, {
         "angle": angle,
         "threshold": int(thresh),
         "lines": len(lines),
         "dropped_page_edges": dropped_edges,
         "repeated_markers": repeated,
+        "body_at_column": at_column,
         "width": width,
         "height": height,
         "columns": [{"name": name, "left": x0, "right": x1} for x0, x1, name in regions],
@@ -428,6 +436,7 @@ def _region_lines(mask: np.ndarray, x_offset: int, column: str) -> tuple[list[Li
                 underline=r["underline"], trailing_ink=r["trailing"],
                 marker_components=r["marker_components"], marker_tallest=r["marker_tallest"],
                 marker_signature=r["marker_signature"], marker_crop=r["marker_crop"],
+                text_start=r["text_start"],
                 confidence=max(0.05, round(confidence, 2)), flags=flags,
             )
         )
@@ -529,6 +538,31 @@ def _ink_signature(seg: np.ndarray) -> tuple:
     col_idx = ((np.arange(SIGNATURE_GRID) + 0.5) * cols / SIGNATURE_GRID).astype(int).clip(0, cols - 1)
     sampled = seg[np.ix_(row_idx, col_idx)] > 0
     return tuple(int(v) for v in sampled.ravel())
+
+
+def mark_body_column(lines: list[LineBox], tolerance: int = 6) -> int:
+    """Flag the lines whose body starts at the page's text column.
+
+    Every line of notes begins its body at the same x, whether or not it carries a
+    marker, because the marker sits to the left of that column. A line whose margin
+    ink was really its first word breaks that rule: its body starts one word further
+    right. The column is the modal body start, and the flag says whether a line sits
+    on it. Returns how many lines were flagged, so a caller can tell a page that had
+    a column from one that did not.
+    """
+    starts = [l.text_start for l in lines if l.text_start > 0]
+    if not starts:
+        return 0
+    counts: dict[int, int] = {}
+    for value in starts:
+        counts[value] = counts.get(value, 0) + 1
+    column = max(counts, key=lambda v: (counts[v], -v))
+    flagged = 0
+    for line in lines:
+        if line.text_start > 0 and abs(line.text_start - column) <= tolerance:
+            line.body_at_column = True
+            flagged += 1
+    return flagged
 
 
 def mark_repeated_markers(lines: list[LineBox], min_count: int = 2, tolerance: int = 5) -> int:

@@ -1,0 +1,36 @@
+# Round 45: the text-column signal, and why these fixtures cannot supply it
+
+Command: `python -m notes_after_midterms eval`, plus the probe below over the four
+independent page sets.
+
+The idea, from D71: a real marker's body starts at the page's text column, while a prose
+line's first word pushes its body one word further right, so the body start would separate
+a marker from a misread first word. Every line now carries `text_start` and a
+`body_at_column` flag computed from the page's modal body start.
+
+Measured over the 90 marked lines of the four independent sets, against the leftmost body
+column on each page:
+
+| Question | Answer |
+| --- | --- |
+| marked lines whose body starts at the leftmost column | 13/90 |
+| marked lines whose body starts further right | 77/90 |
+
+The signal is not weak; it is inverted. In these fixtures markers are drawn inline: the
+marker sits where text would start, and the body of a marked line begins one marker-width
+to the right. The leftmost column therefore belongs to the *unmarked* lines, which is
+exactly backwards from the hypothesis. On a page where markers hang in a margin, the
+hypothesis would hold; on these pages it cannot.
+
+That closes the last evidence source inside the page: position, width, ink shape, ink
+repetition and token shape have now all been measured against this class, and the
+fixtures' inline marker convention is why the first four cannot separate it.
+
+Nothing was shipped and no number moved: fitted 61/65 = 0.938, second 29/33 = 0.879,
+third 14/20 = 0.700, fourth 18/26 = 0.692, fifth 17/23 = 0.739, confusion 78/102 = 0.765.
+
+What this means for the loop: the layout work on synthetic pages has reached the limit of
+what synthetic pages can teach. The remaining errors are a marker convention the fixtures
+chose, not a property of handwriting. A real notebook page, which was asked for several
+rounds ago, would settle both the convention and the question of whether any of these
+thresholds survive real ink.

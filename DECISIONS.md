@@ -2015,3 +2015,26 @@ same evidence, so the recogniser cannot be made safe by rejecting crops that loo
 words. The next signal has to come from outside the crop, and the pipeline already has
 one: a real marker's body starts at the page's text column, while a prose line's first
 word pushes its body one word further right.
+
+## D72. The text-column signal is inverted on these fixtures, and the synthetic layout work is done (2026-12-27, round 45)
+
+**Context.** D71 said the next evidence for "marker or first word" had to come from
+outside the crop, and named the page's text column.
+
+**Measured.** 13 of 90 marked lines have their body at the page's leftmost body column; 77
+have it further right. The signal is not weak, it is inverted: these fixtures draw markers
+inline, so the leftmost column belongs to unmarked lines and a marked line's body begins one
+marker-width to the right. Log: `eval/text-column-signal-2026-12-27.log`.
+
+**Choice.** Ship nothing. `text_start` and `body_at_column` stay on the line as measured
+facts, unused by `classify`.
+
+**Why this ends a line of work.** Position, width, ink shape, ink repetition and token
+shape have now all been measured against the written-marker class. The first four cannot
+separate it because the fixtures draw markers inline; the fifth took the class from 1/20
+to 7/20 and cost three prose lines (D70). Further gains on synthetic pages would be fitting
+this fixture convention.
+
+**What would reopen it.** A real notebook page. Real notes usually hang a marker in a
+margin, which makes the text-column signal work and makes the recogniser's job easier; and
+real ink would say whether any of these thresholds survive contact with a pen.

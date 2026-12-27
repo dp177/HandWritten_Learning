@@ -2540,3 +2540,27 @@ evidence. The next signal has to come from outside it, and the pipeline already 
 one: a real marker's body starts at the column every other line starts at, while a prose
 line's first word pushes its body one word further right. That is measurable with
 `text_start`, which the line already carries.
+
+## Round 45: the last evidence source inside the page, and its limit
+
+D71 left one signal untried: the page's text column. A marker's body should start where
+every other line's body starts, while a prose line's first word pushes its body one word
+right. Every line now carries `text_start` and a `body_at_column` flag computed from the
+page's modal body start.
+
+Over the 90 marked lines of the four independent sets, 13 have their body at the leftmost
+column and 77 do not. The signal is not weak, it is inverted: these fixtures draw markers
+inline, so the leftmost column belongs to unmarked lines and a marked line's body begins
+one marker-width to the right. On real notes, where markers usually hang in a margin, the
+hypothesis would hold; on these pages it cannot.
+
+That closes the list. Position, width, ink shape, ink repetition and token shape have all
+now been measured against the written-marker class. The first four cannot separate it
+because of a fixture convention, and the fifth, the shape descriptor, took numbered and
+example from 1/20 to 7/20 at the cost of three prose lines.
+
+The conclusion is about the loop rather than about the code: synthetic pages have taught
+what they can. The remaining layout error is a marker convention these fixtures chose.
+Real notebook pages were asked for several rounds ago and would settle both the convention
+and whether any of these thresholds survive real ink. Until they arrive, the honest work is
+to stop tuning layout and take up something the fixtures can still measure.

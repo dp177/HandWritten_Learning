@@ -6,6 +6,18 @@ summary; fix this file.
 
 ## Latest round
 
+Round 45, 2026-12-27: measured the last untried evidence source, the page's text column.
+13 of 90 marked lines sit at the page's leftmost body column, so the signal is inverted:
+these fixtures draw markers inline, and the leftmost column belongs to unmarked lines.
+Nothing shipped, no number moved (fitted 61/65, second 29/33, third 14/20, fourth 18/26,
+fifth 17/23, confusion 78/102). D72. Log: `eval/text-column-signal-2026-12-27.log`.
+Conclusion recorded: position, width, ink shape, repetition and token shape are all
+measured; synthetic pages cannot teach more about the written-marker class. Next: stop
+tuning layout on synthetic pages and pick work the fixtures can still measure, unless real
+notebook pages arrive.
+
+## Latest round
+
 Round 44, 2026-12-27: tried to remove the recogniser's three-line prose cost by refusing
 crops too wide or too busy to be a token. Neither signal separates (median aspect 0.54
 correct against 0.59 wrong; median glyph runs 1 against 1), and gating the recogniser
