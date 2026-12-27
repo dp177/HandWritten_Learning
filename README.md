@@ -68,7 +68,7 @@ python -m notes_after_midterms serve      # HTTP service on 127.0.0.1:8000
 # then open http://127.0.0.1:8000/demo  (writes a section and opens it for review)
 
 make reproduce                            # install, tests, eval and all three probes
-python -m pytest -q                       # 213 tests: 200 pass, 13 skip without the model run
+python -m pytest -q                       # 213 tests: 203 pass, 10 skip without the model runs
 
 # The writer on a local model (needs ollama serve and a pulled model):
 python -m eval.refusal_probe --model qwen2.5:7b-instruct
