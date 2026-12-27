@@ -3139,3 +3139,31 @@ called real. The repair prompt is generic (no per-row tuning), which is the only
 **Decision.** Do not make it the default yet. It ships as an opt-in path with the measurement recorded here, and
 the default stays single-pass until a fresh answerable set reproduces the gain. That is the same gate every rule
 in this project passed: a set that did not shape the change.
+
+## D115. The repair gain reproduces on a fresh answerable set: 13/20 to 18/20 (2026-12-28, round 87)
+
+**Ran.** `answerable_fresh2` (hash `5b7d61b45a22`, twenty answerable requirements built mechanically from the two
+external corpora, evidence = the paragraph, pre-registered as `7a58182` before any writer run): the shipped
+single-pass path, then one repair attempt per withheld row with the checker's reason in the prompt, on the same
+1.5B.
+
+**Result: first pass 13/20, repaired 5 of 7, final 18/20.**
+
+| | Tuned set (D114) | Fresh set (this) |
+| --- | --- | --- |
+| first pass kept | 31/40 = 0.775 | 13/20 = 0.650 |
+| withheld | 9 | 7 |
+| repaired | 6 | 5 |
+| final kept | 37/40 = 0.925 | 18/20 = 0.900 |
+
+The repair rate is the same on both (6 of 9, 5 of 7), and the fresh set starts lower because it is harder: whole
+paragraphs as evidence and plain "state what the excerpt says about X" requirements, rather than the tuned set's
+matched spans. The gain is therefore not an artefact of the set the repair was measured on the first time.
+
+**Decision: repair becomes the default path.** The gain reproduces on a set that did not shape it, and the
+unanswerable half cannot move because the refusal gate decides before any generation (D99, D102). The cost is one
+extra generation per withheld row: 7 of 20 here, 9 of 40 on the tuned set.
+
+**Caveats.** Twenty rows; the first pass on this set is a harder number than the tuned 31/40 and should not be
+compared with it as if the sets were the same difficulty; and the repair prompt has now been run on two sets, so
+it is no longer unseen, though nothing in it was changed between them.

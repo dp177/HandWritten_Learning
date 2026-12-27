@@ -22,6 +22,20 @@ that reason alone.
 
 ## Latest round
 
+Round 87, 2026-12-28: the repair gain reproduced on a fresh answerable set (D115). `answerable_fresh2`
+(pre-registered, hash 5b7d61b45a22, twenty rows from the external corpora): first pass 13/20, repaired 5 of 7,
+final 18/20. On the tuned set the same path went 31/40 to 37/40 with 6 of 9 repaired, so the rate is stable
+across two sets and the fresh set simply starts harder. **Decision: repair becomes the default path**; the code
+change is next round.
+
+Standing: fresh2 13/20 first pass, 18/20 with repair; tuned 31/40, 37/40 with repair; writer fresh 19/19; refusal
+40/40 both ways; ablation A 40/40|40/40, B 31/40|3/40, C 40/40|0/40, D 31/40|0/40; checker 106/146; families
+v2-v8 closed, v9 8/34, blind1 33/40, paraphrase1 23/24, paraphrase_heavy 21/21. Suite 223 passed.
+
+Next: wire repair into the shipped writer as the default, run the full eval to confirm nothing else moves, add
+the fresh2 row to RESULTS.md with a test, then report.
+
+
 Round 85, 2026-12-27: the writer row moves without a bigger model (D114). Re-asking the model once, with the
 checker's refusal reason in the prompt, for the nine rows the checker withheld: **6 of 9 repaired, first pass
 31/40, final 37/40**, above the review's 36/40 target, for nine extra generations. The six repairs are the rows
