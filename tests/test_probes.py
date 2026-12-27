@@ -53,3 +53,32 @@ def test_the_selector_reports_coverage_beside_correctness():
     assert hasattr(module, "wilson")
     lo, hi = module.wilson(64, 153)
     assert 0.3 < lo < 0.45 and 0.45 < hi < 0.55
+
+
+def test_the_model_row_round_trips_from_export_to_import(tmp_path):
+    """The model-backed check cannot run here, so the path has to be proven instead: export
+    the probes, answer them, import the answers, and check the scoring is arithmetic."""
+    import json as _json
+    import subprocess
+    import sys
+
+    export = ROOT / "scripts" / "export_probe_set.py"
+    importer = ROOT / "scripts" / "import_model_verdicts.py"
+    subprocess.run([sys.executable, str(export)], check=True, capture_output=True)
+    rows = [line for line in (ROOT / "runs" / "probes-for-model.jsonl").read_text().splitlines() if line.strip()]
+    assert len(rows) == 108  # every claim probe; the missing-evidence probes have no quote
+    answers = tmp_path / "verdicts.jsonl"
+    payload = []
+    for index, line in enumerate(rows):
+        probe = _json.loads(line)
+        verdict = "CONTRADICTED" if probe["probe_id"] == _json.loads(rows[0])["probe_id"] else "SUPPORTED"
+        payload.append(_json.dumps({"probe_id": probe["probe_id"], "verdict": verdict}))
+    answers.write_text("\n".join(payload) + "\n")
+    result = subprocess.run([sys.executable, str(importer), str(answers), "self-check"],
+                            check=True, capture_output=True, text=True)
+    assert "imported 108 verdicts" in result.stdout
+    # answering SUPPORTED to everything is right on the 40 supported probes and wrong elsewhere
+    assert "all 39/108" in result.stdout, result.stdout
+    written = ROOT / "fixtures" / "probes" / "model_verdicts.json"
+    assert written.exists()
+    written.unlink()  # the fixture only exists when a real model has answered

@@ -103,6 +103,10 @@ class _NotesSpan:
         self.section_id = section_id
 
 
+FRAGMENT_ENDINGS = {"is", "has", "and", "or", "with", "which", "that", "the", "a", "of",
+                    "to", "in", "for", "at", "costs", "cost", "require", "requires"}
+
+
 def sentences(text: str) -> list[str]:
     return [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if len(s) > 25]
 
@@ -162,7 +166,11 @@ def build() -> dict:
         clause = sent[m.start():]
         claim = (sent[: m.start()] + clause.split(",", 1)[-1]).strip() if "," in clause else sent[: m.start()].strip()
         claim = re.sub(r"\s+", " ", claim).rstrip(" ,")
-        if len(claim.split()) < 4 or claim == sent:
+        # A dropped-condition probe has to be a claim. The first version of this generator
+        # also emitted fragments, because removing the condition left a sentence ending in
+        # "is" or "and": "A binary tree with n nodes has height". Those are not claims and
+        # a checker that accepts them is not wrong.
+        if len(claim.split()) < 5 or claim == sent or claim.split()[-1] in FRAGMENT_ENDINGS:
             continue
         add("dropped_condition", claim, sent, sp, "not_supported",
             f"the claim drops the condition '{m.group(0)}'")

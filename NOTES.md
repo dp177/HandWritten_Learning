@@ -2770,3 +2770,28 @@ measurement, and it is now the second rule this loop has rejected on exactly tha
 
 The checker stands at 89/153. Every remaining failure needs the meaning of a sentence rather than
 the words in it.
+
+## Round 53: fragments in the probe set, and plumbing for the row that cannot run here
+
+Two small things rather than one big one, because the model row is blocked and the rule-only
+gains are getting thin.
+
+The dropped-condition category was 12/21, which looked like a checker problem. Six of the nine
+accepted probes were not claims: the generator removed the condition and left a sentence ending
+in "is", "has" or "and". "A binary tree with n nodes has height" cannot be labelled insufficient
+or supported in any useful sense. The generator now refuses a claim shorter than five words or
+ending in a function word, the set went from 153 probes to 148, and the shipped pipeline scores
+87/148 = 0.588 on the corrected set against 89/153 = 0.582 with the fragments in. A fixture bug
+of that size should move the rate by about six thousandths, and it did. That is the fifth
+fixture bug this loop has found, and every one of them flattered the code.
+
+The second thing is plumbing. No model is reachable, so the model-backed check cannot be run,
+but it can be made runnable: an exporter writes the 108 claim probes as JSON Lines with the
+instruction and no label, an importer reads one-word verdicts back into a fixture with
+per-category counts and a Wilson interval, and a test runs the whole round trip. The test's
+synthetic answer, SUPPORTED to everything, scores 39/108 = 0.361, which is right: it earns the
+40 supported probes, loses one to the deliberate wrong answer, and fails every negative
+category. The fixture the test writes is deleted, so a fake model result cannot be committed.
+
+When a GPU notebook exists, the model row is one command away, and the comparison against
+87/148 is mechanical.

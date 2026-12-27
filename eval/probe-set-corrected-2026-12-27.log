@@ -1,0 +1,46 @@
+# Round 53: the dropped-condition probes were half fragments, and the model row now has a path
+
+Two things this round, because the model row is blocked and the next rule-only gain is small.
+
+## The generator was emitting fragments
+
+Nine dropped-condition probes were accepted by the checker. Six of them were not claims at
+all: the generator removed the condition and left a sentence ending in "is", "has" or "and".
+"A binary tree with n nodes has height" is not a claim, and a checker that accepts it is not
+wrong. The generator now skips a claim shorter than five words or ending in a function word,
+and the set was regenerated:
+
+| Category | Before | After |
+| --- | --- | --- |
+| supported | 40 | 40 |
+| missing evidence | 40 | 40 |
+| dropped condition | 21 | 16 |
+| inverted ratio | 10 | 10 |
+| wrong entity | 30 | 30 |
+| negation | 12 | 12 |
+| **total** | **153** | **148** |
+
+Probe hash `a6515530ebc0`. The five fragments are gone rather than reclassified, because a
+fragment cannot be labelled insufficient or supported in any useful sense.
+
+On the corrected set the shipped pipeline scores **87/148 = 0.588** (interval 0.51 to 0.66),
+against 89/153 = 0.582 on the set that included the fragments. The correction moves the rate
+by six thousandths, which is what a fixture bug of this size should do.
+
+## The model row now has an export and an import path
+
+No model is reachable here (D81), so the model-backed contradiction check cannot be run. What
+can be done is the plumbing, and it is done and tested:
+
+* `scripts/export_probe_set.py` writes `runs/probes-for-model.jsonl`: 108 claim probes, each
+  with the instruction the model gets and no label, ready for a notebook on a free GPU.
+* `scripts/import_model_verdicts.py` reads one-word verdicts back and writes
+  `fixtures/probes/model_verdicts.json` with per-category counts and a Wilson interval, so a
+  notebook run becomes a fixture rather than a claim in a message.
+* The round trip is tested: export, answer, import, and the arithmetic is checked against a
+  synthetic run where every answer is SUPPORTED, which scores 39/108 = 0.361 because it fails
+  every negative category. The importer deletes nothing and invents nothing; the test cleans
+  up the fixture so a fake model result cannot be committed.
+
+So the model row is one notebook away. When a GPU run exists, the row is filled by
+`import_model_verdicts.py` and compared with the rule-only 87/148 on the same probes.

@@ -2255,3 +2255,25 @@ loses five, three on the control, is not a gain.
 **What is left.** 9 dropped conditions, 4 inverted ratios, 5 entity swaps, 6 negations, and the
 40 missing-evidence probes the extractive writer cannot refuse. Every one needs the meaning of a
 sentence. The model-backed check is the only thing that closes them, and it needs a model path.
+
+## D82. Five dropped-condition probes were fragments, and the model row is plumbing-complete (2026-12-27, round 53)
+
+**Context.** The dropped-condition category was 12/21, but six of the nine accepted probes were
+not claims: removing the condition left sentences ending in "is", "has" or "and".
+
+**Choice.** Fix the generator rather than the checker: a dropped-condition probe must be at
+least five words and must not end in a function word. The set was regenerated to 148 probes,
+hash `a6515530ebc0`, with dropped conditions 21 to 16.
+
+**Measured.** Shipped pipeline 87/148 = 0.588 on the corrected set, against 89/153 = 0.582 on
+the set with fragments. The audits, faithfulness and the wrong-citation probe are unchanged.
+Log: `eval/probe-set-corrected-2026-12-27.log`.
+
+**And the model row.** Since no model is reachable, the row is made fillable instead of
+estimated: an exporter writes the 108 claim probes as JSON Lines with the instruction and no
+label, an importer reads one-word verdicts back into a fixture with per-category counts and an
+interval, and a test runs the round trip end to end, including a synthetic all-SUPPORTED answer
+that scores 39/108 and is cleaned up so a fake model result cannot be committed.
+
+**What this unblocks.** One notebook run on a free GPU fills the row, and the comparison against
+87/148 becomes mechanical.

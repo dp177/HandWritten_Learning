@@ -6,6 +6,17 @@ summary; fix this file.
 
 ## Latest round
 
+Round 53, 2026-12-27: five dropped-condition probes were sentence fragments, so the generator now
+refuses claims shorter than five words or ending in a function word; the set is 148 probes (hash
+`a6515530ebc0`) and the shipped pipeline scores 87/148 = 0.588 on it. The model row, which cannot
+run here, now has a tested export/import path: `scripts/export_probe_set.py` writes 108 claim
+probes with no labels and `scripts/import_model_verdicts.py` reads one-word verdicts back into a
+fixture with per-category counts and an interval. Tests 150. D82. Log:
+`eval/probe-set-corrected-2026-12-27.log`. Next: one notebook run fills the model row; rule-only
+work continues on inverted ratios (6/10) and negations (6/12).
+
+## Latest round
+
 Round 52, 2026-12-27: no model is reachable from this sandbox (no Ollama endpoint, no model file,
 no API key), so the model-backed contradiction check is recorded as unmeasured rather than
 estimated. One more rule-only gain shipped: a sentence is about its first entity, so a claim whose
