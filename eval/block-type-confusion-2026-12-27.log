@@ -1,0 +1,39 @@
+# Round 39: which classes the layout code cannot type, counted
+
+Command: `python -m notes_after_midterms eval`. The confusion matrix now prints in
+the eval output, so this table is reproducible by running the command.
+
+The round was meant to fix the "example typed bullet or prose" class by separating a
+real marker followed by a word from a prose line whose first word is wide. Three
+candidate signals were measured and none of them separates the two: the marker's
+width, its extent against the line's glyph height, and whether the page repeats its
+ink shape. The reason is visible in the fixtures: a written marker is a short word in
+the same hand as the text, and the token that would tell them apart is exactly the
+character string the pipeline does not recognise.
+
+So the round counted instead. Label-by-prediction over the four independent sets
+(second, third, fourth and fifth renderers), 102 lines:
+
+| labelled | correct | most common mistake |
+| --- | --- | --- |
+| heading | 8/8 | |
+| subheading | 11/13 | one read as heading, one as prose |
+| bullet | 36/37 | one read as numbered |
+| numbered | 0/10 | four read as bullet, five as prose, one as subheading |
+| example | 1/10 | four read as bullet, five as prose |
+| symbol | 4/6 | one as bullet, one as prose |
+| prose | 10/11 | one as bullet |
+| uncertain | 0/4 | cannot be predicted: `classify` has no such output |
+| margin | 3/3 | |
+| **all** | **73/102 = 0.716** | |
+
+The finding: bullets are 36 of 37 and prose 10 of 11, while the two written-marker
+classes are 1 of 20 together. Every remaining error is "a written marker is present
+and the code cannot see it". If numbered and example lines were typed correctly,
+agreement on these 102 lines would be 91/102 = 0.892, which is the size of the prize.
+
+What the round did not do: ship a fourth heuristic. Three attempts at this class have
+now been measured (the first-token rule in round 34, the instance rule in round 37,
+the repetition and cluster analysis here) and each either cost another set a line or
+failed to separate the class. The honest conclusion is that the fix is not another
+threshold: it is a marker-token recogniser, which the pipeline does not have.

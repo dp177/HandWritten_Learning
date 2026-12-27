@@ -6,6 +6,17 @@ summary; fix this file.
 
 ## Latest round
 
+Round 39, 2026-12-27: counted the remaining layout error by class instead of adding
+another heuristic. Over the 102 lines of the four independent sets: bullet 36/37,
+prose 10/11, heading 8/8, subheading 11/13, symbol 4/6, numbered 0/10, example 1/10,
+uncertain 0/4, margin 3/3, overall 73/102 = 0.716. The eval prints this matrix now.
+Decision D66: the two written-marker classes are 1/20 together and every remaining
+error is a written marker the code cannot see; the fix is a marker-token recogniser,
+not a threshold. Log: `eval/block-type-confusion-2026-12-27.log`. Next: build the
+recogniser, starting with a labelled set of margin crops.
+
+## Latest round
+
 Round 38, 2026-12-27: found and fixed a fixture defect. Three of the four independent
 page generators drew the example marker twice ("eg eg three jobs"), which made the
 marker wide enough to pass the written-token test by accident. Corrected the

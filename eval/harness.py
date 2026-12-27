@@ -97,6 +97,9 @@ def eval_extraction(settings: Settings, store: Store) -> dict:
         "third_layout": eval_heldout_layout(settings, "third/pages"),
         "fourth_layout": eval_heldout_layout(settings, "fourth/pages"),
         "fifth_layout": eval_heldout_layout(settings, "fifth/pages"),
+        "layout_confusion": layout_confusion(
+            settings, ["heldout/pages", "third/pages", "fourth/pages", "fifth/pages"]
+        ),
         # The component rule is measured on every set, including the one nothing
         # was tuned against, before it is allowed to change the shipped decision.
         "component_rule": {
@@ -104,6 +107,63 @@ def eval_extraction(settings: Settings, store: Store) -> dict:
             "third": eval_heldout_layout(settings, "third/pages", use_components=True)["block_type_agreement"],
             "fourth": eval_heldout_layout(settings, "fourth/pages", use_components=True)["block_type_agreement"],
         },
+    }
+
+
+def layout_confusion(settings: Settings, subdirs: list[str]) -> dict:
+    """Label-by-prediction counts over page sets the thresholds were not fitted on.
+
+    A single agreement number hides which classes are failing. This shows them: a
+    class that is never predicted is a class the features cannot express, which is a
+    different problem from a threshold that is a few pixels out.
+    """
+    from notes_after_midterms.ingest.ocr.layout import body_reference, classify, segment
+
+    counts: dict[tuple[str, str], int] = {}
+    for subdir in subdirs:
+        page_dir = settings.fixtures / subdir
+        manifest = load_json(page_dir / "MANIFEST.json")
+        for page in manifest["pages"]:
+            page_id = page["page_id"]
+            truth = load_json(page_dir / f"{page_id}.json")["lines"]
+            lines, _meta = segment(str(page_dir / page["png"]))
+            body = body_reference(lines)
+            used: set[int] = set()
+            for line in lines:
+                cy = (line.top + line.bottom) / 2
+                best, best_d = None, 1e9
+                for idx, item in enumerate(truth):
+                    if idx in used:
+                        continue
+                    ty = (item["bbox"][1] + item["bbox"][3]) / 2
+                    left, right = item["bbox"][0], item["bbox"][2]
+                    overlap = min(line.right, right) - max(line.left, left)
+                    if overlap < 0.5 * max(1, right - left):
+                        continue
+                    if abs(ty - cy) < best_d:
+                        best, best_d = idx, abs(ty - cy)
+                if best is None or best_d > 42:
+                    continue
+                used.add(best)
+                item = truth[best]
+                predicted = classify(line, item["text"], body)
+                key = (item["block_type"], predicted)
+                counts[key] = counts.get(key, 0) + 1
+    labels = ["heading", "subheading", "bullet", "numbered", "example", "symbol", "prose",
+              "uncertain", "margin"]
+    predicted_labels = ["heading", "subheading", "bullet", "numbered", "example", "symbol",
+                        "prose", "margin"]
+    total = sum(counts.values())
+    correct = sum(n for (lab, pred), n in counts.items() if lab == pred)
+    return {
+        "labels": labels,
+        "predicted_labels": predicted_labels,
+        "counts": [[counts.get((lab, pred), 0) for pred in predicted_labels] for lab in labels],
+        "total": total,
+        "correct": correct,
+        "agreement": round(correct / total, 3) if total else 0.0,
+        "per_label": {lab: {"labelled": sum(counts.get((lab, p), 0) for p in predicted_labels),
+                            "correct": counts.get((lab, lab), 0)} for lab in labels},
     }
 
 
@@ -721,6 +781,12 @@ def summary_text(report: dict) -> str:
         f"{e['fifth_layout']['block_type_agreement']['value']} "
         f"({e['fifth_layout']['block_type_agreement']['n']}/{e['fifth_layout']['block_type_agreement']['d']}) "
         f"over {e['fifth_layout']['pages']} pages",
+        "- block-type confusion over the four independent sets: "
+        + ", ".join(
+            f"{lab} {v['correct']}/{v['labelled']}"
+            for lab, v in e["layout_confusion"]["per_label"].items() if v["labelled"]
+        )
+        + f" (agreement {e['layout_confusion']['correct']}/{e['layout_confusion']['total']})",
         f"- connected-component marker rule, measured and not adopted: second renderer "
         f"{e['component_rule']['second']['n']}/{e['component_rule']['second']['d']} against 27/33, "
         f"third {e['component_rule']['third']['n']}/{e['component_rule']['third']['d']} against 12/20, "

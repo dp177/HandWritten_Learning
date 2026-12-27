@@ -1874,3 +1874,30 @@ before this round should be read against the corrected figure.
 **What it unblocks.** The example class can now be fixed against fixtures that are
 drawn correctly: the first-token rule reads the word after the marker and, when that
 word is three letters or more, stops treating the marker as a marker at all.
+
+## D66. The remaining layout error is one missing capability, not four thresholds (2026-12-27, round 39)
+
+**Context.** Three rounds have tried to fix the "example typed bullet or prose" class:
+the first-token rule (D61), an instance rule (rejected in the same round), and a
+repetition and cluster analysis. None separated the class without costing another
+page set a line.
+
+**Measurement.** Label-by-prediction over the 102 lines of the four independent sets:
+bullet 36/37, prose 10/11, heading 8/8, subheading 11/13, symbol 4/6, numbered 0/10,
+example 1/10, uncertain 0/4, margin 3/3. Overall 73/102 = 0.716. The eval prints the
+matrix now, so the number is reproducible. Log: `eval/block-type-confusion-2026-12-27.log`.
+
+**Choice.** Stop adding marker heuristics. The two written-marker classes are 1/20
+together and every remaining error is "a written marker is present and the code cannot
+see it". Typing those correctly would take the same 102 lines to 91/102 = 0.892, so the
+work is a marker-token recogniser, not another threshold.
+
+**What that recogniser needs.** The margin ink is already cropped per line and reduced
+to a signature; what is missing is a way to say which token a crop is. Two routes: ship
+a small template library drawn from the same hands as the fixtures, or run the crop
+through a character recogniser. Neither is a layout-threshold change, and both need a
+labelled set of margin tokens to measure against.
+
+**What would reopen the threshold route.** A page whose written markers differ from its
+text by ink alone (a different pen, a boxed marker, a marker in a margin column). The
+second renderer's margin column is the closest thing to that, and it is already 3/3.

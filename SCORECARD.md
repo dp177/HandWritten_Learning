@@ -22,6 +22,7 @@ export PYTHONPATH=src
 | Block-type agreement, third renderer | 0.650 (13/20) | same |
 | Block-type agreement, fourth renderer | 0.692 (18/26) | same |
 | Block-type agreement, fifth renderer | 0.652 (15/23), 0.435 when first measured | same |
+| Block-type confusion, four independent sets | 73/102 = 0.716; numbered 0/10, example 1/10, bullet 36/37 | `python -m notes_after_midterms eval` |
 | Faithfulness, extractive | 17/17 supported first pass | same |
 | Faithfulness, deliberately bad writer | 14/17, 3 repaired, 0 withheld | same |
 | Bad-citation probe | 2/2 withheld | same |

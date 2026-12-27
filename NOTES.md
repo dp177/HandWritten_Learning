@@ -2393,3 +2393,28 @@ one survived four rounds of measurement because the error made the code look bet
 And a number that improves for the wrong reason is worse than a number that is
 honestly low, because it hides the class of failure that is actually there. The
 example class is still open, now against correctly drawn pages.
+
+## Round 39: counting what the layout code cannot see
+
+Three signals were measured against the example class and none separated it: the
+marker's width, its extent against the line's glyph height, and whether the page
+repeats its ink shape. The reason is in the fixtures. A written marker is a short word
+drawn in the same hand as the text, so on the page it is a word, and the only thing
+that tells it apart is the character string, which the pipeline never reads.
+
+So the round counted instead. Over the 102 lines of the four independent sets: heading
+8/8, subheading 11/13, bullet 36/37, numbered 0/10, example 1/10, symbol 4/6, prose
+10/11, uncertain 0/4, margin 3/3. Overall 73/102 = 0.716.
+
+That table is worth more than another threshold. It says the layout code is good at
+every class it can see and blind to exactly one thing: the presence of a written
+marker. The two written-marker classes are 1/20 together, and if they were typed
+correctly the same 102 lines would be 91/102 = 0.892. It also shows the ceiling the
+labels impose: `uncertain` is 0/4 by construction.
+
+The decision, written down as D66: stop adding marker heuristics. Four attempts have
+now been measured (first-token rule, instance rule, repetition, clustering) and the
+next honest step is a marker-token recogniser, either a small template library drawn
+from the same hands or a character recogniser over the margin crop. That is a
+different kind of work from the last eight rounds, and it needs a labelled set of
+margin tokens to measure against, which does not exist yet.
