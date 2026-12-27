@@ -3468,5 +3468,7 @@ verdicts differ from the 1.5B's. Those are named in the script's docstring and i
 **Also this round.** `HANDOVER.md`: one page for a reader with five minutes, the claims with their files, what the
 project cannot claim, the three times the loop caught itself, the numbers to check first, and the one thing only the
 user can supply (real notebook pages, since every fixture here is synthetic). Every number in it was re-read from the
-stored run files while writing it, which is how the tuned row's copied share came out as 21 of 31 kept rather than the
-16 of 40 carried in the working notes: the notes and the file disagree, and the file is the evidence.
+stored run files while writing it, which is how one thing got labelled properly: 21 of 31 copied is the single-pass
+tuned row in `runs/refusal-outcomes-v2.jsonl`, and 40/40 kept with 16 copies is the shipped repair path before D119,
+a different measurement of a different code path. Written without the label, the two read as one row contradicting
+itself.

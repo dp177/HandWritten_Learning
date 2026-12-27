@@ -24,11 +24,15 @@ write notes; it is to refuse to write notes the notes do not support.
   rows and 0 of 40 unsupported (`runs/ablation-summary.json`). The checker's own cost is a 22% false-rejection
   rate on the answerable half, an upper bound that includes five harness losses (D103).
 - **The writer produces kept lines on rows it has never seen**, with the copied share beside every kept count
-  because a kept line can be the source sentence rather than a written one:
-  - tuned 40 rows: kept 31/40 (interval 0.62 to 0.88) with 21 copied verbatim;
+  because a kept line can be the source sentence rather than a written one. Single pass:
+  - tuned 40 rows: kept 31/40 (interval 0.62 to 0.88) with 21 of the 31 copied verbatim;
   - fresh 19 rows: kept 19/19 (0.83 to 1.00) with 13 copied verbatim, on a set used twice, with both sentence
     guards written after seeing its failures, so that number is transformation-aware and not blind (D105);
-  - a second fresh 20 rows: 13/20 single pass, 18/20 after one repair attempt from the checker's own reason.
+  - a second fresh 20 rows: 13/20.
+- **The shipped repair path closes the gap and is the row a user gets**: the rows the checker withheld are re-asked
+  once with its reason, and the frozen set reads 40/40 kept with 4 verbatim copies instead of 16 before the repair
+  prompt was rewritten, and the fresh set 20/20 with 0 copies instead of 7 (D119). The kept count is unchanged
+  because the quote fallback always rescues the row; the copies column is what moved.
 
 ## What it explicitly cannot claim
 
@@ -68,7 +72,8 @@ write notes; it is to refuse to write notes the notes do not support.
 | ablation | unsupported kept: 40/40 writer alone, 3/40 with checker, 0/40 with refusal | `runs/ablation-summary.json` |
 | writer, tuned 40 rows | kept 31/40, 21 copied verbatim | `runs/refusal-outcomes-v2.jsonl` |
 | writer, fresh 19 rows | kept 19/19, 13 copied verbatim | `runs/writer-fresh.jsonl` |
-| writer, fresh 20 rows, with repair | 13/20 then 18/20 | `runs/answerable-fresh2-single.jsonl` |
+| writer, fresh 20 rows, single pass | 13/20, then 18/20 with one repair | `runs/answerable-fresh2-single.jsonl` |
+| writer, shipped repair path | frozen 40/40 kept, 4 copies by fallback (16 before D119); fresh 20/20, 0 copies | `runs/shipped-repair-chatml-summary.json` |
 | blind held-out family | 33/40 caught | `runs/family-blind1-baseline.json` |
 
 `RESULTS.md` lists the command beside each figure, and `scripts/make_results.py` refuses to print a number it
