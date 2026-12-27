@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CORPUS = ROOT / "fixtures" / "blind" / "corpus_paraphrase.txt"
 OUT = ROOT / "fixtures" / "probes" / "family_paraphrase1.json"
 SEED = 20261228
-N_PAIRS = 20
+N_PAIRS = 40
 
 # Meaning-preserving substitutions only: each keeps the sentence true whenever the original was true.
 SYNONYMS = {
@@ -47,7 +47,14 @@ def sentences(text: str) -> list[str]:
         words = part.split()
         if not (8 <= len(words) <= 40) or not part[0].isupper() or not part.endswith("."):
             continue
-        if any(token in part for token in ("(", ")", "[", "]", "=", "http", "|", '"', "α", "β")):
+        if any(token in part for token in ("(", ")", "[", "]", "=", "http", "|", '"', "α", "β", "/", "+", "−")):
+            continue
+        # Prose only: a sentence whose characters are mostly symbols is mathematics with words in it, and a
+        # paraphrase of it would test the parser rather than the checker.
+        letters = sum(ch.isalpha() or ch.isspace() or ch in ",.'-" for ch in part)
+        if letters / max(1, len(part)) < 0.97:
+            continue
+        if re.search(r"\d+[a-zA-Z]|[a-zA-Z]\d+", part):
             continue
         keep.append(part)
     return keep
@@ -96,14 +103,19 @@ def main() -> None:
     for sentence in pool:
         if used >= N_PAIRS:
             break
-        kind = KINDS[used % len(KINDS)]
-        claim = paraphrase(kind, sentence)
-        if claim is None or claim == sentence:
-            continue
-        used += 1
-        probes.append({"probe_id": f"p{used:02d}_{kind}", "category": f"paraphrase_{kind}",
-                       "claim": claim, "quote": sentence, "transformation": kind,
-                       "expected": "supported"})
+        # Try the scheduled transformation first, then the rest of the fixed list in order: a sentence that
+        # cannot take one kind usually can take another, and skipping the whole sentence instead would throw
+        # away most of the corpus. The order is fixed by the schedule, not chosen per sentence.
+        start = used % len(KINDS)
+        for offset in range(len(KINDS)):
+            kind = KINDS[(start + offset) % len(KINDS)]
+            claim = paraphrase(kind, sentence)
+            if claim and claim != sentence:
+                used += 1
+                probes.append({"probe_id": f"p{used:02d}_{kind}", "category": f"paraphrase_{kind}",
+                               "claim": claim, "quote": sentence, "transformation": kind,
+                               "expected": "supported"})
+                break
     payload = {
         "family": "paraphrase1",
         "definition": ("meaning-preserving paraphrases of sentences from four Wikipedia articles not used by "
