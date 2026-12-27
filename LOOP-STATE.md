@@ -6,6 +6,15 @@ summary; fix this file.
 
 ## Latest round
 
+Round 59, 2026-12-27: entity-swap rule (D87), closed set of twelve structures plus a 0.6 overlap
+guard. wrong_entity 25/30 -> 30/30; claim probes 99/106 = 0.934; all probes 99/146 = 0.678. Supported
+40/40, control 10/10, audits 12/12, 11/12, 17/20, faithfulness all unchanged. Log:
+`eval/entity-swap-2026-12-27.log`. Remaining soft spot: dropped_condition 10/16. Next candidates:
+dropped_condition, then extending the entity set (a swap outside the twelve is invisible), and the 7B
+model row is still unmeasured.
+
+## Latest round
+
 Round 58, 2026-12-27: quantifier-flip rule in `verifier.py` (D86). Negation probes 6/12 -> 12/12,
 claim probes 88/106 -> 94/106 (0.887), all probes 88/146 -> 94/146 (0.644); supported 40/40, control
 10/10, wrong-citation 25/25, audits 12/12, 11/12, 17/20 unchanged. Two versions rejected first: one

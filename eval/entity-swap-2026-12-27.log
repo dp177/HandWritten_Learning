@@ -1,0 +1,32 @@
+# Round 59: the entity swap, and the closed set it needs
+
+Five of the 30 wrong_entity probes were accepted: the claim names a different structure than the
+quote does, with the rest of the sentence identical.
+
+    quote: When the array is full, the array is reallocated and copied, which costs O(n) ...
+    claim: When the linked list is full, the array is reallocated and copied, which costs O(n) ...
+
+The rule: the note's entities are a closed set (binary search tree, linked list, hash table, avl
+tree, doubly linked list, array, stack, queue, tree, heap, graph, list), matched longest-first so
+"linked list" is not also counted as "list". If the claim names an entity the quote does not, the
+quote names one the claim does not, and the two texts otherwise overlap by at least 0.6 Jaccard on
+stemmed words, the claim is contradicted. The overlap guard is what stops a long claim that happens
+to mention a structure from being failed.
+
+| Probe category | n | Round 58 | Round 59 |
+| --- | --- | --- | --- |
+| supported | 40 | 40 | 40 |
+| dropped_condition | 16 | 10 | 10 |
+| inverted_ratio | 8 | 7 | 7 |
+| wrong_entity | 30 | 25 | 30 |
+| negation | 12 | 12 | 12 |
+| all claim probes | 106 | 94 (0.887) | 99 (0.934) |
+| all probes | 146 | 94 (0.644) | 99 (0.678) |
+
+Nothing else moved: extractive 17/17, naive 14/17 then 17/17 after repair, bad-citation probe 25/25,
+control 10/10, checker audits 12/12, 11/12, 17/20.
+
+The honest limit of this rule: it knows twelve structures. A swap to a structure outside the set
+("a dynamic vector" for "an array") is invisible to it, and the probe set contains none, so the 30/30
+is a statement about this vocabulary and not about entity swaps in general. The set is in the source
+next to the rule, so extending it is one line and one re-measurement.

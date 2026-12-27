@@ -2380,3 +2380,23 @@ every rule in this project is now measured against it before adoption.
 
 **What would reopen it.** A supported or control case that the rule rejects, or a negation probe it
 still accepts.
+
+## D87. An entity swap is a contradiction, against a closed set of twelve structures (2026-12-27, round 59)
+
+**Context.** wrong_entity was 25/30: the claim names a different structure than the quote with the
+rest of the sentence identical.
+
+**Rule.** Closed set of the note's structures, matched longest-first; a claim naming one the quote
+does not, where the quote names one the claim does not, and the two overlap by at least 0.6 stemmed-
+word Jaccard, is contradicted. The overlap guard stops a long claim from being failed for mentioning
+a structure.
+
+**Result.** wrong_entity 25/30 to 30/30; claim probes 94/106 to 99/106 (0.934); all probes 94/146 to
+99/146 (0.678). Supported 40/40, control 10/10, wrong-citation 25/25, audits 12/12, 11/12, 17/20,
+faithfulness all unchanged. Log: `eval/entity-swap-2026-12-27.log`.
+
+**Limit, stated in the source and the log.** The set has twelve structures; a swap to anything outside
+it is invisible, and the probe set contains no such case. The 30/30 is about this vocabulary.
+
+**What would reopen it.** A supported or control case the rule rejects, or an entity-swap probe
+outside the set.

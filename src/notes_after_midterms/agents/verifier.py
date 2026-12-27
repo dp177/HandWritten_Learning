@@ -175,6 +175,48 @@ def _quantifier_polarity(claim_text: str, quote: str) -> dict:
     return {"flip": False}
 
 
+# The data structures these notes are about. A claim that names a different member of this set
+# than its quote does is talking about a different thing, which is the failure the wrong_entity
+# probes encode: "when the linked list is full" against a quote about the array.
+ENTITY_TERMS = [
+    "binary search tree", "linked list", "hash table", "avl tree", "doubly linked list",
+    "array", "stack", "queue", "tree", "heap", "graph", "list",
+]
+
+
+def _entities(text: str) -> set[str]:
+    """Which of the note's entities a piece of text names, longest match winning."""
+    low = " " + re.sub(r"[^a-z ]+", " ", text.lower()) + " "
+    found: set[str] = set()
+    for term in ENTITY_TERMS:  # longest first, so "linked list" is not also counted as "list"
+        if f" {term} " in low:
+            found.add(term)
+            low = low.replace(f" {term} ", " " * len(term))
+    return found
+
+
+def _entity_swap(claim_text: str, quote: str) -> dict:
+    """The entity the claim names that the quote does not, when the quote names another one.
+
+    Restricted to a claim that otherwise restates the quote: the shared-word overlap has to be
+    high, or a long claim about several structures would be rejected for mentioning one the
+    quote happens not to.
+    """
+    claim_entities = _entities(claim_text)
+    quote_entities = _entities(quote)
+    introduced = claim_entities - quote_entities
+    if not introduced or not quote_entities:
+        return {"swap": False}
+    claim_words = {_stem(w) for w in re.findall(r"[a-z]+", claim_text.lower())}
+    quote_words = {_stem(w) for w in re.findall(r"[a-z]+", quote.lower())}
+    union = claim_words | quote_words
+    overlap = len(claim_words & quote_words) / len(union) if union else 0.0
+    if overlap < 0.6:
+        return {"swap": False, "overlap": round(overlap, 3)}
+    return {"swap": True, "claim": sorted(introduced)[0], "quote": sorted(quote_entities)[0],
+            "overlap": round(overlap, 3)}
+
+
 def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Verdict:
     checks: dict = {}
 
@@ -223,6 +265,15 @@ def verify_claim(claim: Claim, span: PageSpan | None, allowlist: set[str]) -> Ve
         return Verdict(claim.claim_id, "contradicted",
                        f"claim asserts '{polarity['claim']}' where the quote says "
                        f"'{polarity['quote']}' about '{polarity['term']}'", checks)
+
+    # -- entity swap --------------------------------------------------------
+    # A claim about the linked list where the quote is about the array is not a paraphrase.
+    entity = _entity_swap(claim_text, quote)
+    checks["entity_swap"] = entity
+    if entity.get("swap"):
+        return Verdict(claim.claim_id, "contradicted",
+                       f"claim names '{entity['claim']}' where the quote names "
+                       f"'{entity['quote']}'", checks)
 
     # -- direct contradictions --------------------------------------------
     for a_forms, b_forms in CONTRADICTIONS:

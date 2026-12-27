@@ -2949,3 +2949,19 @@ that shipped compares within the claim, gives up the accidental catch, and keeps
 That is now the sixth rule in this project where the probe set alone would have approved something
 worse. The probe set measures what it contains; the supported set and the controls measure what a
 rule breaks.
+
+## Round 59: the entity swap, and the size of the claim I can make about it
+
+Five wrong_entity probes were accepted: same sentence, one structure swapped. The fix is a closed set
+of twelve structures plus an overlap guard, and it takes the category from 25/30 to 30/30 with the
+supported set and every control untouched. Claim probes 94/106 to 99/106, all probes 94/146 to 99/146.
+
+The part worth writing down is the size of that result. The rule knows twelve structures. Swap to a
+"dynamic vector" and it sees nothing, and the probe set has no such case, so 30/30 says this
+vocabulary is covered, not that entity swaps are solved. That sentence is now in the source next to
+the set, in the log, and in the README row, because a rule that generalises in a report but not in the
+code is the kind of thing this project keeps finding and having to take back.
+
+Two rounds in a row now the winning move was reading the individual failing cases first. Negation was
+a quantifier flip; wrong_entity is a one-word structure substitution. Neither was visible from the
+aggregate, and both would have been "fixed" wrongly by a rule written from the category name.
