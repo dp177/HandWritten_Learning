@@ -22,6 +22,22 @@ that reason alone.
 
 ## Latest round
 
+Round 88, 2026-12-28: a correction, caught by opening the code instead of the scripts (D116). The
+repair-with-the-checker's-reason path that D114 measured and D115 "made the default" has been the shipped default
+since D53/D59 (`verify_blocks` + `Settings.repair_attempt="append"` + `OllamaWriter.repair_claim`, pinned by
+`tests/test_repair_default.py`). Nothing needed wiring; no default changed. The cause: every writer row this repo
+publishes comes from `measure_outcomes_v2.py`, which calls `verify_claim` directly with no `repair_fn`, so all of
+them are single-pass numbers and the shipped repair has never been measured on these sets. D114/D115 stand only as
+the size of the gain with a harness prompt (frozen 31->37/40, fresh 13->18/20).
+
+Standing unchanged: tuned 31/40 single pass, fresh2 13/20 single pass, writer fresh 19/19, refusal 40/40 both
+ways, ablation A 40/40|40/40, B 31/40|3/40, C 40/40|0/40, D 31/40|0/40, checker 106/146, families v2-v8 closed,
+v9 8/34, blind1 33/40, paraphrase1 23/24, paraphrase_heavy 21/21. Suite 223 passed.
+
+Next: measure the shipped repair prompt (`repair_claim`, style `append`) on the frozen nine and the fresh seven
+withheld rows, so the repo can state what the pipeline achieves rather than what a harness prompt achieves.
+
+
 Round 87, 2026-12-28: the repair gain reproduced on a fresh answerable set (D115). `answerable_fresh2`
 (pre-registered, hash 5b7d61b45a22, twenty rows from the external corpora): first pass 13/20, repaired 5 of 7,
 final 18/20. On the tuned set the same path went 31/40 to 37/40 with 6 of 9 repaired, so the rate is stable

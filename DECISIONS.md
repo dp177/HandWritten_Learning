@@ -3167,3 +3167,32 @@ extra generation per withheld row: 7 of 20 here, 9 of 40 on the tuned set.
 **Caveats.** Twenty rows; the first pass on this set is a harder number than the tuned 31/40 and should not be
 compared with it as if the sets were the same difficulty; and the repair prompt has now been run on two sets, so
 it is no longer unseen, though nothing in it was changed between them.
+
+## D116. Correction: the repair path D114 and D115 measured is already the shipped default (2026-12-28, round 88)
+
+**What I got wrong.** D114 recorded the repair-with-the-checker's-reason experiment as a new path and decided it
+"would ship as an opt-in"; D115 then "made it the default" as if that were a change. It is not. The pipeline has
+repaired a withheld line this way since D53/D59: `verify_blocks` takes a `repair_fn`, calls it with the claim, the
+span and the verdict, re-verifies the candidate, and falls back to the exact quote; `Settings.repair_attempt`
+defaults to `"append"`; `OllamaWriter.repair_claim` writes the prompt that carries the rejection reason; and
+`tests/test_repair_default.py` already pins the default. Nothing needed wiring, and no default changed.
+
+**Why it happened, plainly.** I measured the mechanism from the measurement scripts rather than from the pipeline:
+`scripts/measure_outcomes_v2.py` calls `verify_claim` directly, with no `repair_fn`, so every writer row this
+project has published since round 70 is a *no-repair* number. The repair path exists one layer up, in the
+orchestrator, and I never opened it before claiming the gain was new. The number the pipeline actually achieves
+with repair on these sets has never been measured.
+
+**What D114 and D115 still say, correctly.** The size of the gain, on two sets, with a repair prompt written for
+the probe harness: frozen rows 31/40 to 37/40 (6 of 9 repaired), fresh rows 13/20 to 18/20 (5 of 7). Those are
+measurements of a mechanism the repo already had, made through a different prompt than the shipped one, so they
+are an estimate of the shipped path's headroom, not a description of it.
+
+**What changes now.** No code change is made on the strength of this; the default stays as it was. The next round
+measures the shipped prompt (`repair_claim`, style `append`) on the same two sets, so the repo can state what the
+pipeline achieves rather than what a harness prompt achieves. Until then, README and RESULTS.md say the writer
+rows are single-pass numbers and the repair path is shipped and measured only on 3.1-3.3 (D53/D59).
+
+**The lesson worth keeping.** A measurement script that bypasses the pipeline measures the components it calls,
+not the product. Every writer number in this repo is a `verify_claim` number; that was true before this round and
+nobody had written it down.
