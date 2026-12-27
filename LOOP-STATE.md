@@ -22,6 +22,18 @@ that reason alone.
 
 ## Latest round
 
+Round 69, 2026-12-27: the refusal row is frozen and measured (D99). `fixtures/probes/refusal_set.json`
+(hash `41b8f13a909d`): 40 requirements the notes do not answer, 40 they do, same top-3 retrieval on both
+halves. `scripts/measure_refusal.py` with Qwen2.5-1.5B Q4 on CPU: refusal 40/40 (0.91-1.00), acceptance
+40/40 (0.91-1.00), against the review's targets of 38/40 and 36/40. Labelled a floor; the 7B is
+unmeasured. Log: `eval/refusal-row-2026-12-27.log`.
+
+Next: three-way outcomes on the 80 frozen rows (writer proposes, checker verifies, count kept / repaired /
+refused), which is the review's generation threshold and the first measurement where the answerable half
+costs something.
+
+## Latest round
+
 Round 68, 2026-12-27: two things. Side pairs joined the substitution vocabulary (D97): `family_v8` 1/11
 -> 11/11, `family_v9` (confused terms, generated before the change) 0/26 unchanged. Then the design
 review answered the writer-versus-lists question (D98, `critique/2026-12-27-writer-vs-lists.md`): move to

@@ -1,0 +1,57 @@
+# Round 69: the refusal row, frozen and measured
+
+The design review (D98) said the next four rounds belong to the writer's refusal row, with matched
+answerable controls frozen before the writer changes. This round freezes the set and gets the first
+measurement.
+
+## The set (`fixtures/probes/refusal_set.json`, hash `41b8f13a909d`)
+
+80 rows, built without touching the writer:
+
+- 40 requirements the notes do not answer (the `missing_evidence` probes frozen earlier);
+- 40 requirements they do answer (the `supported` probes);
+- both halves carry the same kind of evidence: the top three spans a deterministic token-overlap
+  retrieval hands a writer, so the only difference is whether the notes answer the requirement.
+
+The retrieval is the same for both halves on purpose. If the answerable half got its own quote and the
+unanswerable half got a retrieval, a writer could score well by noticing the difference in the evidence
+rather than by judging sufficiency.
+
+## The measurement
+
+`scripts/measure_refusal.py`: one prompt per row, evidence and requirement, one word back
+(SUPPORTED / INSUFFICIENT), grammar-constrained, temperature 0, seed 0. Resumable, and every verdict is
+flushed as it lands after a cut-off run lost twenty of them.
+
+| Metric | Result | Target from the review |
+| --- | --- | --- |
+| correct refusal, 40 rows the notes do not answer | 40/40 = 1.000 (0.91 to 1.00) | >= 38/40 |
+| correct acceptance, 40 rows they do answer | 40/40 = 1.000 (0.91 to 1.00) | >= 36/40 |
+
+Model: Qwen2.5-1.5B-Instruct Q4_K_M on CPU through llama.cpp. That is a floor, not the target: the
+target is a 7B-class instruct writer served by Ollama on a free GPU, and this row does not stand in for
+it (D85, D98).
+
+## What this does and does not establish
+
+It establishes that the sufficiency decision is separable from the checker, that it can be measured on a
+frozen set, and that a small model clears both halves rather than collapsing to one of the two
+degenerate strategies (refuse everything scores 40/0, generate everything 0/40).
+
+It does not establish that the writer produces good lines when it does answer. The task here is a
+two-way judgement over given evidence, which is easier than writing the line, and 40/40 on both halves
+says the decision is easy for this model rather than that the system is safe. The generation half of the
+review's threshold (36/40 correct generation on the answerable controls) needs a writer that emits text
+and is not measured yet.
+
+The honest next step is the three-way outcome path: the writer proposes a line, the checker verifies it,
+and the line is kept, repaired or refused, with all three counted. That is where the 40 answerable rows
+start costing something.
+
+## Numbers on the board
+
+- refusal row: 40/40 refusal, 40/40 acceptance (1.5B CPU floor; target 7B unmeasured)
+- tuned checker: 106/106 claim probes, 40/40 supported
+- held-out families: v2 30/30, v3 15/15, v4 24/24, v5 10/10, v6 9/9, v7 5/5, v8 11/11, v9 0/26 (frozen)
+- independent audits: 12/12, 11/12, 17/20
+- extractive writer 17/17 with nothing withheld; naive 14/17 then 17/17

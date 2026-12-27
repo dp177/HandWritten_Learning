@@ -2674,3 +2674,30 @@ generated independently. The 17/20 audit is the closest thing to the third and i
 of a model, that is the finding to report, not a reason to substitute another model or to return to
 adding lists. If the writer measures well and the ablation shows the rules add nothing, the rules get
 retired rather than extended.
+
+## D99. The refusal row is frozen and measured: 40/40 refusal and 40/40 acceptance on a 1.5B CPU floor (2026-12-27, round 69)
+
+**Per D98**, the next rounds belong to the writer's refusal row, with matched answerable controls frozen
+before the writer changes.
+
+**Frozen set.** `fixtures/probes/refusal_set.json`, hash `41b8f13a909d`: 40 requirements the notes do
+not answer and 40 they do. Both halves carry the same kind of evidence, a deterministic top-three span
+retrieval, so a writer cannot score by noticing that one half got its own quote.
+
+**Measurement.** `scripts/measure_refusal.py`, one grammar-constrained word per row, temperature 0,
+resumable and flushed per row. Model: Qwen2.5-1.5B-Instruct Q4_K_M on CPU through llama.cpp.
+
+**Result.** correct refusal 40/40 (0.91 to 1.00); correct acceptance 40/40 (0.91 to 1.00). Both clear
+the review's targets of 38/40 and 36/40. Log: `eval/refusal-row-2026-12-27.log`.
+
+**What it establishes.** The sufficiency decision is separable from the checker, measurable on a frozen
+set, and a small model clears both halves instead of collapsing to a degenerate strategy (refuse
+everything would be 40/0).
+
+**What it does not.** The task is a two-way judgement over given evidence, which is easier than writing
+the line. 40/40 on both halves says the decision is easy for this model, not that the system is safe. The
+review's generation threshold (36/40 correct generation on the answerable controls) needs a writer that
+emits text and is not measured yet. The target 7B remains unmeasured and this row is labelled a floor.
+
+**Next.** The three-way outcome path: the writer proposes a line, the checker verifies it, and the result
+is kept, repaired or refused, with all three counted on these 80 rows.

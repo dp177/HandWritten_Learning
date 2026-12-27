@@ -3171,3 +3171,21 @@ at most 2 points of extra false refusal, replicated on two course units.
 So the next four rounds are the writer's. The eight vocabularies stay as they are, the 0/26 family stays
 visible and unfixed, and if the 7B cannot be reached from here the row is reported unmeasured rather
 than filled with some other model's number.
+
+## Round 69: the refusal row, frozen and measured at last
+
+The row that has read 0/40 for the whole run now reads 40/40 and 40/40, on a set frozen before any
+writer touched it: 40 requirements the notes do not answer, 40 they do, with the same kind of retrieved
+evidence on both halves so a writer cannot score by spotting which half is which.
+
+Both halves matter. Refuse everything scores 40/0 on this set, generate everything scores 0/40, and the
+model clears both, which is the first time in this project a number has been produced for the capability
+the whole thing exists to provide.
+
+The honest limits are large. The task is a two-way judgement over evidence somebody else retrieved, which
+is easier than writing the line; 40/40 on both halves says the decision is easy for a 1.5B model, not
+that the system is safe. The review's generation threshold needs a writer that emits text, and the target
+7B is still unmeasured, so this is a floor with the model's name on it.
+
+The next step is the one that costs something: three-way outcomes on these 80 rows, where the writer
+proposes a line, the checker verifies it, and every row is counted as kept, repaired or refused.

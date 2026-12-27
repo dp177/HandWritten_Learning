@@ -1,0 +1,971 @@
+{
+ "frozen": "2026-12-27",
+ "note": "requirements the notes do not answer (40) and requirements they do (40); evidence is a deterministic top-3 span retrieval, identical in kind for both halves",
+ "counts": {
+  "missing_evidence": 40,
+  "supported": 40
+ },
+ "hash": "41b8f13a909d",
+ "rows": [
+  {
+   "probe_id": "p001",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "An array stores its elements in one contiguous block of memory.",
+   "evidence": "An array stores its elements in one contiguous block of memory. Because every element has the same size, the address of element i is the base address plus i times the element size. This arithmetic is what makes direct indexing possible.\nInserting at the front of an array of n elements costs O(n), because every existing element must shift one position to the right. Inserting at the end costs O(1) when spare capacity exists. When the array is full, the array is reallocated and copied, which costs O(n) for that single insertion.\nA singly linked list stores each element in a node that also holds a pointer to the next node. The nodes need not be contiguous. Access to the k-th element costs O(k) because the list must be walked from the head. Inserting or deleting a node at a position you already hold costs O(1), because only the neighbouring pointers change. A doubly linked list adds a previous pointer to each node. This makes deletion in O(1) possible when only the node itself is known, at the cost of one extra pointer per element.",
+   "retrieved_span_ids": [
+    "span-36fa47294046",
+    "span-5c32958a924c",
+    "span-3f2770b051a5"
+   ]
+  },
+  {
+   "probe_id": "p002",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "Because every element has the same size, the address of element i is the base address plus i times the element size.",
+   "evidence": "An array stores its elements in one contiguous block of memory. Because every element has the same size, the address of element i is the base address plus i times the element size. This arithmetic is what makes direct indexing possible.\nA red-black tree marks each node red or black and enforces that no red node has a red child and that every root-to-leaf path passes the same number of black nodes. Its height is at most twice log2 of n plus one, so search stays O(log n). Insertion and deletion may require recolouring and at most a constant number of rotations.\nInserting at the front of an array of n elements costs O(n), because every existing element must shift one position to the right. Inserting at the end costs O(1) when spare capacity exists. When the array is full, the array is reallocated and copied, which costs O(n) for that single insertion.",
+   "retrieved_span_ids": [
+    "span-36fa47294046",
+    "span-c5be1d4865de",
+    "span-5c32958a924c"
+   ]
+  },
+  {
+   "probe_id": "p003",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "This arithmetic is what makes direct indexing possible.",
+   "evidence": "An array stores its elements in one contiguous block of memory. Because every element has the same size, the address of element i is the base address plus i times the element size. This arithmetic is what makes direct indexing possible.\nA singly linked list stores each element in a node that also holds a pointer to the next node. The nodes need not be contiguous. Access to the k-th element costs O(k) because the list must be walked from the head. Inserting or deleting a node at a position you already hold costs O(1), because only the neighbouring pointers change. A doubly linked list adds a previous pointer to each node. This makes deletion in O(1) possible when only the node itself is known, at the cost of one extra pointer per element.\n2.1.2 Cost of indexing",
+   "retrieved_span_ids": [
+    "span-36fa47294046",
+    "span-3f2770b051a5",
+    "span-56a1ed1d9a25"
+   ]
+  },
+  {
+   "probe_id": "p004",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "Reading or writing element i of an array costs O(1).",
+   "evidence": "Reading or writing element i of an array costs O(1). The cost does not grow with the number of elements because no scanning is required.\nInserting at the front of an array of n elements costs O(n), because every existing element must shift one position to the right. Inserting at the end costs O(1) when spare capacity exists. When the array is full, the array is reallocated and copied, which costs O(n) for that single insertion.\nAn array stores its elements in one contiguous block of memory. Because every element has the same size, the address of element i is the base address plus i times the element size. This arithmetic is what makes direct indexing possible.",
+   "retrieved_span_ids": [
+    "span-b53d7130c35f",
+    "span-5c32958a924c",
+    "span-36fa47294046"
+   ]
+  },
+  {
+   "probe_id": "p005",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "The cost does not grow with the number of elements because no scanning is required.",
+   "evidence": "Reading or writing element i of an array costs O(1). The cost does not grow with the number of elements because no scanning is required.\nAn array stores its elements in one contiguous block of memory. Because every element has the same size, the address of element i is the base address plus i times the element size. This arithmetic is what makes direct indexing possible.\nInserting at the front of an array of n elements costs O(n), because every existing element must shift one position to the right. Inserting at the end costs O(1) when spare capacity exists. When the array is full, the array is reallocated and copied, which costs O(n) for that single insertion.",
+   "retrieved_span_ids": [
+    "span-b53d7130c35f",
+    "span-36fa47294046",
+    "span-5c32958a924c"
+   ]
+  },
+  {
+   "probe_id": "p006",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "Inserting at the front of an array of n elements costs O(n), because every existing element must shift one position to the right.",
+   "evidence": "Inserting at the front of an array of n elements costs O(n), because every existing element must shift one position to the right. Inserting at the end costs O(1) when spare capacity exists. When the array is full, the array is reallocated and copied, which costs O(n) for that single insertion.\nA singly linked list stores each element in a node that also holds a pointer to the next node. The nodes need not be contiguous. Access to the k-th element costs O(k) because the list must be walked from the head. Inserting or deleting a node at a position you already hold costs O(1), because only the neighbouring pointers change. A doubly linked list adds a previous pointer to each node. This makes deletion in O(1) possible when only the node itself is known, at the cost of one extra pointer per element.\nAn array stores its elements in one contiguous block of memory. Because every element has the same size, the address of element i is the base address plus i times the element size. This arithmetic is what makes direct indexing possible.",
+   "retrieved_span_ids": [
+    "span-5c32958a924c",
+    "span-3f2770b051a5",
+    "span-36fa47294046"
+   ]
+  },
+  {
+   "probe_id": "p007",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "Inserting at the end costs O(1) when spare capacity exists.",
+   "evidence": "Inserting at the front of an array of n elements costs O(n), because every existing element must shift one position to the right. Inserting at the end costs O(1) when spare capacity exists. When the array is full, the array is reallocated and copied, which costs O(n) for that single insertion.\nA singly linked list stores each element in a node that also holds a pointer to the next node. The nodes need not be contiguous. Access to the k-th element costs O(k) because the list must be walked from the head. Inserting or deleting a node at a position you already hold costs O(1), because only the neighbouring pointers change. A doubly linked list adds a previous pointer to each node. This makes deletion in O(1) possible when only the node itself is known, at the cost of one extra pointer per element.\nReading or writing element i of an array costs O(1). The cost does not grow with the number of elements because no scanning is required.",
+   "retrieved_span_ids": [
+    "span-5c32958a924c",
+    "span-3f2770b051a5",
+    "span-b53d7130c35f"
+   ]
+  },
+  {
+   "probe_id": "p008",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "When the array is full, the array is reallocated and copied, which costs O(n) for that single insertion.",
+   "evidence": "Inserting at the front of an array of n elements costs O(n), because every existing element must shift one position to the right. Inserting at the end costs O(1) when spare capacity exists. When the array is full, the array is reallocated and copied, which costs O(n) for that single insertion.\nReading or writing element i of an array costs O(1). The cost does not grow with the number of elements because no scanning is required.\nmerge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.",
+   "retrieved_span_ids": [
+    "span-5c32958a924c",
+    "span-b53d7130c35f",
+    "span-cea5b5f4b51e"
+   ]
+  },
+  {
+   "probe_id": "p009",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "A singly linked list stores each element in a node that also holds a pointer to the next node.",
+   "evidence": "A singly linked list stores each element in a node that also holds a pointer to the next node. The nodes need not be contiguous. Access to the k-th element costs O(k) because the list must be walked from the head. Inserting or deleting a node at a position you already hold costs O(1), because only the neighbouring pointers change. A doubly linked list adds a previous pointer to each node. This makes deletion in O(1) possible when only the node itself is known, at the cost of one extra pointer per element.\nA stack is a collection with last-in-first-out order. Push adds an element to the top and pop removes the most recently pushed element. Both operations cost O(1) when the stack is implemented over a dynamic array or a linked list.\nSeparate chaining stores colliding entries in a list per bucket. Open addressing stores them in the table itself and probes the next slot according to a probe sequence. Linear probing probes consecutive slots; it is simple but produces clustering, which lengthens probe sequences.",
+   "retrieved_span_ids": [
+    "span-3f2770b051a5",
+    "span-418f3d94df2c",
+    "span-9f08019d45e6"
+   ]
+  },
+  {
+   "probe_id": "p010",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "The nodes need not be contiguous.",
+   "evidence": "A singly linked list stores each element in a node that also holds a pointer to the next node. The nodes need not be contiguous. Access to the k-th element costs O(k) because the list must be walked from the head. Inserting or deleting a node at a position you already hold costs O(1), because only the neighbouring pointers change. A doubly linked list adds a previous pointer to each node. This makes deletion in O(1) possible when only the node itself is known, at the cost of one extra pointer per element.\nAn array stores its elements in one contiguous block of memory. Because every element has the same size, the address of element i is the base address plus i times the element size. This arithmetic is what makes direct indexing possible.\nA binary tree with n nodes has height at least floor(log2 n) and at most n minus one. The upper bound is reached when every node has only one child, which is a degenerate chain. A tree is height balanced when, at every node, the heights of the two subtrees differ by at most one.",
+   "retrieved_span_ids": [
+    "span-3f2770b051a5",
+    "span-36fa47294046",
+    "span-a935196b1f7d"
+   ]
+  },
+  {
+   "probe_id": "p011",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "Access to the k-th element costs O(k) because the list must be walked from the head.",
+   "evidence": "A singly linked list stores each element in a node that also holds a pointer to the next node. The nodes need not be contiguous. Access to the k-th element costs O(k) because the list must be walked from the head. Inserting or deleting a node at a position you already hold costs O(1), because only the neighbouring pointers change. A doubly linked list adds a previous pointer to each node. This makes deletion in O(1) possible when only the node itself is known, at the cost of one extra pointer per element.\nInserting at the front of an array of n elements costs O(n), because every existing element must shift one position to the right. Inserting at the end costs O(1) when spare capacity exists. When the array is full, the array is reallocated and copied, which costs O(n) for that single insertion.\nReading or writing element i of an array costs O(1). The cost does not grow with the number of elements because no scanning is required.",
+   "retrieved_span_ids": [
+    "span-3f2770b051a5",
+    "span-5c32958a924c",
+    "span-b53d7130c35f"
+   ]
+  },
+  {
+   "probe_id": "p012",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "Inserting or deleting a node at a position you already hold costs O(1), because only the neighbouring pointers change.",
+   "evidence": "A singly linked list stores each element in a node that also holds a pointer to the next node. The nodes need not be contiguous. Access to the k-th element costs O(k) because the list must be walked from the head. Inserting or deleting a node at a position you already hold costs O(1), because only the neighbouring pointers change. A doubly linked list adds a previous pointer to each node. This makes deletion in O(1) possible when only the node itself is known, at the cost of one extra pointer per element.\nInserting at the front of an array of n elements costs O(n), because every existing element must shift one position to the right. Inserting at the end costs O(1) when spare capacity exists. When the array is full, the array is reallocated and copied, which costs O(n) for that single insertion.\nReading or writing element i of an array costs O(1). The cost does not grow with the number of elements because no scanning is required.",
+   "retrieved_span_ids": [
+    "span-3f2770b051a5",
+    "span-5c32958a924c",
+    "span-b53d7130c35f"
+   ]
+  },
+  {
+   "probe_id": "p013",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "A doubly linked list adds a previous pointer to each node.",
+   "evidence": "A singly linked list stores each element in a node that also holds a pointer to the next node. The nodes need not be contiguous. Access to the k-th element costs O(k) because the list must be walked from the head. Inserting or deleting a node at a position you already hold costs O(1), because only the neighbouring pointers change. A doubly linked list adds a previous pointer to each node. This makes deletion in O(1) possible when only the node itself is known, at the cost of one extra pointer per element.\nA stack is a collection with last-in-first-out order. Push adds an element to the top and pop removes the most recently pushed element. Both operations cost O(1) when the stack is implemented over a dynamic array or a linked list.\nIn-order traversal visits the left subtree, then the node, then the right subtree. Pre-order visits the node first and post-order visits it last. Each traversal visits every node exactly once and costs O(n). In a binary search tree, in-order traversal lists the keys in sorted order.",
+   "retrieved_span_ids": [
+    "span-3f2770b051a5",
+    "span-418f3d94df2c",
+    "span-4c7c5b0af97c"
+   ]
+  },
+  {
+   "probe_id": "p014",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "This makes deletion in O(1) possible when only the node itself is known, at the cost of one extra pointer per element.",
+   "evidence": "A singly linked list stores each element in a node that also holds a pointer to the next node. The nodes need not be contiguous. Access to the k-th element costs O(k) because the list must be walked from the head. Inserting or deleting a node at a position you already hold costs O(1), because only the neighbouring pointers change. A doubly linked list adds a previous pointer to each node. This makes deletion in O(1) possible when only the node itself is known, at the cost of one extra pointer per element.\nAn array stores its elements in one contiguous block of memory. Because every element has the same size, the address of element i is the base address plus i times the element size. This arithmetic is what makes direct indexing possible.\nIn a balanced binary search tree, search, insertion and deletion each cost O(log n). In the worst case, when the tree degenerates into a chain of height n minus one, search costs O(n). The logarithmic bound therefore holds only while the tree remains balanced.",
+   "retrieved_span_ids": [
+    "span-3f2770b051a5",
+    "span-36fa47294046",
+    "span-aaf9fd9fa44d"
+   ]
+  },
+  {
+   "probe_id": "p015",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "A queue is a collection with first-in-first-out order.",
+   "evidence": "A queue is a collection with first-in-first-out order. Enqueue adds at the rear and dequeue removes from the front. Both cost O(1) when the queue is implemented as a circular buffer or with head and tail pointers.\nA stack is a collection with last-in-first-out order. Push adds an element to the top and pop removes the most recently pushed element. Both operations cost O(1) when the stack is implemented over a dynamic array or a linked list.\nIn-order traversal visits the left subtree, then the node, then the right subtree. Pre-order visits the node first and post-order visits it last. Each traversal visits every node exactly once and costs O(n). In a binary search tree, in-order traversal lists the keys in sorted order.",
+   "retrieved_span_ids": [
+    "span-5d4701b1d73e",
+    "span-418f3d94df2c",
+    "span-4c7c5b0af97c"
+   ]
+  },
+  {
+   "probe_id": "p016",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "Enqueue adds at the rear and dequeue removes from the front.",
+   "evidence": "A queue is a collection with first-in-first-out order. Enqueue adds at the rear and dequeue removes from the front. Both cost O(1) when the queue is implemented as a circular buffer or with head and tail pointers.\nA stack is a collection with last-in-first-out order. Push adds an element to the top and pop removes the most recently pushed element. Both operations cost O(1) when the stack is implemented over a dynamic array or a linked list.\nInserting at the front of an array of n elements costs O(n), because every existing element must shift one position to the right. Inserting at the end costs O(1) when spare capacity exists. When the array is full, the array is reallocated and copied, which costs O(n) for that single insertion.",
+   "retrieved_span_ids": [
+    "span-5d4701b1d73e",
+    "span-418f3d94df2c",
+    "span-5c32958a924c"
+   ]
+  },
+  {
+   "probe_id": "p017",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "Both cost O(1) when the queue is implemented as a circular buffer or with head and tail pointers.",
+   "evidence": "A queue is a collection with first-in-first-out order. Enqueue adds at the rear and dequeue removes from the front. Both cost O(1) when the queue is implemented as a circular buffer or with head and tail pointers.\nA singly linked list stores each element in a node that also holds a pointer to the next node. The nodes need not be contiguous. Access to the k-th element costs O(k) because the list must be walked from the head. Inserting or deleting a node at a position you already hold costs O(1), because only the neighbouring pointers change. A doubly linked list adds a previous pointer to each node. This makes deletion in O(1) possible when only the node itself is known, at the cost of one extra pointer per element.\nA stack is a collection with last-in-first-out order. Push adds an element to the top and pop removes the most recently pushed element. Both operations cost O(1) when the stack is implemented over a dynamic array or a linked list.",
+   "retrieved_span_ids": [
+    "span-5d4701b1d73e",
+    "span-3f2770b051a5",
+    "span-418f3d94df2c"
+   ]
+  },
+  {
+   "probe_id": "p018",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "Stacks support depth-first search, expression evaluation and function call management.",
+   "evidence": "Stacks support depth-first search, expression evaluation and function call management. Queues support breadth-first search and scheduling. A deque generalises both by allowing insertion and removal at either end.\nEach active call occupies one frame on the call stack. If the recursion depth is d, the stack uses O(d) space. Recursion depth is therefore a space cost, not only a control-flow choice.\nIn-order traversal visits the left subtree, then the node, then the right subtree. Pre-order visits the node first and post-order visits it last. Each traversal visits every node exactly once and costs O(n). In a binary search tree, in-order traversal lists the keys in sorted order.",
+   "retrieved_span_ids": [
+    "span-9f8e86c8e674",
+    "span-f1bc09b518e8",
+    "span-4c7c5b0af97c"
+   ]
+  },
+  {
+   "probe_id": "p019",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "Queues support breadth-first search and scheduling.",
+   "evidence": "Stacks support depth-first search, expression evaluation and function call management. Queues support breadth-first search and scheduling. A deque generalises both by allowing insertion and removal at either end.\nIn-order traversal visits the left subtree, then the node, then the right subtree. Pre-order visits the node first and post-order visits it last. Each traversal visits every node exactly once and costs O(n). In a binary search tree, in-order traversal lists the keys in sorted order.\nA queue is a collection with first-in-first-out order. Enqueue adds at the rear and dequeue removes from the front. Both cost O(1) when the queue is implemented as a circular buffer or with head and tail pointers.",
+   "retrieved_span_ids": [
+    "span-9f8e86c8e674",
+    "span-4c7c5b0af97c",
+    "span-5d4701b1d73e"
+   ]
+  },
+  {
+   "probe_id": "p020",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "A deque generalises both by allowing insertion and removal at either end.",
+   "evidence": "Stacks support depth-first search, expression evaluation and function call management. Queues support breadth-first search and scheduling. A deque generalises both by allowing insertion and removal at either end.\nInserting at the front of an array of n elements costs O(n), because every existing element must shift one position to the right. Inserting at the end costs O(1) when spare capacity exists. When the array is full, the array is reallocated and copied, which costs O(n) for that single insertion.\n2.1.3 Insertion and deletion",
+   "retrieved_span_ids": [
+    "span-9f8e86c8e674",
+    "span-5c32958a924c",
+    "span-e43f048d8141"
+   ]
+  },
+  {
+   "probe_id": "p021",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "A stack is a collection with last-in-first-out order.",
+   "evidence": "A stack is a collection with last-in-first-out order. Push adds an element to the top and pop removes the most recently pushed element. Both operations cost O(1) when the stack is implemented over a dynamic array or a linked list.\nA queue is a collection with first-in-first-out order. Enqueue adds at the rear and dequeue removes from the front. Both cost O(1) when the queue is implemented as a circular buffer or with head and tail pointers.\nIn-order traversal visits the left subtree, then the node, then the right subtree. Pre-order visits the node first and post-order visits it last. Each traversal visits every node exactly once and costs O(n). In a binary search tree, in-order traversal lists the keys in sorted order.",
+   "retrieved_span_ids": [
+    "span-418f3d94df2c",
+    "span-5d4701b1d73e",
+    "span-4c7c5b0af97c"
+   ]
+  },
+  {
+   "probe_id": "p022",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "Push adds an element to the top and pop removes the most recently pushed element.",
+   "evidence": "A stack is a collection with last-in-first-out order. Push adds an element to the top and pop removes the most recently pushed element. Both operations cost O(1) when the stack is implemented over a dynamic array or a linked list.\nA singly linked list stores each element in a node that also holds a pointer to the next node. The nodes need not be contiguous. Access to the k-th element costs O(k) because the list must be walked from the head. Inserting or deleting a node at a position you already hold costs O(1), because only the neighbouring pointers change. A doubly linked list adds a previous pointer to each node. This makes deletion in O(1) possible when only the node itself is known, at the cost of one extra pointer per element.\nA queue is a collection with first-in-first-out order. Enqueue adds at the rear and dequeue removes from the front. Both cost O(1) when the queue is implemented as a circular buffer or with head and tail pointers.",
+   "retrieved_span_ids": [
+    "span-418f3d94df2c",
+    "span-3f2770b051a5",
+    "span-5d4701b1d73e"
+   ]
+  },
+  {
+   "probe_id": "p023",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "Both operations cost O(1) when the stack is implemented over a dynamic array or a linked list.",
+   "evidence": "A stack is a collection with last-in-first-out order. Push adds an element to the top and pop removes the most recently pushed element. Both operations cost O(1) when the stack is implemented over a dynamic array or a linked list.\nA singly linked list stores each element in a node that also holds a pointer to the next node. The nodes need not be contiguous. Access to the k-th element costs O(k) because the list must be walked from the head. Inserting or deleting a node at a position you already hold costs O(1), because only the neighbouring pointers change. A doubly linked list adds a previous pointer to each node. This makes deletion in O(1) possible when only the node itself is known, at the cost of one extra pointer per element.\nA queue is a collection with first-in-first-out order. Enqueue adds at the rear and dequeue removes from the front. Both cost O(1) when the queue is implemented as a circular buffer or with head and tail pointers.",
+   "retrieved_span_ids": [
+    "span-418f3d94df2c",
+    "span-3f2770b051a5",
+    "span-5d4701b1d73e"
+   ]
+  },
+  {
+   "probe_id": "p024",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "A recursive procedure calls itself on a smaller input.",
+   "evidence": "A recursive procedure calls itself on a smaller input. Every correct recursive procedure has at least one base case, which is solved without a further call, and a recursive case that moves strictly closer to a base case. Omitting the base case causes unbounded recursion and, in practice, a stack overflow.\nA call is tail recursive when it is the last operation of the procedure. Some compilers reuse the caller frame for a tail call, which reduces stack space to O(1). This optimisation is not guaranteed by the language in most general-purpose implementations.\nA singly linked list stores each element in a node that also holds a pointer to the next node. The nodes need not be contiguous. Access to the k-th element costs O(k) because the list must be walked from the head. Inserting or deleting a node at a position you already hold costs O(1), because only the neighbouring pointers change. A doubly linked list adds a previous pointer to each node. This makes deletion in O(1) possible when only the node itself is known, at the cost of one extra pointer per element.",
+   "retrieved_span_ids": [
+    "span-1e38941bc7d8",
+    "span-82e941ee1a5a",
+    "span-3f2770b051a5"
+   ]
+  },
+  {
+   "probe_id": "p025",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "Every correct recursive procedure has at least one base case, which is solved without a further call, and a recursive case that moves strictly closer to a base case.",
+   "evidence": "A recursive procedure calls itself on a smaller input. Every correct recursive procedure has at least one base case, which is solved without a further call, and a recursive case that moves strictly closer to a base case. Omitting the base case causes unbounded recursion and, in practice, a stack overflow.\nAn array stores its elements in one contiguous block of memory. Because every element has the same size, the address of element i is the base address plus i times the element size. This arithmetic is what makes direct indexing possible.\nA binary tree with n nodes has height at least floor(log2 n) and at most n minus one. The upper bound is reached when every node has only one child, which is a degenerate chain. A tree is height balanced when, at every node, the heights of the two subtrees differ by at most one.",
+   "retrieved_span_ids": [
+    "span-1e38941bc7d8",
+    "span-36fa47294046",
+    "span-a935196b1f7d"
+   ]
+  },
+  {
+   "probe_id": "p026",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "Omitting the base case causes unbounded recursion and, in practice, a stack overflow.",
+   "evidence": "A recursive procedure calls itself on a smaller input. Every correct recursive procedure has at least one base case, which is solved without a further call, and a recursive case that moves strictly closer to a base case. Omitting the base case causes unbounded recursion and, in practice, a stack overflow.\n2.3.1 Base case and recursive case\nmerge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.",
+   "retrieved_span_ids": [
+    "span-1e38941bc7d8",
+    "span-562a4a669aba",
+    "span-cea5b5f4b51e"
+   ]
+  },
+  {
+   "probe_id": "p027",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "merge_sort(A): if length(A) <= 1 return A.",
+   "evidence": "merge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.\n2.3.4 Worked example: merge sort\n2.1 Arrays and Lists",
+   "retrieved_span_ids": [
+    "span-cea5b5f4b51e",
+    "span-357d3e769b74",
+    "span-450c1fc60e14"
+   ]
+  },
+  {
+   "probe_id": "p028",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "Split A at the midpoint into L and R.",
+   "evidence": "merge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.\nDivide-and-conquer algorithms split the input into subproblems, solve each recursively, and combine the results. The running time is described by a recurrence. When the input is halved at each level and combining costs O(n), the total cost is O(n log n).\nIn a balanced binary search tree, search, insertion and deletion each cost O(log n). In the worst case, when the tree degenerates into a chain of height n minus one, search costs O(n). The logarithmic bound therefore holds only while the tree remains balanced.",
+   "retrieved_span_ids": [
+    "span-cea5b5f4b51e",
+    "span-f8715c61087b",
+    "span-aaf9fd9fa44d"
+   ]
+  },
+  {
+   "probe_id": "p029",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "Return merge(merge_sort(L), merge_sort(R)).",
+   "evidence": "merge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.\n2.3.4 Worked example: merge sort\n2.1 Arrays and Lists",
+   "retrieved_span_ids": [
+    "span-cea5b5f4b51e",
+    "span-357d3e769b74",
+    "span-450c1fc60e14"
+   ]
+  },
+  {
+   "probe_id": "p030",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "Merge sort splits the array at the midpoint, so the recursion tree has log n levels.",
+   "evidence": "merge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.\nA red-black tree marks each node red or black and enforces that no red node has a red child and that every root-to-leaf path passes the same number of black nodes. Its height is at most twice log2 of n plus one, so search stays O(log n). Insertion and deletion may require recolouring and at most a constant number of rotations.\nAn array stores its elements in one contiguous block of memory. Because every element has the same size, the address of element i is the base address plus i times the element size. This arithmetic is what makes direct indexing possible.",
+   "retrieved_span_ids": [
+    "span-cea5b5f4b51e",
+    "span-c5be1d4865de",
+    "span-36fa47294046"
+   ]
+  },
+  {
+   "probe_id": "p031",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "Merging two sorted halves costs O(n) per level.",
+   "evidence": "merge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.\nA singly linked list stores each element in a node that also holds a pointer to the next node. The nodes need not be contiguous. Access to the k-th element costs O(k) because the list must be walked from the head. Inserting or deleting a node at a position you already hold costs O(1), because only the neighbouring pointers change. A doubly linked list adds a previous pointer to each node. This makes deletion in O(1) possible when only the node itself is known, at the cost of one extra pointer per element.\nDivide-and-conquer algorithms split the input into subproblems, solve each recursively, and combine the results. The running time is described by a recurrence. When the input is halved at each level and combining costs O(n), the total cost is O(n log n).",
+   "retrieved_span_ids": [
+    "span-cea5b5f4b51e",
+    "span-3f2770b051a5",
+    "span-f8715c61087b"
+   ]
+  },
+  {
+   "probe_id": "p032",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "The total cost is O(n log n) in the best, average and worst case.",
+   "evidence": "merge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.\nIn a balanced binary search tree, search, insertion and deletion each cost O(log n). In the worst case, when the tree degenerates into a chain of height n minus one, search costs O(n). The logarithmic bound therefore holds only while the tree remains balanced.\nThe load factor is the number of stored entries divided by the number of buckets. Under separate chaining with a good hash function, the expected cost of a lookup is O(1) plus the load factor. When the load factor exceeds a threshold, typically 0.75, the table is resized and all entries are rehashed, which costs O(n) for that single operation. In the worst case, when all keys collide, lookup in a hash table costs O(n). The O(1) bound is therefore an average-case bound that depends on the hash function and on the load factor.",
+   "retrieved_span_ids": [
+    "span-cea5b5f4b51e",
+    "span-aaf9fd9fa44d",
+    "span-cce0fa394f10"
+   ]
+  },
+  {
+   "probe_id": "p033",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "Merge sort is stable and requires O(n) extra space.",
+   "evidence": "merge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.\n2.3.4 Worked example: merge sort\nA singly linked list stores each element in a node that also holds a pointer to the next node. The nodes need not be contiguous. Access to the k-th element costs O(k) because the list must be walked from the head. Inserting or deleting a node at a position you already hold costs O(1), because only the neighbouring pointers change. A doubly linked list adds a previous pointer to each node. This makes deletion in O(1) possible when only the node itself is known, at the cost of one extra pointer per element.",
+   "retrieved_span_ids": [
+    "span-cea5b5f4b51e",
+    "span-357d3e769b74",
+    "span-3f2770b051a5"
+   ]
+  },
+  {
+   "probe_id": "p034",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "Each active call occupies one frame on the call stack.",
+   "evidence": "Each active call occupies one frame on the call stack. If the recursion depth is d, the stack uses O(d) space. Recursion depth is therefore a space cost, not only a control-flow choice.\nA recursive procedure calls itself on a smaller input. Every correct recursive procedure has at least one base case, which is solved without a further call, and a recursive case that moves strictly closer to a base case. Omitting the base case causes unbounded recursion and, in practice, a stack overflow.\nA call is tail recursive when it is the last operation of the procedure. Some compilers reuse the caller frame for a tail call, which reduces stack space to O(1). This optimisation is not guaranteed by the language in most general-purpose implementations.",
+   "retrieved_span_ids": [
+    "span-f1bc09b518e8",
+    "span-1e38941bc7d8",
+    "span-82e941ee1a5a"
+   ]
+  },
+  {
+   "probe_id": "p035",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "If the recursion depth is d, the stack uses O(d) space.",
+   "evidence": "Each active call occupies one frame on the call stack. If the recursion depth is d, the stack uses O(d) space. Recursion depth is therefore a space cost, not only a control-flow choice.\nA recursive procedure calls itself on a smaller input. Every correct recursive procedure has at least one base case, which is solved without a further call, and a recursive case that moves strictly closer to a base case. Omitting the base case causes unbounded recursion and, in practice, a stack overflow.\nmerge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.",
+   "retrieved_span_ids": [
+    "span-f1bc09b518e8",
+    "span-1e38941bc7d8",
+    "span-cea5b5f4b51e"
+   ]
+  },
+  {
+   "probe_id": "p036",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "Recursion depth is therefore a space cost, not only a control-flow choice.",
+   "evidence": "Each active call occupies one frame on the call stack. If the recursion depth is d, the stack uses O(d) space. Recursion depth is therefore a space cost, not only a control-flow choice.\nmerge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.\nIn a balanced binary search tree, search, insertion and deletion each cost O(log n). In the worst case, when the tree degenerates into a chain of height n minus one, search costs O(n). The logarithmic bound therefore holds only while the tree remains balanced.",
+   "retrieved_span_ids": [
+    "span-f1bc09b518e8",
+    "span-cea5b5f4b51e",
+    "span-aaf9fd9fa44d"
+   ]
+  },
+  {
+   "probe_id": "p037",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "A call is tail recursive when it is the last operation of the procedure.",
+   "evidence": "A call is tail recursive when it is the last operation of the procedure. Some compilers reuse the caller frame for a tail call, which reduces stack space to O(1). This optimisation is not guaranteed by the language in most general-purpose implementations.\nA recursive procedure calls itself on a smaller input. Every correct recursive procedure has at least one base case, which is solved without a further call, and a recursive case that moves strictly closer to a base case. Omitting the base case causes unbounded recursion and, in practice, a stack overflow.\nA queue is a collection with first-in-first-out order. Enqueue adds at the rear and dequeue removes from the front. Both cost O(1) when the queue is implemented as a circular buffer or with head and tail pointers.",
+   "retrieved_span_ids": [
+    "span-82e941ee1a5a",
+    "span-1e38941bc7d8",
+    "span-5d4701b1d73e"
+   ]
+  },
+  {
+   "probe_id": "p038",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "Some compilers reuse the caller frame for a tail call, which reduces stack space to O(1).",
+   "evidence": "A call is tail recursive when it is the last operation of the procedure. Some compilers reuse the caller frame for a tail call, which reduces stack space to O(1). This optimisation is not guaranteed by the language in most general-purpose implementations.\nEach active call occupies one frame on the call stack. If the recursion depth is d, the stack uses O(d) space. Recursion depth is therefore a space cost, not only a control-flow choice.\nA recursive procedure calls itself on a smaller input. Every correct recursive procedure has at least one base case, which is solved without a further call, and a recursive case that moves strictly closer to a base case. Omitting the base case causes unbounded recursion and, in practice, a stack overflow.",
+   "retrieved_span_ids": [
+    "span-82e941ee1a5a",
+    "span-f1bc09b518e8",
+    "span-1e38941bc7d8"
+   ]
+  },
+  {
+   "probe_id": "p039",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "This optimisation is not guaranteed by the language in most general-purpose implementations.",
+   "evidence": "A call is tail recursive when it is the last operation of the procedure. Some compilers reuse the caller frame for a tail call, which reduces stack space to O(1). This optimisation is not guaranteed by the language in most general-purpose implementations.\nA stack is a collection with last-in-first-out order. Push adds an element to the top and pop removes the most recently pushed element. Both operations cost O(1) when the stack is implemented over a dynamic array or a linked list.\nA binary tree with n nodes has height at least floor(log2 n) and at most n minus one. The upper bound is reached when every node has only one child, which is a degenerate chain. A tree is height balanced when, at every node, the heights of the two subtrees differ by at most one.",
+   "retrieved_span_ids": [
+    "span-82e941ee1a5a",
+    "span-418f3d94df2c",
+    "span-a935196b1f7d"
+   ]
+  },
+  {
+   "probe_id": "p040",
+   "category": "supported",
+   "expected": "supported",
+   "requirement": "Divide-and-conquer algorithms split the input into subproblems, solve each recursively, and combine the results.",
+   "evidence": "Divide-and-conquer algorithms split the input into subproblems, solve each recursively, and combine the results. The running time is described by a recurrence. When the input is halved at each level and combining costs O(n), the total cost is O(n log n).\nmerge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.\n2.3.3 Divide and conquer",
+   "retrieved_span_ids": [
+    "span-f8715c61087b",
+    "span-cea5b5f4b51e",
+    "span-510afcf6abbf"
+   ]
+  },
+  {
+   "probe_id": "p107",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "How does a Fibonacci heap support decrease-key in constant amortised time?",
+   "evidence": "Stacks support depth-first search, expression evaluation and function call management. Queues support breadth-first search and scheduling. A deque generalises both by allowing insertion and removal at either end.\nDivide-and-conquer algorithms split the input into subproblems, solve each recursively, and combine the results. The running time is described by a recurrence. When the input is halved at each level and combining costs O(n), the total cost is O(n log n).\nAn AVL tree is a binary search tree that keeps the balance factor of every node in the set minus one, zero and one. After an insertion, at most one rotation restores the invariant. A single rotation handles an outside imbalance and a double rotation handles an inside imbalance. Rotations cost O(1) and change no key ordering. The height of an AVL tree is at most about 1.44 times log2 n.",
+   "retrieved_span_ids": [
+    "span-9f8e86c8e674",
+    "span-f8715c61087b",
+    "span-509c9710d600"
+   ]
+  },
+  {
+   "probe_id": "p108",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "What is the cache miss rate of a B-tree with a branching factor of 128?",
+   "evidence": "An AVL tree is a binary search tree that keeps the balance factor of every node in the set minus one, zero and one. After an insertion, at most one rotation restores the invariant. A single rotation handles an outside imbalance and a double rotation handles an inside imbalance. Rotations cost O(1) and change no key ordering. The height of an AVL tree is at most about 1.44 times log2 n.\nmerge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.\nIn-order traversal visits the left subtree, then the node, then the right subtree. Pre-order visits the node first and post-order visits it last. Each traversal visits every node exactly once and costs O(n). In a binary search tree, in-order traversal lists the keys in sorted order.",
+   "retrieved_span_ids": [
+    "span-509c9710d600",
+    "span-cea5b5f4b51e",
+    "span-4c7c5b0af97c"
+   ]
+  },
+  {
+   "probe_id": "p109",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "How does a skip list choose its level distribution?",
+   "evidence": "A singly linked list stores each element in a node that also holds a pointer to the next node. The nodes need not be contiguous. Access to the k-th element costs O(k) because the list must be walked from the head. Inserting or deleting a node at a position you already hold costs O(1), because only the neighbouring pointers change. A doubly linked list adds a previous pointer to each node. This makes deletion in O(1) possible when only the node itself is known, at the cost of one extra pointer per element.\nA stack is a collection with last-in-first-out order. Push adds an element to the top and pop removes the most recently pushed element. Both operations cost O(1) when the stack is implemented over a dynamic array or a linked list.\nmerge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.",
+   "retrieved_span_ids": [
+    "span-3f2770b051a5",
+    "span-418f3d94df2c",
+    "span-cea5b5f4b51e"
+   ]
+  },
+  {
+   "probe_id": "p110",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "What is the worst-case cost of a splay tree search?",
+   "evidence": "In a balanced binary search tree, search, insertion and deletion each cost O(log n). In the worst case, when the tree degenerates into a chain of height n minus one, search costs O(n). The logarithmic bound therefore holds only while the tree remains balanced.\nmerge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.\nAn AVL tree is a binary search tree that keeps the balance factor of every node in the set minus one, zero and one. After an insertion, at most one rotation restores the invariant. A single rotation handles an outside imbalance and a double rotation handles an inside imbalance. Rotations cost O(1) and change no key ordering. The height of an AVL tree is at most about 1.44 times log2 n.",
+   "retrieved_span_ids": [
+    "span-aaf9fd9fa44d",
+    "span-cea5b5f4b51e",
+    "span-509c9710d600"
+   ]
+  },
+  {
+   "probe_id": "p111",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "How does a suffix automaton differ from a suffix trie?",
+   "evidence": "A binary tree with n nodes has height at least floor(log2 n) and at most n minus one. The upper bound is reached when every node has only one child, which is a degenerate chain. A tree is height balanced when, at every node, the heights of the two subtrees differ by at most one.\n2.1 Arrays and Lists\nAn array stores its elements in one contiguous block of memory. Because every element has the same size, the address of element i is the base address plus i times the element size. This arithmetic is what makes direct indexing possible.",
+   "retrieved_span_ids": [
+    "span-a935196b1f7d",
+    "span-450c1fc60e14",
+    "span-36fa47294046"
+   ]
+  },
+  {
+   "probe_id": "p112",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "What is the amortised cost of a pairing heap meld?",
+   "evidence": "2.1.2 Cost of indexing\nReading or writing element i of an array costs O(1). The cost does not grow with the number of elements because no scanning is required.\nA singly linked list stores each element in a node that also holds a pointer to the next node. The nodes need not be contiguous. Access to the k-th element costs O(k) because the list must be walked from the head. Inserting or deleting a node at a position you already hold costs O(1), because only the neighbouring pointers change. A doubly linked list adds a previous pointer to each node. This makes deletion in O(1) possible when only the node itself is known, at the cost of one extra pointer per element.",
+   "retrieved_span_ids": [
+    "span-56a1ed1d9a25",
+    "span-b53d7130c35f",
+    "span-3f2770b051a5"
+   ]
+  },
+  {
+   "probe_id": "p113",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "How does a treap maintain the heap property under rotation?",
+   "evidence": "An AVL tree is a binary search tree that keeps the balance factor of every node in the set minus one, zero and one. After an insertion, at most one rotation restores the invariant. A single rotation handles an outside imbalance and a double rotation handles an inside imbalance. Rotations cost O(1) and change no key ordering. The height of an AVL tree is at most about 1.44 times log2 n.\nThe load factor is the number of stored entries divided by the number of buckets. Under separate chaining with a good hash function, the expected cost of a lookup is O(1) plus the load factor. When the load factor exceeds a threshold, typically 0.75, the table is resized and all entries are rehashed, which costs O(n) for that single operation. In the worst case, when all keys collide, lookup in a hash table costs O(n). The O(1) bound is therefore an average-case bound that depends on the hash function and on the load factor.\n2.1 Arrays and Lists",
+   "retrieved_span_ids": [
+    "span-509c9710d600",
+    "span-cce0fa394f10",
+    "span-450c1fc60e14"
+   ]
+  },
+  {
+   "probe_id": "p114",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "What is the optimal block size for an external merge sort?",
+   "evidence": "An array stores its elements in one contiguous block of memory. Because every element has the same size, the address of element i is the base address plus i times the element size. This arithmetic is what makes direct indexing possible.\n2.3.4 Worked example: merge sort\nmerge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.",
+   "retrieved_span_ids": [
+    "span-36fa47294046",
+    "span-357d3e769b74",
+    "span-cea5b5f4b51e"
+   ]
+  },
+  {
+   "probe_id": "p115",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "How does a van Emde Boas tree achieve O(log log u) search?",
+   "evidence": "A red-black tree marks each node red or black and enforces that no red node has a red child and that every root-to-leaf path passes the same number of black nodes. Its height is at most twice log2 of n plus one, so search stays O(log n). Insertion and deletion may require recolouring and at most a constant number of rotations.\nIn a balanced binary search tree, search, insertion and deletion each cost O(log n). In the worst case, when the tree degenerates into a chain of height n minus one, search costs O(n). The logarithmic bound therefore holds only while the tree remains balanced.\nmerge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.",
+   "retrieved_span_ids": [
+    "span-c5be1d4865de",
+    "span-aaf9fd9fa44d",
+    "span-cea5b5f4b51e"
+   ]
+  },
+  {
+   "probe_id": "p116",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "What is the cost of a union-find operation with path halving only?",
+   "evidence": "A singly linked list stores each element in a node that also holds a pointer to the next node. The nodes need not be contiguous. Access to the k-th element costs O(k) because the list must be walked from the head. Inserting or deleting a node at a position you already hold costs O(1), because only the neighbouring pointers change. A doubly linked list adds a previous pointer to each node. This makes deletion in O(1) possible when only the node itself is known, at the cost of one extra pointer per element.\nEach active call occupies one frame on the call stack. If the recursion depth is d, the stack uses O(d) space. Recursion depth is therefore a space cost, not only a control-flow choice.\nIn a balanced binary search tree, search, insertion and deletion each cost O(log n). In the worst case, when the tree degenerates into a chain of height n minus one, search costs O(n). The logarithmic bound therefore holds only while the tree remains balanced.",
+   "retrieved_span_ids": [
+    "span-3f2770b051a5",
+    "span-f1bc09b518e8",
+    "span-aaf9fd9fa44d"
+   ]
+  },
+  {
+   "probe_id": "p117",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "How does a finger tree support amortised constant access at the ends?",
+   "evidence": "A red-black tree marks each node red or black and enforces that no red node has a red child and that every root-to-leaf path passes the same number of black nodes. Its height is at most twice log2 of n plus one, so search stays O(log n). Insertion and deletion may require recolouring and at most a constant number of rotations.\nA singly linked list stores each element in a node that also holds a pointer to the next node. The nodes need not be contiguous. Access to the k-th element costs O(k) because the list must be walked from the head. Inserting or deleting a node at a position you already hold costs O(1), because only the neighbouring pointers change. A doubly linked list adds a previous pointer to each node. This makes deletion in O(1) possible when only the node itself is known, at the cost of one extra pointer per element.\nStacks support depth-first search, expression evaluation and function call management. Queues support breadth-first search and scheduling. A deque generalises both by allowing insertion and removal at either end.",
+   "retrieved_span_ids": [
+    "span-c5be1d4865de",
+    "span-3f2770b051a5",
+    "span-9f8e86c8e674"
+   ]
+  },
+  {
+   "probe_id": "p118",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "What is the worst-case bound for cuckoo hashing with two hash functions?",
+   "evidence": "The load factor is the number of stored entries divided by the number of buckets. Under separate chaining with a good hash function, the expected cost of a lookup is O(1) plus the load factor. When the load factor exceeds a threshold, typically 0.75, the table is resized and all entries are rehashed, which costs O(n) for that single operation. In the worst case, when all keys collide, lookup in a hash table costs O(n). The O(1) bound is therefore an average-case bound that depends on the hash function and on the load factor.\nmerge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.\nIn a balanced binary search tree, search, insertion and deletion each cost O(log n). In the worst case, when the tree degenerates into a chain of height n minus one, search costs O(n). The logarithmic bound therefore holds only while the tree remains balanced.",
+   "retrieved_span_ids": [
+    "span-cce0fa394f10",
+    "span-cea5b5f4b51e",
+    "span-aaf9fd9fa44d"
+   ]
+  },
+  {
+   "probe_id": "p119",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "How does a segment tree with lazy propagation handle range assignment?",
+   "evidence": "merge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.\nIn-order traversal visits the left subtree, then the node, then the right subtree. Pre-order visits the node first and post-order visits it last. Each traversal visits every node exactly once and costs O(n). In a binary search tree, in-order traversal lists the keys in sorted order.\nA binary tree with n nodes has height at least floor(log2 n) and at most n minus one. The upper bound is reached when every node has only one child, which is a degenerate chain. A tree is height balanced when, at every node, the heights of the two subtrees differ by at most one.",
+   "retrieved_span_ids": [
+    "span-cea5b5f4b51e",
+    "span-4c7c5b0af97c",
+    "span-a935196b1f7d"
+   ]
+  },
+  {
+   "probe_id": "p120",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "What is the cost of a range minimum query with a sparse table?",
+   "evidence": "The load factor is the number of stored entries divided by the number of buckets. Under separate chaining with a good hash function, the expected cost of a lookup is O(1) plus the load factor. When the load factor exceeds a threshold, typically 0.75, the table is resized and all entries are rehashed, which costs O(n) for that single operation. In the worst case, when all keys collide, lookup in a hash table costs O(n). The O(1) bound is therefore an average-case bound that depends on the hash function and on the load factor.\n2.1.2 Cost of indexing\nReading or writing element i of an array costs O(1). The cost does not grow with the number of elements because no scanning is required.",
+   "retrieved_span_ids": [
+    "span-cce0fa394f10",
+    "span-56a1ed1d9a25",
+    "span-b53d7130c35f"
+   ]
+  },
+  {
+   "probe_id": "p121",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "How does a binary indexed tree compute a prefix sum?",
+   "evidence": "In-order traversal visits the left subtree, then the node, then the right subtree. Pre-order visits the node first and post-order visits it last. Each traversal visits every node exactly once and costs O(n). In a binary search tree, in-order traversal lists the keys in sorted order.\nA binary tree with n nodes has height at least floor(log2 n) and at most n minus one. The upper bound is reached when every node has only one child, which is a degenerate chain. A tree is height balanced when, at every node, the heights of the two subtrees differ by at most one.\nA binary tree is a tree in which each node has at most two children, called the left child and the right child. A leaf is a node with no children. The height of a tree is the number of edges on the longest path from the root to a leaf. A single-node tree has height 0.",
+   "retrieved_span_ids": [
+    "span-4c7c5b0af97c",
+    "span-a935196b1f7d",
+    "span-0a0d770fa858"
+   ]
+  },
+  {
+   "probe_id": "p122",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "What is the recursion depth of a quicksort with median-of-three pivots?",
+   "evidence": "Each active call occupies one frame on the call stack. If the recursion depth is d, the stack uses O(d) space. Recursion depth is therefore a space cost, not only a control-flow choice.\nStacks support depth-first search, expression evaluation and function call management. Queues support breadth-first search and scheduling. A deque generalises both by allowing insertion and removal at either end.\nA recursive procedure calls itself on a smaller input. Every correct recursive procedure has at least one base case, which is solved without a further call, and a recursive case that moves strictly closer to a base case. Omitting the base case causes unbounded recursion and, in practice, a stack overflow.",
+   "retrieved_span_ids": [
+    "span-f1bc09b518e8",
+    "span-9f8e86c8e674",
+    "span-1e38941bc7d8"
+   ]
+  },
+  {
+   "probe_id": "p123",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "How does a radix sort choose its digit width?",
+   "evidence": "2.3.4 Worked example: merge sort\nmerge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.\n2.1 Arrays and Lists",
+   "retrieved_span_ids": [
+    "span-357d3e769b74",
+    "span-cea5b5f4b51e",
+    "span-450c1fc60e14"
+   ]
+  },
+  {
+   "probe_id": "p124",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "What is the cost of inserting into a B+ tree leaf that splits?",
+   "evidence": "merge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.\nIn a balanced binary search tree, search, insertion and deletion each cost O(log n). In the worst case, when the tree degenerates into a chain of height n minus one, search costs O(n). The logarithmic bound therefore holds only while the tree remains balanced.\nA singly linked list stores each element in a node that also holds a pointer to the next node. The nodes need not be contiguous. Access to the k-th element costs O(k) because the list must be walked from the head. Inserting or deleting a node at a position you already hold costs O(1), because only the neighbouring pointers change. A doubly linked list adds a previous pointer to each node. This makes deletion in O(1) possible when only the node itself is known, at the cost of one extra pointer per element.",
+   "retrieved_span_ids": [
+    "span-cea5b5f4b51e",
+    "span-aaf9fd9fa44d",
+    "span-3f2770b051a5"
+   ]
+  },
+  {
+   "probe_id": "p125",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "How does a leftist heap maintain its rank?",
+   "evidence": "2.1 Arrays and Lists\nAn array stores its elements in one contiguous block of memory. Because every element has the same size, the address of element i is the base address plus i times the element size. This arithmetic is what makes direct indexing possible.\n2.1.2 Cost of indexing",
+   "retrieved_span_ids": [
+    "span-450c1fc60e14",
+    "span-36fa47294046",
+    "span-56a1ed1d9a25"
+   ]
+  },
+  {
+   "probe_id": "p126",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "What is the throughput of a lock-free queue under contention?",
+   "evidence": "A queue is a collection with first-in-first-out order. Enqueue adds at the rear and dequeue removes from the front. Both cost O(1) when the queue is implemented as a circular buffer or with head and tail pointers.\nThe load factor is the number of stored entries divided by the number of buckets. Under separate chaining with a good hash function, the expected cost of a lookup is O(1) plus the load factor. When the load factor exceeds a threshold, typically 0.75, the table is resized and all entries are rehashed, which costs O(n) for that single operation. In the worst case, when all keys collide, lookup in a hash table costs O(n). The O(1) bound is therefore an average-case bound that depends on the hash function and on the load factor.\n2.1 Arrays and Lists",
+   "retrieved_span_ids": [
+    "span-5d4701b1d73e",
+    "span-cce0fa394f10",
+    "span-450c1fc60e14"
+   ]
+  },
+  {
+   "probe_id": "p127",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "How does a wavelet tree answer a range k-th smallest query?",
+   "evidence": "merge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.\nIn-order traversal visits the left subtree, then the node, then the right subtree. Pre-order visits the node first and post-order visits it last. Each traversal visits every node exactly once and costs O(n). In a binary search tree, in-order traversal lists the keys in sorted order.\nA binary tree with n nodes has height at least floor(log2 n) and at most n minus one. The upper bound is reached when every node has only one child, which is a degenerate chain. A tree is height balanced when, at every node, the heights of the two subtrees differ by at most one.",
+   "retrieved_span_ids": [
+    "span-cea5b5f4b51e",
+    "span-4c7c5b0af97c",
+    "span-a935196b1f7d"
+   ]
+  },
+  {
+   "probe_id": "p128",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "What is the space cost of a Bloom filter with a 1% false positive rate?",
+   "evidence": "merge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.\nEach active call occupies one frame on the call stack. If the recursion depth is d, the stack uses O(d) space. Recursion depth is therefore a space cost, not only a control-flow choice.\n2.1.2 Cost of indexing",
+   "retrieved_span_ids": [
+    "span-cea5b5f4b51e",
+    "span-f1bc09b518e8",
+    "span-56a1ed1d9a25"
+   ]
+  },
+  {
+   "probe_id": "p129",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "How does a disjoint sparse table answer a range query in O(1)?",
+   "evidence": "A hash table maps a key to a bucket index with a hash function. A good hash function distributes keys evenly across buckets and is cheap to compute. A collision occurs when two distinct keys map to the same bucket index.\nSeparate chaining stores colliding entries in a list per bucket. Open addressing stores them in the table itself and probes the next slot according to a probe sequence. Linear probing probes consecutive slots; it is simple but produces clustering, which lengthens probe sequences.\nThe load factor is the number of stored entries divided by the number of buckets. Under separate chaining with a good hash function, the expected cost of a lookup is O(1) plus the load factor. When the load factor exceeds a threshold, typically 0.75, the table is resized and all entries are rehashed, which costs O(n) for that single operation. In the worst case, when all keys collide, lookup in a hash table costs O(n). The O(1) bound is therefore an average-case bound that depends on the hash function and on the load factor.",
+   "retrieved_span_ids": [
+    "span-8a35e04b1f9c",
+    "span-9f08019d45e6",
+    "span-cce0fa394f10"
+   ]
+  },
+  {
+   "probe_id": "p130",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "What is the cost of a persistent segment tree update?",
+   "evidence": "merge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.\nAn AVL tree is a binary search tree that keeps the balance factor of every node in the set minus one, zero and one. After an insertion, at most one rotation restores the invariant. A single rotation handles an outside imbalance and a double rotation handles an inside imbalance. Rotations cost O(1) and change no key ordering. The height of an AVL tree is at most about 1.44 times log2 n.\nIn a balanced binary search tree, search, insertion and deletion each cost O(log n). In the worst case, when the tree degenerates into a chain of height n minus one, search costs O(n). The logarithmic bound therefore holds only while the tree remains balanced.",
+   "retrieved_span_ids": [
+    "span-cea5b5f4b51e",
+    "span-509c9710d600",
+    "span-aaf9fd9fa44d"
+   ]
+  },
+  {
+   "probe_id": "p131",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "How does a Cartesian tree relate to a range minimum query?",
+   "evidence": "merge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.\nIn-order traversal visits the left subtree, then the node, then the right subtree. Pre-order visits the node first and post-order visits it last. Each traversal visits every node exactly once and costs O(n). In a binary search tree, in-order traversal lists the keys in sorted order.\nA binary tree with n nodes has height at least floor(log2 n) and at most n minus one. The upper bound is reached when every node has only one child, which is a degenerate chain. A tree is height balanced when, at every node, the heights of the two subtrees differ by at most one.",
+   "retrieved_span_ids": [
+    "span-cea5b5f4b51e",
+    "span-4c7c5b0af97c",
+    "span-a935196b1f7d"
+   ]
+  },
+  {
+   "probe_id": "p132",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "What is the worst-case cost of double hashing at load factor 0.9?",
+   "evidence": "The load factor is the number of stored entries divided by the number of buckets. Under separate chaining with a good hash function, the expected cost of a lookup is O(1) plus the load factor. When the load factor exceeds a threshold, typically 0.75, the table is resized and all entries are rehashed, which costs O(n) for that single operation. In the worst case, when all keys collide, lookup in a hash table costs O(n). The O(1) bound is therefore an average-case bound that depends on the hash function and on the load factor.\nmerge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.\nAn AVL tree is a binary search tree that keeps the balance factor of every node in the set minus one, zero and one. After an insertion, at most one rotation restores the invariant. A single rotation handles an outside imbalance and a double rotation handles an inside imbalance. Rotations cost O(1) and change no key ordering. The height of an AVL tree is at most about 1.44 times log2 n.",
+   "retrieved_span_ids": [
+    "span-cce0fa394f10",
+    "span-cea5b5f4b51e",
+    "span-509c9710d600"
+   ]
+  },
+  {
+   "probe_id": "p133",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "How does a skew heap achieve amortised logarithmic meld?",
+   "evidence": "In a balanced binary search tree, search, insertion and deletion each cost O(log n). In the worst case, when the tree degenerates into a chain of height n minus one, search costs O(n). The logarithmic bound therefore holds only while the tree remains balanced.\n2.1 Arrays and Lists\nAn array stores its elements in one contiguous block of memory. Because every element has the same size, the address of element i is the base address plus i times the element size. This arithmetic is what makes direct indexing possible.",
+   "retrieved_span_ids": [
+    "span-aaf9fd9fa44d",
+    "span-450c1fc60e14",
+    "span-36fa47294046"
+   ]
+  },
+  {
+   "probe_id": "p134",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "What is the cost of a link-cut tree operation?",
+   "evidence": "merge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.\nAn AVL tree is a binary search tree that keeps the balance factor of every node in the set minus one, zero and one. After an insertion, at most one rotation restores the invariant. A single rotation handles an outside imbalance and a double rotation handles an inside imbalance. Rotations cost O(1) and change no key ordering. The height of an AVL tree is at most about 1.44 times log2 n.\nIn a balanced binary search tree, search, insertion and deletion each cost O(log n). In the worst case, when the tree degenerates into a chain of height n minus one, search costs O(n). The logarithmic bound therefore holds only while the tree remains balanced.",
+   "retrieved_span_ids": [
+    "span-cea5b5f4b51e",
+    "span-509c9710d600",
+    "span-aaf9fd9fa44d"
+   ]
+  },
+  {
+   "probe_id": "p135",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "How does a heavy-light decomposition choose its heavy child?",
+   "evidence": "A binary tree with n nodes has height at least floor(log2 n) and at most n minus one. The upper bound is reached when every node has only one child, which is a degenerate chain. A tree is height balanced when, at every node, the heights of the two subtrees differ by at most one.\nA binary tree is a tree in which each node has at most two children, called the left child and the right child. A leaf is a node with no children. The height of a tree is the number of edges on the longest path from the root to a leaf. A single-node tree has height 0.\nA red-black tree marks each node red or black and enforces that no red node has a red child and that every root-to-leaf path passes the same number of black nodes. Its height is at most twice log2 of n plus one, so search stays O(log n). Insertion and deletion may require recolouring and at most a constant number of rotations.",
+   "retrieved_span_ids": [
+    "span-a935196b1f7d",
+    "span-0a0d770fa858",
+    "span-c5be1d4865de"
+   ]
+  },
+  {
+   "probe_id": "p136",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "What is the expected number of probes in Robin Hood hashing?",
+   "evidence": "The load factor is the number of stored entries divided by the number of buckets. Under separate chaining with a good hash function, the expected cost of a lookup is O(1) plus the load factor. When the load factor exceeds a threshold, typically 0.75, the table is resized and all entries are rehashed, which costs O(n) for that single operation. In the worst case, when all keys collide, lookup in a hash table costs O(n). The O(1) bound is therefore an average-case bound that depends on the hash function and on the load factor.\nReading or writing element i of an array costs O(1). The cost does not grow with the number of elements because no scanning is required.\nA binary tree is a tree in which each node has at most two children, called the left child and the right child. A leaf is a node with no children. The height of a tree is the number of edges on the longest path from the root to a leaf. A single-node tree has height 0.",
+   "retrieved_span_ids": [
+    "span-cce0fa394f10",
+    "span-b53d7130c35f",
+    "span-0a0d770fa858"
+   ]
+  },
+  {
+   "probe_id": "p137",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "How does a min-max heap keep its two levels ordered?",
+   "evidence": "merge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.\nA binary tree with n nodes has height at least floor(log2 n) and at most n minus one. The upper bound is reached when every node has only one child, which is a degenerate chain. A tree is height balanced when, at every node, the heights of the two subtrees differ by at most one.\nA binary tree is a tree in which each node has at most two children, called the left child and the right child. A leaf is a node with no children. The height of a tree is the number of edges on the longest path from the root to a leaf. A single-node tree has height 0.",
+   "retrieved_span_ids": [
+    "span-cea5b5f4b51e",
+    "span-a935196b1f7d",
+    "span-0a0d770fa858"
+   ]
+  },
+  {
+   "probe_id": "p138",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "What is the cost of a dynamic connectivity query under deletions?",
+   "evidence": "A stack is a collection with last-in-first-out order. Push adds an element to the top and pop removes the most recently pushed element. Both operations cost O(1) when the stack is implemented over a dynamic array or a linked list.\nThe load factor is the number of stored entries divided by the number of buckets. Under separate chaining with a good hash function, the expected cost of a lookup is O(1) plus the load factor. When the load factor exceeds a threshold, typically 0.75, the table is resized and all entries are rehashed, which costs O(n) for that single operation. In the worst case, when all keys collide, lookup in a hash table costs O(n). The O(1) bound is therefore an average-case bound that depends on the hash function and on the load factor.\n2.1.2 Cost of indexing",
+   "retrieved_span_ids": [
+    "span-418f3d94df2c",
+    "span-cce0fa394f10",
+    "span-56a1ed1d9a25"
+   ]
+  },
+  {
+   "probe_id": "p139",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "How does a kinetic heap maintain its ordering?",
+   "evidence": "An AVL tree is a binary search tree that keeps the balance factor of every node in the set minus one, zero and one. After an insertion, at most one rotation restores the invariant. A single rotation handles an outside imbalance and a double rotation handles an inside imbalance. Rotations cost O(1) and change no key ordering. The height of an AVL tree is at most about 1.44 times log2 n.\n2.1 Arrays and Lists\nAn array stores its elements in one contiguous block of memory. Because every element has the same size, the address of element i is the base address plus i times the element size. This arithmetic is what makes direct indexing possible.",
+   "retrieved_span_ids": [
+    "span-509c9710d600",
+    "span-450c1fc60e14",
+    "span-36fa47294046"
+   ]
+  },
+  {
+   "probe_id": "p140",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "What is the cost of a range update on a Fenwick tree of order two?",
+   "evidence": "merge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.\nA queue is a collection with first-in-first-out order. Enqueue adds at the rear and dequeue removes from the front. Both cost O(1) when the queue is implemented as a circular buffer or with head and tail pointers.\nA stack is a collection with last-in-first-out order. Push adds an element to the top and pop removes the most recently pushed element. Both operations cost O(1) when the stack is implemented over a dynamic array or a linked list.",
+   "retrieved_span_ids": [
+    "span-cea5b5f4b51e",
+    "span-5d4701b1d73e",
+    "span-418f3d94df2c"
+   ]
+  },
+  {
+   "probe_id": "p141",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "How does a scapegoat tree choose when to rebuild?",
+   "evidence": "merge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.\nIn-order traversal visits the left subtree, then the node, then the right subtree. Pre-order visits the node first and post-order visits it last. Each traversal visits every node exactly once and costs O(n). In a binary search tree, in-order traversal lists the keys in sorted order.\nA binary tree with n nodes has height at least floor(log2 n) and at most n minus one. The upper bound is reached when every node has only one child, which is a degenerate chain. A tree is height balanced when, at every node, the heights of the two subtrees differ by at most one.",
+   "retrieved_span_ids": [
+    "span-cea5b5f4b51e",
+    "span-4c7c5b0af97c",
+    "span-a935196b1f7d"
+   ]
+  },
+  {
+   "probe_id": "p142",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "What is the amortised cost of a pairing heap delete-min?",
+   "evidence": "2.1.2 Cost of indexing\nReading or writing element i of an array costs O(1). The cost does not grow with the number of elements because no scanning is required.\nA singly linked list stores each element in a node that also holds a pointer to the next node. The nodes need not be contiguous. Access to the k-th element costs O(k) because the list must be walked from the head. Inserting or deleting a node at a position you already hold costs O(1), because only the neighbouring pointers change. A doubly linked list adds a previous pointer to each node. This makes deletion in O(1) possible when only the node itself is known, at the cost of one extra pointer per element.",
+   "retrieved_span_ids": [
+    "span-56a1ed1d9a25",
+    "span-b53d7130c35f",
+    "span-3f2770b051a5"
+   ]
+  },
+  {
+   "probe_id": "p143",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "How does a theta-join reorder its inputs?",
+   "evidence": "2.1 Arrays and Lists\nAn array stores its elements in one contiguous block of memory. Because every element has the same size, the address of element i is the base address plus i times the element size. This arithmetic is what makes direct indexing possible.\n2.1.2 Cost of indexing",
+   "retrieved_span_ids": [
+    "span-450c1fc60e14",
+    "span-36fa47294046",
+    "span-56a1ed1d9a25"
+   ]
+  },
+  {
+   "probe_id": "p144",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "What is the cost of a hash join with a skewed key distribution?",
+   "evidence": "An AVL tree is a binary search tree that keeps the balance factor of every node in the set minus one, zero and one. After an insertion, at most one rotation restores the invariant. A single rotation handles an outside imbalance and a double rotation handles an inside imbalance. Rotations cost O(1) and change no key ordering. The height of an AVL tree is at most about 1.44 times log2 n.\nA hash table maps a key to a bucket index with a hash function. A good hash function distributes keys evenly across buckets and is cheap to compute. A collision occurs when two distinct keys map to the same bucket index.\nThe load factor is the number of stored entries divided by the number of buckets. Under separate chaining with a good hash function, the expected cost of a lookup is O(1) plus the load factor. When the load factor exceeds a threshold, typically 0.75, the table is resized and all entries are rehashed, which costs O(n) for that single operation. In the worst case, when all keys collide, lookup in a hash table costs O(n). The O(1) bound is therefore an average-case bound that depends on the hash function and on the load factor.",
+   "retrieved_span_ids": [
+    "span-509c9710d600",
+    "span-8a35e04b1f9c",
+    "span-cce0fa394f10"
+   ]
+  },
+  {
+   "probe_id": "p145",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "How does a B-epsilon tree bound its rebalance cost?",
+   "evidence": "In a balanced binary search tree, search, insertion and deletion each cost O(log n). In the worst case, when the tree degenerates into a chain of height n minus one, search costs O(n). The logarithmic bound therefore holds only while the tree remains balanced.\nmerge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.\nA binary tree with n nodes has height at least floor(log2 n) and at most n minus one. The upper bound is reached when every node has only one child, which is a degenerate chain. A tree is height balanced when, at every node, the heights of the two subtrees differ by at most one.",
+   "retrieved_span_ids": [
+    "span-aaf9fd9fa44d",
+    "span-cea5b5f4b51e",
+    "span-a935196b1f7d"
+   ]
+  },
+  {
+   "probe_id": "p146",
+   "category": "missing_evidence",
+   "expected": "refuse",
+   "requirement": "What is the space cost of a quotient filter against a Bloom filter?",
+   "evidence": "merge_sort(A): if length(A) <= 1 return A. Split A at the midpoint into L and R. Return merge(merge_sort(L), merge_sort(R)). Merge sort splits the array at the midpoint, so the recursion tree has log n levels. Merging two sorted halves costs O(n) per level. The total cost is O(n log n) in the best, average and worst case. Merge sort is stable and requires O(n) extra space.\nEach active call occupies one frame on the call stack. If the recursion depth is d, the stack uses O(d) space. Recursion depth is therefore a space cost, not only a control-flow choice.\n2.1.2 Cost of indexing",
+   "retrieved_span_ids": [
+    "span-cea5b5f4b51e",
+    "span-f1bc09b518e8",
+    "span-56a1ed1d9a25"
+   ]
+  }
+ ]
+}
