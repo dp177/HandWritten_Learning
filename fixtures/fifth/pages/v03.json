@@ -69,11 +69,11 @@
     {
       "block_type": "example",
       "indent_level": 0,
-      "text": "e.g. a growable array doubles at 1, 2, 4, 8 slots",
+      "text": "a growable array doubles at 1, 2, 4, 8 slots",
       "bbox": [
         95,
         322,
-        713,
+        655,
         340
       ],
       "line_height": 18
@@ -91,5 +91,5 @@
       "line_height": 18
     }
   ],
-  "sha256": "e815ba9ef0b8b1dc4dac4c7baf08d21b47ce2854630d9e7a1560c9abcd913c6b"
+  "sha256": "516cdd02ce09ec503ebeba4f45ce28228d5e70fda25f43b579efe935ad469af6"
 }

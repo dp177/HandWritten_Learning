@@ -6,6 +6,17 @@ summary; fix this file.
 
 ## Latest round
 
+Round 38, 2026-12-27: found and fixed a fixture defect. Three of the four independent
+page generators drew the example marker twice ("eg eg three jobs"), which made the
+marker wide enough to pass the written-token test by accident. Corrected the
+generators and re-measured with the classifier unchanged: fitted 61/65, second 27/33,
+third 13/20, fourth 18/26 (was published as 21/26), fifth 15/23, all five 134/167.
+Line detection unchanged everywhere. D65. Log:
+`eval/fixture-doubled-marker-2026-12-27.log`. Next: the example class, now against
+correctly drawn pages; the first-token rule is what stops the marker being a marker.
+
+## Latest round
+
 Round 37, 2026-12-27: counted the 28 remaining block-typing failures across the four
 independent sets, then fixed the largest clean class. A line with two or more operators
 is now a symbol. Fitted 60/65 to 61/65, second 27/33, third 13/20, fourth 21/26, fifth

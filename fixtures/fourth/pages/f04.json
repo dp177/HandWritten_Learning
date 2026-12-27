@@ -57,11 +57,11 @@
     {
       "block_type": "example",
       "indent_level": 0,
-      "text": "eg ties give more than one minimum tree",
+      "text": "ties give more than one minimum tree",
       "bbox": [
         69,
         252,
-        542,
+        510,
         272
       ],
       "line_height": 20
@@ -79,5 +79,5 @@
       "line_height": 20
     }
   ],
-  "sha256": "46e07935d662180b1c32c10ff80caa7aae6841904519855c5b3a816964de2a24"
+  "sha256": "16f95def10b5413614c16e3a5de076059f3b51a671a46d9556556d3f67c021b4"
 }

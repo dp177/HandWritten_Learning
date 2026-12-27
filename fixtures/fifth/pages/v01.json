@@ -93,15 +93,15 @@
     {
       "block_type": "example",
       "indent_level": 0,
-      "text": "e.g. twelve keys in eight buckets leave four collisions",
+      "text": "twelve keys in eight buckets leave four collisions",
       "bbox": [
         96,
         385,
-        782,
+        725,
         403
       ],
       "line_height": 18
     }
   ],
-  "sha256": "3ae6c1ea7336a326ec02e05254136140ded051fe214aae512eba25bd9827439d"
+  "sha256": "831e831b4bfb50dd94d101cf57c8cc6b5bf5719550cf84d64b3bd45a3c2a913a"
 }

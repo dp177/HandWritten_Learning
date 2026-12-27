@@ -81,15 +81,15 @@
     {
       "block_type": "example",
       "indent_level": 0,
-      "text": "eg three jobs in one room finish in two slots",
+      "text": "three jobs in one room finish in two slots",
       "bbox": [
         70,
         339,
-        570,
+        537,
         359
       ],
       "line_height": 20
     }
   ],
-  "sha256": "75ac919644ba10c405df5e4399dc5a20c75df29fde132b06c39ac59a3bf318fa"
+  "sha256": "fa2d2adc6bcfe205fb85e76136b64455641a94e7a4eccd7f61fd5688be05616c"
 }

@@ -1,0 +1,46 @@
+# Round 38: three page generators drew the example marker twice
+
+Command: `python scripts/make_third_pages.py && python scripts/make_fourth_pages.py &&
+python scripts/make_fifth_pages.py` then `python -m notes_after_midterms eval`.
+
+Chasing the six "example typed bullet or prose" failures from round 37 turned up a
+defect in the fixtures themselves. Three of the four independent generators store the
+marker inside the line's text as well as drawing it, so every example line was drawn
+with its marker twice:
+
+    drawn:   eg eg three jobs in one room finish in two slots
+    label:   eg three jobs in one room finish in two slots
+
+The second renderer was never affected, because its example marker is "ex) " and its
+texts never repeat it. The third, fourth and fifth sets were: one, three and two lines
+respectively.
+
+What that did to the numbers: a doubled marker is twice as wide, so it passed the
+width test for a written token by accident, and example lines were typed correctly for
+the wrong reason. The fourth set's published 0.808 was three lines of that.
+
+The fix is in the generators, not the classifier: the text field now holds the line
+without the marker, which is what the label means. The three sets were regenerated
+and every number re-measured.
+
+| Page set | Published before | Corrected |
+| --- | --- | --- |
+| fitted pages | 61/65 = 0.938 | 61/65 = 0.938 |
+| second renderer | 27/33 = 0.818 | 27/33 = 0.818 |
+| third renderer | 13/20 = 0.650 | 13/20 = 0.650 |
+| fourth renderer | 21/26 = 0.808 | 18/26 = 0.692 |
+| fifth renderer | 15/23 = 0.652 | 15/23 = 0.652 |
+| all five | 137/167 = 0.820 | 134/167 = 0.802 |
+
+Line detection is unchanged everywhere (65/65, 33/33, 20/20, 26/26, 23/23), so the
+segmentation does not depend on the doubled ink.
+
+The correction is downward and it is on the set that had the most inflated number.
+The third and fifth sets kept their numbers because their example lines were already
+failing for a different reason: the first-token rule reads the word after the marker
+("twelve", "a") and, where the word is three letters or more, stops treating the
+marker as a marker at all. That is the class the next round has to fix, and it can
+only be fixed against fixtures that are drawn correctly.
+
+Nothing was tuned to produce this table: the classifier is the code from round 37,
+unchanged.

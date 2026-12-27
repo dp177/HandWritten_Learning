@@ -69,15 +69,15 @@
     {
       "block_type": "example",
       "indent_level": 0,
-      "text": "=> twelve keys inserted in order give a chain of twelve",
+      "text": "twelve keys inserted in order give a chain of twelve",
       "bbox": [
         96,
         374,
-        554,
+        528,
         395
       ],
       "line_height": 21
     }
   ],
-  "sha256": "6a47b73efdef5cae6768d816944910dd53bf0a304d7290fcd9e8e0a28be0a0f8"
+  "sha256": "5e37a122d3df44cd1c74060f1acd7f5d2b7f37358f7bd46d68198b7fb1654f3d"
 }

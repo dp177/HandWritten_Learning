@@ -55,7 +55,7 @@ PAGES = [
             ("symbol", 0, "load factor = entries / buckets"),
             ("numbered", 0, "resizing at 0.75 costs one amortised copy per insert"),
             ("prose", 0, "the cost is paid once and spread over the inserts before it"),
-            ("example", 0, "e.g. twelve keys in eight buckets leave four collisions"),
+            ("example", 0, "twelve keys in eight buckets leave four collisions"),
         ],
     },
     {
@@ -79,7 +79,7 @@ PAGES = [
             ("bullet", 0, "the potential method stores the credit in the structure"),
             ("symbol", 0, "T(n) = 3n + 2 log n"),
             ("prose", 0, "the bound holds for any sequence, not only for the worst one"),
-            ("example", 0, "e.g. a growable array doubles at 1, 2, 4, 8 slots"),
+            ("example", 0, "a growable array doubles at 1, 2, 4, 8 slots"),
             ("numbered", 0, "sum the copy costs and divide by the number of inserts"),
         ],
     },

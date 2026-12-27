@@ -1848,3 +1848,29 @@ cleaned up by rule alone.
 
 **What would reopen it.** A real notebook page, where the writer's own conventions
 settle which of those two labels is right.
+
+## D65. Three page generators drew the example marker twice, and the fourth renderer's number is corrected (2026-12-27, round 38)
+
+**Context.** Chasing the "example typed bullet or prose" failures found that the
+third, fourth and fifth generators store the marker inside the line text as well as
+drawing it, so example lines were drawn as "eg eg three jobs...". The doubled ink is
+twice as wide, which passed the written-token width test by accident: example lines
+were typed correctly for the wrong reason, and the fourth set's 0.808 was three lines
+of that.
+
+**Choice.** Fix the generators, not the classifier: the text field now holds the line
+without the marker. Regenerate the three sets and re-measure everything with the
+round-37 classifier unchanged.
+
+**Effect.** Fitted 61/65 unchanged, second 27/33 unchanged, third 13/20 unchanged,
+fourth 21/26 to 18/26 (0.808 to 0.692), fifth 15/23 unchanged. All five 137/167 to
+134/167. Line detection is unchanged everywhere. Log:
+`eval/fixture-doubled-marker-2026-12-27.log`.
+
+**Why it matters beyond the number.** A published figure moved down because a fixture
+was wrong, not because the code got worse. Any claim resting on the fourth renderer
+before this round should be read against the corrected figure.
+
+**What it unblocks.** The example class can now be fixed against fixtures that are
+drawn correctly: the first-token rule reads the word after the marker and, when that
+word is three letters or more, stops treating the marker as a marker at all.

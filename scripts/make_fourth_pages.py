@@ -53,7 +53,7 @@ PAGES = [
             ("subheading", 0, "why the earliest finish wins"),
             ("numbered", 0, "the first job that ends leaves the most room after it"),
             ("numbered", 0, "swapping it for a later job cannot free more room"),
-            ("example", 0, "eg three jobs in one room finish in two slots"),
+            ("example", 0, "three jobs in one room finish in two slots"),
         ],
     },
     {
@@ -64,7 +64,7 @@ PAGES = [
             ("bullet", 0, "greedy never opens a room it does not have to"),
             ("symbol", 0, "rooms = max overlap at any point"),
             ("prose", 0, "the lower bound is a counting argument, not a construction"),
-            ("example", 0, "eg five lectures overlapping at noon need five rooms"),
+            ("example", 0, "five lectures overlapping at noon need five rooms"),
         ],
     },
     {
@@ -86,7 +86,7 @@ PAGES = [
             ("bullet", 0, "prim grows one tree, kruskal grows a forest"),
             ("subheading", 0, "cut property"),
             ("bullet", 0, "the lightest edge across a cut is in some minimum tree"),
-            ("example", 0, "eg ties give more than one minimum tree"),
+            ("example", 0, "ties give more than one minimum tree"),
             ("prose", 0, "kruskal needs a union find to avoid cycles"),
         ],
     },

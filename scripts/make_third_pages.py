@@ -50,7 +50,7 @@ PAGES = [
             ("bullet", 0, "an in-order walk therefore visits keys in sorted order"),
             ("subheading", 0, "search cost"),
             ("bullet", 0, "cost is the height of the tree, so a skewed tree costs n"),
-            ("example", 0, "=> twelve keys inserted in order give a chain of twelve"),
+            ("example", 0, "twelve keys inserted in order give a chain of twelve"),
         ],
     },
     {

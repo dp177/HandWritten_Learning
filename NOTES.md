@@ -2367,3 +2367,29 @@ entries / buckets` is a symbol on the fifth set and a bullet on the third. One s
 conflict exists, so it is not a big ceiling, but it means the symbol class cannot be
 made clean by rule: two of the lines a stronger formula rule would re-type are
 labelled bullets elsewhere.
+
+## Round 38: the fixtures were drawing a marker twice
+
+The round was meant to fix the "example typed bullet or prose" class. Looking at the
+lines, one of them read "eg eg three jobs in one room finish in two slots" on the
+page. The generators store the marker in the line's text as well as drawing it, so
+every example line on the third, fourth and fifth sets was drawn with its marker
+twice. The second set never was, because its example marker is "ex) " and its texts
+never repeat it.
+
+A doubled marker is twice as wide, and the width is what the classifier uses to tell a
+written token from a bullet, so those lines were typed correctly by accident. The
+fourth set's 0.808 included three lines of that.
+
+The fix belongs in the generators: the text field is the line without its marker.
+After regenerating and re-measuring with the classifier untouched, the fourth renderer
+is 18/26 = 0.692, and the other four sets are unchanged: 61/65, 27/33, 13/20, 15/23.
+All five sets together go from 137/167 to 134/167. The correction is downward, on the
+set whose number was most inflated, and it is published as a correction rather than
+quietly replaced.
+
+Two lessons. A fixture is code and needs the same scepticism as the classifier: this
+one survived four rounds of measurement because the error made the code look better.
+And a number that improves for the wrong reason is worse than a number that is
+honestly low, because it hides the class of failure that is actually there. The
+example class is still open, now against correctly drawn pages.
