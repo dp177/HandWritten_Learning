@@ -24,9 +24,10 @@ and a block naming the outcomes that section does not touch. No model sits in th
    CPU, 4 vCPU and 32.9 GB, with the same harness, prompts and checker. Tuned 40 rows: 31 kept both, the 7B
    copying 28 against the 1.5B's 21. Fresh 19 rows: the 7B kept 15 with all 15 copied verbatim, against the 1.5B's
    19 with 13 copies. Fresh2 20 rows: both kept 13, and the 7B copied none.
-   The failure mode is the prompt skeleton, not the model: its replies loop on `LINE:`/`QUOTE:` until the token
-   budget runs out and the parser falls back to the quote, so the next thing to try is a prompt that survives that
-   looping. `python scripts/gpu_7b_row.py` re-runs the rows on any 8 GB GPU (D128).
+   Its replies loop on `LINE:`/`QUOTE:` until the token budget runs out, and a stricter prompt that forbids the
+   repetition and stops at a blank line changed nothing: 9 of 14 kept either way on a pre-registered set of unseen
+   prose, with no copies in either arm (D129). So the prompt is not the lever; the model and the retrieval are what
+   is left. `python scripts/gpu_7b_row.py` re-runs the rows on any 8 GB GPU (D128).
 3. **The blind and paraphrase families were pre-registered.** The generator, the corpus and the resulting probe set
    were committed before the checker was ever run on them (`a75c3d0`, `c291fb9`, `b2da1e4`), and the generators do
    not import `src/` (D110, D112, D113).

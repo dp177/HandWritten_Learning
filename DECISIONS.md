@@ -3553,3 +3553,44 @@ on two of the three sets and lower on the one where the 7B's looping cost it row
 two of three. The failure mode is the prompt skeleton, not the model, and the next thing to try is a prompt that
 survives its looping. The comparison caveat stands in the page: the 1.5B rows ran on a different machine (one vCPU,
 2.04 GB), so the pair measures model size across two machines rather than two models on one.
+
+## D129. A stricter prompt changes nothing on the 7B: 9 of 14 kept in both arms, and neither arm copies (2026-12-28, round 106)
+
+**Question.** D128 found the 7B repeating `#QUOTE:` until the token budget ran out, so the parser fell back to the
+quote and the kept line was a copy. If that is the mechanism, a prompt that forbids repetition and stops at a blank
+line should raise the kept count and lower the copied share. That is a cheap, decisive test.
+
+**Set and arms, pre-registered before any run (9f22690).** `fixtures/probes/answerable_fresh3.json`: 14 rows built
+mechanically from the model-family corpus, which the writer has never written from, hash `5406d4b3d4e2`. Arm one is
+the shipped prompt, unchanged, no stop sequence, 90 tokens. Arm two is the same two-line shape with "do not repeat
+either line", an explicit WITHHOLD escape, and `stop=["\n\n"]` at 60 tokens. Both scored by `verify_claim` under one
+rule (D120).
+
+**Result, 7B Q4_K_M, CPU-only build, 4 vCPU, 28 generations in 1156 s:**
+
+| Arm | Kept | Copied verbatim | Interval |
+| --- | --- | --- | --- |
+| shipped prompt | 9/14 = 0.643 | 0 | 0.39 to 0.84 |
+| strict prompt | 9/14 = 0.643 | 0 | 0.39 to 0.84 |
+
+**Reading.** The strict prompt moves nothing: same kept count, same zero copies. Two things follow, and the second
+is the more interesting. First, the prompt is not the lever for the 7B's kept count, so the "next thing to try" that
+D128 named has been tried and failed, and it should stop being described as the next thing. Second, **neither arm
+copied a single line on this set**, so the copying D128 measured on the tuned and fresh sets is set-specific rather
+than a property of the model at this prompt: on unseen prose from a corpus it has never written from, the 7B writes
+every line it keeps.
+
+**Caveat that stays with the number.** Fourteen rows give an interval of 0.39 to 0.84, so "identical" here means the
+two arms agreed row for row on this set, not that a prompt difference is excluded in general. What is excluded is an
+improvement large enough to see in fourteen rows.
+
+**Two failures before the measurement, both operational, both fixed.** Version 4 died because the model in
+`/kaggle/temp` is wiped when the session ends, so the notebook now downloads it explicitly with
+`gpu_7b_row.py --download-only` (e498cd9). Version 5 was committed from a draft Kaggle had not synced, so the cell it
+executed did not contain that download line; the fix is to wait for "Draft saved" and read the cell back before
+committing. Neither failure wasted a measurement, and the second is a trap worth knowing: on Kaggle the editor state
+and the committed draft are not the same thing.
+
+**Evidence.** Summary imported byte-exact (`runs/strict-prompt-summary-7bq4.json`, sha `daf8e01c…`). The 28-row
+detail file is `strict-prompt-7bq4.jsonl`, sha `c9e70f7a…`, stored in the Kaggle version output and not imported,
+because the claim above is carried by the summary.
