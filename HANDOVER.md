@@ -42,9 +42,12 @@ write notes; it is to refuse to write notes the notes do not support.
   (0.825); light paraphrases were accepted 23 of 24 (0.958); structural rewrites 21 of 21 (1.000). The checker
   is frozen by design review, so the project discloses the limit instead of adding curated vocabulary to beat it
   (D110 to D113).
-- **The writer row is a 1.5B on one vCPU: a floor, not the target.** A 7B Q4 file is 4.68 GB against 2.04 GB of
-  RAM, so that row does not exist yet. `scripts/gpu_7b_row.py` produces it on any 8 GB GPU in about fifteen
-  minutes: same rows, same prompts, same checker, and it regenerates `RESULTS.md` with the row in place.
+- **The writer row is a 1.5B on one vCPU: a floor, not the target. The 7B has now been run, and it is worse on
+  this prompt.** A 7B Q4 file is 4.68 GB against 2.04 GB of RAM here, so it was measured on a rented CPU (4 vCPU,
+  32.9 GB) with the same harness, prompts and checker. It keeps 15 of 19 rows against the 1.5B's 19, and all 15
+  kept lines are the source sentence copied verbatim, where the 1.5B wrote six of its 19. Its replies loop on the
+  `LINE:`/`QUOTE:` skeleton until the token budget runs out, so the parser falls back to the quote. The next thing
+  to try on it is a prompt that survives that looping, not more rows (D128).
 - **The prompt-shape finding is measured but not shipped.** On sections 3.1 to 3.3 the shipped prose prompt kept
   0 of 17 rows while a labelled skeleton kept 5, withheld 6 and copied 2. One comparison, three sections, so it
   is recorded and not adopted (D123, D124).
@@ -88,5 +91,5 @@ sets from "written by the same person who wrote the checker" into a real held-ou
 evidence that this works on input nobody designed for it. No code change is needed to accept them: the fixture
 format is in `fixtures/README.md` and `scripts/make_fixtures.py` shows the shape.
 
-Everything else that is missing is hardware (the 7B row) or time (more held-out families), and both of those are
-a machine's problem, not his.
+Everything else that is missing is time (more held-out families) or a prompt that a larger model follows, and
+both of those are a machine's problem, not his.

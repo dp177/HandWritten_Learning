@@ -316,11 +316,11 @@ def main() -> int:
         cpus = env["sandbox"]["cpus"]
     lines += ["## What is not measured", ""]
     if env:
-        lines.append(f"- the 7B writer: the Q4_K_M file is {seven_b:.2f} GB and this sandbox has {ram:.2f} GB of "
-                     f"RAM on {cpus} vCPU, so the {one_five:.2f} GB 1.5B is the largest model that fits. The 1.5B "
-                     "floor is a hardware limit, not a choice of quality, and `scripts/measure_writer_fresh.py` "
-                     "takes the model path as an argument, so a machine with 8 GB closes this row with no code "
-                     "change (`fixtures/environment.json`)")
+        lines.append(f"- the 7B writer on this machine: the Q4_K_M file is 4.68 GB and this sandbox has 2.04 GB of RAM on 1 vCPU, "
+              "so the 1.12 GB 1.5B is the largest model that fits here (`fixtures/environment.json`). The row itself "
+              "has since been run elsewhere and is printed above: 15 of 19 kept on the fresh set, every kept line "
+              "copied verbatim. What stays unmeasured is a 7B on this box, and a prompt a 7B follows without looping "
+              "(D128)")
     else:
         lines.append("- the 7B writer: no model file and no key reachable from this sandbox")
     lines += [

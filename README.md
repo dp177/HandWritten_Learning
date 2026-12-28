@@ -19,11 +19,12 @@ and a block naming the outcomes that section does not touch. No model sits in th
    text the rules were never fitted to: the checker refuses 13 of 20 claims whose relation between words was changed,
    and accepts 23 of 24 light paraphrases and 21 of 21 structural rewrites. That combination is a vocabulary limit,
    not a safety guarantee (D110, D112, D113).
-2. **The writer numbers are a 1.5B model on a 2 GB, one-vCPU machine.** A 7B Q4_K_M file is 4.68 GB, so the 7B is a
-   hardware limit here, not a choice of quality; the model path is an argument, so a machine with 8 GB closes that
-   gap with no code change (`fixtures/environment.json`, D110). `python scripts/gpu_7b_row.py` is that whole step
-   on someone else's GPU: it downloads the 7B Q4, runs the same three writer measurements on the same frozen rows,
-   and regenerates this page with the row in it.
+2. **The writer numbers are a 1.5B model on a 2 GB, one-vCPU machine, and the 7B that was run is not better.**
+   A 7B Q4_K_M file is 4.68 GB, so it cannot run here (`fixtures/environment.json`, D110); it was run on a rented
+   CPU, 4 vCPU and 32.9 GB, with the same harness, prompts and checker, and on the fresh 19 rows it keeps 15 where
+   the 1.5B keeps 19, with every one of its 15 kept lines copied verbatim against the 1.5B's 13 (D128). Its
+   replies loop on the `LINE:`/`QUOTE:` skeleton until the token budget runs out, so the next thing to try is a
+   prompt that survives that looping. `python scripts/gpu_7b_row.py` re-runs the row on any 8 GB GPU.
 3. **The blind and paraphrase families were pre-registered.** The generator, the corpus and the resulting probe set
    were committed before the checker was ever run on them (`a75c3d0`, `c291fb9`, `b2da1e4`), and the generators do
    not import `src/` (D110, D112, D113).
@@ -50,7 +51,7 @@ and a block naming the outcomes that section does not touch. No model sits in th
 | Contradictions that change the relation between words | 13 of 20 refused on the blind family; antonym 1/4, entity 1/4 | The rules recognise the vocabulary they were written from. This is the project's main limitation and it is measured, not hidden |
 | The local writer's section task | 0 cited lines from the shipped prompt on 3.1-3.3; 5 from a LINE/QUOTE variant, 2 of them copies | A 1.5B model ignores a prose citation rule. The variant is in the code and is not the default (D123, D124) |
 | Layout on real handwriting | never measured | Every page measured here is synthetic, drawn by this repository. This is the first thing real use will break |
-| The 7B writer | never measured | 4.68 GB model against 2.04 GB of RAM here (`fixtures/environment.json`) |
+| The 7B writer | measured on a rented CPU: 15 of 19 kept, all 15 copied verbatim, against the 1.5B's 19 kept with 13 copies | 4.68 GB against 2.04 GB of RAM here, so it ran elsewhere; the pair compares model size across two machines (D128) |
 | The checker on a family generated without reading the checker | blind1 is the closest thing, and its transformation categories were still chosen by someone who has read the rules | Stated so the "blind" claim is not read as stronger than it is |
 
 Every number above is read from a file in `runs/` by `scripts/make_results.py` and printed on
@@ -182,7 +183,7 @@ All of this is on synthetic fixtures, not my notebook. Read the caveats.
 | Ablation: which safeguard keeps unsupported lines out | A writer alone 40/40 unsupported kept; B writer+checker 1/40; C writer+refusal 0/40; D both 0/40. Answerable kept: A 40, B 30, C 40, D 30. Re-run 2026-12-27: B 3/40 unsupported, answerable B 31/40, false rejection 22.5% (D108, D109) | 80 frozen rows, hash `41b8f13a909d`, 40 forced generations on the unanswerable half, Qwen2.5-1.5B Q4 CPU | Refusal carries the row: all 40 removed, nothing lost on the answerable half. The checker catches 39/40 forced unsupported lines but withholds 25% of answerable rows, twelve times the review's 2pp tolerance. The one false accept is a line inventing a structure the notes never mention. Log: `eval/ablation-2026-12-27.log`. |
 | Writer outcomes after the harness fix | kept 30/40 (was 15/40), withheld 10/40, target 36/40, model unchanged | 80 rows, hash `41b8f13a909d`, Qwen2.5-1.5B Q4 CPU | The writer now cites its own sentence and the parser takes one line, which doubled the row without touching the model. Only 14 of 40 citations were verbatim in the evidence, so 26 fell back to a heuristic. A second parser change scored 27/40 and was rejected. Log: `eval/refusal-outcomes-v2-2026-12-27.log`. |
 | Writer three-way outcomes, same frozen set | refused 40/40 on the unanswerable half; kept 15/40, withheld 25/40 on the answerable half (target 36/40) | 80 rows, hash `41b8f13a909d`, Qwen2.5-1.5B Q4 CPU | The cause is visible in the rows: 37 of 40 outputs are multi-sentence despite the instruction, and all 3 single-sentence outputs were kept. The quote is assigned by a heuristic rather than by the writer, which is a limit of this measurement and is fixed next. Log: `eval/refusal-outcomes-2026-12-27.log`. |
-| Writer refusal row, frozen set | refusal 40/40 (0.91 to 1.00) and acceptance 40/40 (0.91 to 1.00) on Qwen2.5-1.5B Q4 CPU | 80 rows, hash `41b8f13a909d`: 40 requirements the notes do not answer, 40 they do, same retrieval on both halves | Both halves, because a writer that always refuses would score 40/0. The model is a floor and is named as one: the 7B target is unmeasured. The task is a two-way judgement, not line generation, so this does not show the writer produces good notes. Log: `eval/refusal-row-2026-12-27.log`. |
+| Writer refusal row, frozen set | refusal 40/40 (0.91 to 1.00) and acceptance 40/40 (0.91 to 1.00) on Qwen2.5-1.5B Q4 CPU | 80 rows, hash `41b8f13a909d`: 40 requirements the notes do not answer, 40 they do, same retrieval on both halves | Both halves, because a writer that always refuses would score 40/0. The model is a floor and is named as one: the 7B has since been run and keeps fewer rows, all of them copies (D128). The task is a two-way judgement, not line generation, so this does not show the writer produces good notes. Log: `eval/refusal-row-2026-12-27.log`. |
 | Design review applied: writer refusal over more lists | decision recorded in `critique/2026-12-27-writer-vs-lists.md`; the eight curated vocabularies are frozen, `missing_evidence` 0/40 is the next target | thresholds from the review: refusal >= 38/40, generation >= 36/40 on matched controls, rules must cut unsupported claims >= 20% relative for <= 2pp extra false rejection | The review's reason: the project showed it can build a rule once a category of error is known, not that the checker finds unknown categories. Its correction to the method: pre-generated is not held out if the transformation was seen while writing the rule. |
 | Side-swap vocabulary, judged on a fresh family | `family_v8` 11/11 (was 1/11), `family_v9` confused terms 0/26 unchanged, tuned set still 106/106 | `family_v9` (height/depth, key/value, node/edge, 26 + 8 controls) generated before the change | The two sides of one structure are the same substitution the algorithm rule already counts. The ninth held-out family found the largest gap yet: all 26 confused-term swaps are accepted. Log: `eval/side-swap-2026-12-27.log`. |
 | Algorithm-substitution check, judged on a fresh family | `family_v7` 5/5 (was 0/5), `family_v8` side swaps 1/11 unchanged, tuned set still 106/106 | `family_v8` (side swap, 11 + 8 controls) generated before the rule | Counts per group member rather than new names, because a sentence naming two traversals can substitute one by repeating the other. The held-out family shows the largest gap yet: 10 of 11 side swaps are accepted. Log: `eval/algorithm-swap-2026-12-27.log`. |
@@ -968,8 +969,9 @@ are listed so that nobody has to guess which is which.
   requirements it refuses nineteen even under the prompt that suits it best, and it
   never writes a line on evidence that cannot answer. Three prompt designs have been
   measured and the best helps by six requirements; the rate is published as a property
-  of a 7B model on this task (DECISIONS.md D60), not as a defect waiting for a better
-  sentence.
+  of a small local model on this task (DECISIONS.md D60), not as a defect waiting for a
+  better sentence. The 7B that was run afterwards copies instead of writing, which is
+  the same property from the other side (D128).
 * **That 6/12 and 8/12 are different.** Twelve labels cannot separate them. Page
   count stays the default because it is simpler, not because the composite was
   shown worse.
