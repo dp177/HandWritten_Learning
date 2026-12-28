@@ -38,9 +38,15 @@ committed ones on every test run and fails if they have drifted from the shipped
 - answerable half, fresh set (hash `d4557e9ac22b`), **repo**: kept 19/19 = 1.000, interval 0.83 to 1.00, read from the stored outcome column. That column was written by the checker as it stands after both sentence guards; D104 records the run before them (two correct lines refused for where a sentence ended) and D105 the replay that fixed it
 - answerable half, tuned 40 rows, **repo**: kept 31/40 = 0.775, interval 0.62 to 0.88, re-run with the checker as it stands after both sentence guards; D101 recorded 30/40 before them
 
-- the same rows on a 7B Q4: *not run here*, this machine has no GPU and the model is
-  4.68 GB against 2.04 GB of RAM (D125). `python scripts/gpu_7b_row.py` runs them on a GPU and
-  this line becomes a table; the harness, prompts and checker are the same ones.
+### The same rows on a larger model (Qwen2.5-7B-Instruct Q4_K_M (CPU, llama-cpp-python 0.3.38 CPU build, Kaggle 4 vCPU))
+
+| Rows | 1.5B kept | 7B kept | 7B copied verbatim |
+| --- | --- | --- | --- |
+| fresh set (19 rows) | 19/19 | 15/19 | 15 |
+
+Read the copied column with the kept column, never alone: a kept line passed the deterministic
+checks and is not claimed semantically correct, and a copied line is the excerpt sentence rather
+than a written one. Both models see the same frozen rows and the same prompt.
 
 
 Caveats: the fresh set is 19 rows and has been used twice; both sentence guards were written

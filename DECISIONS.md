@@ -3512,3 +3512,34 @@ thing that closes it properly.
 **Rule kept.** Nothing was changed in response to this measurement. A rule that caught "next depth level" or
 "longest path" would be new curated vocabulary, which the design review froze, and the alternative on the table is
 still the reviewer's: disclose the limit and let the refusal path carry the safety.
+
+## D128. The 7B on a real GPU machine: 15 of 19 kept, and every kept line is a copy (2026-12-28, rounds 102-103)
+
+**How it ran.** His Kaggle account (djp177, already signed in), a private notebook, GPU T4 x2 session with internet
+on. The GPU itself could not be used: `llama-cpp-python` 0.3.38 has no wheel for the image's CUDA 13 and its source
+build fails there, and the prebuilt wheel index does not carry the version this project pins. Per the owner's
+instruction the model ran on the box's CPU instead, with a CPU-only build of the same library version:
+Qwen2.5-7B-Instruct Q4_K_M, 4 vCPU, 32.9 GB RAM, 1 h 15 m of generation for the fresh and fresh2 sets. The same
+harness, prompts, parser and checker as every other writer row; nothing was changed for the run.
+
+**The row.** Fresh answerable set, 19 rows: kept 15/19 = 0.789, interval 0.57 to 0.91, and **15 of the 15 kept lines
+are the source sentence copied verbatim**. Not one written line. The 1.5B on the same rows keeps 19/19 with 13
+copies, so six written lines.
+
+**What that means.** On this task, at this prompt, the larger model is not better; it is quieter and lazier. It
+refuses four rows the 1.5B kept, and every row it does keep is a copy rather than a written line. The likely cause
+is visible in the raw replies: the 7B loops on the `LINE:`/`QUOTE:` skeleton (`#QUOTE: ... #QUOTE: ...` repeated
+until the token budget runs out), so the parser falls back to the quote. A bigger model following the format worse
+than the smaller one is a prompt-engineering finding, not a model-quality finding, and it is the kind of thing that
+only shows up when the row is actually run.
+
+**A bug the run found in this repo.** `measure_outcomes_v2.py` read `argv[3]` as the row limit, so the first Kaggle
+run passed `--tag 7bq4` and raised `invalid literal for int()` before loading the model: the tuned measurement never
+ran, and nothing said so except an exit code. Fixed by picking positionals out by what they are (`positional()`),
+with three tests, committed 10dd5cd.
+
+**What is still open.** The tuned 40-row measurement on the 7B has not completed (the first attempt died on the bug,
+the second was still running when this was written). The fresh2 set has run: 13/20 first pass, 5 of 7 repaired,
+18/20 final, 0 copies, but its row file has not been imported into the repo yet, so RESULTS.md prints only the fresh
+row. The comparison caveat stands in the page: the 1.5B row ran on a different machine (one vCPU, 2.04 GB), so the
+pair measures model size across two machines rather than two models on one.

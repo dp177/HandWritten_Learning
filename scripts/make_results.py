@@ -124,9 +124,9 @@ def _larger_model_block() -> list[str]:
     hardware, not a missing input. When the files are there the row is printed beside the 1.5B on the same
     rows; when they are not, one line says what would produce them.
     """
-    pairs = [("tuned 40 rows", "refusal-outcomes-v2.jsonl", f"refusal-outcomes-v2-{BIG_TAG}.jsonl"),
-             ("fresh 40 rows", "writer-fresh.jsonl", f"writer-fresh-{BIG_TAG}.jsonl"),
-             ("fresh2 20 rows", "answerable-fresh2-single.jsonl", f"answerable-fresh2-single-{BIG_TAG}.jsonl")]
+    pairs = [("tuned set", "refusal-outcomes-v2.jsonl", f"refusal-outcomes-v2-{BIG_TAG}.jsonl"),
+             ("fresh set", "writer-fresh.jsonl", f"writer-fresh-{BIG_TAG}.jsonl"),
+             ("fresh2 set", "answerable-fresh2-single.jsonl", f"answerable-fresh2-single-{BIG_TAG}.jsonl")]
     present = [(name, _jsonl(RUNS / small), _jsonl(RUNS / big)) for name, small, big in pairs]
     present = [row for row in present if row[2]]
     if not present:
@@ -140,7 +140,7 @@ def _larger_model_block() -> list[str]:
         kept = sum(1 for row in big if row.get("outcome") == "kept")
         copied = sum(1 for row in big if row.get("outcome") == "kept" and row.get("line") and row.get("quote")
                      and " ".join(row["line"].split()) == " ".join(row["quote"].split()))
-        lines.append(f"| {name} | {sum(1 for r in small if r.get('outcome') == 'kept')}/{len(small)} "
+        lines.append(f"| {name} ({len(big)} rows) | {sum(1 for r in small if r.get('outcome') == 'kept')}/{len(small)} "
                      f"| {kept}/{len(big)} | {copied} |")
     lines += ["", "Read the copied column with the kept column, never alone: a kept line passed the deterministic",
               "checks and is not claimed semantically correct, and a copied line is the excerpt sentence rather",

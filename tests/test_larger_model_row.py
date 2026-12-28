@@ -49,5 +49,5 @@ def test_present_row_prints_kept_and_copied(tmp_path: Path) -> None:
     page = _page(runs, tmp_path / "RESULTS.md")
     assert "The same rows on a larger model (a 7B that ran elsewhere)" in page
     # 3 of 4 kept on the small model, 2 of 4 on the 7B, and one of those two is the quote word for word.
-    assert "| fresh 40 rows | 3/4 | 2/4 | 1 |" in page
+    assert "| fresh set (4 rows) | 3/4 | 2/4 | 1 |" in page
     assert "not claimed semantically correct" in page
