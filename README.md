@@ -21,8 +21,9 @@ and a block naming the outcomes that section does not touch. No model sits in th
    not a safety guarantee (D110, D112, D113).
 2. **The writer numbers are a 1.5B model on a 2 GB, one-vCPU machine, and the 7B that was run shows a prompt problem, not a model one.**
    A 7B Q4_K_M file is 4.68 GB, so it cannot run here (`fixtures/environment.json`, D110); it was run on a rented
-   CPU, 4 vCPU and 32.9 GB, with the same harness, prompts and checker. Fresh 19 rows: the 7B kept 15 with all 15
-   copied verbatim, against the 1.5B's 19 with 13 copies. Fresh2 20 rows: both kept 13, and the 7B copied none.
+   CPU, 4 vCPU and 32.9 GB, with the same harness, prompts and checker. Tuned 40 rows: 31 kept both, the 7B
+   copying 28 against the 1.5B's 21. Fresh 19 rows: the 7B kept 15 with all 15 copied verbatim, against the 1.5B's
+   19 with 13 copies. Fresh2 20 rows: both kept 13, and the 7B copied none.
    The failure mode is the prompt skeleton, not the model: its replies loop on `LINE:`/`QUOTE:` until the token
    budget runs out and the parser falls back to the quote, so the next thing to try is a prompt that survives that
    looping. `python scripts/gpu_7b_row.py` re-runs the rows on any 8 GB GPU (D128).
@@ -52,7 +53,7 @@ and a block naming the outcomes that section does not touch. No model sits in th
 | Contradictions that change the relation between words | 13 of 20 refused on the blind family; antonym 1/4, entity 1/4 | The rules recognise the vocabulary they were written from. This is the project's main limitation and it is measured, not hidden |
 | The local writer's section task | 0 cited lines from the shipped prompt on 3.1-3.3; 5 from a LINE/QUOTE variant, 2 of them copies | A 1.5B model ignores a prose citation rule. The variant is in the code and is not the default (D123, D124) |
 | Layout on real handwriting | never measured | Every page measured here is synthetic, drawn by this repository. This is the first thing real use will break |
-| The 7B writer | measured on a rented CPU. Fresh 19: kept 15, all 15 copied, against the 1.5B's 19 kept with 13 copies. Fresh2 20: both kept 13, 7B copied none | 4.68 GB against 2.04 GB of RAM here, so it ran elsewhere; the pair compares model size across two machines. The failure mode is the prompt skeleton, not the model (D128) |
+| The 7B writer | measured on a rented CPU. Tuned 40: 31 kept both, 7B copied 28 against 21. Fresh 19: 7B 15 kept all 15 copied, against 19 kept with 13 copies. Fresh2 20: both 13 kept, 7B copied none | 4.68 GB against 2.04 GB of RAM here, so it ran elsewhere; the pair compares model size across two machines. The failure mode is the prompt skeleton, not the model (D128) |
 | The checker on a family generated without reading the checker | blind1 is the closest thing, and its transformation categories were still chosen by someone who has read the rules | Stated so the "blind" claim is not read as stronger than it is |
 
 Every number above is read from a file in `runs/` by `scripts/make_results.py` and printed on

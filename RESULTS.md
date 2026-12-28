@@ -42,6 +42,7 @@ committed ones on every test run and fails if they have drifted from the shipped
 
 | Rows | 1.5B kept | 7B kept | 7B copied verbatim |
 | --- | --- | --- | --- |
+| tuned set (40 rows) | 31/40 | 31/40 | 28 |
 | fresh set (19 rows) | 19/19 | 15/19 | 15 |
 | fresh2 set (20 rows) | 13/20 | 13/20 | 0 |
 

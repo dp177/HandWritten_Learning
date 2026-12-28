@@ -3543,7 +3543,13 @@ this set the 7B wrote every line it kept. Against the 1.5B's 13/20 on the same r
 identical and the 7B's lines are written rather than copied. The row file in the repo was verified against the
 Kaggle version by sha256 (`2acb937d…`), the same check as the fresh row.
 
-**What is still open.** The tuned 40-row measurement on the 7B has not completed: the first attempt died on the
-argument bug, and the second ran the other two measurements to completion without producing a tuned file. It is the
-one row of the three still missing. The comparison caveat stands in the page: the 1.5B row ran on a different
-machine (one vCPU, 2.04 GB), so the pair measures model size across two machines rather than two models on one.
+**The tuned set, imported and hash-checked.** 40 rows: 31/40 kept, 28 of them copied verbatim, against the 1.5B's
+31/40 with 21 copies. Identical kept count, seven more copies. Row file verified against the Kaggle version by
+sha256 (`e888744c…`), 40 rows parsing, 31 kept.
+
+**All three rows, side by side.** Tuned 40: 31 kept both, 7B copied 28 against the 1.5B's 21. Fresh 19: 7B 15 kept
+with all 15 copied, 1.5B 19 with 13 copies. Fresh2 20: both 13 kept, 7B copied none. So the kept count is the same
+on two of the three sets and lower on the one where the 7B's looping cost it rows, and the copied share is higher on
+two of three. The failure mode is the prompt skeleton, not the model, and the next thing to try is a prompt that
+survives its looping. The comparison caveat stands in the page: the 1.5B rows ran on a different machine (one vCPU,
+2.04 GB), so the pair measures model size across two machines rather than two models on one.
