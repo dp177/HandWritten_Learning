@@ -3594,3 +3594,9 @@ and the committed draft are not the same thing.
 **Evidence.** Summary imported byte-exact (`runs/strict-prompt-summary-7bq4.json`, sha `daf8e01c…`). The 28-row
 detail file is `strict-prompt-7bq4.jsonl`, sha `c9e70f7a…`, stored in the Kaggle version output and not imported,
 because the claim above is carried by the summary.
+
+**The run reproduced itself, byte for byte.** A second run of the same notebook (version 6, 25 minutes 4 seconds
+against the first's 25 minutes 30 seconds, 1144 s of generation against 1156 s) produced both files with identical
+sha256 sums: `c9e70f7a…` for the 28 rows and `daf8e01c…` for the summary. Temperature 0 with a fixed seed should do
+that, and now it is checked rather than assumed: the writer, the parser and the checker are deterministic on this
+hardware, so a later difference between two runs is a difference in the code or the model, not in the sampling.
