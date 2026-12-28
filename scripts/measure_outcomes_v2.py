@@ -76,12 +76,26 @@ def parse(reply: str, evidence: str) -> tuple[str, str, str]:
     return line, fallback, "heuristic"
 
 
+def positional(argv: list[str]) -> list[str]:
+    """The positional arguments, without flags or a flag's value.
+
+    `--tag 7bq4` sits in the same list as the model path, the label and the row limit. Reading argv[3] as the
+    limit worked until a tag was passed and then raised on "--tag" inside the Kaggle run of 2026-12-28, so the
+    three are picked out by what they are rather than by where they sit (D128).
+    """
+    rest = [a for a in argv[1:] if not a.startswith("--")]
+    if "--tag" in argv:
+        rest.remove(argv[argv.index("--tag") + 1])
+    return rest
+
+
 def main(argv: list[str]) -> None:
     from llama_cpp import Llama
 
-    model_path = argv[1] if len(argv) > 1 else "/tmp/models/qwen1.5b.gguf"
-    label = argv[2] if len(argv) > 2 else "Qwen2.5-1.5B-Instruct Q4_K_M (CPU, llama.cpp)"
-    limit = int(argv[3]) if len(argv) > 3 else 0
+    rest = positional(argv)
+    model_path = rest[0] if rest else "/tmp/models/qwen1.5b.gguf"
+    label = rest[1] if len(rest) > 1 else "Qwen2.5-1.5B-Instruct Q4_K_M (CPU, llama.cpp)"
+    limit = int(rest[2]) if len(rest) > 2 else 0
 
     rows = {r["probe_id"]: r for r in json.loads(SET.read_text())["rows"]}
     decisions = {}
