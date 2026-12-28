@@ -19,7 +19,7 @@ and a block naming the outcomes that section does not touch. No model sits in th
    text the rules were never fitted to: the checker refuses 13 of 20 claims whose relation between words was changed,
    and accepts 23 of 24 light paraphrases and 21 of 21 structural rewrites. That combination is a vocabulary limit,
    not a safety guarantee (D110, D112, D113).
-2. **The writer numbers are a 1.5B model on a 2 GB, one-vCPU machine, and the 7B that was run is not better.**
+2. **The writer numbers are a 1.5B model on a 2 GB, one-vCPU machine, and the 7B that was run shows a prompt problem, not a model one.**
    A 7B Q4_K_M file is 4.68 GB, so it cannot run here (`fixtures/environment.json`, D110); it was run on a rented
    CPU, 4 vCPU and 32.9 GB, with the same harness, prompts and checker. Fresh 19 rows: the 7B kept 15 with all 15
    copied verbatim, against the 1.5B's 19 with 13 copies. Fresh2 20 rows: both kept 13, and the 7B copied none.

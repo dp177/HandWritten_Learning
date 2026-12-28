@@ -42,7 +42,7 @@ write notes; it is to refuse to write notes the notes do not support.
   (0.825); light paraphrases were accepted 23 of 24 (0.958); structural rewrites 21 of 21 (1.000). The checker
   is frozen by design review, so the project discloses the limit instead of adding curated vocabulary to beat it
   (D110 to D113).
-- **The writer row is a 1.5B on one vCPU: a floor, not the target. The 7B has been run, and it is not better.**
+- **The writer row is a 1.5B on one vCPU: a floor, not the target. The 7B has been run, and what it shows is a prompt problem, not a model one.**
   A 7B Q4 file is 4.68 GB against 2.04 GB of RAM here, so it was measured on a rented CPU (4 vCPU, 32.9 GB) with
   the same harness, prompts and checker. On the fresh 19 rows it kept 15 with all 15 copied verbatim, against the
   1.5B's 19 with 13 copies; on the fresh2 20 rows both kept 13, and the 7B copied none of them. So the row is
