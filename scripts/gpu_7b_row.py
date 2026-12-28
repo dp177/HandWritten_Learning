@@ -153,6 +153,8 @@ def compare() -> None:
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true", help="print what the run needs and what is present")
+    parser.add_argument("--download-only", action="store_true",
+                        help="fetch the model and stop, for a notebook that runs its own measurement next")
     parser.add_argument("--model", type=Path, help="a GGUF already on disk; skips the download")
     parser.add_argument("--models", type=Path, default=Path("/tmp/models"), help="where the download goes")
     parser.add_argument("--label", default=LABEL)
@@ -166,6 +168,9 @@ def main(argv: list[str]) -> int:
         return report_check()
 
     model = args.model if args.model else download(args.models)
+    if args.download_only:
+        print(f"== model ready at {model}; stopping as asked (--download-only)")
+        return 0
     if not model.exists():
         raise SystemExit(f"{model} is not there")
     print(f"== model {model} ({model.stat().st_size / 1e9:.2f} GB)")
