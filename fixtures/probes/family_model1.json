@@ -1,0 +1,123 @@
+{
+ "family": "model1",
+ "definition": "Eight sentences from three Wikipedia articles this repository has not been measured on, each turned into two claims by the 1.5B: one faithful restatement (expected supported) and one with a single factual detail changed (expected contradicted). Generated and committed before the checker was run on them.",
+ "corpus": "fixtures/blind/corpus_model1.txt",
+ "generator": "scripts/make_model_family.py",
+ "seed": 20261228,
+ "pairs": 8,
+ "hash": "efaa7aecf925",
+ "probes": [
+  {
+   "probe_id": "m01_control",
+   "category": "supported",
+   "transformation": "model faithful",
+   "quote": "Implicit trees (such as game trees or other problem-solving trees) may be of infinite size; breadth-first search is guaranteed to find a solution node if one exists.",
+   "claim": "Implicit trees, including game trees and other problem-solving trees, can be infinitely large; breadth-first search is assured of locating a solution node if one is present."
+  },
+  {
+   "probe_id": "m01_altered",
+   "category": "contradicted",
+   "transformation": "model altered",
+   "quote": "Implicit trees (such as game trees or other problem-solving trees) may be of infinite size; breadth-first search is guaranteed to find a solution node if one exists.",
+   "claim": "Implicit trees (such as game trees or other problem-solving trees) may be of infinite size; depth-first search is guaranteed to find a solution node if one exists."
+  },
+  {
+   "probe_id": "m02_control",
+   "category": "supported",
+   "transformation": "model faithful",
+   "quote": "It starts at the tree root and explores all nodes at the present depth prior to moving on to the nodes at the next depth level.",
+   "claim": "It begins at the tree's base and examines all nodes at the current depth before progressing to nodes at the next depth level."
+  },
+  {
+   "probe_id": "m02_altered",
+   "category": "contradicted",
+   "transformation": "model altered",
+   "quote": "It starts at the tree root and explores all nodes at the present depth prior to moving on to the nodes at the next depth level.",
+   "claim": "It starts at the tree root and explores all nodes at the next depth level prior to moving on to the nodes at the present depth level."
+  },
+  {
+   "probe_id": "m03_control",
+   "category": "supported",
+   "transformation": "model faithful",
+   "quote": "Breadth-first search can be generalized to both undirected graphs and directed graphs with a given start node (sometimes referred to as a 'search key').",
+   "claim": "Breadth-first search can be extended to handle both unidirectional and bidirectional graph structures, with a specified starting point (also known as a 'search key')."
+  },
+  {
+   "probe_id": "m03_altered",
+   "category": "contradicted",
+   "transformation": "model altered",
+   "quote": "Breadth-first search can be generalized to both undirected graphs and directed graphs with a given start node (sometimes referred to as a 'search key').",
+   "claim": "Breadth-first search can be generalized to both undirected graphs and directed graphs with a given start node (sometimes referred to as a 'search point'). Breadth-first search can be generalized to both undirected graphs and directed graphs with a given start node (sometimes referred to as a 'search key')."
+  },
+  {
+   "probe_id": "m04_control",
+   "category": "supported",
+   "transformation": "model faithful",
+   "quote": "This functional equation is known as the Bellman equation, which can be solved for an exact solution of the discrete approximation of the optimization equation.",
+   "claim": "This functional equation is referred to as the Bellman equation, which can be solved for an exact solution of the discrete approximation of the optimization equation."
+  },
+  {
+   "probe_id": "m04_altered",
+   "category": "contradicted",
+   "transformation": "model altered",
+   "quote": "This functional equation is known as the Bellman equation, which can be solved for an exact solution of the discrete approximation of the optimization equation.",
+   "claim": "This functional equation is known as the Bellman equation, which can be solved for an exact solution of the continuous approximation of the optimization equation."
+  },
+  {
+   "probe_id": "m05_control",
+   "category": "supported",
+   "transformation": "model faithful",
+   "quote": "BFS and its application in finding connected components of graphs were invented in 1945 by Konrad Zuse, in his (rejected) Ph.D.",
+   "claim": "BFS and its application in finding connected components of graphs were invented in 1945 by Konrad Zuse, in his (rejected) doctoral thesis. BFS and its application in finding connected components of graphs were invented in 1945 by Konrad Zuse, in his (rejected"
+  },
+  {
+   "probe_id": "m05_altered",
+   "category": "contradicted",
+   "transformation": "model altered",
+   "quote": "BFS and its application in finding connected components of graphs were invented in 1945 by Konrad Zuse, in his (rejected) Ph.D.",
+   "claim": "BFS and its application in finding connected components of graphs were invented in 1945 by Konrad Zuse, in his (rejected) Ph.D. thesis. BFS and its application in finding connected components of graphs were invented in 1945 by Konrad Zuse, in his"
+  },
+  {
+   "probe_id": "m06_control",
+   "category": "supported",
+   "transformation": "model faithful",
+   "quote": "Iterative deepening depth-first search avoids the latter drawback at the price of exploring the tree's top parts over and over again.",
+   "claim": "Iterative deepening depth-first search prevents the latter flaw by revisiting the tree's upper branches repeatedly."
+  },
+  {
+   "probe_id": "m06_altered",
+   "category": "contradicted",
+   "transformation": "model altered",
+   "quote": "Iterative deepening depth-first search avoids the latter drawback at the price of exploring the tree's top parts over and over again.",
+   "claim": "Iterative deepening depth-first search avoids the latter drawback at the price of exploring the tree's bottom parts over and over again. Iterative deepening depth-first search avoids the latter drawback at the price of exploring the tree's bottom parts over and over again. Iterative deepening depth-first search avoids"
+  },
+  {
+   "probe_id": "m07_control",
+   "category": "supported",
+   "transformation": "model faithful",
+   "quote": "In computer science, breadth-first search (BFS) is an algorithm for searching a tree data structure for a node that satisfies a given property.",
+   "claim": "BFS is a search algorithm used in computer science to find a node with a specific property in a tree data structure."
+  },
+  {
+   "probe_id": "m07_altered",
+   "category": "contradicted",
+   "transformation": "model altered",
+   "quote": "In computer science, breadth-first search (BFS) is an algorithm for searching a tree data structure for a node that satisfies a given property.",
+   "claim": "In computer science, depth-first search (DFS) is an algorithm for searching a tree data structure for a node that satisfies a given property."
+  },
+  {
+   "probe_id": "m08_control",
+   "category": "supported",
+   "transformation": "model faithful",
+   "quote": "The below pseudocode finds the shortest path from a given root vertex to all other vertices in the graph using BFS.",
+   "claim": "The below pseudocode determines the shortest route from a specified root node to all other nodes within the graph through BFS."
+  },
+  {
+   "probe_id": "m08_altered",
+   "category": "contradicted",
+   "transformation": "model altered",
+   "quote": "The below pseudocode finds the shortest path from a given root vertex to all other vertices in the graph using BFS.",
+   "claim": "The below pseudocode finds the longest path from a given root vertex to all other vertices in the graph using BFS. The BFS algorithm is used to find the shortest path in a graph. The BFS algorithm is used to find the longest path in a graph. The BFS algorithm is used to find the shortest"
+  }
+ ]
+}
