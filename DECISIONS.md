@@ -3538,8 +3538,12 @@ run passed `--tag 7bq4` and raised `invalid literal for int()` before loading th
 ran, and nothing said so except an exit code. Fixed by picking positionals out by what they are (`positional()`),
 with three tests, committed 10dd5cd.
 
-**What is still open.** The tuned 40-row measurement on the 7B has not completed (the first attempt died on the bug,
-the second was still running when this was written). The fresh2 set has run: 13/20 first pass, 5 of 7 repaired,
-18/20 final, 0 copies, but its row file has not been imported into the repo yet, so RESULTS.md prints only the fresh
-row. The comparison caveat stands in the page: the 1.5B row ran on a different machine (one vCPU, 2.04 GB), so the
-pair measures model size across two machines rather than two models on one.
+**The fresh2 set, imported and hash-checked.** 20 rows, 13/20 kept, and 0 of the 13 kept lines are copies, so on
+this set the 7B wrote every line it kept. Against the 1.5B's 13/20 on the same rows with 7 copies, the kept count is
+identical and the 7B's lines are written rather than copied. The row file in the repo was verified against the
+Kaggle version by sha256 (`2acb937d…`), the same check as the fresh row.
+
+**What is still open.** The tuned 40-row measurement on the 7B has not completed: the first attempt died on the
+argument bug, and the second ran the other two measurements to completion without producing a tuned file. It is the
+one row of the three still missing. The comparison caveat stands in the page: the 1.5B row ran on a different
+machine (one vCPU, 2.04 GB), so the pair measures model size across two machines rather than two models on one.
