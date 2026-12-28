@@ -27,14 +27,23 @@ a 2000-pixel long edge in the browser before they are sent, and a HEIC becomes a
 
 ## 2. Two-minute demo script
 
-Recorded on the live site, with the repo's own sample pages (they are synthetic and the sheet says so). Every
+Recorded on the live site, with the repo's own synthetic pages, which the sheet itself says are synthetic. Every
 number spoken is read from `RESULTS.md`; none is rounded up.
+
+Two paths, because the live page has no pages loaded until you give it some. **Zero-prep path (recommended for a
+first take):** open the sample unit link, which builds the whole sheet server-side with nothing to upload. **Full
+path, if the video should show an upload:** upload `fixtures/notes/n01.png` to `n03.png` from the repo with their
+`.json` sidecars, pick sections 2.1 to 2.3, then press Make the sheet.
+
+Checked on the live site on 2026-12-28, so the take does not meet a surprise: the sample unit returns a four-page
+PDF with a contents line (3.1 page 2, 3.2 page 3, 3.3 page 4) and a first-page statement that no page of anyone's
+notebook is in the document, in about six seconds from cold.
 
 | Time | On screen | Spoken |
 | --- | --- | --- |
 | 0:00–0:12 | The upload page | "This takes the first half of a course's notes and writes the second half in the same shape, from the textbook, with a citation on every line, and it will refuse to write a line the notes do not support." |
-| 0:12–0:30 | Pick three sample pages, attach the `.txt` sidecars, choose sections, press Make the sheet | "It reads the layout from the photo and takes the text alongside it, because this build does not read handwriting. I would rather say that than pretend." |
-| 0:30–0:55 | The returned PDF, scrolling to one line and its cited sentence | "Every factual line ends with the sentence it came from. A line is only kept if a deterministic checker can trace it to that sentence: word overlap, direction of comparison, the number and the unit." |
+| 0:12–0:30 | Press the sample unit link, or upload three fixture pages with their sidecars and press Make the sheet | "It reads the layout from the photo and takes the text alongside it, because this build does not read handwriting. I would rather say that than pretend." |
+| 0:30–0:55 | The returned PDF, scrolling to the contents line and then to one line and its cited sentence | "Every factual line ends with the sentence it came from. A line is only kept if a deterministic checker can trace it to that sentence: word overlap, direction of comparison, the number and the unit." |
 | 0:55–1:20 | Terminal: `python scripts/measure_probes.py` then the RESULTS.md table | "On 106 deliberately corrupted claims it catches all 106, across six categories, each with a control. That is a structural check, not a semantic one, and the README says so in its first line." |
 | 1:20–1:40 | The refusal row and the ablation table | "On 80 frozen requirements, 40 that the notes answer and 40 they do not, the refusal decision is right on all 80. With the writer alone, all 40 unsupported lines reach the page. With the checker they do not." |
 | 1:40–1:55 | The held-out family table | "Held out from wording it has never seen, it catches 33 of 40 corruptions and accepts 23 of 24 paraphrases. The limit is vocabulary: change a word it does not know and it can miss the change. That is measured and disclosed, not hidden." |
