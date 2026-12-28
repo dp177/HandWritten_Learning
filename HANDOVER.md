@@ -42,12 +42,13 @@ write notes; it is to refuse to write notes the notes do not support.
   (0.825); light paraphrases were accepted 23 of 24 (0.958); structural rewrites 21 of 21 (1.000). The checker
   is frozen by design review, so the project discloses the limit instead of adding curated vocabulary to beat it
   (D110 to D113).
-- **The writer row is a 1.5B on one vCPU: a floor, not the target. The 7B has now been run, and it is worse on
-  this prompt.** A 7B Q4 file is 4.68 GB against 2.04 GB of RAM here, so it was measured on a rented CPU (4 vCPU,
-  32.9 GB) with the same harness, prompts and checker. It keeps 15 of 19 rows against the 1.5B's 19, and all 15
-  kept lines are the source sentence copied verbatim, where the 1.5B wrote six of its 19. Its replies loop on the
-  `LINE:`/`QUOTE:` skeleton until the token budget runs out, so the parser falls back to the quote. The next thing
-  to try on it is a prompt that survives that looping, not more rows (D128).
+- **The writer row is a 1.5B on one vCPU: a floor, not the target. The 7B has been run, and it is not better.**
+  A 7B Q4 file is 4.68 GB against 2.04 GB of RAM here, so it was measured on a rented CPU (4 vCPU, 32.9 GB) with
+  the same harness, prompts and checker. On the fresh 19 rows it kept 15 with all 15 copied verbatim, against the
+  1.5B's 19 with 13 copies; on the fresh2 20 rows both kept 13, and the 7B copied none of them. So the row is
+  quiet on one set and identical on the other, and the failure mode is the prompt skeleton rather than the model:
+  its replies loop on `LINE:`/`QUOTE:` until the token budget runs out, and the parser falls back to the quote.
+  The next thing to try is a prompt that survives that looping, not more rows (D128).
 - **The prompt-shape finding is measured but not shipped.** On sections 3.1 to 3.3 the shipped prose prompt kept
   0 of 17 rows while a labelled skeleton kept 5, withheld 6 and copied 2. One comparison, three sections, so it
   is recorded and not adopted (D123, D124).

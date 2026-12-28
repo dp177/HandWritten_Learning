@@ -69,8 +69,9 @@ cannot read.
 
 **What would you improve?** Three things, in order. Real notebook pages: every fixture here is synthetic, written
 by the same person who wrote the checker, so the next step is a page a student actually owns. A prompt a larger
-model follows: everything published is a 1.5B on one vCPU, which is a floor, and the 7B, measured on a rented
-CPU, keeps fewer rows than the 1.5B with every kept line copied rather than written, so the next attempt is the
+model follows: everything published is a 1.5B on one vCPU, which is a floor, and the 7B measured on a rented CPU
+kept 15 of 19 on one fresh set with every kept line copied, against the 1.5B's 19, while on a second fresh set
+both kept 13 and the 7B copied none. The failure is the prompt skeleton, not the model, so the next attempt is the
 prompt rather than more rows. And the vocabulary limit itself: the checker is frozen by design review, so the honest route is
 disclosure plus the refusal path, and the dishonest route, adding a curated word list until the tests pass, is the
 one this project deliberately did not take.
