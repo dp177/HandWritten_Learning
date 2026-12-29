@@ -20,6 +20,7 @@ Run:  python scripts/make_model_family.py            # generates, then assembles
 from __future__ import annotations
 
 import hashlib
+import os
 import json
 import random
 import sys
@@ -73,7 +74,7 @@ def generate(picked: list[str]) -> None:
     if not todo:
         return
     llm = Llama(model_path=sys.argv[1] if len(sys.argv) > 1 else "/tmp/models/qwen1.5b.gguf",
-                n_ctx=1024, n_threads=8, verbose=False, seed=0)
+                n_ctx=1024, n_threads=os.cpu_count() or 1, verbose=False, seed=0)
     with GENERATED.open("a") as handle:
         for probe_id, arm, sentence in todo:
             out = llm(PROMPTS[arm].format(sentence=sentence), max_tokens=60, temperature=0.0)

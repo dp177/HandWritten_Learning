@@ -12,6 +12,7 @@ floor, not the shipped configuration's score, and the report says which model pr
 from __future__ import annotations
 
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -46,7 +47,7 @@ def main(argv: list[str]) -> None:
     if not rows:
         print(f"nothing to do: {len(done)} verdicts already in {OUT}")
         return
-    llm = Llama(model_path=model_path, n_ctx=2048, n_threads=8, verbose=False, seed=0)
+    llm = Llama(model_path=model_path, n_ctx=2048, n_threads=os.cpu_count() or 1, verbose=False, seed=0)
     grammar = LlamaGrammar.from_string(GRAMMAR)
     started = time.time()
     with OUT.open("a") as handle:

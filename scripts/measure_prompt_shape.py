@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import re
 import sys
 import time
@@ -80,7 +81,7 @@ def main(argv: list[str]) -> None:
     todo = [row for row in rows if row["probe_id"] not in done]
 
     if todo:
-        llm = Llama(model_path=model_path, n_ctx=2048, n_threads=8, verbose=False, seed=0)
+        llm = Llama(model_path=model_path, n_ctx=2048, n_threads=os.cpu_count() or 1, verbose=False, seed=0)
         recorder = Recorder(llm)
         writer = OllamaWriter(client=recorder)
         started = time.time()

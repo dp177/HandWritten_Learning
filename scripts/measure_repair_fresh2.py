@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -65,7 +66,7 @@ def main(argv: list[str]) -> None:
 
     todo = [row for row in rows if row["probe_id"] not in single]
     if todo:
-        llm = Llama(model_path=model_path, n_ctx=2048, n_threads=8, verbose=False, seed=0)
+        llm = Llama(model_path=model_path, n_ctx=2048, n_threads=os.cpu_count() or 1, verbose=False, seed=0)
         started = time.time()
         with SINGLE.open("a") as handle:
             for index, row in enumerate(todo, 1):
@@ -87,7 +88,7 @@ def main(argv: list[str]) -> None:
     withheld = [row for row in rows if single[row["probe_id"]]["outcome"] != "kept"
                 and row["probe_id"] not in repaired]
     if withheld:
-        llm = Llama(model_path=model_path, n_ctx=2048, n_threads=8, verbose=False, seed=0)
+        llm = Llama(model_path=model_path, n_ctx=2048, n_threads=os.cpu_count() or 1, verbose=False, seed=0)
         started = time.time()
         with REPAIRED.open("a") as handle:
             for index, row in enumerate(withheld, 1):

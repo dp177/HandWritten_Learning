@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import math
 import sys
 import time
@@ -93,7 +94,7 @@ def main(argv: list[str]) -> None:
     todo = [(row, arm) for row in rows for arm in ("shipped", "strict")
             if (row["probe_id"], arm) not in done]
     if todo:
-        llm = Llama(model_path=model_path, n_ctx=2048, n_threads=8, verbose=False, seed=0)
+        llm = Llama(model_path=model_path, n_ctx=2048, n_threads=os.cpu_count() or 1, verbose=False, seed=0)
         started = time.time()
         with OUT.open("a") as handle:
             for index, (row, arm) in enumerate(todo, 1):

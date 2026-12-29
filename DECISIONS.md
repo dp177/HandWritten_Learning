@@ -3600,3 +3600,33 @@ against the first's 25 minutes 30 seconds, 1144 s of generation against 1156 s) 
 sha256 sums: `c9e70f7a…` for the 28 rows and `daf8e01c…` for the summary. Temperature 0 with a fixed seed should do
 that, and now it is checked rather than assumed: the writer, the parser and the checker are deterministic on this
 hardware, so a later difference between two runs is a difference in the code or the model, not in the sampling.
+
+## D130. Every run paid 28% more wall clock than it needed to: eight threads on one vCPU (2026-12-30, round 107)
+
+**Why it was never noticed.** `fixtures/environment.json` records one vCPU and 2.04 GB, and every measurement
+script constructed its model with `n_threads=8`, which is four to eight times the number of cores. That number was
+copied between scripts rather than chosen, and nothing in the pipeline reports wall clock as a result, so the cost
+was invisible: each run simply took a little longer than it had to.
+
+**Measured** (`scripts/measure_threads.py`, 1.5B Q4_K_M, the same 51-token generation at each thread count, the
+model reloaded each time so load time is not hidden in the first run):
+
+| Threads | Generate | Output |
+| --- | --- | --- |
+| 1 | 4.4 s | identical |
+| 2 | 4.3 s | identical |
+| 4 | 4.7 s | identical |
+| 8 | 5.5 s | identical |
+
+Eight threads is 1.28 times the fastest, and the generated text is byte-identical at every count (sha `7660df12…`).
+
+**Changed.** All 13 scripts that hardcoded the count now use `n_threads=os.cpu_count() or 1`, so a run sizes itself
+to the machine it is on: one thread here, four on the Kaggle box that ran the 7B rows.
+
+**What this does not change.** No published number. The output is identical at every thread count, so the thread
+count moves the clock and not the tokens; that is checked on one prompt, and it is the reason no row has to be
+re-run. What it does change is every future local run: about a fifth off each row, which matters most for the 3B
+head-to-head, where a row has never fitted inside one 112-second slice.
+
+**The lesson, stated for the record.** A constant copied into thirteen files is not a configuration, it is a
+rumour. The machine's own size was already written down in `fixtures/environment.json` and nothing read it.

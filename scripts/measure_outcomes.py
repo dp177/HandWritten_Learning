@@ -16,6 +16,7 @@ and the checker verified.
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import time
@@ -79,7 +80,7 @@ def main(argv: list[str]) -> None:
         todo = todo[:limit]
 
     if todo:
-        llm = Llama(model_path=model_path, n_ctx=2048, n_threads=8, verbose=False, seed=0)
+        llm = Llama(model_path=model_path, n_ctx=2048, n_threads=os.cpu_count() or 1, verbose=False, seed=0)
         started = time.time()
         with OUT.open("a") as handle:
             for index, pid in enumerate(todo, 1):

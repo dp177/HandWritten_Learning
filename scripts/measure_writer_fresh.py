@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import math
 import re
 import sys
@@ -56,7 +57,7 @@ def main(argv: list[str]) -> None:
                 done[rec["probe_id"]] = rec
     todo = [row for row in payload["rows"] if row["probe_id"] not in done]
     if todo:
-        llm = Llama(model_path=model_path, n_ctx=2048, n_threads=8, verbose=False, seed=0)
+        llm = Llama(model_path=model_path, n_ctx=2048, n_threads=os.cpu_count() or 1, verbose=False, seed=0)
         started = time.time()
         with OUT.open("a") as handle:
             for index, row in enumerate(todo, 1):

@@ -11,6 +11,7 @@ here is a floor for the target 7B, never a substitute for it.
 from __future__ import annotations
 
 import json
+import os
 import math
 import sys
 import time
@@ -63,7 +64,7 @@ def main(argv: list[str]) -> None:
                 done[rec["probe_id"]] = rec["decision"]
     todo = [r for r in rows if r["probe_id"] not in done]
     if todo:
-        llm = Llama(model_path=model_path, n_ctx=2048, n_threads=8, verbose=False, seed=0)
+        llm = Llama(model_path=model_path, n_ctx=2048, n_threads=os.cpu_count() or 1, verbose=False, seed=0)
         grammar = LlamaGrammar.from_string(GRAMMAR)
         started = time.time()
         with OUT.open("a") as handle:

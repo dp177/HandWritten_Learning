@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -70,7 +71,7 @@ def main(argv: list[str]) -> None:
     model_path = argv[1] if len(argv) > 1 else "/tmp/models/qwen1.5b.gguf"
     label = argv[2] if len(argv) > 2 else "Qwen2.5-1.5B-Instruct Q4_K_M (CPU, llama.cpp)"
     chatml = "--chatml" in argv
-    llm = Llama(model_path=model_path, n_ctx=2048, n_threads=8, verbose=False, seed=0)
+    llm = Llama(model_path=model_path, n_ctx=2048, n_threads=os.cpu_count() or 1, verbose=False, seed=0)
     writer = OllamaWriter(client=LlamaClient(llm, chatml=chatml))
 
     jobs = []
