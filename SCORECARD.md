@@ -33,7 +33,7 @@ export PYTHONPATH=src
 | Syllabus coverage, word proxy | 0.50 (5/10) | same |
 | Syllabus coverage, content proxy | 0.70 (7/10) | same |
 | Retrieval, single-page recall@6 | 1.00 (20/20) | same |
-| Retrieval, cross-section all-pages | dense 0.625 (10/16), hybrid 0.812 (13/16), graph 0.875 (14/16) | `python -m notes_after_midterms eval`, `eval/retrieval-ablation-widened-2026-12-27.log` |
+| Retrieval, cross-section all-pages | dense 0.625 (10/16), hybrid 0.812 (13/16), graph 0.875 (14/16), on 16 prompts of which 12 were authored after the first four-prompt result was known (a caveat, not a pre-registered set); graph is one prompt ahead of hybrid and any-page recall is 16/16 for all three modes | `python -m notes_after_midterms eval`, `eval/retrieval-ablation-widened-2026-12-27.log` |
 | Style rubric, on the inferred profile | 0.75 of 4 structural items | same |
 | Style rubric, on the writer's output | 0.417 (5/12 item-sections); bullets 13.5-14.5 words against the notes' 5-8, heading depth 2 against 3 | `python -m eval.style_probe`, `eval/style-fixes-2026-12-27.log` |
 | Local-model bullet ceiling, ranked | 7 words: 11/19 first pass (0.579), written median 7; 8 words: 11/20 (0.550), median 7; 22 words: 7/15 (0.467), median 13 | `eval/word-ceiling-ranked-2026-12-27.log`; ships at 7, the notes' own median |

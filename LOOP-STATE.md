@@ -1124,7 +1124,7 @@ the fixture textbook without asking anyone.
 ## Round 18 (2026-12-27, head after the widened retrieval fixtures)
 
 Cross-section retrieval on 16 prompts instead of 4, the twelve new ones authored from
-the textbook's section structure. Record:
+the textbook's section structure after the four-prompt result was already known. Record:
 `eval/retrieval-ablation-widened-2026-12-27.log`.
 
   mode    single-page   cross all-pages   cross any-page

@@ -3659,3 +3659,27 @@ separate column for truncated extracts, not a redefinition of copy.
 **What the page says now.** `RESULTS.md` prints 1.5B kept, 1.5B copied, 7B kept and 7B copied side by side, with a
 caveat under the table naming the 90-token cut, so a reader of the copied column cannot take it for a written-line
 column. `scripts/make_results.py` generates it; the column is computed from the row files, never typed.
+
+## D132. The 3B row is dropped at 11 of 20, and the size curve stays two points (2026-12-31, rounds 109-110)
+
+**What was attempted.** D125 left three of the twenty fresh2 rows measured on Qwen2.5-3B-Instruct Q2_K and a note
+that a row "costs more than a 112-second slice", so finishing it needed one row per run. D130's thread fix made each
+row cheaper, so the row was resumed from `runs/answerable-fresh2-single-3bq2k.jsonl`, which the script appends to
+and skips already-done rows in.
+
+**What was measured before stopping.** Eleven of the twenty rows: 6 kept, 0 of them exact copies of their quote.
+Eleven rows are not a result and none of them is published. The cost is the finding: 1.9 minutes per row on this
+one-vCPU box, so the full twenty is about 40 minutes of this machine's CPU, not "more cores".
+
+**The decision (owner, 2026-12-31).** Drop the row. A middle data point on a set that has already been used twice
+does not change what an interviewer reads, and 40 minutes of this box is better spent keeping the repo airtight.
+The eleven rows stay in `runs/answerable-fresh2-single-3bq2k.jsonl` under the partial label, so nobody re-derives
+them, and nothing about the 3B enters RESULTS.md or the README. The published writer rows stay 1.5B (this box) and
+7B (rented CPU), which is the comparison the page already makes.
+
+**Where the time goes instead.** Clean-clone reproduction, README numbers matching the code, the live link, and the
+weakest claim on the page made impossible to miss: the sixteen-prompt retrieval row. That row now carries its
+sample provenance in the number cell itself ("16 prompts, of which 12 were authored after the first four-prompt
+result was known"), the one-prompt margin over hybrid, the 16/16 any-page tie across all three modes, and the fact
+that bge-m3 reproducing the table checks the index rather than a second corpus. SCORECARD and LOOP-STATE say the
+same in their own words, so the caveat travels with the number wherever the number is quoted.

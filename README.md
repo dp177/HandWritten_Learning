@@ -208,7 +208,7 @@ All of this is on synthetic fixtures, not my notebook. Read the caveats.
 | Emphasis band, exact agreement, per section | 0.333 | 4/12 labelled topics | The unit this used to measure, banded by the same shipped rule. No section-level predictor can exceed 8/12 on these labels. |
 | Emphasis composite, reported as a diagnostic | 6/12 exact, spearman 0.581 | 12 labelled topics | Not used to band. Its continuous score orders the labels better than page count does (spearman 0.691 against 0.566), which is the only reason it is kept. |
 | Retrieval, single-page recall@6 | 1.00 | 20/20 prompts | Every mode ties; the fixture is too easy here. |
-| Retrieval, cross-section all-pages recall@6 | dense 0.625, hybrid 0.812, graph 0.875 | 16 prompts | Sixteen prompts, twelve of them added on 2026-12-27. On four prompts the graph looked perfect; on sixteen it is one prompt better than hybrid and misses nothing hybrid gets. Any-page recall is 16/16 for all three modes. |
+| Retrieval, cross-section all-pages recall@6 | dense 0.625, hybrid 0.812, graph 0.875, on **16 prompts, of which 12 were authored after the first four-prompt result was known** | 16 prompts, 6 sections, one fixture | **Thin, and the first row to pull on.** (The emphasis band, 4/12 exact on twelve labelled topics, is the other thin one.) Sixteen prompts is the whole sample. The first run had four and the graph looked perfect on them (4/4 against hybrid's 3/4); the other twelve were authored afterwards, by the same person, who had seen that. The run log records that none was written from a mode's results and that the gold pages are the sections the textbook states the relationship in, but a set authored with the earlier picture in view is not a pre-registered one, so 0.875 is not a clean hold-out number. On sixteen the graph is one prompt better than hybrid (14/16 against 13/16) and misses nothing hybrid gets; any-page recall is 16/16 for all three modes, so the ordering is about which page ranks first, not whether the right page is reachable. One synthetic fixture, six sections, and bge-m3 reproducing the same table is a check on the index, not a second corpus. Read 0.875 as "one prompt ahead of hybrid on a sample of sixteen". |
 | Faithfulness, extractive writer | 17/17 supported on first pass | 17 claims | Extractive lines are built from the quote, so this is expected. |
 | Faithfulness, deliberately bad writer | 14/17 supported on first pass | 17 claims | 3 caught and repaired. The harness can fail things. |
 | Wrong-citation probe | 2/2 withheld | 2 cases | A quote from one span with another span's id is refused, not repaired. |
@@ -267,7 +267,7 @@ same in both, so the stricter checks did not catch a new bad line here, they
 stopped two bad repairs from being printed.
 
 bge-m3 reproduces the shipped retrieval numbers exactly (single-page 20/20;
-cross-section all-pages dense 0.625, hybrid 0.812, graph 0.875 over sixteen prompts),
+cross-section all-pages dense 0.625, hybrid 0.812, graph 0.875 over sixteen prompts, twelve of them authored after the first four-prompt result was known),
 so a weaker index is not what produced any of the rows above.
 
 Burying the answer changes almost nothing (refusal 0.60 to 0.65, supported 0.20 to
@@ -716,7 +716,8 @@ block typing 42/46, 27/33, 12/20, 19/26; faithfulness 17/17 extractive first pas
 coverage 6/10 on the original word proxy, 7/10 on the content proxy and 24 atomic
 requirements with 9/10 outcomes fully covered; emphasis
 6/12 exact with spearman 0.691 against the label bands; retrieval cross-section 0.625
-dense, 0.812 hybrid, 0.875 graph over sixteen prompts. The fourth set's block typing, 19/26, is the only
+dense, 0.812 hybrid, 0.875 graph over sixteen prompts (twelve of them authored after the first four-prompt
+result was known, which is why that row is the one to distrust first). The fourth set's block typing, 19/26, is the only
 layout number nothing was ever tuned against, and it stays clean only while nothing
 is changed because of it: the day a change is made in response to this set, that
 number becomes a regression number like the other three, and the README has to say
