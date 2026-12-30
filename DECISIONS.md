@@ -3637,3 +3637,25 @@ head-to-head, where a row has never fitted inside one 112-second slice.
 
 **The lesson, stated for the record.** A constant copied into thirteen files is not a configuration, it is a
 rumour. The machine's own size was already written down in `fixtures/environment.json` and nothing read it.
+
+## D131. A cut-short extract is not a copy: the copy rule stays exact (2026-12-30, round 108)
+
+**What raised it.** Printing the 1.5B's copied share beside the 7B's on the fresh2 set turned up a wrong number in
+D128 ("the 1.5B's 13/20 on the same rows with 7 copies"). 7 is that set's withheld count, not a copy count; the rule
+the repo uses (a kept line is a copy when it equals its quote word for word) gives 0 of 13 for the 1.5B and 0 of 13
+for the 7B on those rows. D128 is corrected in place.
+
+**The measurement behind the 0.** Generation stops at 90 tokens (`max_tokens=90` in every writer arm), so a quote
+longer than that returns cut short. On fresh2, 11 of the 1.5B's 13 kept lines are the excerpt cut short at that
+limit and 0 are equal to their quote; the 7B's 13 are rewrites, with 0 exact copies, 0 prefixes and 0 substrings.
+So on that set the 1.5B extracted and lost the tail, and the 7B wrote its lines. "Both kept 13, the 7B copied none"
+stands, and the 1.5B did not write its lines either.
+
+**The decision (owner, through the trusted channel, 2026-12-30).** Keep the exact-match rule. Do not count a
+cut-short extract as a copy: it is not a written sentence, and counting it would overstate the 1.5B and move the 13
+on the fresh set that the README sentence rests on. If the 90-token cut matters later, the honest route is a
+separate column for truncated extracts, not a redefinition of copy.
+
+**What the page says now.** `RESULTS.md` prints 1.5B kept, 1.5B copied, 7B kept and 7B copied side by side, with a
+caveat under the table naming the 90-token cut, so a reader of the copied column cannot take it for a written-line
+column. `scripts/make_results.py` generates it; the column is computed from the row files, never typed.
