@@ -1,0 +1,25 @@
+{
+ "set": "answerable_fresh3",
+ "hash": "5406d4b3d4e2",
+ "model": "Qwen2.5-7B-Instruct Q4_K_M (CPU, llama-cpp-python 0.3.38 CPU build, Kaggle 4 vCPU)",
+ "summary": {
+  "shipped": {
+   "n": 14,
+   "kept": 9,
+   "copied": 0,
+   "interval": [
+    0.3876400468214042,
+    0.8365550926279727
+   ]
+  },
+  "strict": {
+   "n": 14,
+   "kept": 9,
+   "copied": 0,
+   "interval": [
+    0.3876400468214042,
+    0.8365550926279727
+   ]
+  }
+ }
+}
