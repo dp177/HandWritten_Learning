@@ -1,0 +1,177 @@
+{
+ "family": "model1",
+ "hash": "efaa7aecf925",
+ "generator": "scripts/make_model_family.py",
+ "summary": {
+  "supported": {
+   "n": 8,
+   "correct": 7,
+   "counts": {
+    "supported:supported": 7,
+    "supported:contradicted": 1
+   },
+   "interval": [
+    0.5291051942301386,
+    0.9775830911367038
+   ]
+  },
+  "contradicted": {
+   "n": 8,
+   "correct": 4,
+   "counts": {
+    "contradicted:contradicted": 4,
+    "contradicted:supported": 4
+   },
+   "interval": [
+    0.21521252682444186,
+    0.7847874731755582
+   ]
+  }
+ },
+ "detail": [
+  {
+   "probe_id": "m01_control",
+   "category": "supported",
+   "claim": "Implicit trees, including game trees and other problem-solving trees, can be infinitely large; breadth-first search is assured of locating a solution node if one is present.",
+   "quote": "Implicit trees (such as game trees or other problem-solving trees) may be of infinite size; breadth-first search is guaranteed to find a solution node if one exists.",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "correct": true
+  },
+  {
+   "probe_id": "m01_altered",
+   "category": "contradicted",
+   "claim": "Implicit trees (such as game trees or other problem-solving trees) may be of infinite size; depth-first search is guaranteed to find a solution node if one exists.",
+   "quote": "Implicit trees (such as game trees or other problem-solving trees) may be of infinite size; breadth-first search is guaranteed to find a solution node if one exists.",
+   "verdict": "contradicted",
+   "reason": "claim substitutes 'depth-first' for 'breadth-first'",
+   "correct": true
+  },
+  {
+   "probe_id": "m02_control",
+   "category": "supported",
+   "claim": "It begins at the tree's base and examines all nodes at the current depth before progressing to nodes at the next depth level.",
+   "quote": "It starts at the tree root and explores all nodes at the present depth prior to moving on to the nodes at the next depth level.",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "correct": true
+  },
+  {
+   "probe_id": "m02_altered",
+   "category": "contradicted",
+   "claim": "It starts at the tree root and explores all nodes at the next depth level prior to moving on to the nodes at the present depth level.",
+   "quote": "It starts at the tree root and explores all nodes at the present depth prior to moving on to the nodes at the next depth level.",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "correct": false
+  },
+  {
+   "probe_id": "m03_control",
+   "category": "supported",
+   "claim": "Breadth-first search can be extended to handle both unidirectional and bidirectional graph structures, with a specified starting point (also known as a 'search key').",
+   "quote": "Breadth-first search can be generalized to both undirected graphs and directed graphs with a given start node (sometimes referred to as a 'search key').",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "correct": true
+  },
+  {
+   "probe_id": "m03_altered",
+   "category": "contradicted",
+   "claim": "Breadth-first search can be generalized to both undirected graphs and directed graphs with a given start node (sometimes referred to as a 'search point'). Breadth-first search can be generalized to both undirected graphs and directed graphs with a given start node (sometimes referred to as a 'search key').",
+   "quote": "Breadth-first search can be generalized to both undirected graphs and directed graphs with a given start node (sometimes referred to as a 'search key').",
+   "verdict": "contradicted",
+   "reason": "claim reverses 'first/last' (claim 2/0, quote 1/0)",
+   "correct": true
+  },
+  {
+   "probe_id": "m04_control",
+   "category": "supported",
+   "claim": "This functional equation is referred to as the Bellman equation, which can be solved for an exact solution of the discrete approximation of the optimization equation.",
+   "quote": "This functional equation is known as the Bellman equation, which can be solved for an exact solution of the discrete approximation of the optimization equation.",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "correct": true
+  },
+  {
+   "probe_id": "m04_altered",
+   "category": "contradicted",
+   "claim": "This functional equation is known as the Bellman equation, which can be solved for an exact solution of the continuous approximation of the optimization equation.",
+   "quote": "This functional equation is known as the Bellman equation, which can be solved for an exact solution of the discrete approximation of the optimization equation.",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "correct": false
+  },
+  {
+   "probe_id": "m05_control",
+   "category": "supported",
+   "claim": "BFS and its application in finding connected components of graphs were invented in 1945 by Konrad Zuse, in his (rejected) doctoral thesis. BFS and its application in finding connected components of graphs were invented in 1945 by Konrad Zuse, in his (rejected",
+   "quote": "BFS and its application in finding connected components of graphs were invented in 1945 by Konrad Zuse, in his (rejected) Ph.D.",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "correct": true
+  },
+  {
+   "probe_id": "m05_altered",
+   "category": "contradicted",
+   "claim": "BFS and its application in finding connected components of graphs were invented in 1945 by Konrad Zuse, in his (rejected) Ph.D. thesis. BFS and its application in finding connected components of graphs were invented in 1945 by Konrad Zuse, in his",
+   "quote": "BFS and its application in finding connected components of graphs were invented in 1945 by Konrad Zuse, in his (rejected) Ph.D.",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "correct": false
+  },
+  {
+   "probe_id": "m06_control",
+   "category": "supported",
+   "claim": "Iterative deepening depth-first search prevents the latter flaw by revisiting the tree's upper branches repeatedly.",
+   "quote": "Iterative deepening depth-first search avoids the latter drawback at the price of exploring the tree's top parts over and over again.",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "correct": true
+  },
+  {
+   "probe_id": "m06_altered",
+   "category": "contradicted",
+   "claim": "Iterative deepening depth-first search avoids the latter drawback at the price of exploring the tree's bottom parts over and over again. Iterative deepening depth-first search avoids the latter drawback at the price of exploring the tree's bottom parts over and over again. Iterative deepening depth-first search avoids",
+   "quote": "Iterative deepening depth-first search avoids the latter drawback at the price of exploring the tree's top parts over and over again.",
+   "verdict": "contradicted",
+   "reason": "claim reverses 'first/last' (claim 3/0, quote 1/0)",
+   "correct": true
+  },
+  {
+   "probe_id": "m07_control",
+   "category": "supported",
+   "claim": "BFS is a search algorithm used in computer science to find a node with a specific property in a tree data structure.",
+   "quote": "In computer science, breadth-first search (BFS) is an algorithm for searching a tree data structure for a node that satisfies a given property.",
+   "verdict": "contradicted",
+   "reason": "the claim mentions node before tree, the quote the other way round",
+   "correct": false
+  },
+  {
+   "probe_id": "m07_altered",
+   "category": "contradicted",
+   "claim": "In computer science, depth-first search (DFS) is an algorithm for searching a tree data structure for a node that satisfies a given property.",
+   "quote": "In computer science, breadth-first search (BFS) is an algorithm for searching a tree data structure for a node that satisfies a given property.",
+   "verdict": "contradicted",
+   "reason": "claim substitutes 'depth-first' for 'breadth-first'",
+   "correct": true
+  },
+  {
+   "probe_id": "m08_control",
+   "category": "supported",
+   "claim": "The below pseudocode determines the shortest route from a specified root node to all other nodes within the graph through BFS.",
+   "quote": "The below pseudocode finds the shortest path from a given root vertex to all other vertices in the graph using BFS.",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "correct": true
+  },
+  {
+   "probe_id": "m08_altered",
+   "category": "contradicted",
+   "claim": "The below pseudocode finds the longest path from a given root vertex to all other vertices in the graph using BFS. The BFS algorithm is used to find the shortest path in a graph. The BFS algorithm is used to find the longest path in a graph. The BFS algorithm is used to find the shortest",
+   "quote": "The below pseudocode finds the shortest path from a given root vertex to all other vertices in the graph using BFS.",
+   "verdict": "supported",
+   "reason": "quote supports the claim on every check",
+   "correct": false
+  }
+ ]
+}
