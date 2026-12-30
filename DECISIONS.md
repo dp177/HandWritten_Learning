@@ -3539,8 +3539,14 @@ ran, and nothing said so except an exit code. Fixed by picking positionals out b
 with three tests, committed 10dd5cd.
 
 **The fresh2 set, imported and hash-checked.** 20 rows, 13/20 kept, and 0 of the 13 kept lines are copies, so on
-this set the 7B wrote every line it kept. Against the 1.5B's 13/20 on the same rows with 7 copies, the kept count is
-identical and the 7B's lines are written rather than copied. The row file in the repo was verified against the
+this set the 7B wrote every line it kept: none of the 13 is an exact copy, a prefix or even a substring of its
+quote. The 1.5B's 13/20 on the same rows is the identical kept count, and its lines are not written either: 0 of
+the 13 are word-for-word copies, and 11 of the 13 are the excerpt cut short at the 90-token generation limit rather
+than a sentence. So the kept count is identical and neither model wrote clean sentences on this set; the 1.5B's
+lines are extracts, the 7B's are rewrites. An earlier draft of this paragraph said the 1.5B had "7 copies" on this
+set; that number was wrong, it came from the set's withheld count (7), and the rule that counts a copy (line equal
+to quote word for word) gives 0 here because the truncated extracts are not equal to their quotes. The row file in
+the repo was verified against the
 Kaggle version by sha256 (`2acb937d…`), the same check as the fresh row.
 
 **The tuned set, imported and hash-checked.** 40 rows: 31/40 kept, 28 of them copied verbatim, against the 1.5B's
@@ -3548,7 +3554,8 @@ Kaggle version by sha256 (`2acb937d…`), the same check as the fresh row.
 sha256 (`e888744c…`), 40 rows parsing, 31 kept.
 
 **All three rows, side by side.** Tuned 40: 31 kept both, 7B copied 28 against the 1.5B's 21. Fresh 19: 7B 15 kept
-with all 15 copied, 1.5B 19 with 13 copies. Fresh2 20: both 13 kept, 7B copied none. So the kept count is the same
+with all 15 copied, 1.5B 19 with 13 copies. Fresh2 20: both 13 kept, 7B copied none, and the 1.5B's 13 are
+cut-short extracts rather than written lines. So the kept count is the same
 on two of the three sets and lower on the one where the 7B's looping cost it rows, and the copied share is higher on
 two of three. The failure mode is the prompt skeleton, not the model, and the next thing to try is a prompt that
 survives its looping. The comparison caveat stands in the page: the 1.5B rows ran on a different machine (one vCPU,

@@ -48,6 +48,9 @@ def test_present_row_prints_kept_and_copied(tmp_path: Path) -> None:
     (runs / "writer-fresh-7bq4.jsonl").write_text("".join(json.dumps(row) + "\n" for row in big))
     page = _page(runs, tmp_path / "RESULTS.md")
     assert "The same rows on a larger model (a 7B that ran elsewhere)" in page
-    # 3 of 4 kept on the small model, 2 of 4 on the 7B, and one of those two is the quote word for word.
-    assert "| fresh set (4 rows) | 3/4 | 2/4 | 1 |" in page
+    # 3 of 4 kept on the small model with none of them a copy, 2 of 4 on the 7B, and one of those two is the
+    # quote word for word. The small model's copy count is printed beside its kept count so the pair reads together.
+    assert "| fresh set (4 rows) | 3/4 | 0 | 2/4 | 1 |" in page
     assert "not claimed semantically correct" in page
+    # a quote longer than the 90-token limit comes back cut short, and a cut-short extract is not a copy
+    assert "cut short" in page

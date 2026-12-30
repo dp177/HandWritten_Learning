@@ -40,15 +40,18 @@ committed ones on every test run and fails if they have drifted from the shipped
 
 ### The same rows on a larger model (Qwen2.5-7B-Instruct Q4_K_M (CPU, llama-cpp-python 0.3.38 CPU build, Kaggle 4 vCPU))
 
-| Rows | 1.5B kept | 7B kept | 7B copied verbatim |
-| --- | --- | --- | --- |
-| tuned set (40 rows) | 31/40 | 31/40 | 28 |
-| fresh set (19 rows) | 19/19 | 15/19 | 15 |
-| fresh2 set (20 rows) | 13/20 | 13/20 | 0 |
+| Rows | 1.5B kept | 1.5B copied verbatim | 7B kept | 7B copied verbatim |
+| --- | --- | --- | --- | --- |
+| tuned set (40 rows) | 31/40 | 21 | 31/40 | 28 |
+| fresh set (19 rows) | 19/19 | 13 | 15/19 | 15 |
+| fresh2 set (20 rows) | 13/20 | 0 | 13/20 | 0 |
 
 Read the copied column with the kept column, never alone: a kept line passed the deterministic
 checks and is not claimed semantically correct, and a copied line is the excerpt sentence rather
-than a written one. Both models see the same frozen rows and the same prompt.
+than a written one. Both models see the same frozen rows and the same prompt. Generation stops at 90
+tokens, so a quote longer than that comes back cut short: a cut-short extract is not word for word and
+is not counted in that column, which is why the 1.5B shows 0 on the fresh2 set although 11 of its 13
+kept lines there are the excerpt cut short rather than written.
 
 
 Caveats: the fresh set is 19 rows and has been used twice; both sentence guards were written

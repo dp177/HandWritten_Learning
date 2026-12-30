@@ -135,16 +135,21 @@ def _larger_model_block() -> list[str]:
                 "  this line becomes a table; the harness, prompts and checker are the same ones.", ""]
     model = present[0][2][0].get("model", "7B")
     lines = ["", f"### The same rows on a larger model ({model})", "",
-             "| Rows | 1.5B kept | 7B kept | 7B copied verbatim |", "| --- | --- | --- | --- |"]
+             "| Rows | 1.5B kept | 1.5B copied verbatim | 7B kept | 7B copied verbatim |",
+             "| --- | --- | --- | --- | --- |"]
+    def _copies(rows):
+        return sum(1 for row in rows if row.get("outcome") == "kept" and row.get("line") and row.get("quote")
+                   and " ".join(row["line"].split()) == " ".join(row["quote"].split()))
     for name, small, big in present:
         kept = sum(1 for row in big if row.get("outcome") == "kept")
-        copied = sum(1 for row in big if row.get("outcome") == "kept" and row.get("line") and row.get("quote")
-                     and " ".join(row["line"].split()) == " ".join(row["quote"].split()))
         lines.append(f"| {name} ({len(big)} rows) | {sum(1 for r in small if r.get('outcome') == 'kept')}/{len(small)} "
-                     f"| {kept}/{len(big)} | {copied} |")
+                     f"| {_copies(small)} | {kept}/{len(big)} | {_copies(big)} |")
     lines += ["", "Read the copied column with the kept column, never alone: a kept line passed the deterministic",
               "checks and is not claimed semantically correct, and a copied line is the excerpt sentence rather",
-              "than a written one. Both models see the same frozen rows and the same prompt.", ""]
+              "than a written one. Both models see the same frozen rows and the same prompt. Generation stops at 90",
+              "tokens, so a quote longer than that comes back cut short: a cut-short extract is not word for word and",
+              "is not counted in that column, which is why the 1.5B shows 0 on the fresh2 set although 11 of its 13",
+              "kept lines there are the excerpt cut short rather than written.", ""]
     return lines
 
 
