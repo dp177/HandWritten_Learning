@@ -3683,3 +3683,23 @@ sample provenance in the number cell itself ("16 prompts, of which 12 were autho
 result was known"), the one-prompt margin over hybrid, the 16/16 any-page tie across all three modes, and the fact
 that bge-m3 reproducing the table checks the index rather than a second corpus. SCORECARD and LOOP-STATE say the
 same in their own words, so the caveat travels with the number wherever the number is quoted.
+
+## D133. The README stopped stating a suite size, because the size moves (2027-01-01, round 111)
+
+**The defect.** The quickstart said `python -m pytest -q  # 231 tests, no skips`. The suite is 236 at this head, so a
+stranger who ran the command the README gave them saw a number the README disagreed with. Nothing measured it,
+because the count is prose in a comment and no run file carries it; it drifted as tests were added for D128 to D132
+and nothing noticed.
+
+**The fix.** The comment now says "the whole suite, no skips; it prints its own count". The narrative in the
+reproduction section keeps the historical fact it was making ("the suite was 231 tests at that run, not 52") and no
+longer reads as a present-tense claim. This is D130's lesson in a different place: a number written into prose is a
+rumour once something else owns it, and the thing that owns the suite's size is the test runner.
+
+**What this is not.** Not a new guard. A test that asserted the README's number would have to run the suite inside
+the suite, or count test functions by AST and get it wrong for the three parametrized files; neither is worth the
+cost for a comment. If a later round wants the count on the page, the honest route is for `make_results.py` to print
+it from a run of the suite, not for prose to remember it.
+
+**The bar, re-measured at this head.** Fresh clone, `scripts/make_results.py --out` reproduces RESULTS.md byte for
+byte, 236 tests pass, and the live link answers on /upload and /sample.

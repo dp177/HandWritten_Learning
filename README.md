@@ -122,7 +122,7 @@ python -m notes_after_midterms serve      # HTTP service on 127.0.0.1:8000
 # then open http://127.0.0.1:8000/demo  (writes a section and opens it for review)
 
 make reproduce                            # install, tests, eval and all three probes
-python -m pytest -q                       # 231 tests, no skips
+python -m pytest -q                       # the whole suite, no skips; it prints its own count
 
 # The writer on a local model (needs ollama serve and a pulled model):
 python -m eval.refusal_probe --model qwen2.5:7b-instruct
@@ -148,7 +148,7 @@ deliberately-bad first pass, 17/17 after repair; coverage 6/10 and 7/10 with 24
 requirements and 9/10 outcomes fully covered; emphasis 8/12 exact on the shipped
 page-count rule; the gate keeping 17/20 lines with 3 withheld; retrieval unchanged. Two had
 drifted when the table was first re-checked: the faithfulness denominator is 17
-claims, not 16, and the suite is 231 tests, not 52. Both are corrected here rather
+claims, not 16, and the suite was 231 tests at that run, not 52. Both are corrected here rather
 than dated to the old run, because a table a stranger cannot reproduce is worse
 than no table.
 
