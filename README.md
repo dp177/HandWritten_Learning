@@ -45,7 +45,7 @@ and a block naming the outcomes that section does not touch. No model sits in th
 | Writer, single pass (no repair) | 31/40 tuned, 13/20 fresh | `python scripts/measure_outcomes_v2.py`, `scripts/measure_repair_fresh2.py` (needs the model file) |
 | Writer, with the repair the pipeline ships | 40/40 and 20/20 kept, of which 4 and 0 are verbatim copies | `python scripts/measure_shipped_repair.py --chatml` (needs the model file) |
 | Ablation: which safeguard keeps unsupported lines out | refusal removes all 40; the checker alone leaves 3 | `python scripts/measure_ablation.py` (no model needed once the forced rows are stored) |
-| Test suite | 231 passed, no skips | `pytest -q` |
+| Test suite | the whole suite passes, no skips; `pytest -q` prints the count, and it is not repeated here because it moves with every round (D133) | `pytest -q` |
 
 ### Numbers that do not hold, and are published anyway
 
