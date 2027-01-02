@@ -3703,3 +3703,9 @@ it from a run of the suite, not for prose to remember it.
 
 **The bar, re-measured at this head.** Fresh clone, `scripts/make_results.py --out` reproduces RESULTS.md byte for
 byte, 236 tests pass, and the live link answers on /upload and /sample.
+
+**Propagated, 2027-01-03 (round 112).** HANDOVER.md is the page a reader gives five minutes to, and its 7B bullet
+still read "Fresh2 20: both kept 13, and the 7B copied none", which a reader can only take as the 1.5B having
+written its lines there. It now says the 1.5B's 13 are not written lines either, 11 of them being its quote cut
+short at the 90-token limit, and points at D131. The rule itself is unchanged: exact-match only, no truncated-extract
+column.

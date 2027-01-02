@@ -80,7 +80,7 @@ cannot read.
 by the same person who wrote the checker, so the next step is a page a student actually owns. A prompt a larger
 model follows: everything published is a 1.5B on one vCPU, which is a floor, and the 7B measured on a rented CPU
 kept 31 of 40 on the tuned set with 28 of them copied against the 1.5B's 21, kept 15 of 19 on one fresh set with
-every kept line copied against the 1.5B's 19, and on a second fresh set both kept 13 with the 7B copying none. The failure is the prompt skeleton, not the model, so the next attempt is the
+every kept line copied against the 1.5B's 19, and on a second fresh set both kept 13 with the 7B copying none and the 1.5B's 13 there being its own quote cut short at the generation limit rather than written lines. The failure is the prompt skeleton, not the model, so the next attempt is the
 prompt rather than more rows. And the vocabulary limit itself: the checker is frozen by design review, so the honest route is
 disclosure plus the refusal path, and the dishonest route, adding a curated word list until the tests pass, is the
 one this project deliberately did not take.

@@ -45,8 +45,10 @@ write notes; it is to refuse to write notes the notes do not support.
 - **The writer row is a 1.5B on one vCPU: a floor, not the target. The 7B has been run, and what it shows is a prompt problem, not a model one.**
   A 7B Q4 file is 4.68 GB against 2.04 GB of RAM here, so it was measured on a rented CPU (4 vCPU, 32.9 GB) with
   the same harness, prompts and checker. Tuned 40 rows: 31 kept both, the 7B copying 28 against the 1.5B's 21.
-  Fresh 19: the 7B kept 15 with all 15 copied, against the 1.5B's 19 with 13 copies. Fresh2 20: both kept 13, and
-  the 7B copied none. So the kept count is level on two sets and lower on the third, and the failure mode is the
+  Fresh 19: the 7B kept 15 with all 15 copied, against the 1.5B's 19 with 13 copies. Fresh2 20: both kept 13, the
+  7B copied none, and the 1.5B's 13 are not written lines either: 11 of them are its quote cut short at the
+  90-token generation limit, which is why the copy column reads 0 for both models on that set (D131). So the kept
+  count is level on two sets and lower on the third, and the failure mode is the
   prompt skeleton rather than the model:
   its replies loop on `LINE:`/`QUOTE:` until the token budget runs out, and the parser falls back to the quote.
   The next thing to try is a prompt that survives that looping, not more rows (D128).
